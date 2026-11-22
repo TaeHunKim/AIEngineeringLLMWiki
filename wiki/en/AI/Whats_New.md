@@ -10,6 +10,24 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ---
 
+## 2026-11-22
+
+### New Pages
+
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]** (`Agent Engineering / Agent Applications`): Organizes agent payment and commerce protocols into three layers — Checkout (UCP, ACP), Authorization (AP2 Mandate), and Settlement (x402, MPP) — and covers Bedrock AgentCore Payments (preview → GA → Marketplace x402) along with infrastructure-enforced spending limits, payment-steering prompt injection, idempotency, and mandate revocation.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]** (`Agent Engineering / Agent Applications`): Autonomous vulnerability discovery, reproduction, and patching pipelines seen through DARPA AIxCC, Big Sleep, and Codex Security; the `exploit_agent` patch-diffing automated attacks in the GTIG 2026-11-17 report; CSA patch-SLA recommendations and dual-use governance.
+- **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Architecture & Efficiency`): Principles of Masked Diffusion, Block Diffusion, and Fast-dLLM; comparison of DiffusionGemma (26B MoE / 3.8B active, 256-token blocks), Gemini Diffusion, and Mercury; latency gains that grow at low concurrency and shrink at high concurrency.
+- **[[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): SLM and 4-bit model selection, research on CPU/GPU/NPU fit per prefill/decode stage, sustained-load thermal throttling, and local + cloud hybrid routing.
+
+### Major Content Updates
+
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: Added a **Memory Poisoning** section based on MemoryDojo and MemForm (with a write-path defense table) and a **Weight Memory** section trained via on-policy self-distillation.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: Expanded spec-driven development with three levels of spec rigor and a Spec Kit / Kiro / OpenSpec comparison, and added parallel agent orchestration.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: Added the **Tool Gateway** for tool calls (LangSmith Tool Gateway, AgentCore Gateway) and Microsoft Entra Agent ID.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: Updated AP2 status (human-not-present, standardization in FIDO working groups) and linked the UCP, ACP, x402, and MPP layers.
+
+---
+
 ## 2026-11-15
 
 ### New Pages

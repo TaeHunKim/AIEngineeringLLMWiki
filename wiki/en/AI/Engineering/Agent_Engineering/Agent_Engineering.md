@@ -65,6 +65,8 @@ Agent design knowledge splits into four groups. **Techniques & Patterns** are bu
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents\|Computer Use & Voice Agents]] | Claude/OpenAI CUA/Gemini computer use, Pipecat/LiveKit voice agents |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous Systems]] | METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, kill switch/HITL, stop/interrupt compliance |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background Agents]] | Delegated, parallel, and proactive agents; triggers, approval gates, notifications; GPT-6 Pro parallel agents, Claude Duet *(2026-10)* |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic Commerce]] | UCP·ACP (checkout), AP2 (Mandate), x402·MPP (settlement) layers, AgentCore Payments, infrastructure-enforced spending limits *(2026-11)* |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security Agents]] | Autonomous vulnerability discovery and patching with AIxCC, Big Sleep, Codex Security; GTIG 2026-11 automated attack report; dual-use governance *(2026-11)* |
 
 ## When to Use an Agent
 

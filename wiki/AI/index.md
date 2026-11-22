@@ -19,6 +19,7 @@ order: 0
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Engineering/Model_Engineering/Full_Fine-Tuning]]: 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|Engineering/Model_Engineering/PEFT_LoRA_QLoRA]]: LoRA 수학, QLoRA NF4+이중 양자화, HuggingFace 구현
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Engineering/Model_Engineering/Quantization]]: PTQ/GPTQ/AWQ/GGUF, 정밀도별 메모리 계산
+- [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Engineering/Model_Engineering/Diffusion_Language_Models]]: Masked/Block Diffusion, DiffusionGemma·Mercury, AR 대비 지연-품질 트레이드오프
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Engineering/Model_Engineering/Model_Distillation]]: Hinton 2015 기원, Teacher-Student, DistilBERT/Phi/DeepSeek-R1
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Engineering/Model_Engineering/Model_Architectures_and_MoE]]: Dense vs MoE(Total/Active Params), RoPE/YaRN/LongRoPE 롱컨텍스트, SLM-for-Agents
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Engineering/Model_Engineering/Synthetic_Data_and_Curation]]: Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse
@@ -92,6 +93,8 @@ order: 0
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Engineering/Agent_Engineering/Coding_Agents]]: AGENTS.md, spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬, ACI
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Engineering/Agent_Engineering/Deep_Research_Agents]]: Planner/Researcher/Synthesizer, bounded sub-agent, 인용 검증, BrowseComp
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Engineering/Agent_Engineering/Background_Agents]]: 위임형·병렬형·선제형 에이전트, 트리거·승인 게이트·알림 설계
+- [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Engineering/Agent_Engineering/Agentic_Commerce]]: UCP·ACP·AP2·x402·MPP 계층과 지출 한도·승인·감사 설계
+- [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Engineering/Agent_Engineering/Security_Agents]]: 자율 취약점 발견·패치와 에이전트 기반 공격 대응, 듀얼유즈 거버넌스
 - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Engineering/Agent_Engineering/Agent_Sandboxes]]: container/gVisor/microVM 격리, egress 통제, 자격 증명 주입 proxy
 
 #### Harness Engineering
@@ -124,6 +127,7 @@ order: 0
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding]]: Draft/Target 모델, 수락률, SpecInfer/Medusa/EAGLE-3/n-gram
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput 스케줄링, 콜드 스타트
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding]]: FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
+- [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference]]: SLM·4-bit 온디바이스 추론, NPU 단계별 성능, thermal, 하이브리드 라우팅
 
 #### Graph Engineering
 - [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Engineering/Graph_Engineering/Multi_Agent_Topology]]: 노드/엣지 유형, LangGraph `Send()` 동적 라우팅, identity/budget/guardrail 거버넌스, Graph-of-Agents

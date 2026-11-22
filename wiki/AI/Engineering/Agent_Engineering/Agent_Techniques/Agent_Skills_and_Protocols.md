@@ -102,10 +102,12 @@ class SkillRegistry:
 |--|-----|-----|-----|-----|-----|
 | **대상** | LLM ↔ 도구/서비스 | 에이전트 ↔ 에이전트 | 에이전트 ↔ 사용자 UI | 에이전트 → UI 컴포넌트 생성 | 에이전트 ↔ 결제 시스템 |
 | **발표** | Anthropic, 2024년 11월 | Google, 2025년 4월 | CopilotKit, 2025년 6월 | Google, 2026년 | Google, 2025년 9월 |
-| **거버넌스** | Linux Foundation (2025년 12월~) | Linux Foundation (2025년 6월~) | ag-ui-protocol 오픈소스 조직 | 오픈소스 (github.com/google/A2UI) | 오픈 프로토콜 (Google + 60개 이상 파트너) |
+| **거버넌스** | Linux Foundation (2025년 12월~) | Linux Foundation (2025년 6월~) | ag-ui-protocol 오픈소스 조직 | 오픈소스 (github.com/google/A2UI) | FIDO Alliance 작업 그룹에서 표준화 |
 | **관계** | 도구 통합 표준 | 에이전트 간 통신 표준 | 에이전트-사용자 상호작용 표준 | 에이전트→UI 생성 표준 | 에이전트 결제 표준 |
 
 MCP, A2A, AG-UI, A2UI, AP2는 상호 보완 관계다 — MCP로 도구를 호출하고, A2A로 에이전트에 위임하고, AG-UI로 사용자와 실시간 상호작용하며, A2UI로 동적 UI 컴포넌트를 제공하고, AP2로 에이전트 결제를 처리한다.
+
+결제·커머스 영역에는 AP2 외에도 checkout 형식을 정의하는 UCP·ACP와, HTTP 402 기반으로 요청 단위 정산을 처리하는 x402·MPP가 별도 계층으로 자리 잡았다. 이 계층 구조와 운영 설계는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]에서 다룬다.
 
 - 자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]]
 - 자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Agent_Skills_and_Protocols/A2A]]
@@ -258,11 +260,11 @@ AP2는 구매 흐름을 세 단계의 서명된 문서로 구조화한다:
 
 각 Mandate는 JWT와 유사한 구조에 디지털 서명·키 바인딩·만료 타임스탬프를 포함해 무결성·진위성·책임 추적성을 보장한다 [6].
 
-### 현황 (2025년 9월 발표, 초기 도입 단계)
+### 현황
 
-출시 파트너로 Mastercard, PayPal, Coinbase, American Express, Adyen, Revolut, Salesforce, ServiceNow, UnionPay 등 60개 이상 기관이 참여했다 [5]. Coinbase·Ethereum Foundation과 협력해 스테이블코인 결제를 위한 **A2A x402 확장**도 공개했다.
+출시 파트너로 Mastercard, PayPal, Coinbase, American Express, Adyen, Revolut, Salesforce, ServiceNow, UnionPay 등 60개 이상 기관이 참여했다 [5]. 사용자가 조건을 미리 서명해 두면 에이전트가 사람 없이 구매하는 **human-not-present** 흐름을 카드와 x402 양쪽 샘플로 제공하며, 프로젝트 사이트는 표준화 작업이 FIDO Alliance의 Agentic Authentication·Payments 기술 작업 그룹에서 계속된다고 밝힌다 [7].
 
-2026년 Q1 기준으로 60개 이상 파트너와 초기 프로덕션 적용이 진행 중이나, AP2는 여전히 도입 초기 단계다. 카드·은행 이체·스테이블코인을 모두 1급 시민(first-class citizen)으로 지원하는 결제-불가지론적(payment-agnostic) 설계가 특징이다.
+AP2는 결제 레일이 아니라 **사용자 의도의 증거 계층**이다. 실제 정산은 카드 네트워크나 x402·MPP 같은 레일이 맡고, checkout 형식은 UCP·ACP가 맡는다. 계층 간 조합과 한도·승인 설계는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]] 참고.
 
 ---
 
@@ -271,7 +273,7 @@ AP2는 구매 흐름을 세 단계의 서명된 문서로 구조화한다:
 Agent Skills는 능력의 **모듈화와 재사용성**을 가능하게 하고, MCP/A2A/A2UI는 에이전트 생태계의 **상호운용성**을 확보한다. 에이전트 시스템이 단일 에이전트에서 에이전트 네트워크로, 그리고 풍부한 사용자 경험까지 진화하면서 이 프로토콜들의 중요성이 빠르게 높아지고 있다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]
+[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]
 
 ## 출처
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
@@ -281,6 +283,7 @@ Agent Skills는 능력의 **모듈화와 재사용성**을 가능하게 하고, 
 - A2UI GitHub — [github.com/google/A2UI](https://github.com/google/A2UI) [4]
 - Google Cloud Blog "Announcing Agent Payments Protocol (AP2)" — [cloud.google.com](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol) [5]
 - Cloud Security Alliance "Secure Use of the Agent Payments Protocol (AP2)" — [cloudsecurityalliance.org](https://cloudsecurityalliance.org/blog/2025/10/06/secure-use-of-the-agent-payments-protocol-ap2-a-framework-for-trustworthy-ai-driven-transactions) [6]
+- AP2 project site — [ap2-protocol.org](https://ap2-protocol.org/) [7]
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]] — MCP 상세 문서
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Agent_Skills_and_Protocols/A2A]] — A2A 상세 문서
 

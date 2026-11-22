@@ -63,6 +63,7 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]] | BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율 |
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents |
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 양자화, GPTQ/AWQ/GGUF |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion_Language_Models]] | Masked/Block Diffusion, DiffusionGemma·Mercury, 지연-품질 트레이드오프 |
 
 ## 언제 어떤 기술을 선택하는가
 

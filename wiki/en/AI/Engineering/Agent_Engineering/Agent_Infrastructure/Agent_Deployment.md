@@ -147,6 +147,15 @@ flowchart LR
 - Rate limiting
 - Audit logging (records all traffic)
 
+### Tool Gateway — A Dedicated Gate for Tool Calls
+
+Where Agent Gateway handles traffic coming **into** agents, a Tool Gateway consolidates the calls agents make **out** to external tools. If every agent holds its own OAuth tokens per SaaS, credentials scatter and policy and audit differ per agent. A Tool Gateway moves credential storage, delegated user auth, allow/deny policies, approval requests, and tracing into a managed layer.
+
+- **LangSmith Tool Gateway** (2026-11-19 public beta): Agents call a single kit URL, admins attach per-tool deny and approval policies, and every call is traced. It ships built-in servers for Google, Microsoft, Salesforce, GitHub, Linear, and others [4].
+- **AgentCore Gateway**: Exposes APIs and Lambdas as MCP tools, and also serves as the path for connecting a catalog of paid x402 endpoints (→ [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]).
+
+Injecting credentials outside the model context follows the same principle as the egress proxy pattern in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]].
+
 ## Agent Registry
 
 Central catalog of agents, tools, and skills in the organization.
@@ -220,6 +229,8 @@ Authorization design principles:
 ```
 
 In terms of standardization, NIST NCCoE released the concept paper "Accelerating the Adoption of Software and AI Agent Identity and Authorization" on 2026-02-05 (feedback deadline 04-02). The goal is to demonstrate **applying existing ID standards such as OAuth, OpenID Connect, SCIM, and SPIFFE to agents**, rather than creating a new framework. The premise is that agents should be treated as identifiable entities within enterprise ID systems, not as anonymous automation running on shared credentials. Credential lifecycle, real-time context-based authorization, auditing/non-repudiation, and prompt injection mitigation controls were presented as open questions.
+
+On the enterprise identity product side, **Microsoft Entra Agent ID** implements this direction. It extends Entra's identity and security capabilities to agents with agent identities and the **agent identity blueprints** (parent-child templates) that stamp them out, using these identities in OAuth 2.0, MCP, and A2A flows. Third-party agents can connect via the Entra ID Auth SDK (sidecar) or workload identity federation [5]. The key point is treating agents as subjects of conditional access and lifecycle management in the same directory as human accounts.
 
 The OAuth 2.1 section of [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] addresses authorization for MCP server access, and [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] covers execution isolation to contain damage when authorization is breached.
 
@@ -382,9 +393,13 @@ Agent Deployment is the **layer that elevates agents from prototype to enterpris
 - Google Cloud Blog "Introducing Gemini Enterprise Agent Platform" — [cloud.google.com](https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform) [3]
 - AWS "Amazon Bedrock AgentCore" official docs — [aws.amazon.com](https://aws.amazon.com/bedrock/agentcore/)
 - Microsoft "Azure AI Foundry Agent Service" official docs — [learn.microsoft.com](https://learn.microsoft.com/azure/ai-foundry/)
+- LangChain (2026-11-19) "LangSmith Tool Gateway: Secure, governed tool use for agents" — [langchain.com](https://www.langchain.com/blog/langsmith-tool-gateway) [4]
+- Microsoft Learn "What is Microsoft Entra Agent ID?" — [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) [5]
 - NIST NCCoE "Accelerating the Adoption of Software and AI Agent Identity and Authorization" (concept paper, 2026-02-05) — [nccoe.nist.gov](https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf)
 
 ### References
 [1] https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize
 [2] https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent
 [3] https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform
+[4] https://www.langchain.com/blog/langsmith-tool-gateway
+[5] https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id

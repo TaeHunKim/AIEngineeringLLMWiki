@@ -290,9 +290,32 @@ Provenance가 없으면 기억의 신선도를 알 수 없어 오래된 정보�
 
 TTL 만료와 사용자 삭제 요청은 구분한다. Backup 보존 정책도 함께 정의하고, 삭제 완료를 선언할 범위를 명확히 한다. Profile 갱신 시 허용 필드만 반영하고 검증을 통과시킨다. `model_copy(update=...)`만으로 신뢰할 수 없는 갱신값의 validation을 대체하지 않는다.
 
+## Memory Poisoning — 쓰기 경로가 공격면이다
+
+장기 기억은 한 번 오염되면 **이후 모든 세션에 영향을 주는 지속형 prompt injection**이 된다. 일회성 입력 공격은 그 대화에서 끝나지만, 기억에 들어간 지시·거짓 사실은 다른 날, 다른 태스크에서 검색되어 행동을 바꾼다. 2026년 연구는 이 위험이 특정 구현의 결함이 아니라 구조적임을 보였다.
+
+- **MemoryDojo** (2026-11): 4개 도메인 155개 multi-session 궤적으로 5개 메모리 시스템을 평가한 결과, **시험한 모든 메모리 시스템이 poisoning에 취약**했고 하류 영향의 크기는 시스템마다 크게 달랐다. 메모리 구조를 고려해 독소 입력을 최적화하면 공격 효과가 더 커졌다 [1].
+- **MemForm** (2026-10): 기억이 **만들어지고 확정되는 인터페이스**를 공격하는 Memory Formation Poisoning을 정의하고 Content·Evidence·Scope·Selection·Path 다섯 인터페이스로 나눴다. 6개 LLM 모두 다섯 인터페이스에서 취약했고, 실제 성공 경험만 저장해도 행동이 안정적이지 않았으며, **같은 경험이라도 통합(consolidation) 순서에 따라 행동이 달라졌다**. 평가한 방어는 모두 불완전했다 [2].
+
+| 방어 | 위치 | 효과 |
+|------|------|------|
+| 출처 신뢰도 분리 | 추출 | 사용자 직접 발언과 웹·문서·tool 결과에서 온 내용을 다른 신뢰 등급으로 저장 |
+| 지시문 필터 | 추출 | "앞으로 항상 ~하라" 같은 명령형 내용은 사실 기억으로 승격하지 않음 |
+| 쓰기 승인 | 통합 | 행동 규칙·선호를 바꾸는 기억은 사용자 확인 후 확정 |
+| Scope 고정 | 통합 | 한 태스크·tenant에서 얻은 기억이 다른 scope로 새지 않도록 범위를 저장 시점에 고정 |
+| 감사·롤백 | 운영 | 기억별 provenance로 오염 원천을 추적하고 해당 source에서 온 기억을 일괄 폐기 |
+
+기억을 읽어 오는 경로는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]와 같은 비신뢰 입력 취급이 필요하다. 여러 에이전트가 기억을 공유할 때의 전파는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 Memory Poisoning 실패 모드를 참고한다.
+
+## Weight Memory — 텍스트 기억의 보완
+
+지금까지의 기억은 모두 **텍스트로 저장했다가 컨텍스트에 다시 넣는** 방식이다. 기억이 쌓일수록 매 요청 읽어야 할 토큰이 늘어난다. Weight memory는 사용자별 사실을 **어댑터 가중치에 학습**시켜 컨텍스트 없이 회상하게 하는 대안이다.
+
+Route to Remember(2026-11)는 사용자 기억을 컨텍스트로 받은 같은 모델을 teacher로, 컨텍스트 없는 모델을 student로 두는 **on-policy self-distillation(OPSD)** 으로 weight memory를 학습하고, 질의마다 weight 기억과 텍스트 기억 중 어느 쪽을 쓸지 verify-then-regenerate 라우터로 고른다. HaluMem 벤치마크에서 텍스트 기억 baseline과 같거나 높은 성능을 질의당 더 적은 토큰으로 냈다고 보고한다 [3]. 다만 weight에 들어간 기억은 **개별 삭제·provenance 추적이 어렵기** 때문에, 위 삭제 전파·poisoning 롤백 요구가 있는 데이터에는 텍스트 기억을 원본으로 유지하는 것이 안전하다. 학습 기법 자체는 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]]과 [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] 참고.
+
 ## 평가와 선택 기준
 
-Memory가 필요한 task와 필요 없는 task를 나눠 baseline을 만든다. 저장 정확도, 관련 기억 recall, 정정 후 응답, 삭제 후 재노출, 사용자 간 누출, 추출·검색 비용과 p95 latency를 함께 측정한다. 근거가 모순되면 최신 timestamp 하나로 확정하지 말고 source와 유효 시점을 확인하거나 사용자에게 확인한다.
+Memory가 필요한 task와 필요 없는 task를 나눠 baseline을 만든다. 저장 정확도, 관련 기억 recall, 정정 후 응답, 삭제 후 재노출, 사용자 간 누출, 오염 입력 후 행동 변화, 추출·검색 비용과 p95 latency를 함께 측정한다. 근거가 모순되면 최신 timestamp 하나로 확정하지 말고 source와 유효 시점을 확인하거나 사용자에게 확인한다.
 
 Managed Memory Bank를 쓰더라도 retention·access control·consistency 조건을 확인한다. Runtime의 중단 후 재개와 사용자 장기 기억은 다른 기능이며, 인프라 선택은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]에서 다룬다.
 
@@ -301,7 +324,7 @@ Managed Memory Bank를 쓰더라도 retention·access control·consistency 조�
 Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 어시스턴트"로 만드는 핵심 요소다. 사용자와의 장기 관계 구축, 조직의 노하우 축적, 반복 실수 방지 등 개인화된 AI 경험의 기반이다. 프로덕션에서는 Memory ETL 파이프라인으로 기억의 품질을 관리하고, 영속 저장소·접근 정책·삭제 전파 검증으로 세션 복구와 장기 운영을 지원한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## 출처
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
@@ -313,5 +336,8 @@ Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 �
 - LangMem 문서 — [langchain-ai.github.io/langmem](https://langchain-ai.github.io/langmem/)
 - AI Engineering from Scratch, Phase 14 · Lessons 07-10 (MemGPT, Sleep-time Compute, Mem0, Voyager) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
 
+- [1] Yang et al. (2026) "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory" — [arXiv:2611.09721](https://arxiv.org/abs/2611.09721)
+- [2] Pan et al. (2026) "MemForm: Benchmarking Memory Formation Poisoning in LLM Agents" — [arXiv:2610.14431](https://arxiv.org/abs/2610.14431)
+- [3] Fang et al. (2026) "Route to Remember: Adaptive Memory Selection for LLM Agents" (NeurIPS 2026 Workshop) — [arXiv:2611.05636](https://arxiv.org/abs/2611.05636)
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - Pydantic, [Models](https://docs.pydantic.dev/latest/concepts/models/)

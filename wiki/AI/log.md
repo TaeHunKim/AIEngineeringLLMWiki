@@ -403,3 +403,12 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
   - `Model_Engineering/Training_and_Tuning/Model_Merging.md` (order 6) — Model Soups/SLERP/Task Arithmetic/TIES/DARE/Evolutionary Merge, MergeKit.
   - `Loop_Engineering/Serving_Engineering/Constrained_Decoding.md` (order 4) — FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, Outlines/XGrammar/llguidance.
 - **검증**: `npm run translate:wiki -- --changed` + EN 리뷰, `npm run lint:wiki` (L1~L13 위반 0건), `npm run build` 통과.
+
+## [2026-11-22] update | 2026-11 트렌드 반영 — 신규 4건, 갱신 4건
+
+- **방법**: 키워드 커버리지 grep으로 0~1건인 주제를 고른 뒤 2026-11 뉴스·arXiv 검색. 집계·digest 사이트는 후보 발굴에만 쓰고, 본문은 1차 출처(AWS What's New, Google Developers Blog, GTIG 블로그, Linux Foundation, 프로토콜 저장소·사이트, arXiv abstract, DARPA, Microsoft Learn, LangChain 블로그)로 확인한 것만 기재.
+- **신규(KO+EN)**: `Agent_Applications/Agentic_Commerce`(order 6), `Agent_Applications/Security_Agents`(order 7), `Architecture_and_Efficiency/Diffusion_Language_Models`(order 4), `Serving_Engineering/On_Device_Inference`(order 5).
+- **갱신**: `Agent_Memory`(Memory Poisoning, Weight Memory), `Coding_Agents`(Spec-driven 확장, 병렬 오케스트레이션), `Agent_Deployment`(Tool Gateway, Entra Agent ID), `Agent_Skills_and_Protocols`(AP2 현황, 커머스 계층 연결).
+- **연동**: 허브(Agent_Applications, Agent_Engineering, Architecture_and_Efficiency, Model_Engineering, Serving_Engineering), 두 `index.md`, Model_Architectures_and_MoE·Quantization·Prompt_Injection_Defense·Red_Teaming 역링크.
+- **보류/제외**: Amazon Threat Intelligence의 Cairn/MONAI Label zero-day 공개, Meta의 Conductor 인수, Google "Mirror Dimension" 시뮬레이션 웹, Microsoft Foundry의 "에이전트를 M365 구성원으로 provisioning" 발표, Sierra Personal Agent Protocol, Apple "Core AI", XBOW HackerOne 1위는 1차 출처 미확인으로 제외. Mercury 2 처리량 수치(원문 paywall), AP2 v0.2·FIDO 이관 날짜, MPP 출시일, AWS Marketplace x402 블로그 게시일은 확인되지 않아 날짜·수치를 쓰지 않음. Kiro가 Amazon Q Developer를 대체했다는 주장은 마이그레이션 문서가 대체로 명시하지 않아 제외. GTIG 보고 날짜는 CSA 노트(11-16)와 원문(11-17)이 달라 원문 기준.
+

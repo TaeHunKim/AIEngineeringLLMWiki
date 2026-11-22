@@ -102,10 +102,12 @@ Key open standards for agents to communicate with the external world:
 |--|-----|-----|-----|-----|-----|
 | **Target** | LLM ↔ tools/services | Agent ↔ Agent | Agent ↔ user UI | Agent → UI component generation | Agent ↔ payment systems |
 | **Announced** | Anthropic, Nov 2024 | Google, Apr 2025 | CopilotKit, Jun 2025 | Google, 2026 | Google, Sep 2025 |
-| **Governance** | Linux Foundation (Dec 2025~) | Linux Foundation (Jun 2025~) | ag-ui-protocol open source org | Open source (github.com/google/A2UI) | Open protocol (Google + 60+ partners) |
+| **Governance** | Linux Foundation (Dec 2025~) | Linux Foundation (Jun 2025~) | ag-ui-protocol open source org | Open source (github.com/google/A2UI) | Standardized in FIDO Alliance working groups |
 | **Relationship** | Tool integration standard | Agent-to-agent communication standard | Agent-user interaction standard | Agent→UI generation standard | Agent payments standard |
 
 MCP, A2A, AG-UI, A2UI, AP2 are complementary — use MCP to call tools, A2A to delegate to agents, AG-UI for real-time user interaction, A2UI for dynamic UI components, and AP2 for agent payments.
+
+In payments and commerce, beyond AP2, UCP and ACP define checkout formats and x402 and MPP handle per-request settlement over HTTP 402, each as a separate layer. That layer structure and its operational design are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]].
 
 - Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]
 - Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]
@@ -242,11 +244,11 @@ AP2 structures the purchase flow as three stages of signed documents:
 
 Each Mandate has a JWT-like structure with digital signatures, key binding, and expiration timestamps, ensuring integrity, authenticity, and accountability tracking [6].
 
-### Status (announced September 2025, early adoption stage)
+### Status
 
-Launch partners include Mastercard, PayPal, Coinbase, American Express, Adyen, Revolut, Salesforce, ServiceNow, UnionPay, and over 60 other organizations [5]. In collaboration with Coinbase and the Ethereum Foundation, an **A2A x402 extension** for stablecoin payments was also released.
+More than 60 organizations joined as launch partners, including Mastercard, PayPal, Coinbase, American Express, Adyen, Revolut, Salesforce, ServiceNow, and UnionPay [5]. It provides card and x402 samples for the **human-not-present** flow, where the agent buys without a person once the user has signed conditions in advance, and the project site states that standardization continues in the FIDO Alliance's Agentic Authentication and Payments technical working groups [7].
 
-As of Q1 2026, over 60 partners are in early production adoption, but AP2 is still in an early stage of rollout. Its distinguishing feature is a payment-agnostic design that treats cards, bank transfers, and stablecoins all as first-class citizens.
+AP2 is not a payment rail but an **evidence layer for user intent**. Actual settlement is handled by card networks or rails such as x402 and MPP, and checkout formats by UCP and ACP. For how the layers combine and how to design limits and approvals, see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]].
 
 ---
 
@@ -255,7 +257,7 @@ As of Q1 2026, over 60 partners are in early production adoption, but AP2 is sti
 Agent Skills enable **modularization and reusability** of capabilities, while MCP/A2A/AG-UI ensure **interoperability** of the agent ecosystem. As agent systems evolve from single agents to agent networks and rich user experiences, the importance of these protocols is rapidly growing.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]
 
 ## Sources
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
@@ -265,6 +267,7 @@ Agent Skills enable **modularization and reusability** of capabilities, while MC
 - A2UI GitHub — [github.com/google/A2UI](https://github.com/google/A2UI) [4]
 - Google Cloud Blog "Announcing Agent Payments Protocol (AP2)" — [cloud.google.com](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol) [5]
 - Cloud Security Alliance "Secure Use of the Agent Payments Protocol (AP2)" — [cloudsecurityalliance.org](https://cloudsecurityalliance.org/blog/2025/10/06/secure-use-of-the-agent-payments-protocol-ap2-a-framework-for-trustworthy-ai-driven-transactions) [6]
+- AP2 project site — [ap2-protocol.org](https://ap2-protocol.org/) [7]
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] — MCP detail page
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] — A2A detail page
 

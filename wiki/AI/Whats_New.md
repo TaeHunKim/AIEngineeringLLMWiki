@@ -10,6 +10,24 @@ noGraph: true
 
 ---
 
+## 2026-11-22
+
+### 신규 추가 문서 (New Pages)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]** (`Agent Engineering / Agent Applications`): 에이전트 결제·커머스 프로토콜을 Checkout(UCP, ACP)·Authorization(AP2 Mandate)·Settlement(x402, MPP) 세 계층으로 정리하고, Bedrock AgentCore Payments(preview → GA → Marketplace x402)와 인프라 강제 지출 한도·결제 유도 prompt injection·멱등성·mandate 폐기 설계를 다룸.
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]** (`Agent Engineering / Agent Applications`): DARPA AIxCC·Big Sleep·Codex Security로 본 자율 취약점 발견·재현·패치 파이프라인, GTIG 2026-11-17 보고의 `exploit_agent` 패치-차분 자동 공격, CSA 패치 SLA 권고와 듀얼유즈 거버넌스.
+- **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Architecture & Efficiency`): Masked Diffusion·Block Diffusion·Fast-dLLM 원리, DiffusionGemma(26B MoE / 3.8B active, 256 토큰 블록)·Gemini Diffusion·Mercury 비교, 저동시성에서 커지고 고동시성에서 줄어드는 지연 이득.
+- **[[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): SLM·4-bit 모델 선택, prefill/decode별 CPU·GPU·NPU 적합성 연구, 지속 부하 thermal throttling, 로컬+클라우드 하이브리드 라우팅.
+
+### 주요 보강 문서 (Major Content Updates)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: MemoryDojo·MemForm 기반 **Memory Poisoning** 절(쓰기 경로 방어 표)과 on-policy self-distillation으로 학습하는 **Weight Memory** 절 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: Spec-driven 개발을 spec 엄격도 3단계와 Spec Kit·Kiro·OpenSpec 비교로 확장하고 병렬 에이전트 오케스트레이션 항목 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: 도구 호출 관문인 **Tool Gateway**(LangSmith Tool Gateway, AgentCore Gateway)와 Microsoft Entra Agent ID 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: AP2 현황(human-not-present, FIDO 작업 그룹 표준화)과 UCP·ACP·x402·MPP 계층 연결.
+
+---
+
 ## 2026-11-15
 
 ### 신규 추가 문서 (New Pages)

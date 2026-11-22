@@ -235,9 +235,32 @@ class MemoryWithProvenance:
 
 TTL expiration and user deletion requests are distinguished. The backup retention policy is also defined, and the scope for declaring deletion completion is clarified. Only allowed fields are reflected and validated during profile updates. `model_copy(update=...)` alone does not replace the validation of untrustworthy updated values.
 
+## Memory Poisoning — The Write Path Is an Attack Surface
+
+Once long-term memory is poisoned, it becomes **a persistent prompt injection that affects every later session**. A one-off input attack ends with that conversation, but instructions or false facts that enter memory are retrieved on another day, in another task, and change behavior. 2026 research showed this risk is structural rather than a flaw of a particular implementation.
+
+- **MemoryDojo** (2026-11): Evaluating five memory systems on 155 multi-session trajectories across four domains, **every memory system tested was susceptible to poisoning**, with large variation in downstream effects. Optimizing poisoned inputs with awareness of the memory structure made attacks more effective [1].
+- **MemForm** (2026-10): Defines Memory Formation Poisoning, which attacks **the interfaces through which memory is produced and committed**, split into five interfaces: Content, Evidence, Scope, Selection, and Path. All six LLMs were vulnerable at all five; storing only authentic successful experiences did not guarantee reliable behavior; **behavior changed with consolidation order even for identical experiences**; and all evaluated defenses were incomplete [2].
+
+| Defense | Location | Effect |
+|------|------|------|
+| Separate source trust | Extraction | Store direct user statements and content from web, documents, or tool results at different trust levels |
+| Instruction filter | Extraction | Do not promote imperative content such as "from now on, always ..." to factual memory |
+| Write approval | Consolidation | Commit memories that change behavioral rules or preferences only after user confirmation |
+| Fixed scope | Consolidation | Fix scope at write time so memory from one task or tenant does not leak into another |
+| Audit and rollback | Operations | Trace the poisoning source through per-memory provenance and purge all memories from that source |
+
+The read path for memory needs the same untrusted-input handling as [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]. For propagation when multiple agents share memory, see the Memory Poisoning failure mode in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]].
+
+## Weight Memory — A Complement to Text Memory
+
+All the memory discussed so far is **stored as text and put back into context**. As memories accumulate, the tokens to read on every request grow. Weight memory is an alternative that **trains** user-specific facts **into adapter weights** so they can be recalled without context.
+
+Route to Remember (2026-11) trains weight memory with **on-policy self-distillation (OPSD)**, using the same model given user memory in context as the teacher and a context-free model as the student, and chooses per query between weight memory and text memory with a verify-then-regenerate router. It reports matching or exceeding text-memory baselines on the HaluMem benchmark while reading fewer tokens per query [3]. However, memory in weights is **hard to delete individually or trace by provenance**, so for data subject to the deletion-propagation and poisoning-rollback requirements above, it is safer to keep text memory as the source of record. For the training techniques themselves, see [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] and [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]].
+
 ## Evaluation and Selection Criteria
 
-We divide tasks into those requiring memory and those that do not to establish a baseline. We measure storage accuracy, relevant memory recall, response after correction, re-exposure after deletion, cross-user leakage, extraction/retrieval cost, and p95 latency. If there are conflicting grounds, instead of confirming with the latest timestamp alone, we check the source and validity period or confirm with the user.
+We divide tasks into those requiring memory and those that do not to establish a baseline. We measure storage accuracy, relevant memory recall, response after correction, re-exposure after deletion, cross-user leakage, behavior change after poisoned input, extraction/retrieval cost, and p95 latency. If there are conflicting grounds, instead of confirming with the latest timestamp alone, we check the source and validity period or confirm with the user.
 
 Even when using a Managed Memory Bank, we check retention, access control, and consistency conditions. Resumption after runtime interruption and long-term user memory are different functionalities, and infrastructure selection is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]].
 
@@ -246,7 +269,7 @@ Even when using a Managed Memory Bank, we check retention, access control, and c
 Agent Memory is the core element that transforms an agent from a "one-time tool" into a "continuously learning assistant." It is the foundation for personalized AI experiences, such as building long-term relationships with users, accumulating organizational know-how, and preventing repeated mistakes. In production, the Memory ETL pipeline manages the quality of memory, while persistent storage, access policies, and deletion propagation verification support session recovery and long-term operation.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## Sources
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
@@ -258,5 +281,8 @@ Agent Memory is the core element that transforms an agent from a "one-time tool"
 - LangMem documentation — [langchain-ai.github.io/langmem](https://langchain-ai.github.io/langmem/)
 - AI Engineering from Scratch, Phase 14 · Lessons 07-10 (MemGPT, Sleep-time Compute, Mem0, Voyager) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
 
+- [1] Yang et al. (2026) "MemoryDojo: Benchmarking Poisoning Through LLM Agent Memory" — [arXiv:2611.09721](https://arxiv.org/abs/2611.09721)
+- [2] Pan et al. (2026) "MemForm: Benchmarking Memory Formation Poisoning in LLM Agents" — [arXiv:2610.14431](https://arxiv.org/abs/2610.14431)
+- [3] Fang et al. (2026) "Route to Remember: Adaptive Memory Selection for LLM Agents" (NeurIPS 2026 Workshop) — [arXiv:2611.05636](https://arxiv.org/abs/2611.05636)
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - Pydantic, [Models](https://docs.pydantic.dev/latest/concepts/models/)

@@ -30,6 +30,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, vocabulary size trade-off, multilingual/Korean token efficiency *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] — INT8/INT4, GPTQ, AWQ, GGUF
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] — Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff of parallel denoising *(New)*
 
 ---
 
@@ -126,6 +127,8 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]] — Claude/OpenAI CUA/Gemini computer use, Pipecat/LiveKit voice agents
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL, stop/interrupt compliance *(2026)*
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] — Delegated, parallel, and proactive agents; triggers, approval gates, notifications; GPT-6 Pro parallel agents, Claude Duet *(2026-10)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]] — UCP·ACP·AP2·x402·MPP layers, AgentCore Payments, infrastructure-enforced spending limits *(New)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]] — Autonomous vulnerability discovery and patching (AIxCC, Big Sleep, Codex Security), GTIG 2026-11 automated attacks, dual-use governance *(New)*
 
 ---
 
@@ -166,6 +169,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] — Draft-model-based acceleration, EAGLE-3, Medusa, n-gram/Prompt Lookup
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, cold start
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA logit masking, Jump-Forward, XGrammar/Outlines/llguidance *(New)*
+    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, local + cloud hybrid *(New)*
 
 ---
 

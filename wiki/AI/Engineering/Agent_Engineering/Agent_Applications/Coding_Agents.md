@@ -22,7 +22,17 @@ order: 1
 
 ### 2. Spec-driven 개발
 
-코드 생성 전에 **요구사항·설계·작업 목록을 문서(spec)로 먼저 확정**하고, 에이전트가 그 spec을 기준으로 구현·검증하게 하는 워크플로다. AWS Kiro, GitHub Spec Kit 같은 도구가 이를 제품화했다. 모호한 프롬프트 한 줄로 시작하는 "vibe coding"과 달리 spec이 **사람이 검토 가능한 중간 산출물**이 되어 의도 드리프트와 재작업을 줄인다. 대가는 spec 작성 비용이므로 작은 수정보다 다중 파일 기능에 적합하다.
+코드 생성 전에 **요구사항·설계·작업 목록을 문서(spec)로 먼저 확정**하고, 에이전트가 그 spec을 기준으로 구현·검증하게 하는 워크플로다. 모호한 프롬프트 한 줄로 시작하는 "vibe coding"과 달리 spec이 **사람이 검토 가능한 중간 산출물**이 되어 의도 드리프트와 재작업을 줄인다.
+
+Piskala(2026)는 spec의 엄격도를 세 단계로 나눈다 [3] — **spec-first**(구현 전에 쓰고 이후엔 참고만), **spec-anchored**(spec을 코드와 함께 유지·갱신), **spec-as-source**(spec이 원본이고 코드는 생성물). 대부분의 팀은 spec-first 또는 spec-anchored에서 운영한다.
+
+| 도구 | 산출물 흐름 | 특징 |
+|------|-------------|------|
+| GitHub Spec Kit [4] | constitution → specify → plan → tasks → implement → converge | 프로젝트 원칙(constitution)을 한 번 정하고, implement/converge를 수렴할 때까지 반복. 에이전트 중립 오픈소스 |
+| Kiro (AWS) [5] | `requirements.md` → `design.md` → `tasks.md` | IDE에 내장. 작업을 의존성 단위 wave로 실행, `.kiro/hooks/`의 훅으로 저장·도구 호출 시점 자동화 |
+| OpenSpec [6] | 변경 단위 `proposal.md` · `specs/` · `design.md` · `tasks.md` → apply → archive | 기존 코드베이스(brownfield) 변경을 delta(`ADDED Requirements`, SHALL·WHEN/THEN)로 기술 |
+
+**한계**: spec 작성·검토 비용이 들므로 한 파일짜리 수정에는 과하다. spec이 코드와 어긋나면 오히려 잘못된 근거가 되므로, spec-anchored 운영이라면 spec 갱신을 PR 체크에 넣는다. spec은 "무엇을"을 고정할 뿐 정확성을 보장하지 않으므로, 결국 아래 verify 루프의 테스트가 최종 판정자다.
 
 ### 3. Plan → Edit → Verify 루프
 
@@ -36,6 +46,7 @@ order: 1
 
 - **git worktree**로 작업 디렉터리를 분리해 여러 에이전트가 같은 저장소에서 충돌 없이 병렬 작업
 - **서브에이전트 위임**으로 탐색·리뷰 같은 부작업을 별도 컨텍스트에서 수행해 메인 컨텍스트 보호 (→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]])
+- **병렬 에이전트 오케스트레이션**: 한 기능을 여러 에이전트에 나눠 각자 worktree에서 구현하게 하고 결과를 비교·병합한다. 병목은 실행이 아니라 **사람의 검토**로 옮겨가므로, 작업 단위를 파일이 겹치지 않게 쪼개고 각 결과에 테스트 결과를 붙여 돌려받는다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]])
 - **클라우드/백그라운드 에이전트**가 이슈를 받아 PR까지 비동기로 처리 — 장시간 실행 인프라는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 Durable Execution 참고
 
 ### 5. 권한과 샌드박스
@@ -65,10 +76,14 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 | **본 문서** | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
+[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
 
 ## 출처
 - [1] Wang et al. (2024) "OpenHands: An Open Platform for AI Software Developers as Generalist Agents" — [arXiv:2407.16741](https://arxiv.org/abs/2407.16741)
 - [2] Yang et al. (2024) "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering" — [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
 - Jimenez et al. (2024) "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" — [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)
 - AGENTS.md — [agents.md](https://agents.md)
+- [3] Piskala (2026) "Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants" — [arXiv:2602.00180](https://arxiv.org/abs/2602.00180)
+- [4] GitHub Spec Kit — [github.com/github/spec-kit](https://github.com/github/spec-kit)
+- [5] Kiro Docs "Specs" · "Hooks" — [kiro.dev/docs/specs](https://kiro.dev/docs/specs/)
+- [6] OpenSpec — [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)

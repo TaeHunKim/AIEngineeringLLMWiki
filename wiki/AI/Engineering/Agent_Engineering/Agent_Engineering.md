@@ -65,6 +65,8 @@ flowchart LR
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents\|Computer_Use_and_Voice_Agents]] | Claude/OpenAI CUA/Gemini 컴퓨터 사용, Pipecat/LiveKit 음성 에이전트 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, kill switch/HITL, 정지·인터럽트 준수 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet *(2026-10)* |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic_Commerce]] | UCP·ACP(checkout), AP2(Mandate), x402·MPP(정산) 계층, AgentCore Payments, 인프라 강제 지출 한도 *(2026-11)* |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]] | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 *(2026-11)* |
 
 ## 에이전트 적용 기준
 

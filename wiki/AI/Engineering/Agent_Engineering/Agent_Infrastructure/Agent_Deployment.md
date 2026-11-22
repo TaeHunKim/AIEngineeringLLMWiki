@@ -153,6 +153,15 @@ flowchart LR
 - 속도 제한 (Rate limiting)
 - 감사 로그 (모든 트래픽 기록)
 
+### Tool Gateway — 도구 호출 전용 관문
+
+Agent Gateway가 에이전트로 **들어오는** 트래픽을 다룬다면, Tool Gateway는 에이전트가 외부 도구로 **나가는** 호출을 한곳에 모은다. 각 에이전트가 SaaS별 OAuth 토큰을 직접 들고 있으면 자격 증명이 흩어지고 정책·감사가 에이전트마다 달라진다. Tool Gateway는 자격 증명 보관·사용자 위임 인증·allow/deny 정책·승인 요청·trace를 관리형 계층으로 뺀다.
+
+- **LangSmith Tool Gateway** (2026-11-19 public beta): 에이전트는 하나의 kit URL만 호출하고, 관리자가 도구별 거부·승인 정책을 걸며 모든 호출이 trace된다. Google·Microsoft·Salesforce·GitHub·Linear 등의 내장 서버를 제공한다 [4].
+- **AgentCore Gateway**: API·Lambda를 MCP 도구로 노출하고, 유료 x402 엔드포인트 카탈로그를 연결하는 경로로도 쓰인다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]).
+
+자격 증명을 모델 컨텍스트 밖에서 주입한다는 원리는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]의 egress proxy 패턴과 같다.
+
 ## Agent Registry
 
 조직 내 에이전트·도구·스킬의 중앙 카탈로그.
@@ -243,6 +252,8 @@ audit_logs = await identity_service.query_audit_logs(
 ```
 
 표준화 측면에서는 NIST NCCoE가 2026-02-05 concept paper "Accelerating the Adoption of Software and AI Agent Identity and Authorization"을 공개했다(의견 수렴 04-02 마감). 새 프레임워크를 만들기보다 OAuth, OpenID Connect, SCIM, SPIFFE 같은 **기존 ID 표준을 에이전트에 적용하는 방법**을 실증하는 것이 목표다. 에이전트를 공유 자격 증명으로 도는 익명 자동화가 아니라 기업 ID 시스템 안의 식별 가능한 주체로 다뤄야 한다는 전제에서 출발한다. 자격 증명 수명 주기, 실시간 맥락 기반 인가, 감사·부인 방지, 프롬프트 인젝션 완화 통제가 열린 질문으로 제시됐다.
+
+기업 ID 제품 쪽에서는 **Microsoft Entra Agent ID**가 이 방향을 구현한다. Entra의 신원·보안 기능을 에이전트로 확장해 에이전트 신원과 이를 찍어내는 **agent identity blueprint**(부모-자식 템플릿)를 두고, OAuth 2.0·MCP·A2A 흐름에서 이 신원을 쓴다. 타사 에이전트도 Entra ID Auth SDK(sidecar)나 workload identity federation으로 연결할 수 있다 [5]. 사람 계정과 같은 디렉터리에서 에이전트를 조건부 접근·수명 주기 관리 대상으로 다룬다는 점이 핵심이다.
 
 MCP 서버 접근 인가는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]의 OAuth 2.1 절이, 인가가 뚫렸을 때 피해를 가두는 실행 격리는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]가 다룬다.
 
@@ -413,9 +424,13 @@ Agent Deployment는 **에이전트를 프로토타입에서 엔터프라이즈 �
 - Google Cloud Blog "Introducing Gemini Enterprise Agent Platform" — [cloud.google.com](https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform) [3]
 - AWS "Amazon Bedrock AgentCore" 공식 문서 — [aws.amazon.com](https://aws.amazon.com/bedrock/agentcore/)
 - Microsoft "Azure AI Foundry Agent Service" 공식 문서 — [learn.microsoft.com](https://learn.microsoft.com/azure/ai-foundry/)
+- LangChain (2026-11-19) "LangSmith Tool Gateway: Secure, governed tool use for agents" — [langchain.com](https://www.langchain.com/blog/langsmith-tool-gateway) [4]
+- Microsoft Learn "What is Microsoft Entra Agent ID?" — [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) [5]
 - NIST NCCoE "Accelerating the Adoption of Software and AI Agent Identity and Authorization" (concept paper, 2026-02-05) — [nccoe.nist.gov](https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf)
 
 ### 참고 문헌
 [1] https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize
 [2] https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/optimize-agent
 [3] https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform
+[4] https://www.langchain.com/blog/langsmith-tool-gateway
+[5] https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
