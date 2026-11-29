@@ -8,44 +8,11 @@ order: 3
 
 **Agent Memory** is a lifecycle for extracting, validating, storing, updating, and deleting information gained during execution and using it for subsequent actions. The concepts of storage location and scope are covered in [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]], and this document focuses on operational policies and failure handling.
 
-The SDK snippet below is for demonstration purposes and is not a standalone program. Parts requiring provider and storage configuration and authentication must be prepared in the application. Storing long-term memory does not mean the model weights are being trained.
+Storing long-term memory does not train the model weights — memories stay in an external store and are injected back into context when needed. The code snippets below are illustrative, showing structure.
 
 ## Short-term Memory
 
-### Conversation History
-Current session conversation content stored in the LLM's context window:
-
-```python
-from langchain_core.messages import HumanMessage, AIMessage
-
-# Conversation history accumulates
-messages = [
-    HumanMessage(content="Hi! My name is Alice"),
-    AIMessage(content="Hello, Alice!"),
-    HumanMessage(content="Do you remember my name?"),
-    # LLM references this entire history and answers "Alice"
-]
-```
-
-### In-Context Working Memory
-Storing intermediate results during complex task execution:
-```python
-from typing import TypedDict
-
-class AgentState(TypedDict):
-    task: str
-    plan: list[str]
-    completed_steps: list[dict]   # results of completed steps
-    tool_outputs: list # tool outputs
-    current_hypothesis: str       # current working hypothesis
-```
-
-### Limitations of Short-Term Memory
-- Old content needs to be deleted when the context window is exceeded
-- If there is no persistent checkpoint, recovery is impossible after process termination
-- Solution: Conversation summarization + transfer to Long-term
-
-In LangChain v1, the thread is maintained using Agent state and checkpointer, and the context is managed by trim or summarization middleware. Summarization also incurs model calling costs, and the omission of the original text must be evaluated. See [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]] for execution configuration.
+The current session's conversation history and intermediate work results (plan, completed steps, tool outputs) are kept in agent state. In LangChain v1 and LangGraph, a checkpointer persists state per thread, and when the context window fills up, trim or summarization middleware shrinks it. Summarization costs model calls and can drop source content, so evaluate it separately. The distinctions of storage location and persistence are covered in [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]], and context-budget management during long runs in [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]. This page focuses on the lifecycle of long-term memory that persists across sessions.
 
 ## Long-term Memory
 
@@ -88,21 +55,7 @@ class ProfileMemory:
 ```
 
 ### Episodic Memory
-Records of past task executions:
-
-```python
-# Store successful task patterns
-episodic_memory.save({
-    "task_type": "code debugging",
-    "problem": "IndexError in list comprehension",
-    "solution_steps": ["Check index range", "Validate with len()", "Add try-except"],
-    "success": True,
-    "time_taken": 120
-})
-
-# Retrieve for similar tasks
-similar_cases = episodic_memory.search("array index error")
-```
+Store records of past task executions (task type, problem, solution steps, success, time taken) and retrieve them for similar tasks to apply previously successful patterns. Failed attempts can also be stored as "approaches to avoid," but unless they are tagged separately from successes, the agent will imitate the wrong procedure.
 
 ## Memory as a Tool Pattern
 
@@ -206,21 +159,9 @@ flowchart TD
     R["Retrieval<br/>Selectively load only relevant memories<br/>Semantic similarity + recency + importance weighting"]
 ```
 
-### Provenance (Source Tracking)
+Match the store to the memory type — Vector DB for semantic search, relational DB for structured profiles, Graph DB for facts where relationships matter, or a managed store such as Memory Bank on a managed platform.
 
-Managing memory reliability and validity:
-
-```python
-class MemoryWithProvenance:
-    content: str
-    source: str          # from which conversation/task it was extracted
-    created_at: datetime
-    confidence: float    # extraction confidence (0.0~1.0)
-    last_verified: datetime  # when last confirmed
-    
-    def is_stale(self, days_threshold: int = 30) -> bool:
-        return (datetime.now() - self.last_verified).days > days_threshold
-```
+**Provenance (source tracking)**: store each memory with its source (which conversation or task it was extracted from), creation time, extraction confidence and last verification time. Without provenance you can't tell how fresh a memory is, so stale information leads to wrong decisions, and when conflicts arise there is no basis for deciding which to trust.
 
 ## Collision, Deletion, and Isolation Policies
 
@@ -237,9 +178,20 @@ TTL expiration and user deletion requests are distinguished. The backup retentio
 
 ## Evaluation and Selection Criteria
 
-We divide tasks into those requiring memory and those that do not to establish a baseline. We measure storage accuracy, relevant memory recall, response after correction, re-exposure after deletion, cross-user leakage, extraction/retrieval cost, and p95 latency. If there are conflicting grounds, instead of confirming with the latest timestamp alone, we check the source and validity period or confirm with the user.
+Build a baseline by splitting tasks into those that need memory and those that don't. Measure storage accuracy, relevant-memory recall, responses after correction, re-exposure after deletion, cross-user leakage, extraction/retrieval cost and p95 latency together. When evidence conflicts, don't settle it by the latest timestamp alone; check the source and validity period or confirm with the user.
 
-Even when using a Managed Memory Bank, we check retention, access control, and consistency conditions. Resumption after runtime interruption and long-term user memory are different functionalities, and infrastructure selection is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]].
+### Memory Benchmarks
+
+| Benchmark | What it measures | Characteristics |
+|---|---|---|
+| LoCoMo (Maharana et al., 2024) | QA and summarization over very long multi-session conversations | An early standard for conversational long-term memory |
+| LongMemEval (Wu et al., ICLR 2025) | Information extraction, multi-session reasoning, temporal reasoning, knowledge updates, abstention | Separates five core memory abilities of chat assistants |
+| MemoryAgentBench (ICLR 2026) | Accurate retrieval, test-time learning, long-range understanding, conflict resolution (selective forgetting) | Evaluates agent memory in a multi-turn format that feeds information incrementally |
+| LongMemEval-V2 (2026) | Static state recall, dynamic state tracking, workflow knowledge, environment gotchas, premise awareness | Measures whether memory builds environment knowledge like "an experienced colleague" from 25M–115M-token web-agent trajectories; frontier LLMs without the trajectories reach at most 14.1% |
+
+In LongMemEval-V2, having a coding agent explore trajectory files directly was more accurate than RAG pipelines, at higher latency. So "vector search + injection" need not be the default; keeping memories as files that the agent looks up with tools is also an option. Public benchmark scores depend on dataset, judge and retrieval budget, so build reproducible evaluations from your own domain's correction, deletion and conflict scenarios.
+
+Even with a managed Memory Bank, check retention, access control and consistency conditions. Resumption after runtime interruption and long-term user memory are different features; infrastructure selection is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]].
 
 ## Role in AI Engineering
 
@@ -256,7 +208,10 @@ Agent Memory is the core element that transforms an agent from a "one-time tool"
 - Wang et al. (2023) "Voyager: An Open-Ended Embodied Agent with Large Language Models" — [arXiv:2305.16291](https://arxiv.org/abs/2305.16291)
 - [[en/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]] (Existing source for this wiki, first published Nov 2025 → updated May 2026)
 - LangMem documentation — [langchain-ai.github.io/langmem](https://langchain-ai.github.io/langmem/)
+- Maharana et al. (2024) "Evaluating Very Long-Term Conversational Memory of LLM Agents" (LoCoMo) — [arXiv:2402.17753](https://arxiv.org/abs/2402.17753)
+- Wu et al. (2025) "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory" — [arXiv:2410.10813](https://arxiv.org/abs/2410.10813)
+- "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions" (MemoryAgentBench) — [arXiv:2507.05257](https://arxiv.org/abs/2507.05257)
+- Wu et al. (2026) "LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues" — [arXiv:2605.12493](https://arxiv.org/abs/2605.12493)
 - AI Engineering from Scratch, Phase 14 · Lessons 07-10 (MemGPT, Sleep-time Compute, Mem0, Voyager) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
-
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - Pydantic, [Models](https://docs.pydantic.dev/latest/concepts/models/)

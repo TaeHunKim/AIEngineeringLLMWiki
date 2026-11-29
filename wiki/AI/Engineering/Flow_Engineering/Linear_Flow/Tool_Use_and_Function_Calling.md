@@ -157,11 +157,11 @@ Tool Use에서 사용하는 도구는 **정의 주체와 실행 방식**에 따�
 
 모델 서비스 제공자가 플랫폼 수준에서 제공하는 도구. 개발자가 별도 구현 없이 API 파라미터 하나로 활성화하며, 모델 학습과 긴밀히 통합되어 있다.
 
-| 플랫폼 | 내장 도구 예시 |
+| 플랫폼 | 내장 도구 예시 (2026-11 기준, 제공 범위는 모델·플랜별로 다름) |
 |---|---|
-| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Computer Use |
-| OpenAI | Web Search, Code Interpreter, File Search |
-| Claude (Anthropic) | Computer Use |
+| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Google Maps, File Search, Computer Use |
+| OpenAI (Responses API) | Web Search, File Search, Code Interpreter, Computer Use, Image Generation, Remote MCP |
+| Claude (Anthropic) | Web Search, Web Fetch, Code Execution, Computer Use, Text Editor, Bash, Memory |
 
 **특징**: 구현 불필요, 플랫폼 종속적, 모델과 통합되어 고성능.
 
@@ -245,44 +245,13 @@ def ask_for_input(prompt: str) -> str:
 ```
 
 - **사용 시점**: 비가역적 작업(대량 이메일 발송, 파일 삭제), 민감 데이터 접근, 모델 확신도 낮을 때
-- **특징**: 자율성과 안전성의 균형, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Sampling primitive와 연계 가능
+- **특징**: 자율성과 안전성의 균형, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Elicitation으로 Server 쪽에서도 표준화
 
 ---
 
-## Tool Use와 Agent의 관계
+## Tool Use와 Agent, MCP의 관계
 
-Tool Use는 [[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]]의 핵심 구성 요소다:
-```
-Agent = LLM + Tools + Memory + Planning
-              ↑
-          Tool Use가 여기서 실제 세계와의 인터페이스 제공
-```
-
-ReAct 에이전트 루프:
-```
-생각(Thought) → 행동(Action: 도구 호출) → 관찰(Observation: 결과) → 반복
-```
-
-## MCP: Function Calling의 표준화 레이어
-
-Function Calling은 각 모델(OpenAI, Anthropic, Google)마다 API 형식이 다르고, 도구마다 커스텀 통합 코드가 필요하다는 한계가 있다. Anthropic은 2024년 11월 이를 해결하는 오픈 표준을 발표했다.
-
-**MCP (Model Context Protocol)**는 "어떤 LLM이든 표준화된 방식으로 외부 도구·서비스와 통신한다"는 프로토콜이다:
-
-```
-Function Calling (모델별 상이):
-  OpenAI 방식: tools=[{"type": "function", "function": {...}}]
-  Anthropic 방식: tools=[{"name": ..., "input_schema": {...}}]
-  → 모델별 request/response adapter가 필요할 수 있음
-
-MCP (표준화):
-  MCP Server 한 번 구현 → Claude, GPT-4, Gemini 모두 사용 가능
-  → Host가 모델별 호출 형식과 MCP 요청을 연결
-```
-
-MCP의 4가지 Primitive 중 **Tools**가 Function Calling과 직접 대응하며, 추가로 **Resources**(데이터 노출), **Prompts**(템플릿), **Sampling**(서버→LLM 요청)을 제공한다.
-
-→ 자세한 내용: [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]]
+Tool Use는 에이전트가 실제 세계와 상호작용하는 인터페이스이고, "생각 → 도구 호출 → 관찰"을 반복하는 루프가 [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct_Pattern]]이다. Function Calling의 요청 형식은 모델 공급사마다 다르기 때문에(OpenAI의 flat tool definition, Anthropic의 `input_schema` 등), 도구 쪽을 표준화한 것이 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]다 — MCP Server를 한 번 구현하면 MCP를 지원하는 모든 Host에서 쓸 수 있고, Host가 모델별 Function Calling 형식과 MCP 요청을 연결한다. MCP의 **Tools**가 Function Calling과 직접 대응한다.
 
 ---
 
@@ -340,11 +309,6 @@ Function Calling은 LLM을 "텍스트 생성기"에서 "실제 행동 실행자"
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - Anthropic "Code execution with MCP: Building more efficient agents" — [anthropic.com/engineering](https://www.anthropic.com/engineering/code-execution-with-mcp)
 - Cloudflare "Code Mode: the better way to use MCP" — [blog.cloudflare.com](https://blog.cloudflare.com/code-mode/)
-
-## References
-
-[1] Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (2025년 11월 최초 발행, 2026년 5월 업데이트) · 이 위키: [[AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
-
-[2] Kaggle 5-Day Gen AI Course (2026년 5월), "Agent Tools" (Day 2) — `raw/kaggle/2026may/2025_Day_2_Rewrite_v1_AgentTools.pdf`
-
+- [1] Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (2025년 11월 최초 발행, 2026년 5월 업데이트) · 이 위키: [[AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
+- [2] Kaggle 5-Day Gen AI Course (2026년 5월), "Agent Tools" (Day 2)
 - OpenAI, [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (2026-11-01 확인)

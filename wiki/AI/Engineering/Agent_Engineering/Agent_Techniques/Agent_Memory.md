@@ -8,44 +8,11 @@ order: 3
 
 **Agent Memory**는 실행 중 얻은 정보를 추출·검증·저장·갱신·삭제하고 다음 행동에 사용하는 lifecycle이다. 저장 위치·scope의 개념은 [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]]에서 다루며, 이 문서는 운영 정책과 실패 처리에 집중한다.
 
-아래 SDK 조각은 설명용이며 단독 실행 프로그램이 아니다. Provider·저장소 설정과 인증이 필요한 부분은 애플리케이션에서 준비한다. 장기 기억을 저장한다고 모델 가중치가 학습되는 것은 아니다.
+장기 기억을 저장한다고 모델 가중치가 학습되는 것은 아니다 — 기억은 외부 저장소에 남고, 필요한 시점에 컨텍스트로 다시 주입된다. 아래 코드 조각은 구조를 보여 주는 설명용이다.
 
 ## Short-term Memory (단기 기억)
 
-### Conversation History (대화 히스토리)
-현재 세션 내 대화 내용. LLM의 컨텍스트 창에 저장:
-
-```python
-from langchain_core.messages import HumanMessage, AIMessage
-
-# 대화 히스토리가 누적됨
-messages = [
-    HumanMessage(content="안녕! 내 이름은 홍길동이야"),
-    AIMessage(content="안녕하세요, 홍길동님!"),
-    HumanMessage(content="내 이름이 뭔지 기억해?"),
-    # LLM은 이 전체 히스토리를 참고하여 "홍길동"이라고 답변
-]
-```
-
-### In-Context Working Memory
-복잡한 태스크 실행 중 중간 결과 저장:
-```python
-from typing import TypedDict
-
-class AgentState(TypedDict):
-    task: str
-    plan: list[str]
-    completed_steps: list[dict]   # 완료된 단계들의 결과
-    tool_outputs: list            # 도구 출력들
-    current_hypothesis: str       # 현재 추론 중인 가설
-```
-
-### 단기 기억의 한계
-- 컨텍스트 창 초과 시 오래된 내용 삭제 필요
-- 영속 checkpoint가 없다면 프로세스 종료 후 복구 불가
-- 해결책: 대화 요약 + Long-term으로 이관
-
-LangChain v1에서는 Agent state·checkpointer로 thread를 유지하고 trim 또는 summarization middleware로 context를 관리한다. 요약도 모델 호출 비용이 들며 원문 누락을 평가해야 한다. 실행 구성은 [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]]을 참조한다.
+현재 세션의 대화 히스토리와 작업 중간 결과(계획, 완료 단계, 도구 출력)는 에이전트 state로 유지된다. LangChain v1·LangGraph에서는 checkpointer가 thread 단위로 state를 영속하고, 컨텍스트 창이 차면 trim 또는 summarization middleware로 줄인다. 요약은 모델 호출 비용이 들고 원문을 누락할 수 있으므로 별도로 평가한다. 저장 위치·지속성 구분은 [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]], 장기 실행 중 컨텍스트 예산 관리는 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]에서 다룬다. 이 문서는 세션을 넘어 유지되는 장기 기억의 lifecycle에 집중한다.
 
 ## Long-term Memory (장기 기억)
 
@@ -88,22 +55,7 @@ class ProfileMemory:
 ```
 
 ### Episodic Memory (에피소딕 메모리)
-과거 태스크 실행 기록:
-
-```python
-# 성공한 태스크 패턴 저장
-episodic_memory.save({
-    "task_type": "코드 디버깅",
-    "problem": "IndexError in list comprehension",
-    "solution_steps": ["인덱스 범위 확인", "len() 사용하여 검증", "try-except 추가"],
-    "success": True,
-    "time_taken": 120  # 초
-})
-
-# 유사한 태스크에서 검색
-similar_cases = episodic_memory.search("배열 인덱스 오류")
-# → 이전 성공 패턴을 현재 태스크에 적용
-```
+과거 태스크 실행 기록(태스크 유형, 문제, 해결 단계, 성공 여부, 소요 시간)을 저장해 두고, 유사한 태스크에서 검색해 이전 성공 패턴을 적용한다. 실패한 시도도 "피해야 할 접근"으로 저장할 수 있지만, 성공 사례와 구분해 태깅하지 않으면 잘못된 절차를 모방하게 된다.
 
 ## Memory as a Tool 패턴
 
@@ -208,24 +160,6 @@ flowchart LR
     ADD --> S
 ```
 
-```python
-class SkillLibrary:
-    """Voyager 스타일 코드 스킬 라이브러리"""
-    def __init__(self):
-        self.skills = {}  # name -> {code, description, embedding}
-
-    def retrieve(self, task_description: str, k: int = 3) -> list:
-        """현재 태스크와 의미적으로 유사한 스킬 검색"""
-        query_embed = embed(task_description)
-        return top_k_by_similarity(query_embed, self.skills, k)
-
-    def add_skill(self, name: str, code: str, description: str):
-        """검증된 성공 스킬만 영구 저장 — 실패한 시도는 저장하지 않음"""
-        self.skills[name] = {
-            "code": code, "description": description, "embedding": embed(description)
-        }
-```
-
 **Voyager의 3요소**: ① 자동 커리큘럼(Automatic Curriculum) — 현재 상태 기준으로 다음 도전 과제를 스스로 설정, ② 스킬 라이브러리 — 검증된 코드를 영구 축적, ③ 반복 프롬프팅(Iterative Prompting) — 환경 피드백·실행 오류·자기 검증을 결합해 코드를 개선.
 
 **AI Engineering 관점에서의 의의**: 기존 Memory가 "사실을 기억"하는 데 초점을 둔다면, Skill Library는 "능력을 기억"한다 — 에이전트가 시간이 지날수록 더 유능해지는 평생 학습(lifelong learning)의 실용적 구현체다. [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]의 Agent Skills와 개념적으로 연결되지만, Voyager의 스킬은 사람이 아니라 **에이전트 스스로 생성·검증·축적**한다는 점이 다르다.
@@ -249,32 +183,9 @@ flowchart TD
     R["Retrieval (검색)<br/>현재 컨텍스트와 관련된 기억만 선택적으로 로드<br/>의미 유사도 + 최근성 + 중요도 가중치"]
 ```
 
-| 유형 | 저장소 |
-|------|--------|
-| 의미 검색 | Vector DB (Chroma, Pinecone) |
-| 구조화 프로필 | Relational DB |
-| 장기 컨텍스트 | Memory Bank (Agent Runtime) |
+저장소는 기억 유형에 맞춘다 — 의미 검색은 Vector DB, 구조화 프로필은 Relational DB, 관계가 중요한 사실은 Graph DB, 관리형 플랫폼을 쓰면 Memory Bank 같은 관리형 저장소.
 
-### Provenance (출처 추적)
-
-기억의 신뢰도·유효성 관리:
-
-```python
-class MemoryWithProvenance:
-    """출처 정보를 포함한 메모리"""
-    
-    content: str
-    source: str          # 어떤 대화/태스크에서 추출됐는가
-    created_at: datetime
-    confidence: float    # 추출 신뢰도 (0.0~1.0)
-    last_verified: datetime  # 마지막으로 확인된 시점
-    
-    def is_stale(self, days_threshold: int = 30) -> bool:
-        """기억이 오래되어 검증이 필요한지 확인"""
-        return (datetime.now() - self.last_verified).days > days_threshold
-```
-
-Provenance가 없으면 기억의 신선도를 알 수 없어 오래된 정보로 잘못된 결정을 내릴 수 있다.
+**Provenance (출처 추적)**: 각 기억에 출처(어떤 대화·태스크에서 추출됐는지), 생성 시각, 추출 신뢰도, 마지막 검증 시각을 함께 저장한다. Provenance가 없으면 기억의 신선도를 알 수 없어 오래된 정보로 잘못된 결정을 내리고, 충돌이 생겼을 때 어느 쪽을 믿을지 판단할 근거가 없다.
 
 ## 충돌·삭제·격리 정책
 
@@ -293,6 +204,17 @@ TTL 만료와 사용자 삭제 요청은 구분한다. Backup 보존 정책도 �
 
 Memory가 필요한 task와 필요 없는 task를 나눠 baseline을 만든다. 저장 정확도, 관련 기억 recall, 정정 후 응답, 삭제 후 재노출, 사용자 간 누출, 추출·검색 비용과 p95 latency를 함께 측정한다. 근거가 모순되면 최신 timestamp 하나로 확정하지 말고 source와 유효 시점을 확인하거나 사용자에게 확인한다.
 
+### 메모리 벤치마크
+
+| 벤치마크 | 측정 대상 | 특징 |
+|---|---|---|
+| LoCoMo (Maharana et al., 2024) | 매우 긴 다중 세션 대화에서의 QA·요약 | 대화형 장기 기억의 초기 표준 |
+| LongMemEval (Wu et al., ICLR 2025) | 정보 추출, 다중 세션 추론, 시간 추론, 지식 갱신, 모르면 답하지 않기(abstention) | 채팅 어시스턴트 기억의 5개 핵심 능력 분리 |
+| MemoryAgentBench (ICLR 2026) | 정확한 검색, test-time learning, 장거리 이해, 충돌 해소(선택적 망각) | 정보를 점진적으로 주입하는 multi-turn 형식으로 에이전트 메모리 평가 |
+| LongMemEval-V2 (2026) | 정적 상태 회상, 동적 상태 추적, 워크플로 지식, 환경 함정(gotcha), 전제 인식 | 2,500만~1억 1,500만 토큰의 웹 에이전트 궤적에서 "경험 많은 동료"처럼 환경 지식을 쌓는지 측정. 궤적 없이 프런티어 LLM은 최대 14.1% |
+
+LongMemEval-V2에서는 궤적 파일을 코딩 에이전트가 직접 탐색하는 방식이 RAG 파이프라인보다 정확도가 높았지만 지연이 컸다. 즉 "벡터 검색 + 주입"이 기본값일 필요는 없고, 기억을 파일로 두고 에이전트가 도구로 찾아보게 하는 설계도 선택지다. 공개 벤치마크 점수는 dataset·judge·retrieval budget에 의존하므로, 자기 도메인의 정정·삭제·충돌 시나리오로 재현 평가를 만든다.
+
 Managed Memory Bank를 쓰더라도 retention·access control·consistency 조건을 확인한다. Runtime의 중단 후 재개와 사용자 장기 기억은 다른 기능이며, 인프라 선택은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]에서 다룬다.
 
 ## AI Engineering에서의 역할
@@ -310,7 +232,10 @@ Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 �
 - Wang et al. (2023) "Voyager: An Open-Ended Embodied Agent with Large Language Models" — [arXiv:2305.16291](https://arxiv.org/abs/2305.16291)
 - [[AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
 - LangMem 문서 — [langchain-ai.github.io/langmem](https://langchain-ai.github.io/langmem/)
+- Maharana et al. (2024) "Evaluating Very Long-Term Conversational Memory of LLM Agents" (LoCoMo) — [arXiv:2402.17753](https://arxiv.org/abs/2402.17753)
+- Wu et al. (2025) "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory" — [arXiv:2410.10813](https://arxiv.org/abs/2410.10813)
+- "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions" (MemoryAgentBench) — [arXiv:2507.05257](https://arxiv.org/abs/2507.05257)
+- Wu et al. (2026) "LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues" — [arXiv:2605.12493](https://arxiv.org/abs/2605.12493)
 - AI Engineering from Scratch, Phase 14 · Lessons 07-10 (MemGPT, Sleep-time Compute, Mem0, Voyager) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
-
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - Pydantic, [Models](https://docs.pydantic.dev/latest/concepts/models/)

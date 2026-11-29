@@ -157,11 +157,11 @@ Tools used in Tool Use are classified into three types by **who defines them and
 
 Tools provided at the platform level by model service providers. Developers activate them with a single API parameter without separate implementation; they are tightly integrated with model training.
 
-| Platform | Built-in tool examples |
+| Platform | Built-in tool examples (as of 2026-11; availability varies by model and plan) |
 |---------|----------------------|
-| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Computer Use |
-| OpenAI | Web Search, Code Interpreter, File Search |
-| Claude (Anthropic) | Computer Use |
+| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Google Maps, File Search, Computer Use |
+| OpenAI (Responses API) | Web Search, File Search, Code Interpreter, Computer Use, Image Generation, Remote MCP |
+| Claude (Anthropic) | Web Search, Web Fetch, Code Execution, Computer Use, Text Editor, Bash, Memory |
 
 **Characteristics**: No implementation needed, platform-specific, high performance due to model integration.
 
@@ -245,44 +245,13 @@ def ask_for_input(prompt: str) -> str:
 ```
 
 - **When to use**: Irreversible operations (mass email sending, file deletion), sensitive data access, low model confidence
-- **Characteristics**: Balance between autonomy and safety, can integrate with [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Sampling primitive
+- **Characteristics**: Balance between autonomy and safety, can integrate with [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Elicitation, which standardizes it on the Server side too
 
 ---
 
-## Relationship Between Tool Use and Agents
+## Relationship Between Tool Use, Agents and MCP
 
-Tool Use is the core component of [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]]:
-```
-Agent = LLM + Tools + Memory + Planning
-              ↑
-          Tool Use provides interface with the real world here
-```
-
-ReAct agent loop:
-```
-Thought → Action (tool call) → Observation (result) → repeat
-```
-
-## MCP: A Standardization Layer for Function Calling
-
-Function Calling APIs differ across model providers such as OpenAI, Anthropic, and Google, and tools can require custom integrations. Anthropic introduced an open protocol to address tool integration in November 2024.
-
-**MCP (Model Context Protocol)** provides a standardized way for applications using LLMs to communicate with external tools and services:
-
-```
-Function Calling (provider-specific):
-  OpenAI format: tools=[{"type": "function", "function": {...}}]
-  Anthropic format: tools=[{"name": ..., "input_schema": {...}}]
-  → A provider-specific request/response adapter may be needed
-
-MCP (standardized):
-  Implement an MCP Server once → integrate with hosts using Claude, GPT-4, or Gemini
-  → The host connects model-specific call formats to MCP requests
-```
-
-Among the four MCP primitives discussed here, **Tools** map directly to Function Calling. **Resources** expose data, **Prompts** provide templates, and **Sampling** supports server-to-LLM requests.
-
-→ Details: [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]]
+Tool Use is the interface through which an agent interacts with the real world, and the loop that repeats "think → call tool → observe" is the [[en/AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct Pattern]]. Because Function Calling request formats differ by model provider (OpenAI's flat tool definition, Anthropic's `input_schema`, etc.), [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] standardizes the tool side — implement an MCP Server once and it works in every MCP-capable Host, with the Host bridging each model's Function Calling format and MCP requests. MCP's **Tools** map directly onto Function Calling.
 
 ---
 
@@ -337,15 +306,10 @@ Function Calling is a key technology for turning LLMs from text generators into 
 - OpenAI Function Calling docs — [platform.openai.com](https://platform.openai.com/docs/guides/function-calling)
 - Anthropic Tool Use docs — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)
-- Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (first published Nov 2025, updated May 2026) · this wiki: [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - Anthropic "Code execution with MCP: Building more efficient agents" — [anthropic.com/engineering](https://www.anthropic.com/engineering/code-execution-with-mcp)
 - Cloudflare "Code Mode: the better way to use MCP" — [blog.cloudflare.com](https://blog.cloudflare.com/code-mode/)
 
-## References
-
-[1] Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp)
-
-[2] Kaggle 5-Day Gen AI Course (May 2026), "Agent Tools" (Day 2)
-
+- [1] Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (first published Nov 2025, updated May 2026) · this wiki: [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
+- [2] Kaggle 5-Day Gen AI Course (May 2026), "Agent Tools" (Day 2)
 - OpenAI, [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (accessed 2026-11-01)

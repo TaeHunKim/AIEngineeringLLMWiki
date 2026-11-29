@@ -6,29 +6,26 @@ order: 3
 
 ## Overview
 
-**AG-UI (Agent–User Interaction Protocol)** is a lightweight, event-based protocol open-sourced by CopilotKit in June 2025. It standardizes the universal bidirectional connection between agent backends and user-facing frontends — created to solve "the last-mile problem of the agent ecosystem."
+**AG-UI (Agent–User Interaction Protocol)** is an **agent–user interaction standard** led by CopilotKit and open-sourced in June 2025. It is a lightweight, event-based protocol that standardizes the bidirectional connection between agent backends and user-facing frontends, created to solve "the last-mile problem of the agent ecosystem."
 
 ```mermaid
 flowchart LR
     T["Tools/Data"] <-->|"MCP<br/>Anthropic 2024.11"| AG[Agent]
-    AG <-->|"A2A<br/>Google 2025.04"| AG2[Another Agent]
+    AG <-->|"A2A<br/>Google 2025.04"| AG2[Other Agent]
     AG <-->|"AG-UI<br/>CopilotKit 2025.06"| UI[User UI]
 ```
 
-### Background
+### Origins
 
-Agent-UI communication had long been implemented without standards — each team built custom WebSocket formats, JSON hacks, polling APIs. This meant:
-- Writing individual integration code for each agent interface
-- UI must also be modified when swapping agents
-- Difficult debugging, logging, and reproduction
+For a long time agent–UI communication had no standard; each team implemented its own WebSocket formats, JSON hacks or polling APIs. As a result every interface needed its own integration code, swapping the agent meant changing the UI too, and debugging and reproduction were hard. Drawing on early partnerships with LangGraph and CrewAI, CopilotKit released an open standard to solve this.
 
-CopilotKit announced this open standard based on experience from early partnerships with LangGraph and CrewAI.
+---
 
 ## Core Concepts
 
-### Streaming Agent State and Events to Frontend
+### Streaming Agent State and Events to the Frontend
 
-AG-UI's core model is simple. Frontend sends an HTTP POST request to the agent, and the agent returns a **typed JSON event stream** via SSE (Server-Sent Events) during execution.
+The frontend sends a request to the agent via HTTP POST, and during execution the agent returns a **stream of typed JSON events** over SSE (Server-Sent Events).
 
 ```mermaid
 sequenceDiagram
@@ -37,8 +34,8 @@ sequenceDiagram
     FE->>BE: POST /agent/run
     BE-->>FE: RunStarted
     BE-->>FE: TextMessageStart
-    BE-->>FE: TextMessageContent {delta: "Hello"}
-    BE-->>FE: TextMessageContent {delta: " there"}
+    BE-->>FE: TextMessageContent {delta: "Hel"}
+    BE-->>FE: TextMessageContent {delta: "lo"}
     BE-->>FE: TextMessageEnd
     BE-->>FE: ToolCallStart {toolCallName: "search"}
     BE-->>FE: ToolCallArgs {delta: ...}
@@ -47,333 +44,88 @@ sequenceDiagram
     BE-->>FE: RunFinished
 ```
 
-Frontend updates the UI based on event type — text chunks display immediately in the chat window, tool calls show progress indicators, state changes update tables/widgets.
+The frontend updates the UI according to the event type — text chunks appear in the chat window immediately, tool calls show a progress indicator, and state changes update tables and widgets.
 
-### Bidirectionality
+### Bi-directional
 
-AG-UI is not a one-way agent→UI streaming protocol — it's **bidirectional**. Users can in real-time while the agent is executing:
-- Cancel operations
-- Steer direction (Agent Steering)
-- Pause for approval/modification (Human-in-the-Loop Interrupts)
+AG-UI is not one-way agent→UI streaming but a **bidirectional protocol**. Mid-run, users can cancel the task (Cancel), redirect it (Agent Steering), and enter approvals or edits at interrupt points (Human-in-the-Loop Interrupts).
+
+---
 
 ## Event Type System
 
-AG-UI defines 20+ standard event types organized into 7 categories:
+The Python SDK defines about 30 standard events, most following a three-part streaming structure of `Start → Content/Args → End`. `*Chunk` events are convenience events that expand into those three parts automatically.
 
-### 1. Lifecycle Events
+| Category | Events | Purpose |
+|---|---|---|
+| Lifecycle | `RunStarted` · `RunFinished` · `RunError` · `StepStarted` · `StepFinished` | Start/end of runs and sub-steps; `RunFinished`'s outcome distinguishes normal completion from an interrupt |
+| Text Message | `TextMessageStart` · `TextMessageContent` · `TextMessageEnd` · `TextMessageChunk` | Streams LLM text as `delta`s |
+| Tool Call | `ToolCallStart` · `ToolCallArgs` · `ToolCallEnd` · `ToolCallResult` · `ToolCallChunk` | Streams tool-call arguments (JSON fragments) and results |
+| State | `StateSnapshot` · `StateDelta` · `MessagesSnapshot` | Shared state sync — a full snapshot, then only changes as RFC 6902 JSON Patch, with periodic resync |
+| Activity | `ActivitySnapshot` · `ActivityDelta` | Structured display of in-progress activities such as planning and searching |
+| Reasoning | `ReasoningStart` · `ReasoningMessage*` · `ReasoningEnd` · `ReasoningEncryptedValue` | A reasoning summary to show the user + encrypted reasoning the client stores and forwards opaquely |
+| Sub-agent | `SubagentStarted` · `SubagentFinished` · `SubagentError` | Sub-agent execution boundaries |
+| Special | `Raw` · `Custom` | Passthrough of external system events; app-specific extensions |
 
-Tracks the start, progress, and end of agent execution.
-
-| Event | Description |
-|-------|-------------|
-| `RunStarted` | Agent execution starts. Includes `threadId`, `runId` |
-| `RunFinished` | Execution completes normally. `outcome: {type: "success"}` or `{type: "interrupt"}` |
-| `RunError` | Execution ends with error. Includes `message`, `code` |
-| `StepStarted` | Sub-step (node, function) starts |
-| `StepFinished` | Sub-step completes |
-
-### 2. Text Message Events
-
-Streams text generated by the LLM.
-
-```
-TextMessageStart → TextMessageContent → ... → TextMessageEnd
-                   (delta: "Hello")    (delta: " there")
-```
-
-| Event | Description |
-|-------|-------------|
-| `TextMessageStart` | Message starts. Includes `messageId`, `role` |
-| `TextMessageContent` | Text chunk. Sequential delivery via `delta` field |
-| `TextMessageEnd` | Message ends |
-| `TextMessageChunk` | Convenience event that auto-expands Start→Content→End |
-
-### 3. Tool Call Events
-
-Streams when the agent calls a tool (API, function, etc.).
-
-| Event | Description |
-|-------|-------------|
-| `ToolCallStart` | Tool call starts. Includes `toolCallId`, `toolCallName` |
-| `ToolCallArgs` | Argument chunk streaming. JSON fragments via `delta` |
-| `ToolCallEnd` | Tool call completes |
-| `ToolCallResult` | Tool execution result returned |
-
-### 4. State Management Events
-
-Synchronizes agent internal state with the frontend. Uses **Snapshot-Delta pattern**:
-
-```
-StateSnapshot (full state)
-  → StateDelta (RFC 6902 JSON Patch — only changes)
-  → StateDelta
-  → StateSnapshot (re-sync)
-```
-
-| Event | Description |
-|-------|-------------|
-| `StateSnapshot` | Full state snapshot |
-| `StateDelta` | Incremental update in RFC 6902 JSON Patch format |
-| `MessagesSnapshot` | Full conversation message history |
-
-### 5. Activity Events
-
-Delivers structured ongoing agent activities (planning, searching, etc.).
-
-### 6. Reasoning Events
-
-Displays LLM's Chain-of-Thought reasoning process to the UI while protecting privacy.
-
-| Event | Description |
-|-------|-------------|
-| `ReasoningStart` / `ReasoningEnd` | Reasoning context boundaries |
-| `ReasoningMessageContent` | Reasoning text chunk (summary to show user) |
-| `ReasoningEncryptedValue` | Encrypted Chain-of-Thought (client stores and forwards as opaque) |
-
-### 7. Special Events
-
-| Event | Description |
-|-------|-------------|
-| `Raw` | Pass-through wrapping events from external systems |
-| `Custom` | App-specific extension events not defined by the protocol |
+---
 
 ## Transport Layer
 
-AG-UI is **intentionally neutral** on transport layer:
+AG-UI is **deliberately transport-neutral**. The default recommendation is HTTP + SSE, which passes through standard infrastructure such as firewalls, proxies and CDNs unchanged. WebSocket can be used when low-latency bidirectional traffic is needed. A middleware layer supports loose event-format matching, converting each agent framework's existing event formats into AG-UI.
 
-```
-Default recommended:  HTTP + SSE (Server-Sent Events)
-  - Passes through standard infrastructure (firewalls, proxies, CDN)
-  - Optimal for unidirectional streaming
+## Backend Implementation Example (Python SDK)
 
-Alternative supported:  WebSocket
-  - Lower overhead, when both server→client + client→server needed
-
-Flexible middleware layer:
-  - Supports loose event format matching
-  - Converts existing event formats from various agent frameworks to AG-UI
-```
-
-## Frontend Integration
-
-### CopilotKit SDK (React)
-
-AG-UI's 1st-party reference client. Subscribe to agent state simply with React hooks:
-
-```typescript
-import { CopilotKit, useCoAgent } from "@copilotkit/react-core";
-import { CopilotChat } from "@copilotkit/react-ui";
-
-// Shared state with agent
-const { state, setState } = useCoAgent({
-  name: "research_agent",
-  initialState: { query: "", results: [] }
-});
-
-// Handle tool execution on frontend
-useCopilotAction({
-  name: "update_chart",
-  handler: async ({ data }) => {
-    setChartData(data);  // When agent calls the tool, handle in UI
-  }
-});
-```
-
-### Custom Client Direct Implementation
-
-```typescript
-import { AbstractAgentClient, EventType } from "@ag-ui/client";
-
-class MyAgentClient extends AbstractAgentClient {
-  protected async *fetchResponse(input: RunAgentInput) {
-    const response = await fetch("/agent", {
-      method: "POST",
-      body: JSON.stringify(input),
-    });
-    yield* parseSSEStream(response.body);
-  }
-}
-```
-
-## Backend Implementation
-
-### Python SDK
+Build an SSE stream with the event models and `EventEncoder` from the `ag-ui-protocol` package. The encoder serializes snake_case fields into the protocol's camelCase JSON.
 
 ```python
+from uuid import uuid4
 from ag_ui.core import (
-    EventType, RunStartedEvent, TextMessageStartEvent,
-    TextMessageContentEvent, TextMessageEndEvent, RunFinishedEvent
+    EventType, RunAgentInput, RunStartedEvent, RunFinishedEvent,
+    TextMessageStartEvent, TextMessageContentEvent, TextMessageEndEvent,
 )
 from ag_ui.encoder import EventEncoder
 
-async def agent_endpoint(input: RunAgentInput):
+async def run_agent(input: RunAgentInput):
     encoder = EventEncoder()
-    
-    async def event_generator():
-        yield encoder.encode(RunStartedEvent(
-            type=EventType.RUN_STARTED,
-            thread_id=input.thread_id,
-            run_id=run_id
-        ))
-        
-        msg_id = str(uuid4())
-        yield encoder.encode(TextMessageStartEvent(
-            type=EventType.TEXT_MESSAGE_START,
-            message_id=msg_id, role="assistant"
-        ))
-        
-        async for chunk in llm.stream(input.messages):
-            yield encoder.encode(TextMessageContentEvent(
-                type=EventType.TEXT_MESSAGE_CONTENT,
-                message_id=msg_id, delta=chunk.text
-            ))
-        
-        yield encoder.encode(TextMessageEndEvent(
-            type=EventType.TEXT_MESSAGE_END, message_id=msg_id
-        ))
-        yield encoder.encode(RunFinishedEvent(
-            type=EventType.RUN_FINISHED, thread_id=input.thread_id
-        ))
-    
-    return EventSourceResponse(event_generator())
+    ids = {"thread_id": input.thread_id, "run_id": input.run_id}
+    msg_id = str(uuid4())
+
+    yield encoder.encode(RunStartedEvent(type=EventType.RUN_STARTED, **ids))
+    yield encoder.encode(TextMessageStartEvent(
+        type=EventType.TEXT_MESSAGE_START, message_id=msg_id, role="assistant"))
+    async for chunk in llm.stream(input.messages):  # LLM stream → AG-UI events
+        yield encoder.encode(TextMessageContentEvent(
+            type=EventType.TEXT_MESSAGE_CONTENT, message_id=msg_id, delta=chunk.text))
+    yield encoder.encode(TextMessageEndEvent(type=EventType.TEXT_MESSAGE_END, message_id=msg_id))
+    yield encoder.encode(RunFinishedEvent(type=EventType.RUN_FINISHED, **ids))
+
+# Return it from FastAPI etc. as StreamingResponse(run_agent(input), media_type="text/event-stream")
 ```
 
-### LangGraph Integration Example
+In practice, rather than emitting these events by hand, use the official adapters for frameworks such as LangGraph, CrewAI, Google ADK and Mastra, and consume events on the frontend with CopilotKit (React) or an official client SDK. The list of supported frameworks changes quickly, so check the integrations page of the official docs.
 
-```python
-from copilotkit.langgraph import copilotkit_emit_state
+## Relationship to Other Protocols
 
-async def research_node(state: AgentState, config: RunnableConfig):
-    # Share the agent's internal state with the frontend in real time
-    await copilotkit_emit_state(config, {
-        "status": "searching",
-        "current_query": state["query"]
-    })
-    
-    results = await search_tool(state["query"])
-    
-    await copilotkit_emit_state(config, {
-        "status": "complete",
-        "results": results
-    })
-    
-    return {"results": results}
-```
+MCP and A2A connect different things (tools / agents / people) — see the protocol table in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] for a comparison. [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] sits at a different layer: AG-UI is the channel that **transports** events, while A2UI is the **UI payload** describing what to draw, so A2UI payloads can be carried on an AG-UI stream.
 
-## SDK Support
+## Limitations
 
-| SDK | Status | Owner |
-|-----|------|------|
-| TypeScript/JavaScript (`@ag-ui/core`) | Supported | 1st Party |
-| Python (`ag-ui-protocol`) | Supported | 1st Party |
-| Kotlin | Supported | Community |
-| Go | Supported | Community |
-| Java | Supported | Community |
-| Rust | Supported | Community |
-| Dart | Supported | Community |
-| Ruby | Supported | Community |
-| .NET | In development | Community |
-
-### Agent Framework Support
-
-| Framework | Status | Relationship |
-|-----------|------|------------|
-| LangGraph | Supported | Partnership |
-| CrewAI | Supported | Partnership |
-| Google ADK | Supported | 1st Party |
-| Microsoft Agent Framework | Supported | 1st Party |
-| AWS Strands Agents | Supported | 1st Party |
-| AWS Bedrock AgentCore | Supported | 1st Party |
-| Pydantic AI | Supported | 1st Party |
-| LlamaIndex | Supported | 1st Party |
-| AG2 | Supported | 1st Party |
-| Mastra | Supported | 1st Party |
-| Agno | Supported | 1st Party |
-| OpenAI Agent SDK | In development | Community |
-
-## AG-UI vs MCP vs A2A vs A2UI Comparison
-
-| | **AG-UI** | **MCP** | **A2A** | **A2UI** |
-|--|-----------|---------|---------|---------|
-| **Target** | Agent ↔ User UI | LLM ↔ tools/services | Agent ↔ Agent | Agent → UI component generation |
-| **Announced by** | CopilotKit | Anthropic | Google | Google |
-| **When** | June 2025 | November 2024 | April 2025 | 2026 |
-| **Direction** | Bidirectional (agent↔user) | Unidirectional calls | Bidirectional collaboration | Unidirectional streaming |
-| **Core data** | Event stream (text, tool calls, state) | Tool schema + call results | Task requests/responses | Declarative UI component JSON |
-| **Transport** | SSE / WebSocket | Various (stdio, HTTP, etc.) | HTTP | SSE |
-| **State** | Stateful (StateSnapshot, StateDelta) | Stateless | Stateful (long-running tasks) | Stateless |
-
-### Analogy
-
-```
-Scenario: Agent performing stock analysis for a user
-
-  MCP:   Agent calls stock price API, news DB, and other tools
-         (executes "get_stock_price('AAPL')")
-
-  A2A:   Orchestrator delegates analysis to specialist sub-agent
-         ("Handle financial analysis for this ticker")
-
-  AG-UI: Agent streams analysis process to user in real-time
-         (text → displayed in chat in real-time,
-          tool call → "Fetching data..." indicator,
-          final chart data → UI update via StateSnapshot)
-
-  A2UI:  Agent generates dynamic UI components themselves
-         (sends declarative JSON: LineChart, DataTable, Button, etc.)
-
-  → AG-UI and A2UI are complementary:
-    AG-UI = runtime connection channel between agent and user
-    A2UI = Generative UI spec delivered through that channel
-```
-
-## Limitations and Status
-
-### Status (as of June 2025)
-
-- **GitHub**: 13k stars, 1.2k forks (ag-ui-protocol/ag-ui, April 2026 figures) [4]
-- **Latest release**: April 6, 2026
-- **Governance**: ag-ui-protocol open-source organization (not under the Linux Foundation)
-- **Standardization**: Included in the Oracle Open Agent Specification
-
-### Limitations
-
-```
-1. Still a young protocol (launched June 2025)
-   → v1.0 stable spec not finalized; event types may change
-
-2. The frontend client is CopilotKit-centric
-   → Support for ecosystems beyond React is still maturing
-
-3. Lower governance neutrality than A2A and MCP
-   → Run by the ag-ui-protocol organization, not under the Linux Foundation
-
-4. Immature security model
-   → No strict security boundary defined, unlike MCP's catalog-based security
-
-5. WebSocket support is theoretical; SSE is the mainstream
-   → Limited for games/real-time collaboration scenarios needing low latency
-```
+- **Spec stability**: new event types keep being added (e.g., Reasoning and Sub-agent events), so clients must be implemented to ignore unknown events.
+- **Governance**: unlike MCP and A2A under the Linux Foundation, it is run by the ag-ui-protocol open-source organization. It is spreading through inclusion in other specs such as Oracle's Open Agent Specification.
+- **Security boundary**: the protocol defines only event transport, so authentication, permissions and rendering safety are the application's responsibility. Do not render state or text sent by the agent as trusted HTML.
+- **Frontend ecosystem**: centered on React (CopilotKit); clients for other UI stacks are less mature.
 
 ## Role in AI Engineering
 
-AG-UI is the **presentation layer of the agent ecosystem**. If MCP connects agents to tools and A2A connects agents to agents, AG-UI connects agents to humans. By standardizing the Human-in-the-Loop interface where users can observe and intervene in agent behavior in real-time, it transforms agents from opaque black boxes into partners that collaborate with users.
+AG-UI is **the presentation layer of the agent ecosystem**. Where MCP connects agents to tools and A2A connects agents to agents, AG-UI connects agents to people. By standardizing the Human-in-the-Loop interface through which users observe and intervene in agent behavior in real time, it turns agents from opaque black boxes into partners that collaborate with users.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]]
 
 ## Sources
-- CopilotKit Blog (2025) "AG-UI Protocol: Bridging Agents to Any Front End" — [copilotkit.ai](https://www.copilotkit.ai/blog/ag-ui-protocol-bridging-agents-to-any-front-end) [1]
-- AG-UI official docs "Introduction" — [docs.ag-ui.com](https://docs.ag-ui.com/introduction) [2]
-- AG-UI official docs "Events" — [docs.ag-ui.com](https://docs.ag-ui.com/concepts/events) [3]
-- AG-UI GitHub — [github.com/ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) [4]
-- CopilotKit Blog "Build with Google's new A2UI Spec" — [copilotkit.ai](https://www.copilotkit.ai/blog/build-with-googles-new-a2ui-spec-agent-user-interfaces-with-a2ui-ag-ui) [5]
-- Google Developers Blog "Delight users by combining ADK Agents with AG-UI" — [developers.googleblog.com](https://developers.googleblog.com/delight-users-by-combining-adk-agents-with-fancy-frontends-using-ag-ui/) [6]
-
-### References
-[1] https://www.copilotkit.ai/blog/ag-ui-protocol-bridging-agents-to-any-front-end
-[2] https://docs.ag-ui.com/introduction
-[3] https://docs.ag-ui.com/concepts/events
-[4] https://github.com/ag-ui-protocol/ag-ui
-[5] https://www.copilotkit.ai/blog/build-with-googles-new-a2ui-spec-agent-user-interfaces-with-a2ui-ag-ui
-[6] https://developers.googleblog.com/delight-users-by-combining-adk-agents-with-fancy-frontends-using-ag-ui/
+- CopilotKit Blog (2025) "AG-UI Protocol: Bridging Agents to Any Front End" — [copilotkit.ai](https://www.copilotkit.ai/blog/ag-ui-protocol-bridging-agents-to-any-front-end)
+- AG-UI official docs "Introduction" — [docs.ag-ui.com](https://docs.ag-ui.com/introduction)
+- AG-UI official docs "Events" — [docs.ag-ui.com](https://docs.ag-ui.com/concepts/events)
+- AG-UI GitHub — [github.com/ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui)
+- CopilotKit Blog "Build with Google's new A2UI Spec" — [copilotkit.ai](https://www.copilotkit.ai/blog/build-with-googles-new-a2ui-spec-agent-user-interfaces-with-a2ui-ag-ui)
+- Google Developers Blog "Delight users by combining ADK Agents with AG-UI" — [developers.googleblog.com](https://developers.googleblog.com/delight-users-by-combining-adk-agents-with-fancy-frontends-using-ag-ui/)
