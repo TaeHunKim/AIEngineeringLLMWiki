@@ -10,6 +10,35 @@ noGraph: true
 
 ---
 
+## 2026-11-29
+
+### 신규 추가 문서 (New Pages)
+
+- **[[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Model Types`): 토큰 블록을 병렬 denoising하는 확산 언어 모델 — masked vs uniform state diffusion, 블록 확산 + 블록 간 자기회귀 하이브리드 디코딩, AR 모델에서 전환 학습, LLaDA·Gemini Diffusion·Mercury 2·DiffusionGemma, Speculative Decoding과의 경계.
+- **[[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]** (`Model Engineering / Training & Tuning`): 규칙 verifier·Bradley-Terry RM·GenRM·PRM·rubric 보상 비교, RLVR에서 Rubrics as Rewards로의 확장, reward hacking 증상별 대응, RewardBench 2.
+- **[[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): LiteRT-LM(Gemma 4 E2B/E4B)·Apple Foundation Models·llama.cpp·MLX 스택, 온디바이스 에이전트 설계, 클라우드-엣지 분할 라우팅, 배포·평가·관측 고려사항.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]]** (`Agent Engineering / Agent Skills & Protocols`): ACP(OpenAI·Stripe)·UCP(Google·Shopify)·AP2·Mastercard Verifiable Intent의 층위 구분, Mandate 기반 의도 증명, 2026-04 FIDO Alliance Payments/Agentic Authentication WG 이관.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]** (`Agent Engineering / Agent Skills & Protocols`): 카탈로그 기반 선언적 생성 UI 프로토콜을 별도 문서로 분리하고 AG-UI·MCP Apps와의 경계를 정리.
+
+### 주요 보강 문서 (Major Content Updates)
+
+- **[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]]**: OWASP LLM Top 10을 2025판으로 정정하고 **OWASP Top 10 for Agentic Applications 2026**(ASI01~10) 매핑 표 추가, 공격자 LLM 기법(PAIR·TAP·GCG·AutoDAN) 표, ALERT 벤치마크 출처 정정.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: SKILL.md 형식(YAML frontmatter)·Progressive Disclosure·Skills vs Tools vs MCP를 재작성하고 2026-10 **AAIF 기증** 반영.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]**: 2026-07-28 spec 기준으로 재구성, 폐기 예정 기능(Sampling·Roots·세션 등)을 한 표로 정리, Python SDK 2.x `MCPServer` 예제.
+- **[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: 벤더 중립 구성요소 표로 재편하고 **에이전트 신원 표준화 동향**(IETF WIMSE `draft-ietf-wimse-aims`, FIDO Agentic Authentication, NIST NCCoE)과 OAuth 다단계 위임의 한계 추가.
+- **[[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]**: **에이전트 브라우저의 Same-Origin Policy 우회** 연구(UW, ICLR 2026 workshop)와 OpenAI Atlas의 RL 기반 자동 공격자 방어 추가.
+- **[[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]]**: **CoT Monitorability** 절 — CoT 최적화 압력과 obfuscation, 다기관 공동 권고, OpenAI monitorability 평가와 "monitorability tax".
+- **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: GQA·**MLA**·**NSA/DSA** 등 KV cache를 줄이는 어텐션 비교와 서빙 시 주의점.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: 메모리 벤치마크(LoCoMo·LongMemEval·MemoryAgentBench·LongMemEval-V2) 표, 단기 기억 서술을 LLM Memory로 위임.
+- **[[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]]**: GRPO 변형(DAPO·GSPO)과 비동기 off-policy RL 시스템. **[[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]**: GDPval. **[[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance]]**: 캘리포니아 SB 53, 워터마킹·차등 프라이버시·공정성 절 이관.
+- **[[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]]**: Instruction Hierarchy·developer role·공급사별 상위 지시 채널 추가, 역할 프롬프팅 효과에 대한 모순된 서술 정리.
+
+### 정리·축약 (Cleanup)
+
+- **중복 제거**: Google 관리형 에이전트 플랫폼 설명을 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]로 일원화하고 7개 문서의 반복 설명·검증 불가 SDK 코드 제거. 헤딩의 날짜 태그 삭제.
+- **대형 문서 다이어트**: [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]](435→약 130줄), [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]](오픈 guard 모델 표·프레임워크 중립 hook 패턴), [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]], [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]], [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]], [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]], [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]], [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]](선택 가이드로 축소).
+- **정확성**: LangChain v1 `create_agent`로 예제 통일, 하드코딩된 구형 모델명·가격 제거, 모든 Python 코드 블록 구문 검증, Plan-and-Solve 저자 등 인용 오류 정정, Graph Engineering 허브 축소.
+
 ## 2026-11-15
 
 ### 신규 추가 문서 (New Pages)

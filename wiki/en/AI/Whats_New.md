@@ -10,6 +10,35 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ---
 
+## 2026-11-29
+
+### New Pages
+
+- **[[en/AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Model Types`): Diffusion language models that denoise token blocks in parallel — masked vs uniform state diffusion, hybrid decoding with block diffusion + autoregression across blocks, conversion training from AR models, LLaDA / Gemini Diffusion / Mercury 2 / DiffusionGemma, and the boundary with Speculative Decoding.
+- **[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]** (`Model Engineering / Training & Tuning`): Comparison of rule-based verifiers, Bradley-Terry RMs, GenRMs, PRMs and rubric rewards; the extension from RLVR to Rubrics as Rewards; reward-hacking symptoms and mitigations; RewardBench 2.
+- **[[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): LiteRT-LM (Gemma 4 E2B/E4B), Apple Foundation Models, llama.cpp and MLX stacks; on-device agent design; cloud–edge split routing; distribution, evaluation and observability considerations.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]]** (`Agent Engineering / Agent Skills & Protocols`): Layering of ACP (OpenAI·Stripe), UCP (Google·Shopify), AP2 and Mastercard Verifiable Intent; Mandate-based proof of intent; the 2026-04 move to the FIDO Alliance Payments / Agentic Authentication WGs.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]** (`Agent Engineering / Agent Skills & Protocols`): The catalog-based declarative generative UI protocol split into its own page, with boundaries against AG-UI and MCP Apps.
+
+### Major Content Updates
+
+- **[[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]]**: Corrected the OWASP LLM Top 10 to the 2025 edition, added an **OWASP Top 10 for Agentic Applications 2026** (ASI01–10) mapping table and an attacker-LLM techniques table (PAIR, TAP, GCG, AutoDAN), and fixed the ALERT benchmark attribution.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: Rewrote the SKILL.md format (YAML frontmatter), Progressive Disclosure and Skills vs Tools vs MCP, reflecting the 2026-10 **donation to AAIF**.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]**: Restructured around the 2026-07-28 spec, consolidated deprecated features (Sampling, Roots, sessions, etc.) into one table, and added a Python SDK 2.x `MCPServer` example.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: Reorganized into a vendor-neutral component table and added **agent identity standardization** (IETF WIMSE `draft-ietf-wimse-aims`, FIDO Agentic Authentication, NIST NCCoE) and the limits of multi-hop OAuth delegation.
+- **[[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]**: Added research on **agentic browsers bypassing the Same-Origin Policy** (UW, ICLR 2026 workshop) and OpenAI Atlas's RL-based automated-attacker defense.
+- **[[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]]**: A **CoT Monitorability** section — optimization pressure on CoT and obfuscation, the multi-lab joint recommendation, OpenAI's monitorability evaluations and the "monitorability tax."
+- **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: Comparison of attention variants that shrink the KV cache — GQA, **MLA**, **NSA/DSA** — and serving caveats.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: Memory benchmark table (LoCoMo, LongMemEval, MemoryAgentBench, LongMemEval-V2); short-term memory delegated to LLM Memory.
+- **[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]]**: GRPO variants (DAPO, GSPO) and asynchronous off-policy RL systems. **[[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]**: GDPval. **[[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance]]**: California SB 53; watermarking, differential privacy and fairness moved here.
+- **[[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]]**: Added the Instruction Hierarchy, the developer role and per-provider higher-level instruction channels; resolved contradictory claims about role-prompting effects.
+
+### Cleanup
+
+- **Deduplication**: Consolidated the Google managed agent platform description into [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]], removing repeated descriptions and unverifiable SDK code from seven pages. Removed date tags from headings.
+- **Slimming large pages**: [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]] (435 → ~130 lines), [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] (open guard model table, framework-neutral hook pattern), [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]], [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]], [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]], [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]], [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]], [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] (reduced to a selection guide).
+- **Accuracy**: Unified examples on LangChain v1 `create_agent`, removed hard-coded legacy model names and prices, syntax-checked every Python code block, corrected citation errors such as the Plan-and-Solve authors, and shrank the Graph Engineering hub.
+
 ## 2026-11-15
 
 ### New Pages
