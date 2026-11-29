@@ -200,7 +200,7 @@ NL2SQL is the **core of Retrieval Strategy for structured data**. It is essentia
 
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
 
-## References
+## Sources
 
 [1] LinkAlign: Scalable Schema Linking for Real-World Large-Scale Multi-Database Text-to-SQL — [arxiv.org/pdf/2503.18596](https://arxiv.org/pdf/2503.18596)
 

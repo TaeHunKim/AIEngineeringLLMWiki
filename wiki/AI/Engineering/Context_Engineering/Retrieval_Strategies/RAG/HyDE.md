@@ -38,6 +38,7 @@ flowchart TD
 ## 구현 예시
 
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI()
@@ -45,7 +46,7 @@ client = OpenAI()
 def hyde_embed(query: str) -> list[float]:
     # 1. 가상 답변 문서 생성
     hypothetical_doc = client.responses.create(
-        model="gpt-4o-mini",
+        model=os.environ["OPENAI_MODEL"],
         instructions="질문에 대한 백과사전식 설명 단락을 작성하라.",
         input=query,
     ).output_text
@@ -105,12 +106,13 @@ flowchart LR
 
 여러 가상 문서를 생성하고 임베딩을 평균:
 ```python
+import os
 import numpy as np
 
 # 3개 가상 문서 생성 후 평균 임베딩 계산
 hypothetical_docs = [
     client.responses.create(
-        model="gpt-4o-mini",
+        model=os.environ["OPENAI_MODEL"],
         instructions="질문에 대한 간결한 설명 문서를 작성하라.",
         input=query,
     ).output_text

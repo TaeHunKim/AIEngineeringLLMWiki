@@ -64,16 +64,16 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 
 ### 주요 Reranker 모델 비교
 
-| 모델 | 타입 | 특징 | 지연시간 (Top-50 GPU) |
-|------|------|------|----------------------|
-| **BAAI/bge-reranker-v2-m3** | Cross-encoder | 오픈소스 최강, 다국어 지원, 278M params | ~80ms |
-| **Cohere Rerank v3.5** | API | 상용, 구조화 데이터(YAML) 지원, 4096 context | API 레이턴시 |
-| **Cohere Rerank v4.0-pro/fast** | API | v3.5 후속, pro/fast 티어 분리 | API 레이턴시 |
-| **ColBERT v2** | Late Interaction | 토큰별 최대 유사도(MaxSim), 서버 사이드 인덱스 | ~25ms |
-| **FlashRank** | Cross-encoder | 경량 MiniLM 기반, CPU 실행 가능 | ~15ms |
-| **ms-marco-MiniLM-L-6-v2** | Cross-encoder | 범용 영어 베이스라인 | ~50ms |
+| 모델 | 타입 | 특징 |
+|------|------|------|
+| **BAAI/bge-reranker-v2-m3** | Cross-encoder (오픈) | 다국어, 568M params, 셀프호스팅 기본 선택지 |
+| **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (오픈) | LLM 기반, 다국어·긴 문서, 크기별 지연·정확도 선택 |
+| **Cohere Rerank v3.5 / v4** | API | 관리형, 다국어, 반구조화 데이터 지원 |
+| **Voyage rerank / Jina Reranker** | API·오픈 | 관리형 API 또는 오픈 가중치, 다국어 |
+| **ColBERT v2** | Late Interaction | 토큰별 MaxSim, 사전 인덱싱으로 빠른 재정렬 |
+| **FlashRank** | Cross-encoder (경량) | MiniLM 기반, CPU 실행 가능 |
 
-**BGE Reranker v2-m3**는 현재 오픈소스 중 영어/다국어 작업에서 best로 평가된다 [1].
+순위는 벤치마크·도메인·언어마다 달라지므로, 후보 2~3개를 자기 데이터의 질의-정답 쌍으로 직접 비교해 고른다 [1].
 
 #### BGE Reranker 사용 예시
 
@@ -103,50 +103,30 @@ score(q, d) = Σ_i max_j (E_q[i] · E_d[j])
 
 ```python
 import cohere
-co = cohere.Client(api_key)
 
-results = co.rerank(
-    model="rerank-v3.5",       # 또는 rerank-v4.0-pro / rerank-v4.0-fast
-    query=query,
-    documents=[doc.page_content for doc in candidates],
-    top_n=5,
-    return_documents=True
-)
-
-top_docs = [r.document.text for r in results.results]
+co = cohere.ClientV2()  # CO_API_KEY 환경 변수 사용
+docs = [doc.page_content for doc in candidates]
+response = co.rerank(model="rerank-v3.5", query=query, documents=docs, top_n=5)
+top_docs = [docs[r.index] for r in response.results]  # relevance_score 순으로 정렬됨
 ```
 
 기존 키워드/벡터 검색 시스템에 2nd stage로 추가만 하면 되어 도입 비용이 낮다 [3].
 
-### RRF (Reciprocal Rank Fusion)
+### RRF와 성능-지연 트레이드오프
 
-여러 검색 결과 리스트를 모델 없이 수학적으로 결합:
-```
-RRF 점수 = Σ 1 / (k + rank_i)
-  k=60 (상수, 상위 랭크의 영향 완화)
-```
-Dense 검색(벡터)과 Sparse 검색(BM25) 결과를 안전하게 합산할 때 사용. 별도 학습 불필요.
-
-### 성능 vs 지연시간 트레이드오프
+여러 검색 결과 리스트를 모델 없이 순위만으로 결합하는 RRF(`Σ 1/(k + rank_i)`, 보통 k=60)는 reranker 앞단의 Dense+Sparse 결합에 쓰인다 → [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]].
 
 ```
-정확도 높음  ← Cross-encoder (ColBERT/BGE) → API Reranker (Cohere)
-               ↕ 비용 증가
+정확도 높음  ← Cross-encoder (BGE/Qwen3) → API Reranker (Cohere)
+               ↕ 지연·비용 증가
 지연시간 낮음 ← FlashRank / RRF / Bi-encoder 단독
 ```
 
-| 전략 | 지연시간 추가 | 정확도 향상 | 권장 상황 |
-|------|-------------|------------|----------|
-| Bi-encoder 단독 | 0 | — | 실시간 검색, 지연 민감 |
-| RRF (Hybrid) | <10ms | +5~10% | Dense+Sparse 조합 시 |
-| FlashRank | ~15ms | +15~20% | CPU 서버, 비용 절감 |
-| BGE Reranker v2-m3 | ~80ms | +20~30% | 오픈소스 고정확도 |
-| Cohere Rerank v3.5 | 100~300ms | +25~40% | 관리형, 구조화 데이터 |
-
 **실무 팁:**
 - Top-K는 Stage 1에서 50~100, Stage 2 출력은 3~5로 좁히는 것이 일반적
-- 문서를 512 토큰으로 truncate하면 reranking 속도와 품질 균형을 맞출 수 있음
+- 문서를 512 토큰 안팎으로 truncate하면 reranking 속도와 품질 균형을 맞출 수 있음
 - 정적 코퍼스에서는 쿼리-문서 점수를 캐싱하면 중복 비용 절감 가능
+- reranker 도입 효과는 반드시 recall@k·nDCG와 p95 지연을 함께 측정해 판단
 
 ### LLM-as-Reranker
 
@@ -158,19 +138,10 @@ Dense 검색(벡터)과 Sparse 검색(BM25) 결과를 안전하게 합산할 때
 
 #### Cross-Encoder 전용 모델 대비 트레이드오프
 
-ZeroEntropy가 17개 벤치마크(MTEB, BEIR, MS MARCO 등)에서 측정한 결과 [8]:
-
-| 모델 | NDCG@10 평균 | p50 지연 (75kb 입력) | 상대 비용 |
-|------|------------|-------------------|---------|
-| zerank-1 (전용 reranker) | **0.777** | **130ms** | 1x |
-| GPT-5-mini (listwise) | 0.698 | 2,180ms | 10x |
-| GPT-4.1-mini (listwise) | 0.713 | 740ms | 32x |
-| Cohere rerank-3.5 | 0.719 | 198ms | 2x |
-
-전용 Cross-encoder가 정확도 높고 지연·비용 모두 유리하다. LLM reranker의 주요 단점:
+일반 목적 LLM을 listwise reranker로 쓰면 전용 Cross-encoder보다 지연이 수 배~십수 배 길고 비용도 높으며, 벤치마크 정확도에서도 전용 모델을 넘지 못하는 경우가 많다(전용 reranker 벤더의 자체 측정 [8]이라 수치 자체보다 경향으로 참고). 주요 단점:
 - **Score 비일관성**: LLM은 절대 점수(0~1)를 안정적으로 출력하도록 훈련되지 않아 calibration이 불량
 - **Pointwise의 취약성**: 후보 문서를 개별적으로 평가하므로 문서 간 상대 비교 신호를 잃음
-- **실시간 불가**: 사용자 이탈 임계(3초) 내에 100개 후보를 LLM으로 처리하기 어려움
+- **실시간 부적합**: 수십 개 후보를 대화형 지연 예산 안에서 처리하기 어려움
 
 #### LLM Reranker가 유리한 경우
 
@@ -190,13 +161,14 @@ ZeroEntropy가 17개 벤치마크(MTEB, BEIR, MS MARCO 등)에서 측정한 결�
 ### Query Rewriting (쿼리 재작성)
 원본 쿼리를 검색에 더 효과적인 형태로 변환:
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI()
 
 def rewrite_query(user_query: str) -> str:
     resp = client.responses.create(
-        model="gpt-4o-mini",
+        model=os.environ["OPENAI_MODEL"],
         instructions="사용자 질문을 문서 검색에 최적화된 키워드 중심 검색 쿼리로 변환하라.",
         input=user_query,
     )
@@ -214,6 +186,7 @@ Step-back: "강화학습으로 LLM을 학습하는 방법은?"
 ### Multi-Query Retrieval
 단일 쿼리를 여러 관점의 쿼리로 확장:
 ```python
+import os
 from pydantic import BaseModel
 
 class ExpandedQueries(BaseModel):
@@ -221,7 +194,7 @@ class ExpandedQueries(BaseModel):
 
 def generate_multi_queries(question: str) -> list[str]:
     resp = client.responses.parse(
-        model="gpt-4o-mini",
+        model=os.environ["OPENAI_MODEL"],
         input=f"다음 질문을 다양한 검색 관점에서 5가지 쿼리로 재작성하라: {question}",
         text_format=ExpandedQueries,
     )

@@ -166,7 +166,7 @@ Writing your own golden-set evaluation in the same structure (dataset + executio
 
 ## Practical Benchmark Selection Strategy
 
-```python
+```text
 # 1. Task-specific benchmarks first
 "Code generation service" → HumanEval, SWE-bench
 "Math education service" → MATH, GSM8K

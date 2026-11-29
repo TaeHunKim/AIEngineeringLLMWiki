@@ -11,62 +11,43 @@ order: 3
 ## Why It's Needed
 
 ```
-GPT-4 Turbo costs (2024):
-  Input: $10 / 1M tokens
-  Output: $30 / 1M tokens
+Monthly cost ≈ requests × (input tokens × input price + output tokens × output price)
 
-1 million requests/month, average 2000 tokens/request:
-  Cost = 1M × 2000 / 1000 × ($10 + $30) / 2 = $40,000/month
-
-→ 10% reduction = $4,000/month = $48,000/year
+→ Reducible terms: requests (caching), input tokens (caching, compression), price (routing, Batch API), output tokens (format constraints)
 ```
+
+As traffic grows, even a few percent of savings becomes a large sum, and latency improvements are user experience. The techniques below each reduce a different term of this formula.
+
+## Prompt Caching
+
+A provider API feature that reuses computation for repeated prompt prefixes (system prompt, tool definitions, long documents) and applies a discounted price to cached input tokens. It is the lever with the least application code change and a large effect — prompt layout alone, with static content first and variable content last, determines the hit rate. Design is covered in [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]].
 
 ## Semantic Cache
 
-Traditional caches only store exact string matches, but a **Semantic Cache** reuses cached responses for semantically similar queries.
-
-```
-Traditional cache:
-  "What is Python?" → cache HIT
-  "Can you explain Python?" → cache MISS (different string)
-
-Semantic Cache:
-  "What is Python?" → cache HIT
-  "Can you explain Python?" → cache HIT (semantic similarity 0.94)
-```
-
-Implementation detail via GPTCache and hit-rate/cost-reduction figures are covered in [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]].
+A traditional cache reuses only exact string matches, while a **Semantic Cache** reuses cached responses for semantically similar queries, skipping the LLM call entirely. False positives (the same answer to a different question) and cross-tenant isolation are the key risks → [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]]
 
 ## Model Routing
 
-A strategy that splits calls between a cheap model and an expensive model based on query complexity. Sophistication ranges from simple heuristic routers up to learned routers like RouteLLM (reported 85% cost reduction, 95% GPT-4 Turbo quality maintained).
-
-```python
-# Conceptual example — see the document below for detailed implementation, RouteLLM, RouteProfile
-class ModelRouter:
-    def route(self, query: str) -> str:
-        complexity = self.assess_complexity(query)
-        return "expensive_model" if complexity > 0.7 else "cheap_model"
-```
-
-Implementation detail for **static rule-based routing** (BERT classifier, Matrix Factorization, RouteProfile, etc.) is covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] — that document also includes the **dynamic** version, where a watcher agent continuously regenerates the routing policy itself from production logs.
+Split calls between cheap and expensive models by query complexity. Sophistication ranges from simple heuristics to routers trained on preference data (RouteLLM, etc.); implementation details and a dynamic version that keeps updating the routing policy from production logs are covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]].
 
 ## Batch Processing
 
-Bundling multiple requests reduces API overhead:
+Distinguish two things.
+
+- **Batch API**: send bulk work that needs no immediate response (evaluation, data labeling, re-embedding) to asynchronous batch endpoints such as the OpenAI Batch API or Anthropic Message Batches. In exchange for processing within up to 24 hours, about 50% of the standard price applies.
+- **Concurrent execution**: sending real-time requests in parallel to raise throughput optimizes latency and throughput, not cost. Limit concurrency within rate limits.
 
 ```python
 import asyncio
 
-async def batch_llm_calls(queries: list[str], batch_size: int = 10) -> list[str]:
-    """Asynchronous batch processing"""
-    results = []
-    for i in range(0, len(queries), batch_size):
-        batch = queries[i:i + batch_size]
-        tasks = [llm.ainvoke(q) for q in batch]
-        batch_results = await asyncio.gather(*tasks)
-        results.extend(batch_results)
-    return results
+async def run_concurrently(queries: list[str], max_concurrency: int = 10) -> list:
+    sem = asyncio.Semaphore(max_concurrency)  # protect against rate limits
+
+    async def one(q: str):
+        async with sem:
+            return await llm.ainvoke(q)
+
+    return await asyncio.gather(*(one(q) for q in queries))
 ```
 
 ## Streaming
@@ -83,53 +64,31 @@ for chunk in llm.stream("Write a long analysis report"):
 
 ## Cost Control Loop
 
-```python
-class CostControlLoop:
-    def __init__(self, monthly_budget_usd: float):
-        self.budget = monthly_budget_usd
-        self.spent = 0
-        self.router = ModelRouter()
-
-    def get_current_model(self, query: str):
-        """Adjust model selection based on remaining budget"""
-        budget_remaining = 1 - (self.spent / self.budget)
-        if budget_remaining < 0.1:  # 90% of budget consumed
-            return self.router.cheap_model  # force cheap model
-        else:
-            return self.router.route(query)
-
-    def record_cost(self, tokens_used: int, model: str):
-        pricing = {"gpt-4o": 0.0025, "gpt-4o-mini": 0.00015}
-        cost = tokens_used / 1000 * pricing.get(model, 0.001)
-        self.spent += cost
-        if self.spent > self.budget * 0.8:
-            alert_team(f"80% of monthly budget consumed: ${self.spent:.2f}/${self.budget}")
-```
-
-A production-grade autonomous version of this watcher pattern is covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]].
+A loop that records per-request cost and adjusts routing by budget burn rate — for example, alert at 80% of the monthly budget and force the cheap model at 90%. Read prices from configuration rather than hard-coding them. An autonomous version, in which a watcher agent analyzes logs and changes the policy instead of human-set thresholds, is covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]].
 
 ## Optimization Strategy Summary (Application Layer)
 
-| Strategy | Cost reduction | Latency reduction | Implementation complexity |
-|----------|---------------|-------------------|--------------------------|
-| Semantic Cache | 40-70% | 90%+ | Medium |
-| RouteLLM (learned router) | 85% | 20-40% | Medium |
-| Model Routing (heuristic) | 30-60% | 20-40% | Low |
-| Streaming | None | TTFB 80%+ | Low |
-| Batching | 10-20% | 2-5x throughput | Low |
-| Prompt Compression | 20-40% | 20-30% | Medium |
+| Strategy | What it reduces | Most effective when | Caveat |
+|------|----------|-------------|-----------|
+| Prompt Caching | Input price, TTFT | Long fixed prefixes (system prompt, tools, documents) | Changing the prefix invalidates the cache |
+| Semantic Cache | Number of calls | FAQ-like traffic with many repeated questions | False positives; never reuse personalized responses |
+| Model Routing | Price | Traffic with a wide difficulty distribution | Quality drops on routing errors |
+| Batch API | Price | Latency-tolerant bulk work | Unsuitable for real-time paths |
+| Context Compression | Input tokens | Long retrieval results and conversation history | Loss of key information |
+| Streaming | Perceived latency | Long responses | Cost unchanged |
 
-Figures for serving-engine-internal optimizations (PagedAttention, RadixAttention, Speculative Decoding, Disaggregated Serving) are covered in each sub-document of [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]].
+Effect sizes vary greatly with traffic characteristics, so measure per-request cost, p95 latency and quality metrics before and after adoption. Optimizations inside the serving engine (PagedAttention, RadixAttention, Speculative Decoding, Disaggregated Serving) are covered in [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]].
 
 ## Role in AI Engineering
 
 Runtime Optimization is the engineering that **makes AI services economically sustainable**. API-side optimizations (caching, routing, batching) and self-hosting serving engine internal optimizations ([[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]]) are different layers, and both must be considered together to minimize Total Cost of Ownership (TCO). For gateway and deployment strategy organizational-level production operations, see [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]].
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]]
+[[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]]
 
 ## Sources
-- GPTCache GitHub — [github.com/zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
 - Ong et al. (ICLR 2025) "RouteLLM: Learning to Route LLMs with Preference Data" — [arxiv.org/abs/2406.18665](https://arxiv.org/abs/2406.18665)
 - LangChain Caching docs — [python.langchain.com](https://python.langchain.com/docs/how_to/llm_caching/)
 - Anthropic "Reducing LLM API Costs" — [anthropic.com/docs](https://docs.anthropic.com/en/docs/build-with-claude/caching)
+- OpenAI "Batch API" — [platform.openai.com](https://platform.openai.com/docs/guides/batch)
+- Anthropic "Batch processing" — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/batch-processing)

@@ -11,16 +11,13 @@ order: 4
 ## Why Is It Needed?
 
 ```
-Cost structure (GPT-4 Turbo):
-  Input tokens: $0.01 / 1K tokens
-  Output tokens: $0.03 / 1K tokens
+Input cost ≈ requests × input tokens × input price
 
-Filling the 128K context window:
-  = 128K × $0.01 = $1.28/request
-  10,000 requests/day = $12,800/day
+e.g., input price $2 / 1M tokens, 100K-token context per request, 10,000 requests/day:
+  = 10,000 × 100K × $2 / 1M = $2,000/day
+  Remove 50% unnecessary context → $1,000/day saved
 
-Removing 50% unnecessary context:
-  = $6,400/day savings
+Beyond cost: long contexts raise TTFT and reduce use of mid-context information (Lost in the Middle)
 ```
 
 ## Key Techniques
@@ -56,9 +53,10 @@ print(compressed["compressed_prompt"])  # Prompt with unnecessary tokens removed
 Extract only sentences relevant to the query from retrieved RAG chunks rather than passing whole chunks:
 
 ```python
+import os
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"], temperature=0)
 compressed_docs = [
     llm.invoke(
         f"Extract only the sentences relevant to the query.\nQuery: {query}\nDocument: {doc.page_content}"
@@ -84,10 +82,11 @@ flowchart TD
 Save tokens in multi-turn conversations by trimming old turns with `trim_messages` or summarizing previous dialogue:
 
 ```python
+import os
 from langchain_core.messages import trim_messages
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"])
 trimmed_messages = trim_messages(
     messages,
     max_tokens=500,

@@ -120,13 +120,13 @@ def should_interrupt(state: AgentState) -> bool:
 def approval_node(state: AgentState):
     # Level 1: 팀장 승인 (10만원 이상)
     if state["cost"] > 100_000:
-        team_lead_approval = interrupt({"approver": "team_lead", ...})
+        team_lead_approval = interrupt({"approver": "team_lead", "amount": state["cost"]})
         if not team_lead_approval["approved"]:
             return {"status": "rejected"}
     
     # Level 2: CFO 승인 (500만원 이상)
     if state["cost"] > 5_000_000:
-        cfo_approval = interrupt({"approver": "cfo", ...})
+        cfo_approval = interrupt({"approver": "cfo", "amount": state["cost"]})
         if not cfo_approval["approved"]:
             return {"status": "rejected"}
     

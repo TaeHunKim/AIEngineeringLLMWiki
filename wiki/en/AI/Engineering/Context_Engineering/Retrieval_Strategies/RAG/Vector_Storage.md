@@ -68,7 +68,7 @@ As vector counts grow, **Quantization** (reducing memory footprint) and **Object
 ## Vector DB Core Features
 
 ### Similarity Metrics
-```python
+```text
 # Cosine similarity: directional (semantic) similarity
 cosine_sim = dot(A, B) / (||A|| × ||B||)
 

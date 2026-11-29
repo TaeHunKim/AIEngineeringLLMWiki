@@ -64,16 +64,16 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 
 ### Key Reranker Model Comparison
 
-| Model | Type | Features | Latency (Top-50 GPU) |
-|------|------|------|----------------------|
-| **BAAI/bge-reranker-v2-m3** | Cross-encoder | Best open-source, multilingual, 278M params | ~80ms |
-| **Cohere Rerank v3.5** | API | Commercial, structured data (YAML), 4096 context | API latency |
-| **Cohere Rerank v4.0-pro/fast** | API | v3.5 successor, pro/fast tier separation | API latency |
-| **ColBERT v2** | Late Interaction | Per-token MaxSim, server-side index | ~25ms |
-| **FlashRank** | Cross-encoder | Lightweight MiniLM-based, CPU-runnable | ~15ms |
-| **ms-marco-MiniLM-L-6-v2** | Cross-encoder | General English baseline | ~50ms |
+| Model | Type | Characteristics |
+|------|------|------|
+| **BAAI/bge-reranker-v2-m3** | Cross-encoder (open) | Multilingual, 568M params, the default self-hosted choice |
+| **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (open) | LLM-based, multilingual and long documents; choose size for latency/accuracy |
+| **Cohere Rerank v3.5 / v4** | API | Managed, multilingual, supports semi-structured data |
+| **Voyage rerank / Jina Reranker** | API / open | Managed API or open weights, multilingual |
+| **ColBERT v2** | Late Interaction | Token-level MaxSim; fast reranking via pre-indexing |
+| **FlashRank** | Cross-encoder (lightweight) | MiniLM-based, runs on CPU |
 
-**BGE Reranker v2-m3** is currently evaluated as best among open-source for English/multilingual tasks [1].
+Rankings differ by benchmark, domain and language, so pick by comparing 2–3 candidates directly on query–answer pairs from your own data [1].
 
 #### BGE Reranker Usage Example
 
@@ -103,44 +103,30 @@ Builds a server-side index (RAGatouille library) for fast operation at scale [4]
 
 ```python
 import cohere
-co = cohere.Client(api_key)
 
-results = co.rerank(
-    model="rerank-v3.5",       # or rerank-v4.0-pro / rerank-v4.0-fast
-    query=query,
-    documents=[doc.page_content for doc in candidates],
-    top_n=5,
-    return_documents=True
-)
-
-top_docs = [r.document.text for r in results.results]
+co = cohere.ClientV2()  # uses the CO_API_KEY environment variable
+docs = [doc.page_content for doc in candidates]
+response = co.rerank(model="rerank-v3.5", query=query, documents=docs, top_n=5)
+top_docs = [docs[r.index] for r in response.results]  # sorted by relevance_score
 ```
 
-Low adoption cost — just add as 2nd stage to existing keyword/vector search [3].
+Adoption cost is low since it just needs to be added as a 2nd stage to an existing keyword/vector search system [3].
 
-### RRF (Reciprocal Rank Fusion)
+### RRF and the Performance–Latency Trade-off
 
-Mathematically combine multiple retrieval result lists without a model:
+RRF (`Σ 1/(k + rank_i)`, usually k=60), which combines several result lists by rank alone without a model, is used to fuse Dense+Sparse results ahead of the reranker → [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]].
+
 ```
-RRF score = Σ 1 / (k + rank_i)
-  k=60 (constant, reduces top rank influence)
+Higher accuracy  ← Cross-encoder (BGE/Qwen3) → API Reranker (Cohere)
+                   ↕ more latency and cost
+Lower latency    ← FlashRank / RRF / Bi-encoder alone
 ```
-Used to safely combine Dense search (vector) and Sparse search (BM25) results. No training required.
-
-### Performance vs. Latency Trade-offs
-
-| Strategy | Additional latency | Accuracy gain | Recommended when |
-|------|-------------|------------|----------|
-| Bi-encoder alone | 0 | — | Real-time search, latency-sensitive |
-| RRF (Hybrid) | <10ms | +5~10% | When combining Dense+Sparse |
-| FlashRank | ~15ms | +15~20% | CPU server, cost reduction |
-| BGE Reranker v2-m3 | ~80ms | +20~30% | Open-source high accuracy |
-| Cohere Rerank v3.5 | 100~300ms | +25~40% | Managed, structured data |
 
 **Practical tips:**
-- Top-K from Stage 1 typically 50~100, Stage 2 output narrowed to 3~5
-- Truncating documents to 512 tokens balances reranking speed and quality
-- For static corpora, caching query-document scores reduces duplicate costs
+- Typically retrieve 50–100 in Stage 1 and narrow to 3–5 in Stage 2
+- Truncating documents to around 512 tokens balances reranking speed and quality
+- For static corpora, caching query–document scores avoids duplicate cost
+- Judge a reranker's benefit by measuring recall@k / nDCG together with p95 latency
 
 ### LLM-as-Reranker
 
@@ -152,19 +138,10 @@ General LLMs can also be used as rerankers. Two approaches [8][9]:
 
 #### Trade-offs vs. Dedicated Cross-Encoder Models
 
-Results measured by ZeroEntropy across 17 benchmarks (MTEB, BEIR, MS MARCO, etc.) [8]:
-
-| Model | Avg NDCG@10 | p50 latency (75kb input) | Relative cost |
-|------|------------|-------------------|---------|
-| zerank-1 (dedicated reranker) | **0.777** | **130ms** | 1x |
-| GPT-5-mini (listwise) | 0.698 | 2,180ms | 10x |
-| GPT-4.1-mini (listwise) | 0.713 | 740ms | 32x |
-| Cohere rerank-3.5 | 0.719 | 198ms | 2x |
-
-Dedicated Cross-encoders have higher accuracy and are better in both latency and cost. Main drawbacks of LLM rerankers:
-- **Score inconsistency**: LLMs are not trained to stably output absolute scores (0~1), so calibration is poor
-- **Pointwise vulnerability**: Evaluating candidate documents individually loses relative comparison signal between documents
-- **Not real-time capable**: Difficult to process 100 candidates with LLM within user abandonment threshold (3 seconds)
+Using a general-purpose LLM as a listwise reranker is several to more than ten times slower and more expensive than a dedicated cross-encoder, and often doesn't beat dedicated models on benchmark accuracy either (from a dedicated-reranker vendor's own measurements [8], so treat it as a trend rather than exact figures). Main drawbacks:
+- **Score inconsistency**: LLMs aren't trained to output stable absolute scores (0–1), so calibration is poor
+- **Pointwise fragility**: evaluating candidates individually loses relative comparison signals between documents
+- **Unsuitable for real time**: hard to process dozens of candidates within an interactive latency budget
 
 #### When LLM Reranker Is Advantageous
 
@@ -242,9 +219,10 @@ flowchart TD
 
 Extract only actually relevant parts from retrieved chunks:
 ```python
+import os
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"], temperature=0)
 compressed_docs = [
     llm.invoke(
         f"Extract only the sentences relevant to the query.\nQuery: {query}\nDocument: {doc.page_content}"

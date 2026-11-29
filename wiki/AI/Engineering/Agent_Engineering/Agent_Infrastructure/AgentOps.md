@@ -4,6 +4,8 @@ order: 3
 
 # AgentOps
 
+## 개요
+
 **AgentOps**는 AI Agent를 프로토타입에서 프로덕션으로 전환하고, 지속적으로 운영·개선하기 위한 방법론과 도구 체계다. DevOps·MLOps의 원칙을 에이전트 고유의 복잡성(동적 도구 오케스트레이션, 비결정적 실행 경로, 멀티턴 상태 관리)에 맞게 확장한 것이다.
 
 ## Ops 진화 체계
@@ -101,66 +103,20 @@ flowchart LR
 
 **핵심 가치**: 프로덕션 사건마다 에이전트가 더 강해지는 선순환 = 개선 주기가 주 단위에서 시간 단위로 단축.
 
-## AgentOps 플랫폼 (agentops.ai)
+## 도구 선택
 
-**AgentOps** (agentops.ai)는 AI Agent 전용 observability·디버깅 플랫폼이다. 개념으로서의 AgentOps 방법론과는 별개의 상용 제품이다.
+에이전트 운영 도구는 기능이 빠르게 겹쳐 가고 있어 순위보다 **조직의 제약 조건**으로 고르는 편이 실용적이다. 계측은 OpenTelemetry GenAI 표준으로 해 두면 백엔드를 바꾸기 쉽다 → [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]]
 
-### 핵심 기능
+| 제약 조건 | 후보 |
+|---|---|
+| LangChain/LangGraph 스택 | LangSmith |
+| 셀프호스팅·데이터 거주 요건 | Langfuse, Arize Phoenix |
+| 여러 프레임워크 혼용, 세션 재생 디버깅 | AgentOps(agentops.ai) |
+| CI/CD 게이트 중심 평가 | Braintrust |
+| 프로덕션 실패 → 평가 케이스 자동화 | Latitude 등 이슈 클러스터링 도구 |
+| 전체 트래픽 실시간 평가 | 경량 judge 모델을 쓰는 평가 플랫폼(Galileo 등) |
 
-- **Time-Travel Debugging & Session Replay**: 에이전트 실행을 정확한 시점으로 되감아 재현 가능
-- **Multi-Agent Workflow Visualization**: 에이전트 간 상호작용·위임 관계를 시각적으로 추적
-- **Visual Event Tracking**: LLM 호출, 도구 사용, 에이전트 상호작용을 타임라인으로 시각화
-- **Token & Cost Tracking**: 에이전트별 토큰 사용량·비용 모니터링, 다중 모델 가격 자동 업데이트
-- **400+ LLM 및 프레임워크 지원**: OpenAI, CrewAI, Autogen, LangChain, OpenAI Agents SDK 등
-
-### 강점
-
-- 멀티 프레임워크 환경에서 가장 낮은 마찰의 계측 (instrumentation)
-- Time-travel debugging은 복잡한 멀티에이전트 상호작용 디버깅의 실질적 차별점
-- 단일 SDK로 400+ LLM/프레임워크 지원
-
-### 한계
-
-- 자동 이슈 클러스터링 없음
-- 자동 평가 생성(eval generation) 없음
-- Observability·디버깅에 집중 → 체계적인 품질 개선 루프는 별도 도구 필요
-- 프로덕션 환경에서 약 12% 오버헤드 (LangSmith 대비 높음)
-
-### 가격 (2026년 Q1 기준)
-
-- 무료 시작 가능
-- 스타트업 플랜 유료
-- 엔터프라이즈 플랜: 최대 $10,000+/월 (고용량 배포)
-
-## 주요 도구 비교 (2026 기준)
-
-(출처: Latitude 비교 분석, 2026년 Q1 기준) [1]
-
-| 도구 | 에이전트 워크플로 지원 | 이슈 자동 탐지 | 평가 생성 | 오픈소스/셀프호스팅 | 특화 강점 |
-|------|----------------------|--------------|---------|-------------------|---------|
-| **AgentOps** | ✅ Time-travel debugging | ❌ | ❌ | ❌ (Cloud) | 멀티 프레임워크 디버깅 |
-| **LangSmith** | ✅ LangChain/LangGraph 네이티브 | 부분 (Insights) | ❌ (수동) | ❌ (Cloud) | LangChain 생태계 |
-| **Langfuse** | ✅ 강력한 멀티스텝 추적 | ❌ | ❌ (수동) | ✅ MIT 라이선스 | 셀프호스팅·데이터 거주 |
-| **Arize Phoenix** | ✅ OTel 네이티브 | ❌ | ❌ | ✅ 오픈소스 | RAG 평가, OTel 인프라 |
-| **Braintrust** | ✅ 지원 | 부분 (Topics beta) | ❌ (수동) | ❌ (Cloud) | CI/CD 게이트 eval, 가장 관대한 무료 티어 |
-| **Latitude** | ✅ 인과적 세션 추적 | ✅ 이슈 lifecycle | ✅ GEPA 자동 생성 | ✅ 셀프호스팅 무료 | 프로덕션 실패 → eval 자동 생성 |
-| **Galileo** | ✅ 지원 | 부분 (Signals) | ❌ | ❌ (Cloud) | Luna-2로 100% 트래픽 실시간 평가 |
-
-### 선택 가이드
-
-- **멀티 프레임워크 (CrewAI + Autogen + LangChain 혼용)** → AgentOps
-- **LangChain/LangGraph 스택** → LangSmith
-- **셀프호스팅·데이터 거주 요건** → Langfuse
-- **OTel 인프라 투자** → Arize Phoenix
-- **CI/CD 게이트 eval 중심** → Braintrust
-- **프로덕션 실패 → eval 자동 생성 루프** → Latitude
-- **규제 환경·100% 트래픽 평가** → Galileo
-
-### 성능 오버헤드 (2026 기준)
-
-- LangSmith: 사실상 0 (성능 임계 환경에 최적)
-- AgentOps: ~12%
-- Langfuse: ~15%
+도구 비교 글의 상당수가 벤더 자신이 작성한 것이므로, 계측 오버헤드·비용·보존 기간은 자기 트래픽으로 PoC를 돌려 직접 측정한다.
 
 ## Prototype → Production 전환 체크리스트
 
@@ -190,9 +146,5 @@ AgentOps는 데모에서 동작하는 에이전트와 프로덕션에서 신뢰�
 
 - [[AI/sources/Prototype_to_Production|Prototype_to_Production]] (Google, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
 - [[AI/sources/Agents_Companion_v2|Agents_Companion_v2]] (Google Kaggle, 2025)
-
-## 참고 문헌
-
-1. [Best AI Agent Observability Tools in 2026: A Comparison for Production Teams](https://latitude.so/blog/best-ai-agent-observability-tools-2026-comparison) — Latitude, March 2026
-2. [AgentOps Review 2026](https://aiagentslist.com/agents/agentops) — AI Agents List
-3. [Top 5 LLM and Agent Observability Tools in 2026](https://mlflow.org/top-5-agent-observability-tools/) — MLflow
+- Latitude "Best AI Agent Observability Tools in 2026" (2026-03, 벤더 작성 비교) — [latitude.so](https://latitude.so/blog/best-ai-agent-observability-tools-2026-comparison)
+- MLflow "Top 5 LLM and Agent Observability Tools in 2026" — [mlflow.org](https://mlflow.org/top-5-agent-observability-tools/)

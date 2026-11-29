@@ -38,7 +38,7 @@ Teacher의 내부 표현(레이어별 활성화, 어텐션 패턴)까지 접근 
 - **MiniLLM**: 역 KL divergence로 Teacher 분포의 모드 포착 최적화
 - **DistilBERT**: BERT를 6레이어로 압축, 97% 성능 유지, 60% 빠름
 
-```python
+```text
 # 레이어별 지식 증류
 loss = CrossEntropy(student_output, labels)
      + α × KL_div(student_logits / T, teacher_logits / T)

@@ -34,36 +34,11 @@ flowchart TD
 
 ---
 
-## GPTCache
+## Implementation Options
 
-Open-source semantic cache library (developed by Zilliz) [1]:
-
-```python
-from gptcache import cache
-from gptcache.adapter import openai
-from gptcache.embedding import Onnx
-from gptcache.manager import CacheBase, VectorBase, get_data_manager
-from gptcache.similarity_evaluation import SearchDistanceEvaluation
-
-# Initialize cache
-onnx = Onnx()
-data_manager = get_data_manager(
-    CacheBase("sqlite"),          # store responses
-    VectorBase("faiss", dimension=onnx.dimension),  # store embeddings
-)
-cache.init(
-    embedding_func=onnx.to_embeddings,
-    data_manager=data_manager,
-    similarity_evaluation=SearchDistanceEvaluation(),
-    similarity_threshold=0.8,   # similarity threshold
-)
-
-# OpenAI API calls are automatically cached afterward
-response = openai.chat.completions.create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "How to sort a Python list"}]
-)
-```
+- **GPTCache** (Zilliz): the open-source library that popularized semantic caching [1]. It composes embeddings, vector stores and similarity evaluation as plugins, but it is no longer actively maintained, so it isn't recommended as the default for new projects.
+- **Build on a vector DB**: put an embedding index in a store you already run — Redis (RedisVL), pgvector, etc. — and build the cache layer yourself. The example below takes this approach.
+- **Gateway-built-in cache**: LLM gateways such as LiteLLM and Portkey offer semantic caching as a configuration option. No application code changes are needed, but check whether key design and isolation policy can be expressed in the gateway configuration.
 
 ---
 
@@ -152,6 +127,6 @@ Semantic Cache plays a key role in the **Runtime Optimization** layer of Loop En
 ## Related Concepts
 [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]]
 
-## References
+## Sources
 1. GPTCache GitHub — [github.com/zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
 2. "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching" (2024) — [arXiv:2411.05276](https://arxiv.org/abs/2411.05276)

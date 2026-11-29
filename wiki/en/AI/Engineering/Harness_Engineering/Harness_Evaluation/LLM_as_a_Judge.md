@@ -81,15 +81,16 @@ Completeness (0-10):
 ## LLM-as-a-Judge Implementation (DeepEval)
 
 ```python
+import os
 from deepeval import evaluate
 from deepeval.metrics import GEval, AnswerRelevancyMetric, FaithfulnessMetric
 from deepeval.test_case import LLMTestCase
 
 answer_relevancy = AnswerRelevancyMetric(
-    threshold=0.7, model="gpt-4o", include_reason=True
+    threshold=0.7, model=os.environ["OPENAI_MODEL"], include_reason=True
 )
 
-faithfulness = FaithfulnessMetric(threshold=0.8, model="gpt-4o")
+faithfulness = FaithfulnessMetric(threshold=0.8, model=os.environ["OPENAI_MODEL"])
 
 correctness = GEval(
     name="Correctness",
@@ -99,7 +100,7 @@ correctness = GEval(
         "Verify the factual accuracy of each claim",
         "Assign an overall accuracy score from 0-10"
     ],
-    model="gpt-4o"
+    model=os.environ["OPENAI_MODEL"]
 )
 
 test_case = LLMTestCase(
@@ -117,6 +118,7 @@ evaluate([test_case], [answer_relevancy, faithfulness, correctness])
 RAG-specific evaluation framework:
 
 ```python
+import os
 from ragas import evaluate
 from ragas.metrics import (
     answer_relevancy,    # Is the answer relevant to the question?
@@ -128,7 +130,7 @@ from ragas.metrics import (
 result = evaluate(
     dataset=test_dataset,
     metrics=[answer_relevancy, faithfulness, context_precision, context_recall],
-    llm=ChatOpenAI(model="gpt-4o"),
+    llm=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
     embeddings=OpenAIEmbeddings()
 )
 ```

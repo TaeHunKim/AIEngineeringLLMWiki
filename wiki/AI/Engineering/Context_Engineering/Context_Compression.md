@@ -11,16 +11,13 @@ order: 4
 ## 왜 필요한가
 
 ```
-비용 구조 (GPT-4 Turbo 기준):
-  입력 토큰: $0.01 / 1K tokens
-  출력 토큰: $0.03 / 1K tokens
+입력 비용 ≈ 요청 수 × 입력 토큰 × 입력 단가
 
-128K 컨텍스트 창 꽉 채우면:
-  = 128K × $0.01 = $1.28/요청
-  하루 10,000 요청 = $12,800/일
+예) 입력 단가 $2 / 1M tokens, 요청당 100K 토큰 컨텍스트, 하루 10,000 요청:
+  = 10,000 × 100K × $2 / 1M = $2,000/일
+  불필요한 컨텍스트 50% 제거 → $1,000/일 절감
 
-불필요한 컨텍스트 50% 제거 시:
-  = $6,400/일 절감
+비용 외에도: 긴 컨텍스트는 TTFT를 늘리고, 중간 정보 활용도를 떨어뜨린다(Lost in the Middle)
 ```
 
 ## 주요 기법
@@ -56,10 +53,11 @@ print(compressed["compressed_prompt"])  # 불필요한 토큰 제거된 프롬�
 RAG에서 검색된 청크 전체를 그대로 넣지 않고 쿼리와 직접 관련된 문장만 추려낸다:
 
 ```python
+import os
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"], temperature=0)
 
 def extract_relevant_sentences(query: str, chunk: str) -> str:
     response = llm.invoke([
@@ -86,6 +84,7 @@ flowchart TD
 멀티턴 대화에서 토큰 예산에 맞춰 최근 메시지를 자르거나(`trim_messages`), 오래된 턴을 요약 노드로 압축한다:
 
 ```python
+import os
 from langchain_core.messages import trim_messages
 from langchain_openai import ChatOpenAI
 
@@ -94,7 +93,7 @@ trimmed = trim_messages(
     messages,
     max_tokens=500,
     strategy="last",
-    token_counter=ChatOpenAI(model="gpt-4o-mini"),
+    token_counter=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
     include_system=True,
 )
 ```

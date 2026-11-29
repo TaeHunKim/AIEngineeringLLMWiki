@@ -38,7 +38,7 @@ When access to Teacher's internal representations (layer activations, attention 
 - **MiniLLM**: Optimizes mode capture of Teacher distribution via reverse KL divergence
 - **DistilBERT**: Compresses BERT to 6 layers, retains 97% performance, 60% faster
 
-```python
+```text
 # Layer-wise knowledge distillation
 loss = CrossEntropy(student_output, labels)
      + α × KL_div(student_logits / T, teacher_logits / T)

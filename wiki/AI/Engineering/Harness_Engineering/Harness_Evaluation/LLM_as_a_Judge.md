@@ -78,6 +78,7 @@ reference_prompt = """
 ## LLM-as-a-Judge 구현 (DeepEval)
 
 ```python
+import os
 from deepeval import evaluate
 from deepeval.metrics import GEval, AnswerRelevancyMetric, FaithfulnessMetric
 from deepeval.test_case import LLMTestCase
@@ -85,14 +86,14 @@ from deepeval.test_case import LLMTestCase
 # 관련성 평가
 answer_relevancy = AnswerRelevancyMetric(
     threshold=0.7,
-    model="gpt-4o",
+    model=os.environ["OPENAI_MODEL"],
     include_reason=True
 )
 
 # 충실성 평가 (RAG에서 검색 문서와 일치 여부)
 faithfulness = FaithfulnessMetric(
     threshold=0.8,
-    model="gpt-4o"
+    model=os.environ["OPENAI_MODEL"]
 )
 
 # 커스텀 G-Eval 메트릭
@@ -104,7 +105,7 @@ correctness = GEval(
         "각 주장의 사실 여부를 확인하세요",
         "전체 정확도 점수를 0~10으로 부여하세요"
     ],
-    model="gpt-4o"
+    model=os.environ["OPENAI_MODEL"]
 )
 
 test_case = LLMTestCase(
@@ -122,6 +123,7 @@ evaluate([test_case], [answer_relevancy, faithfulness, correctness])
 RAG 특화 평가 프레임워크:
 
 ```python
+import os
 from ragas import evaluate
 from ragas.metrics import (
     answer_relevancy,    # 답변이 질문에 관련되는가?
@@ -133,7 +135,7 @@ from ragas.metrics import (
 result = evaluate(
     dataset=test_dataset,
     metrics=[answer_relevancy, faithfulness, context_precision, context_recall],
-    llm=ChatOpenAI(model="gpt-4o"),
+    llm=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
     embeddings=OpenAIEmbeddings()
 )
 ```

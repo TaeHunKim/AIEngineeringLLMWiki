@@ -113,12 +113,13 @@ ORDER BY distance ASC;
 ### Pattern 1: LangChain SQL Agent
 
 ```python
+import os
 from langchain.agents import create_sql_agent
 from langchain.sql_database import SQLDatabase
 from langchain_openai import ChatOpenAI
 
 db = SQLDatabase.from_uri("postgresql://user:pass@localhost/mydb")
-llm = ChatOpenAI(model="gpt-4o", temperature=0)
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"], temperature=0)
 
 agent = create_sql_agent(
     llm=llm,
@@ -224,7 +225,7 @@ SQL RAG is the **key bridge connecting enterprise data layers with LLMs**. It is
 
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
 
-## References
+## Sources
 
 [1] Databricks Documentation, "Mosaic AI Vector Search & Instructed Retrieval" — [docs.databricks.com](https://docs.databricks.com/aws/en/generative-ai/vector-search)
 

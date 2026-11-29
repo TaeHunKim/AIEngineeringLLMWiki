@@ -38,9 +38,10 @@ flowchart TD
 ## Implementation Example
 
 ```python
+import os
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"], temperature=0.7)
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
 query = "How to sort a Python list"

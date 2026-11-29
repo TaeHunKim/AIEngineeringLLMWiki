@@ -34,36 +34,11 @@ flowchart TD
 
 ---
 
-## GPTCache
+## 구현 선택지
 
-오픈소스 시맨틱 캐시 라이브러리 (Zilliz 개발) [1]:
-
-```python
-from gptcache import cache
-from gptcache.adapter.openai import OpenAI as CachedOpenAI
-from gptcache.embedding import Onnx
-from gptcache.manager import CacheBase, VectorBase, get_data_manager
-from gptcache.similarity_evaluation import SearchDistanceEvaluation
-
-# 캐시 초기화
-onnx = Onnx()
-data_manager = get_data_manager(
-    CacheBase("sqlite"),          # 응답 저장
-    VectorBase("faiss", dimension=onnx.dimension),  # 임베딩 저장
-)
-cache.init(
-    embedding_func=onnx.to_embeddings,
-    data_manager=data_manager,
-    similarity_evaluation=SearchDistanceEvaluation(),
-    similarity_threshold=0.8,   # 유사도 임계값
-)
-
-# 이후 OpenAI API 호출이 자동으로 캐싱됨
-response = CachedOpenAI.chat_completions_create(
-    model="gpt-4o-mini",
-    messages=[{"role": "user", "content": "파이썬 리스트 정렬 방법"}],
-)
-```
+- **GPTCache** (Zilliz): 시맨틱 캐시를 대중화한 오픈소스 라이브러리 [1]. 임베딩·벡터 저장소·유사도 평가를 플러그인으로 조합하지만 최근에는 활발히 유지보수되지 않으므로 새 프로젝트의 기본 선택지로는 권하지 않는다.
+- **벡터 DB 직접 구현**: Redis(RedisVL), pgvector 등 이미 운영 중인 저장소에 임베딩 인덱스를 두고 캐시 계층을 직접 만든다. 아래 예제가 이 방식이다.
+- **Gateway 내장 캐시**: LiteLLM·Portkey 같은 LLM gateway가 semantic cache를 설정 옵션으로 제공한다. 애플리케이션 코드를 바꾸지 않아도 되지만 키 설계·격리 정책을 gateway 설정으로 표현할 수 있는지 확인한다.
 
 ---
 
@@ -152,6 +127,6 @@ Semantic Cache는 **Loop Engineering의 Runtime Optimization** 레이어에서 �
 ## 관련 개념
 [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|RAG/Vector_Storage]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Engineering/Prompt_Caching]]
 
-## 참고 문헌
+## 출처
 1. GPTCache GitHub — [github.com/zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
 2. "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching" (2024) — [arXiv:2411.05276](https://arxiv.org/abs/2411.05276)

@@ -70,7 +70,7 @@ Vector DB: cos_sim(embed("강아지 먹이"), embed("개 사료")) ≈ 0.92 → 
 ## 벡터 DB 핵심 기능
 
 ### 유사도 메트릭
-```python
+```text
 # 코사인 유사도: 방향(의미) 유사성
 cosine_sim = dot(A, B) / (||A|| × ||B||)
 

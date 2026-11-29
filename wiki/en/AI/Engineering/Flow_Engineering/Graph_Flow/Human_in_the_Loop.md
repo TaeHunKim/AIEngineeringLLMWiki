@@ -120,13 +120,13 @@ Multi-stage approval process:
 def approval_node(state: AgentState):
     # Level 1: Team lead approval (over $10,000)
     if state["cost"] > 10_000:
-        team_lead_approval = interrupt({"approver": "team_lead", ...})
+        team_lead_approval = interrupt({"approver": "team_lead", "amount": state["cost"]})
         if not team_lead_approval["approved"]:
             return {"status": "rejected"}
     
     # Level 2: CFO approval (over $500,000)
     if state["cost"] > 500_000:
-        cfo_approval = interrupt({"approver": "cfo", ...})
+        cfo_approval = interrupt({"approver": "cfo", "amount": state["cost"]})
         if not cfo_approval["approved"]:
             return {"status": "rejected"}
     
