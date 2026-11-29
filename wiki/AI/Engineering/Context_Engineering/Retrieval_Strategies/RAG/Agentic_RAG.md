@@ -168,7 +168,7 @@ flowchart TD
 |-----------|----------|
 | **LangGraph** | 상태 그래프 기반 Agentic RAG, CRAG, Self-RAG 구현 |
 | **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG |
-| **LangChain** | `create_react_agent` + RAG tools |
+| **LangChain** | `create_agent` + RAG tools |
 | **AutoGen** | Multi-Agent RAG, 에이전트 간 검색 협력 |
 
 ## 성능 트레이드오프

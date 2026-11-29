@@ -88,9 +88,9 @@ flowchart LR
 
 이 프레이밍의 가치는 "환경을 잘 만드는 것"이 일회성 작업이 아니라 **모델링→생성→검증→적용이 순환하는 독립된 엔지니어링 라이프사이클**이라는 점을 명시적으로 드러낸다는 데 있다 — [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]]의 평가·배포 루프와 함께, 환경 자체도 별도의 개선 루프를 필요로 한다.
 
-## 경계: 이미 있는 개념들과 어떻게 다른가
+## 경계 정리
 
-RL Environments는 새 최상위 계층이 아니라, 이 위키가 이미 다루는 몇 가지 개념과 인접해 있지만 초점이 다르다.
+RL Environments는 다음 개념들과 인접해 있지만 초점이 다르다.
 
 | 문서 | 초점 | RL Environments와의 관계 |
 |------|------|---------------------------|

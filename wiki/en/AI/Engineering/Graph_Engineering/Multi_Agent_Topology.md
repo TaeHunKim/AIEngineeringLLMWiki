@@ -55,7 +55,7 @@ In a static graph, transition paths are fixed at design time. With `Send()`-base
 
 ## Topology Implementations Across Frameworks
 
-The node/edge abstraction above isn't unique to LangGraph. The major frameworks covered in this wiki's [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] each solve the same problem — who hands control to whom — in a different way.
+The node/edge abstraction above isn't unique to LangGraph. The major frameworks in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] each solve the same problem — who hands control to whom — in a different way.
 
 | Framework | Topology implementation | Mapping to this document's node/edge model |
 |-----------|--------------------------|----------------------------------------------|
@@ -63,7 +63,7 @@ The node/edge abstraction above isn't unique to LangGraph. The major frameworks 
 | **AutoGen (Actor Model)** | Asynchronous message-passing actor model, coordinated via conversational GroupChat (e.g., Planner-Executor-Critic) | Edges form implicitly as a communication graph — "who sends a message to whom" — emerging from conversation flow rather than static declaration |
 | **CrewAI** | Role-based `Crew` + `Process` (sequential/hierarchical) — each agent assigned a role and goal | The Process type itself is a topology choice: sequential is a linear chain, hierarchical corresponds to this document's Router/manager node |
 | **OpenAI Agents SDK** | `Handoff` as a first-class primitive — an agent explicitly delegates control and conversation context to another agent | A handoff *is* an edge: "which agent this one can transition to next" is expressed as the list of handoffs declared on each agent |
-| **Google ADK** | Named `Sequential`/`Parallel`/`Loop` workflow agents plus routing agents | Maps nearly 1:1 onto this document's example Router and Join — ADK code examples already appear elsewhere in this wiki, in [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering\|Guardrail Engineering]] (SafetyPlugin) and [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment\|Agent Deployment]] |
+| **Google ADK** | Named `Sequential`/`Parallel`/`Loop` workflow agents plus routing agents | Maps nearly 1:1 onto this document's example Router and Join |
 
 The common thread: despite different names and APIs, every framework is making the same underlying design decision — defining node types plus transition rules. This makes it practically useful to redraw any framework's system in terms of this document's node/edge model, whichever one you're actually using.
 

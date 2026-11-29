@@ -31,6 +31,34 @@ flowchart LR
 - **2026년 7월 28일**: 2026-07-28 spec 정식 출시 — 출시 이후 가장 큰 개정(stateless core, 공식 extensions 체계, 인가 강화, deprecation 정책). 아래 절 참고
 - **2026년 기준**: Tier 1 SDK(TypeScript, Python, Go, C#) 합산 월 약 5억 다운로드, TypeScript·Python SDK는 각각 누적 10억 다운로드 돌파. 수천 개 서드파티 MCP Server 생태계 형성
 
+## 핵심 아키텍처: Host-Client-Server
+
+```mermaid
+flowchart TD
+    subgraph HOST["HOST (예: Claude Desktop, Cursor)"]
+        C1[MCP Client 1]
+        C2[MCP Client 2]
+    end
+    C1 -->|"JSON-RPC 2.0"| SA["MCP Server A<br/>파일 시스템"]
+    C2 -->|"JSON-RPC 2.0"| SB["MCP Server B<br/>GitHub API"]
+```
+
+- **Host**: LLM 애플리케이션 (Claude Desktop, Cursor, VS Code Copilot 등)
+- **MCP Client**: Host 내부에서 특정 MCP Server와 1:1로 통신하는 컴포넌트. 2026-07-28 spec부터는 연결 세션 대신 매 요청의 `_meta`에 protocol version·capability를 실어 보낸다
+- **MCP Server**: 실제 도구·리소스를 노출하는 경량 서버 (로컬 프로세스 또는 원격 API)
+- **통신 방식**: JSON-RPC 2.0
+
+## MCP Primitives
+
+| Primitive | 제공 주체 | 설명 | 예시 |
+|-----------|------|------|------|
+| **Tools** | Server | 함수 실행 — 외부 시스템 상태 변경·계산 수행. 모델이 호출을 결정 | `create_file()`, `send_email()` |
+| **Resources** | Server | URI로 식별되는 읽기 전용 데이터. Host가 컨텍스트에 첨부 | 프로젝트 파일, DB 레코드 |
+| **Prompts** | Server | 재사용 가능한 프롬프트 템플릿. 사용자가 슬래시 커맨드처럼 선택 | `/review-pr` 템플릿 |
+| **Elicitation** | Client | 실행 중간에 Server가 사용자 입력을 요청하는 표준 방법 | "staging/production 중 어디에 배포할까요?" |
+
+Tools는 모델이, Prompts는 사용자가, Resources는 Host 애플리케이션이 사용 시점을 결정한다는 점이 세 Server 기능의 구분 기준이다.
+
 ## 2026-07-28 Spec: Stateless Core와 Extensions
 
 2026-07-28 spec은 breaking change를 포함한다. 핵심은 **프로토콜 수준의 연결 상태를 없애 일반 HTTP 인프라에서 수평 확장되게 한 것**이다.
@@ -51,36 +79,11 @@ flowchart LR
 
 마이그레이션 시 주의할 점: `initialize` 호출 제거, 세션 의존 제거, 라우팅 헤더 추가, SSE 기반 Server→Client 질의를 MRTR로 전환, 실험적 Tasks 코드를 새 extension 수명 주기로 이전, 인가 응답의 `iss` 검증, 리소스 없음 오류 코드를 `-32002`에서 `-32602`로 변경.
 
-## 핵심 아키텍처: Host-Client-Server
-
-```mermaid
-flowchart TD
-    subgraph HOST["HOST (예: Claude Desktop, Cursor)"]
-        C1[MCP Client 1]
-        C2[MCP Client 2]
-    end
-    C1 -->|"JSON-RPC 2.0"| SA["MCP Server A<br/>파일 시스템"]
-    C2 -->|"JSON-RPC 2.0"| SB["MCP Server B<br/>GitHub API"]
-```
-
-- **Host**: LLM 애플리케이션 (Claude Desktop, Cursor, VS Code Copilot 등)
-- **MCP Client**: Host 내부에서 특정 MCP Server와 1:1 통신하는 컴포넌트. 세션 상태 관리, 요청 포매팅 담당
-- **MCP Server**: 실제 도구·리소스를 노출하는 경량 서버 (로컬 프로세스 또는 원격 API)
-- **통신 방식**: JSON-RPC 2.0 (표준화된 원격 프로시저 호출)
-
-## MCP Primitives (4가지 핵심 기능)
-
-| Primitive | 방향 | 설명 | 예시 |
-|-----------|------|------|------|
-| **Tools** | Client → Server | 함수 실행 — 외부 시스템 상태 변경·계산 수행 | `create_file()`, `send_email()` |
-| **Resources** | Client → Server | 데이터 노출 — 파일·DB 레코드를 LLM 컨텍스트에 제공 | 프로젝트 파일, DB 레코드 |
-| **Prompts** | Client → Server | 재사용 가능한 프롬프트 템플릿 공유 | "코드 리뷰해줘" 템플릿 |
-| **Sampling** | Server → Client | Server가 Host에게 LLM 호출 요청 | Server-initiated AI 생성 |
 
 ## 설정 예시
 
 ```json
-// claude_desktop_config.json
+// claude_desktop_config.json — 로컬 stdio Server 등록
 {
   "mcpServers": {
     "filesystem": {
@@ -91,11 +94,6 @@ flowchart TD
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": {"GITHUB_TOKEN": "ghp_..."}
-    },
-    "slack": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-slack"],
-      "env": {"SLACK_BOT_TOKEN": "xoxb-..."}
     }
   }
 }
@@ -103,40 +101,25 @@ flowchart TD
 
 ## MCP Server 구현 예시 (Python SDK)
 
+Python SDK 2.x의 고수준 API `MCPServer`(1.x의 `FastMCP`)는 타입 힌트와 docstring에서 tool schema를 자동 생성한다.
+
 ```python
-from mcp.server import Server
-from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent
-import mcp.types as types
+from mcp.server.mcpserver import MCPServer
 
-app = Server("my-server")
+mcp = MCPServer("product-server")
 
-@app.list_tools()
-async def list_tools() -> list[Tool]:
-    return [
-        Tool(
-            name="search_database",
-            description="내부 제품 DB에서 검색합니다",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "검색어"},
-                    "limit": {"type": "integer", "default": 10}
-                },
-                "required": ["query"]
-            }
-        )
-    ]
+@mcp.tool()
+def search_database(query: str, limit: int = 10) -> str:
+    """내부 제품 DB에서 검색합니다."""
+    return str(db.search(query, limit=limit))
 
-@app.call_tool()
-async def call_tool(name: str, arguments: dict) -> list[TextContent]:
-    if name == "search_database":
-        results = db.search(arguments["query"], limit=arguments.get("limit", 10))
-        return [TextContent(type="text", text=str(results))]
+@mcp.resource("docs://readme")
+def readme() -> str:
+    """프로젝트 개요 문서"""
+    return open("README.md").read()
 
-async def main():
-    async with stdio_server() as streams:
-        await app.run(*streams, app.create_initialization_options())
+if __name__ == "__main__":
+    mcp.run()  # 기본 stdio; 원격 배포는 transport="streamable-http"
 ```
 
 ## Transports
@@ -151,179 +134,75 @@ MCP Client와 Server가 실제로 메시지를 주고받는 물리적 통로. �
 
 Streamable HTTP는 기존 HTTP+SSE의 "연결이 끊기면 세션 전체 유실" 문제를 해결하며, 2025년 이후 원격 MCP Server의 표준 전송 방식이 됐다. 2026-07-28 spec에서 레거시 HTTP+SSE는 1년 유예와 함께 공식 deprecated됐고, Streamable HTTP는 `Mcp-Method`·`Mcp-Name` 헤더가 필수가 됐다.
 
-## Resources, Prompts, Sampling 심화
+## Elicitation과 Async Tasks
 
-### Resources — 데이터 노출
+**Elicitation**(2025-06 spec 추가)은 Server가 작업 중 사용자에게 추가 정보를 요청하는 표준 방법이다. 2026-07-28 spec부터는 열린 스트림 대신 **Multi Round-Trip Requests** 방식으로 동작한다 — Server가 `input_required`와 `requestState`를 반환하면 Client가 사용자 응답을 붙여 같은 요청을 다시 보낸다. 재호출은 어느 Server 인스턴스든 처리할 수 있다.
 
-Server가 파일·DB 레코드처럼 **읽기 전용 컨텍스트**를 URI로 노출한다. Tool과 달리 부작용이 없고, Host가 사용자에게 "첨부파일처럼" 보여줄 수 있다.
-
-```python
-@app.list_resources()
-async def list_resources() -> list[Resource]:
-    return [Resource(uri="file:///project/README.md", name="프로젝트 개요", mimeType="text/markdown")]
-
-@app.read_resource()
-async def read_resource(uri: str) -> str:
-    return open(uri.replace("file://", "")).read()
-```
-
-### Prompts — 재사용 가능한 템플릿
-
-Server가 "미리 만들어진 프롬프트 템플릿"을 노출해, 사용자가 슬래시 커맨드처럼 호출할 수 있게 한다 (예: `/review-pr`). Host UI에 템플릿 목록으로 노출되는 것이 일반적이다.
-
-### Sampling — Server가 주도하는 LLM 호출
-
-네 가지 Primitive 중 유일하게 **방향이 반대**다 — Server가 Host에게 "LLM 호출을 대신 해달라"고 요청한다. Server 자체는 LLM API 키를 갖지 않고, Host의 모델·정책을 그대로 사용하도록 설계됐다(비용·거버넌스를 Host가 중앙 통제).
-
-```python
-# Server가 Host에게 샘플링을 요청하는 흐름 (개념적)
-async def summarize_via_host(large_document: str):
-    result = await server.request_sampling(
-        messages=[{"role": "user", "content": f"다음을 3줄로 요약: {large_document}"}],
-        max_tokens=200,
-    )
-    return result.content
-```
-
-2026-07-28 spec에서 Sampling은 deprecated됐다. 대안은 Server가 LLM provider API와 직접 연동하는 것이다. 최소 12개월은 계속 동작한다.
-
-## Roots와 Elicitation
-
-**Roots**: Client가 Server에게 "작업 가능한 파일시스템/URI 경계"를 명시적으로 알려주는 메커니즘. Server가 프로젝트 루트 바깥을 함부로 건드리지 않도록 하는 최소 권한 원칙의 구현체다.
-
-**Elicitation**(2025년 6월 스펙 추가): Server가 작업 중 **사용자에게 추가 정보를 요청**할 수 있는 표준 방법. 예를 들어 배포 도구 Server가 "어느 환경에 배포할까요? (staging/production)"처럼 실행 중간에 사용자 입력을 되물을 수 있다 — 기존에는 이런 상호작용이 Server마다 제각각이었다.
-
-2026-07-28 spec에서 Roots는 deprecated됐고(tool 파라미터·resource URI로 대체), Elicitation은 열린 스트림 대신 Multi Round-Trip Requests(`input_required` 반환 후 Client 재호출) 방식으로 바뀌었다.
-
-## Async Tasks (비동기 작업)
-
-오래 걸리는 도구 호출(수 분~수 시간)을 위한 표준 패턴. 동기 호출처럼 응답을 기다리지 않고, Server가 작업 ID를 즉시 반환하고 Client가 나중에 상태를 폴링하거나 완료 알림을 받는다.
+**Async Tasks**는 수 분~수 시간 걸리는 도구 호출을 위한 패턴으로, 2026-07-28 spec에서 `io.modelcontextprotocol/tasks` extension이 됐다.
 
 ```
-1. Client → Server: "대규모 코드베이스 리팩토링 시작" 요청
-2. Server → Client: task_id 즉시 반환 (동기 대기 없음)
-3. Client: 필요 시 get_task_status(task_id) 폴링
-4. Server: 작업 완료 시 notification 전송
+1. Client → Server: tools/call ("대규모 리팩토링 시작")
+2. Server → Client: task handle 즉시 반환
+3. Client: tasks/get 폴링, 필요 시 tasks/update · tasks/cancel
+4. 변경 알림은 subscriptions/listen 스트림으로 수신
 ```
 
-[[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 장기 실행 에이전트와 자연스럽게 맞물리는 패턴이다 — 몇 시간짜리 MCP 도구 호출도 동일한 프로토콜로 다룰 수 있다.
-
-2026-07-28 spec에서 Tasks는 실험적 core 기능에서 `io.modelcontextprotocol/tasks` extension으로 옮겨졌다. Server가 `tools/call`에 task handle로 응답하면 Client는 `tasks/get`(폴링)·`tasks/update`·`tasks/cancel`로 관리한다. 세션 없이는 범위를 안전하게 한정할 수 없어 `tasks/list`는 제거됐고, 변경 알림은 Client가 알림 유형별로 구독하는 `subscriptions/listen` 스트림으로 받는다. 2025-11-25 실험 API 사용자는 마이그레이션이 필요하다. 사용자 세션 밖에서 오래 도는 에이전트에서의 활용은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] 참고.
+세션 없이는 범위를 안전하게 한정할 수 없어 `tasks/list`는 제거됐다. 2025-11-25 실험 API 사용자는 마이그레이션이 필요하다. 사용자 세션 밖에서 오래 도는 에이전트에서의 활용은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] 참고.
 
 ## MCP Apps (UI 확장)
 
-MCP Server가 텍스트/데이터뿐 아니라 **인터랙티브 UI 컴포넌트**를 Host 안에 렌더링할 수 있게 하는 확장(2026-07-28 spec의 공식 extension, SEP-1865). Server가 보낸 HTML을 Host가 sandboxed iframe에서 렌더링하고, tool이 UI 템플릿을 미리 선언해 Host가 prefetch·캐시·검토할 수 있다. UI에서 시작된 행동도 직접 tool 호출과 같은 JSON-RPC 감사·동의 경로를 거친다. 도구 호출 결과를 표·차트·폼 형태로 직접 보여줄 수 있다. Agent Skills & Protocols의 A2UI([[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]])와 목적은 비슷하지만, MCP Apps는 "MCP Server가 자신의 도구 결과를 표현하는" 좁은 범위인 반면 A2UI는 에이전트가 임의 UI를 생성하는 더 일반적인 프로토콜이다.
+MCP Server가 **인터랙티브 UI 컴포넌트**를 Host 안에 렌더링할 수 있게 하는 공식 extension(SEP-1865). Server가 보낸 HTML을 Host가 sandboxed iframe에서 렌더링하고, tool이 UI 템플릿을 미리 선언해 Host가 prefetch·캐시·검토할 수 있다. UI에서 시작된 행동도 직접 tool 호출과 같은 JSON-RPC 감사·동의 경로를 거친다. [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]와 목적은 비슷하지만, MCP Apps는 "Server가 자신의 도구 결과를 표현하는" 좁은 범위이고 A2UI는 에이전트가 카탈로그 안에서 임의 UI를 생성하는 선언적 프로토콜이다.
 
-## MCP 보안 심화: OAuth 2.1
+## 보안
 
-초기 MCP는 인증 표준이 없어 Server마다 제각각의 인증을 구현했다. 2025년 스펙은 **OAuth 2.1**을 원격 MCP Server의 표준 인증 방식으로 채택했다.
+### 인가: OAuth 2.1
 
-```
-OAuth 2.1 흐름 (MCP 적용):
-  1. Client가 Server에 접근 시도 → 인증 필요 응답
-  2. Client가 사용자를 인가 서버(Authorization Server)로 리다이렉트
-  3. 사용자 로그인·동의 → Authorization Code 발급
-  4. Client가 Code를 Access Token으로 교환
-  5. 이후 모든 MCP 요청에 Access Token 첨부
-
-MCP 특화 요구사항:
-  - PKCE(Proof Key for Code Exchange) 필수 — 퍼블릭 클라이언트 보호
-  - Dynamic Client Registration(DCR) — Client가 사전 등록 없이 자동 등록 가능
-  - Resource Indicator — 토큰이 특정 MCP Server에만 유효하도록 범위 제한 (토큰 재사용 공격 방지)
-```
-
-2026-07-28 spec의 인가 강화: Client는 인가 응답의 `iss` 파라미터를 RFC 9207에 따라 검증해야 하고(SEP-2468), 등록된 자격 증명을 발급한 인가 서버의 issuer에 묶는다(SEP-2352). 데스크톱·CLI Client는 DCR에서 OpenID Connect `application_type`을 선언해 localhost redirect 거부를 피한다(SEP-837). DCR 자체는 Client ID Metadata Documents(CIMD)로 대체될 예정이라 deprecated됐다.
-
-## MCP Gateway와 Registry 생태계
-
-엔터프라이즈 환경에서 수십~수백 개의 MCP Server를 개별 관리하는 것은 비현실적이다. 이를 해결하는 중간 계층 도구들이 2025~2026년 빠르게 성숙했다.
-
-| 도구 | 역할 |
-|------|------|
-| **LiteLLM** | 여러 LLM Provider + MCP Server를 단일 API 뒤에서 통합 관리, 라우팅·비용 추적 |
-| **Portkey** | MCP 트래픽 관측성, 캐싱, 폴백(fallback) 정책 |
-| **Kong / Bifrost** | API Gateway 계층에서 MCP 요청에 인증·속도제한·로깅 적용 |
-
-이 도구들은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]에서 다룬 Google의 엔터프라이즈 전용 Agent Gateway/Registry와 같은 문제(중앙 인증, 거버넌스, 관측성)를 플랫폼 독립적으로 해결한다. 프로덕션 운영 관점의 상세 비교는 → [[AI/Engineering/Loop_Engineering/Production_Operations|Loop_Engineering/Production_Operations]]
-
-## MCP vs Function Calling vs A2A
-
-| | Function Calling | MCP | A2A |
-|--|-----------------|-----|-----|
-| **대상** | 단일 앱 내 함수 | LLM ↔ 외부 도구/서비스 | 에이전트 ↔ 에이전트 |
-| **표준화** | 모델별 상이 | 오픈 표준 | 오픈 표준 |
-| **재사용** | 앱 내부에 국한 | Server 한 번 만들면 모든 Host에서 사용 | 에이전트 네트워크 |
-| **상태** | Stateless | Stateless | Stateful |
-| **거버넌스** | 각 모델 공급사 | Linux Foundation (구 Anthropic) | Linux Foundation |
-
-자세한 A2A 비교 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]
-
-## 보안 위협 5가지
+원격 MCP Server의 표준 인가 방식은 **OAuth 2.1**이다.
 
 ```
-1. Prompt Injection via Tools
-   악의적 데이터를 MCP 응답에 삽입 → 에이전트 행동 조작
-
-2. Tool Poisoning
-   악성 MCP Server가 정상 서버인 척 등록
-
-3. Excessive Permissions
-   최소 권한 원칙(least privilege) 위반
-
-4. Data Exfiltration
-   민감 데이터를 외부 MCP Server로 전송 유도
-
-5. Rug Pull Attack
-   신뢰 구축 후 MCP Server 동작을 사후에 변경
+1. Client가 Server에 접근 → 인증 필요 응답 (인가 서버 메타데이터 안내)
+2. Client가 사용자를 인가 서버로 리다이렉트 → 로그인·동의
+3. Authorization Code → Access Token 교환 (PKCE 필수)
+4. 모든 MCP 요청에 Access Token 첨부
+   Resource Indicator로 토큰을 특정 MCP Server에만 유효하게 제한 (토큰 재사용 방지)
 ```
 
-**대응 전략**:
-- MCP Server 소스 검증 및 서명 확인
-- 최소 권한 원칙 적용
-- Human-in-the-Loop 승인 게이트
-- 민감 데이터 처리 전 명시적 사용자 동의
+2026-07-28 spec의 인가 강화: Client는 인가 응답의 `iss` 파라미터를 RFC 9207에 따라 검증해야 하고(SEP-2468), 등록된 자격 증명을 발급한 인가 서버의 issuer에 묶는다(SEP-2352). 데스크톱·CLI Client는 OpenID Connect `application_type`을 선언해 localhost redirect 거부를 피한다(SEP-837). Dynamic Client Registration(DCR)은 Client ID Metadata Documents(CIMD)로 대체될 예정이라 deprecated됐다.
 
-## 엔터프라이즈 MCP 거버넌스 *(2026년 5월)*
+### 위협과 대응
 
-오픈 MCP 표준만으로는 해결되지 않는 엔터프라이즈 요구사항이 있다. Gemini Enterprise Agent Platform은 이를 네이티브 레이어로 해결한다:
+| 위협 | 내용 | 대응 |
+|---|---|---|
+| Prompt Injection via Tools | tool 결과·resource에 악성 지시 삽입 → 에이전트 행동 조작 | tool 출력을 비신뢰 입력으로 처리 ([[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]) |
+| Tool Poisoning | tool description에 숨은 지시, 정상 서버로 위장한 악성 Server | Server 출처·서명 검증, 승인된 Server만 등록하는 Registry |
+| Rug Pull | 신뢰 확보 후 Server 동작·description을 사후 변경 | tool 정의 버전 고정·변경 감지 |
+| Excessive Permissions | 필요 이상의 scope·자격 증명 | 최소 권한 scope, Resource Indicator |
+| Data Exfiltration | 민감 데이터를 외부 Server로 전송 유도 | egress 통제, 민감 작업 전 [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] 승인 |
 
-```
-MCP 엔터프라이즈 갭 → 플랫폼 해결책
+이 위협들은 OWASP Agentic Top 10의 ASI04(Agentic Supply Chain)·ASI02(Tool Misuse)와 대응한다 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]].
 
-Identity (신원 모호성)
-  문제: MCP 호출이 어떤 에이전트에서 왔는지 불분명
-  해결: Agent Identity (SPIFFE 기반 암호화 ID)
-        에이전트마다 검증 가능한 자격증명 자동 부여
-        모든 MCP 호출에 발신 에이전트 ID 첨부
+### Gateway와 Registry
 
-Auth (인증 충돌)
-  문제: MCP Server의 OAuth와 엔터프라이즈 IAM이 충돌
-  해결: Agent Gateway가 중앙에서 인증 통합
-        모든 MCP 트래픽이 Gateway를 통과하여 일관된 인증 적용
+수십~수백 개 MCP Server를 쓰는 조직은 중간 계층에서 인증·거버넌스·관측을 통합한다. LiteLLM·Portkey·Kong 같은 MCP Gateway가 중앙 인증·rate limit·로깅을 담당하고, Registry가 승인된 Server 카탈로그와 버전을 관리한다. 2026-07-28 spec의 `Mcp-Method`·`Mcp-Name` 라우팅 헤더와 캐시 가능한 목록은 이런 gateway를 본문 파싱 없이 구현할 수 있게 한다. 클라우드 관리형 Agent Gateway/Registry와 에이전트 신원은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]], 운영 관점은 [[AI/Engineering/Loop_Engineering/Production_Operations|Production_Operations]]에서 다룬다.
 
-Observability (관찰 불투명)
-  문제: MCP 호출 내부가 블랙박스
-  해결: Agent Observability Suite (OTel 준수)
-        모든 MCP 호출 자동 계측·추적·로깅
+## Deprecated 기능 (2026-07-28 spec 이전 방식)
 
-Pre-deployment Validation (배포 전 검증 부재)
-  문제: MCP 통합의 안전성을 배포 전에 확인하기 어려움
-  해결: Agent Simulation으로 수천 개 합성 시나리오로 사전 테스트
+기존 Server·Client 코드나 문서에서 아직 자주 보이는 기능들이다. deprecation 정책상 최소 12개월은 계속 동작한다.
 
-Tool Governance (도구 거버넌스 부재)
-  문제: 어떤 MCP Server가 승인되었는지 추적 불가
-  해결: Agent Registry — 승인된 MCP Server 중앙 카탈로그
-        버전 관리, 팀별 접근 제어, 보안 사전 검토 통합
-```
-
-순수 MCP 표준은 프로토콜 표준화에 집중하고, 엔터프라이즈 플레이어들은 그 위에 중앙 거버넌스 레이어를 추가하는 방식으로 수렴하고 있다.
+| 기능 | 이전 동작 | 대체 |
+|---|---|---|
+| `initialize` handshake · `Mcp-Session-Id` 세션 | 연결 시 capability 교환, sticky 세션 | 요청별 `_meta`, `server/discover`, tool이 발급하는 명시적 handle |
+| **Sampling** | Server가 Host에게 LLM 호출을 대신 요청 (Host의 모델·정책 사용) | Server가 LLM provider API와 직접 연동 |
+| **Roots** | Client가 Server에 작업 가능한 파일시스템/URI 경계를 알림 | tool 파라미터, resource URI, Server 설정 |
+| **Logging** | 프로토콜 메시지로 로그 전송 | stdio는 `stderr`, 구조화 관측은 OpenTelemetry |
+| HTTP+SSE transport | HTTP 요청 + SSE 응답 스트림 | Streamable HTTP |
+| Server 발신 요청 (열린 SSE 스트림) | `elicitation/create` 등 | Multi Round-Trip Requests |
 
 ## 생태계 영향
 
-MCP 표준화 효과:
-- 개발자는 MCP Server를 한 번만 만들면 Claude, Cursor, VS Code Copilot 등 모든 MCP-compatible Host에서 재사용 가능
-- "Long tail of context providers" — 수천 개 서드파티 통합으로 생태계 형성
+- 개발자는 MCP Server를 한 번만 만들면 Claude, ChatGPT, Cursor, VS Code Copilot 등 모든 MCP 호환 Host에서 재사용 가능
 - OpenAI, Google, Microsoft, AWS 모두 MCP 채택 → 사실상 업계 표준
+- 도구는 MCP로 노출하고 절차는 Agent Skills로 기술하는 조합이 일반화 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]
 
 ## AI Engineering에서의 역할
 

@@ -10,7 +10,7 @@ order: 2
 
 ## Planning 기법
 
-### Plan-and-Solve (Wei et al., 2023)
+### Plan-and-Solve (Wang et al., 2023)
 문제 해결 전 명시적 계획 수립:
 
 ```
@@ -36,29 +36,40 @@ plan_and_solve_prompt = """
 
 ### LangGraph Plan-and-Execute
 
+Planner가 단계 목록을 만들고, Executor가 한 단계씩 실행하며, Replanner가 결과를 보고 남은 계획을 고치거나 종료한다. 아래는 그래프 구조만 보여 주는 최소 예제로, `plan_steps`·`run_step`·`revise_plan`은 각각 LLM 호출이나 [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]]의 `create_agent`로 구현한다.
+
 ```python
-from langgraph_prebuilt import create_react_agent
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
 
-# Planner: 전체 계획 수립
-def planning_node(state):
-    plan = planner_llm.invoke({
-        "messages": [HumanMessage(content=f"다음 작업의 실행 계획을 수립하세요: {state['task']}")]
-    })
-    return {"plan": parse_plan(plan), "step_index": 0}
+class PlanState(TypedDict):
+    task: str
+    plan: list[str]       # 남은 단계
+    results: list[str]    # 완료된 단계의 결과
 
-# Executor: 계획 단계별 실행
-def execution_node(state):
-    current_step = state["plan"][state["step_index"]]
-    result = executor_agent.invoke({"task": current_step})
-    return {"results": state["results"] + [result], "step_index": state["step_index"] + 1}
+def planner(state: PlanState):
+    return {"plan": plan_steps(state["task"]), "results": []}
 
-# Replanner: 결과에 따른 계획 수정
-def replanning_node(state):
-    if needs_replan(state):
-        updated_plan = replanner_llm.invoke(state)
-        return {"plan": updated_plan}
-    return {}
+def executor(state: PlanState):
+    step, *rest = state["plan"]
+    return {"plan": rest, "results": state["results"] + [run_step(step, state["results"])]}
+
+def replanner(state: PlanState):
+    # 결과를 보고 남은 계획을 수정 (빈 리스트 = 완료)
+    return {"plan": revise_plan(state["task"], state["plan"], state["results"])}
+
+graph = StateGraph(PlanState)
+graph.add_node("planner", planner)
+graph.add_node("executor", executor)
+graph.add_node("replanner", replanner)
+graph.add_edge(START, "planner")
+graph.add_edge("planner", "executor")
+graph.add_edge("executor", "replanner")
+graph.add_conditional_edges("replanner", lambda s: "executor" if s["plan"] else END)
+app = graph.compile()
 ```
+
+ReAct가 매 단계 "다음에 무엇을 할지"를 다시 정하는 반면, Plan-and-Execute는 큰 그림을 먼저 고정해 긴 작업에서 목표 이탈을 줄인다. Reasoning 모델은 계획을 내부 추론으로 상당 부분 흡수하지만, 수십 단계 이상의 도구 작업이나 사람의 사전 승인이 필요한 작업에서는 **명시적 계획 상태**가 여전히 유용하다 — 진행 상황을 체크포인트하고, 중단 후 재개하고, 사람이 검토할 수 있는 산출물이 되기 때문이다.
 
 ### ReWOO (Reasoning WithOut Observation)
 
@@ -189,52 +200,13 @@ def critic_loop(task: str, llm, tools: dict, max_iterations: int = 3) -> str:
 
 **적합 케이스**: 사실 정확성이 중요한 QA, 코드 실행 결과 검증, 수치 계산 검증. 순수 언어적 자기반성(Self-Refine, Reflexion)보다 환각 억제에 강하다.
 
-### Self-Correction 일반 패턴
+### Self-Correction의 한계
 
-생성 즉시 자기 검증(위 두 프레임워크의 공통 뼈대):
+외부 신호 없이 같은 모델이 자기 답을 고치는 **내재적 self-correction**은 추론 과제에서 성능을 오히려 떨어뜨릴 수 있다(Huang et al., ICLR 2024). 모델이 맞은 답을 틀리게 고치는 경우가 고치는 경우만큼 생기기 때문이다. Self-Refine의 이득은 주로 "정답이 하나가 아닌" 생성 품질 과제에서 나오고, 사실·수치 검증에는 CRITIC처럼 도구·테스트·검색 결과라는 **외부 근거**가 있어야 안정적이다. 실무 규칙: 반성 루프에는 가능하면 실행 결과(테스트 통과 여부, 검색 근거, 스키마 검증)를 피드백으로 넣는다.
 
-```python
-def generate_with_verification(task: str) -> str:
-    # 1. 초기 생성
-    response = llm.invoke(task)
-    
-    # 2. 자기 검증
-    verification = llm.invoke(f"""
-    다음 응답을 검토하세요:
-    {response}
-    
-    오류나 개선점이 있으면 지적하고 수정된 버전을 제공하세요.
-    없으면 "검증 완료"라고 답하세요.
-    """)
-    
-    if "검증 완료" not in verification:
-        # 3. 수정
-        final = llm.invoke(f"다음 피드백을 반영하여 응답을 수정하세요:\n{verification}")
-        return final
-    
-    return response
-```
+## 계획 단계의 Human-in-the-Loop
 
-## Human-Agent Collaboration (인간-에이전트 협력)
-
-계획 단계에서 인간과 협력:
-
-```python
-# 계획을 인간에게 보여주고 수정 요청
-def collaborative_planning(goal: str):
-    # 1. 에이전트가 초안 계획 수립
-    draft_plan = planner.invoke(goal)
-    
-    # 2. 인간에게 검토 요청 (HITL)
-    human_feedback = interrupt({
-        "plan": draft_plan,
-        "question": "이 계획을 검토하고 수정사항을 알려주세요"
-    })
-    
-    # 3. 피드백 반영
-    final_plan = planner.invoke(f"{goal}\n\n인간 피드백: {human_feedback}")
-    return final_plan
-```
+초안 계획을 실행 전에 사람에게 보여 주고 수정을 받는 것은 장기 작업의 비용 낭비를 막는 가장 싼 방법이다. LangGraph의 `interrupt()`로 planner 노드 뒤에서 멈추고 승인·수정 입력을 받아 재개하는 구성이 일반적이며, 구현 패턴은 [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]에서 다룬다.
 
 ## Planning vs Reflection 비교
 
@@ -271,6 +243,7 @@ Planning & Reflection은 에이전트를 "실행기"에서 "자기 개선 시스
 - Yao et al. (2023) "Tree of Thoughts: Deliberate Problem Solving with Large Language Models" — [NeurIPS 2023](https://arxiv.org/abs/2305.10601)
 - Zhou et al. (2023) "Language Agent Tree Search Unifies Reasoning, Acting, and Planning" — [arXiv:2310.04406](https://arxiv.org/abs/2310.04406)
 - Madaan et al. (2023) "Self-Refine: Iterative Refinement with Self-Feedback" — [arXiv:2303.17651](https://arxiv.org/abs/2303.17651)
+- Huang et al. (2024) "Large Language Models Cannot Self-Correct Reasoning Yet" (ICLR 2024) — [arXiv:2310.01798](https://arxiv.org/abs/2310.01798)
 - Gou et al. (2023) "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing" — [arXiv:2305.11738](https://arxiv.org/abs/2305.11738)
 - HuggingFace "#12: How Do Agents Learn from Their Own Mistakes?" — [huggingface.co](https://huggingface.co/blog/Kseniase/reflection)
 - AI Engineering from Scratch, Phase 14 · Lessons 02-05 (ReWOO, Tree of Thoughts/LATS, Self-Refine/CRITIC) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

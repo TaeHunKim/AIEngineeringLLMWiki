@@ -27,9 +27,9 @@ A large share of the LLM calls repeated in production are actually **determinist
 - **Core idea**: Applies record-replay, a technique from software debugging, to an LLM agent's tool-call sequences — records the execution the first time an agent solves a problem, then deterministically replays the recorded sequence with no LLM call whenever the same pattern is detected afterward
 - **Effect**: Reported 99% token usage reduction while maintaining a 99% success rate
 
-## Relationship to Existing Wiki Concepts
+## Relationship to Adjacent Concepts
 
-These three approaches aren't entirely new — they're a natural extension of two concepts this wiki already covers.
+These three approaches aren't entirely new — they're a natural extension of two established concepts.
 
 - The **Voyager skill library** (Wang et al. 2023) in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] — fundamentally the same idea as an agent storing successful action sequences as reusable code skills to build up a library. The difference: Voyager focuses on "expanding capability," while here the explicit goal is "reducing cost"
 - The **DSPy compilation** concept in [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] — where DSPy "compiles" declarative LM calls into an optimized prompt, this goes one step further and compiles all the way down to deterministic code instead of a prompt. DSPy compilation's output still requires an LLM call, but scriptification's output eliminates the LLM call entirely

@@ -88,9 +88,9 @@ flowchart LR
 
 The value of this framing lies in explicitly demonstrating that "building good environments" is not a one-time task but an independent engineering lifecycle that **cycles through Modeling → Generation → Verification → Application**—along with the evaluation and deployment loop in [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]], the environment itself requires its own improvement loop.
 
-## Boundary: How are they different from existing concepts?
+## Boundaries
 
-RL Environments are not a new top-level layer, but rather concepts adjacent to some concepts already covered in this wiki, with a different focus.
+RL Environments are adjacent to the following concepts but have a different focus.
 
 | Document | Focus | Relationship with RL Environments |
 |---|---|---|

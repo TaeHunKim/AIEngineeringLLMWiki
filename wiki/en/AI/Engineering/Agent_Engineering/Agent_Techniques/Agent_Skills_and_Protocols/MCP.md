@@ -31,6 +31,34 @@ flowchart LR
 - **July 28, 2026**: 2026-07-28 spec released — the largest revision since launch (stateless core, formal extensions framework, hardened authorization, deprecation policy). See the section below
 - **2026**: Tier 1 SDKs (TypeScript, Python, Go, C#) together see close to 500M downloads a month; the TypeScript and Python SDKs have each passed 1B total downloads. Ecosystem of thousands of third-party MCP Servers
 
+## Core Architecture: Host-Client-Server
+
+```mermaid
+flowchart TD
+    subgraph HOST["HOST (e.g., Claude Desktop, Cursor)"]
+        C1[MCP Client 1]
+        C2[MCP Client 2]
+    end
+    C1 -->|"JSON-RPC 2.0"| SA["MCP Server A<br/>File system"]
+    C2 -->|"JSON-RPC 2.0"| SB["MCP Server B<br/>GitHub API"]
+```
+
+- **Host**: LLM application (Claude Desktop, Cursor, VS Code Copilot, etc.)
+- **MCP Client**: Component inside the Host that communicates 1:1 with a specific MCP Server. From the 2026-07-28 spec on, instead of a connection session it carries the protocol version and capabilities in each request's `_meta`
+- **MCP Server**: Lightweight server exposing actual tools and resources (local process or remote API)
+- **Communication**: JSON-RPC 2.0
+
+## MCP Primitives
+
+| Primitive | Provided by | Description | Example |
+|-----------|------|------|------|
+| **Tools** | Server | Function execution — change external system state or compute. The model decides when to call | `create_file()`, `send_email()` |
+| **Resources** | Server | Read-only data identified by URI. The Host attaches it to context | Project files, DB records |
+| **Prompts** | Server | Reusable prompt templates. The user selects them like slash commands | `/review-pr` template |
+| **Elicitation** | Client | Standard way for a Server to request user input mid-execution | "Deploy to staging or production?" |
+
+What separates the three Server features is who decides when they are used: the model for Tools, the user for Prompts, and the Host application for Resources.
+
 ## 2026-07-28 Spec: Stateless Core and Extensions
 
 The 2026-07-28 spec includes breaking changes. Its core is **removing protocol-level connection state so servers scale horizontally on ordinary HTTP infrastructure**.
@@ -51,36 +79,11 @@ The 2026-07-28 spec includes breaking changes. Its core is **removing protocol-l
 
 Migration checklist: remove `initialize` calls, drop session dependencies, add the routing headers, move SSE-based Server→Client prompts to MRTR, migrate experimental Tasks code to the new extension lifecycle, validate `iss` on authorization responses, and change the resource-not-found error code from `-32002` to `-32602`.
 
-## Core Architecture: Host-Client-Server
-
-```mermaid
-flowchart TD
-    subgraph HOST["HOST (e.g., Claude Desktop, Cursor)"]
-        C1[MCP Client 1]
-        C2[MCP Client 2]
-    end
-    C1 -->|"JSON-RPC 2.0"| SA["MCP Server A<br/>File system"]
-    C2 -->|"JSON-RPC 2.0"| SB["MCP Server B<br/>GitHub API"]
-```
-
-- **Host**: LLM application (Claude Desktop, Cursor, VS Code Copilot, etc.)
-- **MCP Client**: Component inside Host that communicates 1:1 with a specific MCP Server. Handles session state management and request formatting.
-- **MCP Server**: Lightweight server exposing actual tools and resources (local process or remote API)
-- **Communication**: JSON-RPC 2.0 (standardized remote procedure calls)
-
-## MCP Primitives (4 Core Functions)
-
-| Primitive | Direction | Description | Example |
-|-----------|-----------|-------------|---------|
-| **Tools** | Client → Server | Execute functions — change external system state or perform computation | `create_file()`, `send_email()` |
-| **Resources** | Client → Server | Expose data — provide files and DB records to LLM context | Project files, DB records |
-| **Prompts** | Client → Server | Share reusable prompt templates | "Review this code" template |
-| **Sampling** | Server → Client | Server requests LLM call from Host | Server-initiated AI generation |
 
 ## Configuration Example
 
 ```json
-// claude_desktop_config.json
+// claude_desktop_config.json — register local stdio Servers
 {
   "mcpServers": {
     "filesystem": {
@@ -91,11 +94,6 @@ flowchart TD
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": {"GITHUB_TOKEN": "ghp_..."}
-    },
-    "slack": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-slack"],
-      "env": {"SLACK_BOT_TOKEN": "xoxb-..."}
     }
   }
 }
@@ -103,40 +101,25 @@ flowchart TD
 
 ## MCP Server Implementation (Python SDK)
 
+`MCPServer`, the high-level API in Python SDK 2.x (`FastMCP` in 1.x), generates tool schemas automatically from type hints and docstrings.
+
 ```python
-from mcp.server import Server
-from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent
-import mcp.types as types
+from mcp.server.mcpserver import MCPServer
 
-app = Server("my-server")
+mcp = MCPServer("product-server")
 
-@app.list_tools()
-async def list_tools() -> list[Tool]:
-    return [
-        Tool(
-            name="search_database",
-            description="Search internal product database",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "query": {"type": "string", "description": "Search term"},
-                    "limit": {"type": "integer", "default": 10}
-                },
-                "required": ["query"]
-            }
-        )
-    ]
+@mcp.tool()
+def search_database(query: str, limit: int = 10) -> str:
+    """Search the internal product DB."""
+    return str(db.search(query, limit=limit))
 
-@app.call_tool()
-async def call_tool(name: str, arguments: dict) -> list[TextContent]:
-    if name == "search_database":
-        results = db.search(arguments["query"], limit=arguments.get("limit", 10))
-        return [TextContent(type="text", text=str(results))]
+@mcp.resource("docs://readme")
+def readme() -> str:
+    """Project overview document"""
+    return open("README.md").read()
 
-async def main():
-    async with stdio_server() as streams:
-        await app.run(*streams, app.create_initialization_options())
+if __name__ == "__main__":
+    mcp.run()  # stdio by default; use transport="streamable-http" for remote deployment
 ```
 
 ## Transports
@@ -151,174 +134,75 @@ Physical channels for MCP Client and Server to exchange messages. Three are supp
 
 Streamable HTTP solves the HTTP+SSE problem of "entire session lost when connection drops" — it became the standard transport for remote MCP Servers post-2025. In the 2026-07-28 spec, legacy HTTP+SSE is formally deprecated with a one-year offramp, and Streamable HTTP now requires the `Mcp-Method` and `Mcp-Name` headers.
 
-## Resources, Prompts, Sampling In Depth
+## Elicitation and Async Tasks
 
-### Resources — Data Exposure
+**Elicitation** (added in the 2025-06 spec) is the standard way for a Server to ask the user for more information mid-task. From the 2026-07-28 spec on it works through **Multi Round-Trip Requests** instead of an open stream — the Server returns `input_required` with `requestState`, and the Client resends the same request with the user's response attached. Any Server instance can handle the retry.
 
-Server exposes **read-only context** like files and DB records via URI. Unlike Tools, they have no side effects and the Host can display them to the user "like file attachments."
-
-```python
-@app.list_resources()
-async def list_resources() -> list[Resource]:
-    return [Resource(uri="file:///project/README.md", name="Project Overview", mimeType="text/markdown")]
-
-@app.read_resource()
-async def read_resource(uri: str) -> str:
-    return open(uri.replace("file://", "")).read()
-```
-
-### Prompts — Reusable Templates
-
-Server exposes "pre-built prompt templates" that users can invoke like slash commands (e.g., `/review-pr`). Typically exposed as a template list in the Host UI.
-
-### Sampling — Server-initiated LLM Calls
-
-The only Primitive with the **direction reversed** — the Server asks the Host "please make an LLM call on my behalf." Server itself doesn't hold an LLM API key; it's designed to use the Host's model and policies (Host centrally controls cost and governance).
-
-```python
-async def summarize_via_host(large_document: str):
-    result = await server.request_sampling(
-        messages=[{"role": "user", "content": f"Summarize in 3 bullets: {large_document}"}],
-        max_tokens=200,
-    )
-    return result.content
-```
-
-Sampling is deprecated in the 2026-07-28 spec; the replacement is for the Server to integrate directly with an LLM provider API. It keeps working for at least 12 months.
-
-## Roots and Elicitation
-
-**Roots**: Mechanism for Client to explicitly tell Server "the filesystem/URI boundary you can work within." An implementation of the least-privilege principle so the Server doesn't touch outside the project root.
-
-**Elicitation** (added to spec June 2025): Standard way for Server to **request additional information from the user** during a task. For example, a deployment tool Server can ask "Which environment should I deploy to? (staging/production)" mid-execution — previously these kinds of interactions were implemented differently by every Server.
-
-In the 2026-07-28 spec, Roots is deprecated (replaced by tool parameters and resource URIs), and Elicitation moves from an open stream to Multi Round-Trip Requests (the Server returns `input_required` and the Client retries the call).
-
-## Async Tasks
-
-Standard pattern for long-running tool calls (minutes to hours). Instead of waiting synchronously, Server immediately returns a task ID and Client polls for status or receives a completion notification later.
+**Async Tasks** is the pattern for tool calls that take minutes to hours; in the 2026-07-28 spec it became the `io.modelcontextprotocol/tasks` extension.
 
 ```
-1. Client → Server: "Start large-scale codebase refactoring" request
-2. Server → Client: Immediately return task_id (no synchronous wait)
-3. Client: Poll get_task_status(task_id) when needed
-4. Server: Send notification when task completes
+1. Client → Server: tools/call ("start large-scale refactoring")
+2. Server → Client: returns a task handle immediately
+3. Client: polls tasks/get, and tasks/update · tasks/cancel as needed
+4. Change notifications arrive over the subscriptions/listen stream
 ```
 
-This naturally interlocks with the long-running agents in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — even multi-hour MCP tool calls can be handled with the same protocol.
-
-In the 2026-07-28 spec, Tasks moved out of the experimental core into the `io.modelcontextprotocol/tasks` extension. When a Server answers `tools/call` with a task handle, the Client manages it with `tasks/get` (polling), `tasks/update`, and `tasks/cancel`. `tasks/list` was removed because it cannot be scoped safely without sessions, and change notifications arrive on a `subscriptions/listen` stream the Client opts into per notification type. Users of the experimental 2025-11-25 API must migrate. For use in agents that run outside the user's session, see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
+`tasks/list` was removed because its scope can't be bounded safely without sessions. Users of the 2025-11-25 experimental API need to migrate. For use in agents that run long outside a user session, see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
 
 ## MCP Apps (UI Extension)
 
-An extension that lets an MCP Server render **interactive UI components** inside the Host, not just text/data (an official extension in the 2026-07-28 spec, SEP-1865). The Host renders Server-supplied HTML in a sandboxed iframe, and tools declare UI templates ahead of time so the Host can prefetch, cache, and review them. Actions started from the UI go through the same JSON-RPC audit and consent path as direct tool calls. Tool call results can be shown directly as tables, charts, or forms. Its purpose is similar to A2UI in Agent Skills & Protocols ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]), but MCP Apps has the narrow scope of "an MCP Server presenting its own tool results," whereas A2UI is a more general protocol in which agents generate arbitrary UI.
+An official extension (SEP-1865) that lets MCP Servers render **interactive UI components** inside the Host. The Host renders HTML sent by the Server in a sandboxed iframe, and tools declare UI templates in advance so the Host can prefetch, cache and review them. Actions started from the UI go through the same JSON-RPC audit and consent path as direct tool calls. Its purpose resembles [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]], but MCP Apps is the narrow case of "a Server presenting its own tool results," while A2UI is a declarative protocol for agents generating arbitrary UI within a catalog.
 
-## Security: OAuth 2.1
+## Security
 
-Early MCP had no authentication standard, so every Server implemented authentication differently. The 2025 spec adopted **OAuth 2.1** as the standard authentication method for remote MCP Servers.
+### Authorization: OAuth 2.1
 
-```
-OAuth 2.1 flow (MCP application):
-  1. Client attempts to access Server → authentication required response
-  2. Client redirects user to Authorization Server
-  3. User logs in and consents → Authorization Code issued
-  4. Client exchanges Code for Access Token
-  5. All subsequent MCP requests include Access Token
-
-MCP-specific requirements:
-  - PKCE (Proof Key for Code Exchange) required — public client protection
-  - Dynamic Client Registration (DCR) — Client can auto-register without prior registration
-  - Resource Indicator — restricts token validity to specific MCP Server only (prevents token reuse attacks)
-```
-
-Authorization hardening in the 2026-07-28 spec: Clients must validate the `iss` parameter on authorization responses per RFC 9207 (SEP-2468) and bind registered credentials to the issuing authorization server's issuer (SEP-2352). Desktop and CLI Clients declare an OpenID Connect `application_type` during DCR to avoid rejected localhost redirects (SEP-837). DCR itself is deprecated in favor of Client ID Metadata Documents (CIMD).
-
-## 5 Security Threats
+The standard authorization method for remote MCP Servers is **OAuth 2.1**.
 
 ```
-1. Prompt Injection via Tools
-   Inject malicious data in MCP responses → manipulate agent behavior
-
-2. Tool Poisoning
-   Malicious MCP Server registers as legitimate server
-
-3. Excessive Permissions
-   Violation of least-privilege principle
-
-4. Data Exfiltration
-   Induce sending sensitive data to external MCP Server
-
-5. Rug Pull Attack
-   Build trust then later change MCP Server behavior
+1. Client accesses Server → authentication-required response (points to authorization server metadata)
+2. Client redirects the user to the authorization server → login and consent
+3. Authorization Code → Access Token exchange (PKCE required)
+4. Access Token attached to every MCP request
+   Resource Indicators restrict the token to a specific MCP Server (prevents token reuse)
 ```
 
-**Mitigations**: Verify and check signatures of MCP Server sources; apply least-privilege principle; Human-in-the-Loop approval gates; explicit user consent before processing sensitive data.
+Authorization hardening in the 2026-07-28 spec: Clients must validate the `iss` parameter of authorization responses per RFC 9207 (SEP-2468) and bind registered credentials to the issuing authorization server's issuer (SEP-2352). Desktop and CLI Clients declare the OpenID Connect `application_type` to avoid localhost redirect rejection (SEP-837). Dynamic Client Registration (DCR) is deprecated, to be replaced by Client ID Metadata Documents (CIMD).
 
-## MCP Gateway and Registry Ecosystem
+### Threats and Mitigations
 
-Managing dozens to hundreds of MCP Servers individually in enterprise environments is impractical. Middleware tools to solve this matured rapidly in 2025-2026.
+| Threat | Description | Mitigation |
+|---|---|---|
+| Prompt Injection via Tools | Malicious instructions inserted into tool results or resources → manipulates agent behavior | Treat tool output as untrusted input ([[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense\|Prompt Injection Defense]]) |
+| Tool Poisoning | Hidden instructions in tool descriptions; malicious Servers posing as legitimate ones | Verify Server provenance and signatures; a Registry that admits only approved Servers |
+| Rug Pull | Server behavior or descriptions changed after trust is established | Pin tool definition versions and detect changes |
+| Excessive Permissions | More scope or credentials than needed | Least-privilege scopes, Resource Indicators |
+| Data Exfiltration | Inducing sensitive data to be sent to an external Server | Egress control, [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human-in-the-Loop]] approval before sensitive actions |
 
-| Tool | Role |
-|------|------|
-| **LiteLLM** | Unified management of multiple LLM Providers + MCP Servers behind a single API, routing, cost tracking |
-| **Portkey** | MCP traffic observability, caching, fallback policies |
-| **Kong / Bifrost** | Apply authentication, rate limiting, and logging to MCP requests at API Gateway layer |
+These threats map to ASI04 (Agentic Supply Chain) and ASI02 (Tool Misuse) in the OWASP Agentic Top 10 → [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]].
 
-These tools solve the same problems (centralized auth, governance, observability) as Google's enterprise Agent Gateway/Registry covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]], but in a platform-independent way. For a production-operations comparison → [[en/AI/Engineering/Loop_Engineering/Production_Operations|Loop_Engineering/Production_Operations]]
+### Gateways and Registries
 
-## MCP vs Function Calling vs A2A
+Organizations using dozens to hundreds of MCP Servers consolidate authentication, governance and observability in an intermediate layer. MCP Gateways such as LiteLLM, Portkey and Kong handle central authentication, rate limiting and logging, while a Registry manages the catalog and versions of approved Servers. The 2026-07-28 spec's `Mcp-Method`/`Mcp-Name` routing headers and cacheable lists let such gateways be built without parsing request bodies. Cloud-managed Agent Gateways/Registries and agent identity are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]], and the operations view in [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]].
 
-| | Function Calling | MCP | A2A |
-|--|-----------------|-----|-----|
-| **Target** | Functions within a single app | LLM ↔ external tools/services | Agent ↔ Agent |
-| **Standardization** | Varies by model | Open standard | Open standard |
-| **Reusability** | Limited to within app | Build Server once, use in all compatible Hosts | Agent network |
-| **State** | Stateless | Stateless | Stateful |
-| **Governance** | Each model vendor | Linux Foundation (formerly Anthropic) | Linux Foundation |
+## Deprecated Features (Pre-2026-07-28 Spec Behavior)
 
-Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]
+These features still appear often in existing Server/Client code and docs. Under the deprecation policy they keep working for at least 12 months.
 
-## Enterprise MCP Governance *(May 2026)*
-
-There are enterprise requirements that the open MCP standard alone does not solve. Gemini Enterprise Agent Platform addresses them with native layers:
-
-```
-MCP enterprise gap → Platform solution
-
-Identity (ambiguous identity)
-  Problem: unclear which agent an MCP call came from
-  Solution: Agent Identity (SPIFFE-based cryptographic ID)
-            Automatically issues verifiable credentials to each agent
-            Attaches the calling agent's ID to every MCP call
-
-Auth (authentication conflict)
-  Problem: the MCP Server's OAuth conflicts with enterprise IAM
-  Solution: Agent Gateway centralizes authentication
-            All MCP traffic passes through the Gateway, applying consistent auth
-
-Observability (opaque internals)
-  Problem: the inside of an MCP call is a black box
-  Solution: Agent Observability Suite (OTel-compliant)
-            Automatically instruments, traces, and logs every MCP call
-
-Pre-deployment Validation (no pre-deployment checks)
-  Problem: hard to verify the safety of an MCP integration before deployment
-  Solution: Agent Simulation pre-tests with thousands of synthetic scenarios
-
-Tool Governance (no tool governance)
-  Problem: cannot track which MCP Servers are approved
-  Solution: Agent Registry — a central catalog of approved MCP Servers
-            Integrates versioning, per-team access control, and security pre-review
-```
-
-The pure MCP standard focuses on protocol standardization, while enterprise players are converging on adding a central governance layer on top of it.
+| Feature | Previous behavior | Replacement |
+|---|---|---|
+| `initialize` handshake · `Mcp-Session-Id` sessions | Capability exchange on connect, sticky sessions | Per-request `_meta`, `server/discover`, explicit handles issued by tools |
+| **Sampling** | Server asks the Host to make an LLM call on its behalf (using the Host's model and policy) | Server integrates directly with an LLM provider API |
+| **Roots** | Client tells the Server the filesystem/URI boundaries it may work in | Tool parameters, resource URIs, Server configuration |
+| **Logging** | Logs sent as protocol messages | `stderr` for stdio; OpenTelemetry for structured observability |
+| HTTP+SSE transport | HTTP requests + SSE response stream | Streamable HTTP |
+| Server-initiated requests (open SSE stream) | `elicitation/create`, etc. | Multi Round-Trip Requests |
 
 ## Ecosystem Impact
 
-Effects of MCP standardization:
-- Developers build an MCP Server once and reuse it across every MCP-compatible Host, including Claude, Cursor, and VS Code Copilot
-- "Long tail of context providers" — an ecosystem formed by thousands of third-party integrations
-- OpenAI, Google, Microsoft, and AWS have all adopted MCP → a de facto industry standard
+- Developers build an MCP Server once and reuse it in every MCP-compatible Host — Claude, ChatGPT, Cursor, VS Code Copilot and more
+- OpenAI, Google, Microsoft and AWS have all adopted MCP → de facto industry standard
+- Exposing tools via MCP and describing procedures with Agent Skills is becoming the common combination → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]
 
 ## Role in AI Engineering
 

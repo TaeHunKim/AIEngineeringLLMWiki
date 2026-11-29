@@ -22,7 +22,7 @@ Long-running agent: [System] + [tool call 1 result] + [tool call 2 result] + ...
 
 ### How This Differs From Lost in the Middle
 
-This wiki already has a dedicated [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] page. The two are often conflated, but they are distinct phenomena.
+Context Rot is often conflated with [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]], but they are distinct phenomena.
 
 | Aspect | Lost in the Middle | Context Rot |
 |---|---|---|

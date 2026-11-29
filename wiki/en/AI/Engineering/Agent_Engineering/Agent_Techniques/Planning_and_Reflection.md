@@ -10,7 +10,7 @@ Mechanisms for agents to **plan ahead** to achieve complex goals (Planning) and 
 
 ## Planning Techniques
 
-### Plan-and-Solve (Wei et al., 2023)
+### Plan-and-Solve (Wang et al., 2023)
 Explicitly create a plan before solving the problem:
 
 ```
@@ -36,30 +36,40 @@ Now execute the plan one step at a time:
 
 ### LangGraph Plan-and-Execute
 
+The Planner produces a list of steps, the Executor runs them one at a time, and the Replanner looks at the results to revise the remaining plan or finish. Below is a minimal example showing only the graph structure; `plan_steps`, `run_step` and `revise_plan` are implemented with LLM calls or with `create_agent` from [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]].
+
 ```python
-from langgraph_prebuilt import create_react_agent
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
 
-# Planner: build the full plan
-def planning_node(state):
-    plan = planner_llm.invoke({
-        "messages": [HumanMessage(content=f"Create an execution plan for the following task: {state['task']}")]
-    })
-    return {"plan": parse_plan(plan), "step_index": 0}
+class PlanState(TypedDict):
+    task: str
+    plan: list[str]       # remaining steps
+    results: list[str]    # results of completed steps
 
-# Executor: run the plan step by step
-def execution_node(state):
-    current_step = state["plan"][state["step_index"]]
-    result = executor_agent.invoke({"task": current_step})
-    return {"results": state["results"] + [result], "step_index": state["step_index"] + 1}
+def planner(state: PlanState):
+    return {"plan": plan_steps(state["task"]), "results": []}
 
-# Replanner: revise the plan based on results
-def replanning_node(state):
-    if needs_replan(state):
-        updated_plan = replanner_llm.invoke(state)
-        return {"plan": updated_plan}
-    return {}
+def executor(state: PlanState):
+    step, *rest = state["plan"]
+    return {"plan": rest, "results": state["results"] + [run_step(step, state["results"])]}
+
+def replanner(state: PlanState):
+    # Revise the remaining plan based on results (empty list = done)
+    return {"plan": revise_plan(state["task"], state["plan"], state["results"])}
+
+graph = StateGraph(PlanState)
+graph.add_node("planner", planner)
+graph.add_node("executor", executor)
+graph.add_node("replanner", replanner)
+graph.add_edge(START, "planner")
+graph.add_edge("planner", "executor")
+graph.add_edge("executor", "replanner")
+graph.add_conditional_edges("replanner", lambda s: "executor" if s["plan"] else END)
+app = graph.compile()
 ```
 
+Where ReAct re-decides "what to do next" at every step, Plan-and-Execute fixes the big picture first, reducing goal drift on long tasks. Reasoning models absorb much of planning into internal reasoning, but an **explicit plan state** is still useful for tool work spanning dozens of steps or tasks needing human pre-approval — it becomes something you can checkpoint, resume after interruption, and have a person review.
 ### ReWOO (Reasoning WithOut Observation)
 
 A Plan-and-Execute variant proposed by Xu et al. (2023). Unlike regular ReAct which interleaves "reason → act → observe" at each step with LLM calls, **ReWOO designs all tool calls at once in the planning phase** and has a separate worker handle execution.
@@ -158,53 +168,13 @@ CRITIC:      Validates with external tools → "This sentence in the response co
              → Correct with tool-based evidence
 ```
 
-### General Self-Correction Pattern
+### Limits of Self-Correction
 
-Self-verification immediately after generation (the common skeleton of the two frameworks above):
+**Intrinsic self-correction** — the same model fixing its own answer without any external signal — can actually lower performance on reasoning tasks (Huang et al., ICLR 2024), because the model turns correct answers into wrong ones about as often as it fixes wrong ones. Self-Refine's gains come mainly from generation-quality tasks with no single right answer; fact and number verification is reliable only with **external evidence** such as tools, tests or search results, as in CRITIC. Practical rule: feed execution results (test pass/fail, retrieved evidence, schema validation) into reflection loops whenever possible.
 
-```python
-def generate_with_verification(task: str) -> str:
-    # 1. Initial generation
-    response = llm.invoke(task)
-    
-    # 2. Self-verification
-    verification = llm.invoke(f"""
-    Review the following response:
-    {response}
-    
-    Point out any errors or improvements and provide a corrected version.
-    If there are none, answer "Verified".
-    """)
-    
-    if "Verified" not in verification:
-        # 3. Correction
-        final = llm.invoke(f"Revise the response to reflect this feedback:\n{verification}")
-        return final
-    
-    return response
-```
+## Human-in-the-Loop at the Planning Stage
 
-## Human-Agent Collaboration
-
-Collaborating with humans at the planning stage:
-
-```python
-# Show the plan to a human and ask for revisions
-def collaborative_planning(goal: str):
-    # 1. The agent drafts a plan
-    draft_plan = planner.invoke(goal)
-    
-    # 2. Ask a human to review (HITL)
-    human_feedback = interrupt({
-        "plan": draft_plan,
-        "question": "Please review this plan and tell me what to change"
-    })
-    
-    # 3. Incorporate the feedback
-    final_plan = planner.invoke(f"{goal}\n\nHuman feedback: {human_feedback}")
-    return final_plan
-```
-
+Showing a draft plan to a person before execution and taking corrections is the cheapest way to avoid wasted cost on long tasks. A common setup pauses after the planner node with LangGraph's `interrupt()`, takes approval or edits, and resumes; implementation patterns are covered in [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]].
 ## Planning vs Reflection Comparison
 
 | | Planning | Reflection |
@@ -240,6 +210,7 @@ Planning & Reflection elevates agents from "executors" to "self-improving system
 - Yao et al. (2023) "Tree of Thoughts: Deliberate Problem Solving with Large Language Models" — [NeurIPS 2023](https://arxiv.org/abs/2305.10601)
 - Zhou et al. (2023) "Language Agent Tree Search Unifies Reasoning, Acting, and Planning" — [arXiv:2310.04406](https://arxiv.org/abs/2310.04406)
 - Madaan et al. (2023) "Self-Refine: Iterative Refinement with Self-Feedback" — [arXiv:2303.17651](https://arxiv.org/abs/2303.17651)
+- Huang et al. (2024) "Large Language Models Cannot Self-Correct Reasoning Yet" (ICLR 2024) — [arXiv:2310.01798](https://arxiv.org/abs/2310.01798)
 - Gou et al. (2023) "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing" — [arXiv:2305.11738](https://arxiv.org/abs/2305.11738)
 - HuggingFace "#12: How Do Agents Learn from Their Own Mistakes?" — [huggingface.co](https://huggingface.co/blog/Kseniase/reflection)
 - AI Engineering from Scratch, Phase 14 · Lessons 02-05 (ReWOO, Tree of Thoughts/LATS, Self-Refine/CRITIC) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

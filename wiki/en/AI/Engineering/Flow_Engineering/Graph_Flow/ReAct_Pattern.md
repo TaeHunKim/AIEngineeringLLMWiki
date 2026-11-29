@@ -49,23 +49,24 @@ User: "What was Samsung Electronics' 2024 revenue and YoY growth rate?"
 
 ## Implementation
 
-### LangGraph ReAct Agent
+### LangChain `create_agent`
+
+LangChain v1's `create_agent` runs the ReAct loop (model → tool call → observation → repeat) on top of LangGraph. It replaces the older `langgraph.prebuilt.create_react_agent`.
 
 ```python
-from langgraph.prebuilt import create_react_agent
-from langchain_openai import ChatOpenAI
-from langchain_community.tools import TavilySearchResults, WikipediaQueryRun
+import os
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-# Tool list
-tools = [
-    TavilySearchResults(max_results=3),
-    WikipediaQueryRun(),
-]
+@tool
+def web_search(query: str) -> str:
+    """Search the web and return top snippets."""
+    return search_client.search(query, max_results=3)  # wire up a search provider
 
-# Create ReAct agent
-agent = create_react_agent(
-    model=ChatOpenAI(model="gpt-4o"),
-    tools=tools,
+# Create ReAct agent — specify the model as "provider:model"
+agent = create_agent(
+    model=os.environ["LANGCHAIN_MODEL"],
+    tools=[web_search],
 )
 
 # Execute

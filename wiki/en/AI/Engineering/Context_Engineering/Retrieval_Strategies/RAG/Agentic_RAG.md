@@ -168,7 +168,7 @@ flowchart TD
 |-----------|----------|
 | **LangGraph** | State graph-based Agentic RAG, CRAG, Self-RAG implementation |
 | **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG |
-| **LangChain** | `create_react_agent` + RAG tools |
+| **LangChain** | `create_agent` + RAG tools |
 | **AutoGen** | Multi-Agent RAG, inter-agent retrieval collaboration |
 
 ## Performance Trade-offs

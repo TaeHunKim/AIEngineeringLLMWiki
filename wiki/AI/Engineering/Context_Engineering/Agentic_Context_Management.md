@@ -22,7 +22,7 @@ order: 7
 
 ### Lost in the Middle과의 차이
 
-이 위키에는 이미 [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] 문서가 있다. 둘은 자주 혼동되지만 다른 현상이다.
+Context Rot은 [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]]과 자주 혼동되지만 다른 현상이다.
 
 | 구분 | Lost in the Middle | Context Rot |
 |------|--------------------|--------------|

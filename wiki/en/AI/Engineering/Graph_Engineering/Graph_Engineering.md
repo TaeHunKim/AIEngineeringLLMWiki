@@ -17,23 +17,19 @@ flowchart LR
     D --> E["Graph Engineering<br/>(a network of loops/agents)"]
 ```
 
-## Naming Lineage: Why Now
+## Naming Lineage
 
-Carlos E. Perez (Intuition Machine) frames this as the latest stage in a naming lineage: `prompt engineering → context engineering → harness engineering → loop engineering → graph engineering`. LangChain's Sydney Runkle argues each name is what practitioners called the wall they ran into in production, not marketing-driven jargon. At the same time, LangChain pushes back that "Graph Engineering itself isn't new — LangGraph has been doing this for three years." This wiki synthesizes both positions: **the graph representation (nodes/edges/state) itself isn't new, but a node can now contain a full agent, and the graph itself has started to be treated as the governance unit of a multi-agent "organization" — both are genuinely new.**
-
-This "it's not new" pushback actually goes back further than LangGraph's three years. Horling & Lesser's 2005 survey "A Survey of Multi-agent Organizational Paradigms" (Knowledge Engineering Review 19(4)) already systematically catalogued multi-agent organizational paradigms — hierarchy, holarchy, coalition, team, congregation, society, federation, market, matrix — and concluded that organizational design has a quantitatively significant effect on system performance. Two decades before the name "Graph Engineering" existed, the core problem — treating agent organization as a first-class design concern — was already an established research area. This wiki adds a third synthesis here: **the concept (designing organizational topology) is 20 years old, but what's genuinely new is that each node in that organization can now itself reason and act as an LLM agent — meaning you're no longer designing a fixed org chart, but an organization that reshapes itself at runtime.**
+Carlos E. Perez (Intuition Machine) frames this as the latest stage in a naming lineage: `prompt → context → harness → loop → graph engineering`. LangChain (Sydney Runkle) pushes back on its novelty — "composing agents as graphs is what LangGraph has done for three years" — and the concern with designing multi-agent organizations goes back to Horling & Lesser's (2005) survey of organizational paradigms. Two things are genuinely new: **each node in the graph can now hold a full agent that reasons and acts on its own**, and so you must govern **an organization that changes shape at runtime** rather than an org chart fixed at design time.
 
 ## Three Perspectives
 
-Three different sources define the same term from different angles:
+Three camps define the same term from different angles. The sub-documents center on the TrueFoundry/Eigent perspective (organizational topology, loop-of-loops).
 
 | Perspective | Core Claim | Focus |
 |-------------|------------|-------|
 | **LangChain** | Structural constraints on agent behavior via graphs (nodes/edges/state). What's new is that a node can now contain a full agent | Implementation mechanics |
 | **TrueFoundry** | Explicitly designing the **topology** of a multi-agent system — which nodes exist, what each owns, which transitions are permitted | Organizational structure + governance |
 | **Eigent** | Wiring multiple feedback loops (metrics, evals, audits, policies, workflows) into a network that watches, constrains, and corrects itself | Network of loops |
-
-This chapter focuses on the TrueFoundry/Eigent perspective (organizational topology, loop-of-loops), organized into two sub-documents: [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]] and [[en/AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]].
 
 ## Sub-documents
 
@@ -42,13 +38,13 @@ This chapter focuses on the TrueFoundry/Eigent perspective (organizational topol
 | [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology\|Multi-Agent Topology]] | Node/edge types, dynamic routing (LangGraph `Send()`), governance (identity/budget/guardrail hooks), Graph-of-Agents academic grounding |
 | [[en/AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors\|Loop Networks and Anchors]] | Work Graph vs Improvement Graph, 4 structural failure modes (Goodhart's Law, etc.), Anchors (external fixed reference points) |
 
-## Relationship to Existing "Graph" Content in This Wiki
+## Boundaries with Other Graph Concepts
 
-This wiki already covers graph-related content in two places. **Graph Engineering does not replace either — both remain valid; this chapter sits as an organizational/governance layer above them.**
-
-- [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] — LangGraph's **implementation mechanics** (StateGraph, conditional edges, cyclic flows, ReAct, Human-in-the-Loop). Answers "how do you code the graph?"
-- [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]] / [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] — **Data** graphs. Structures for storing/retrieving entity-relationships. Answers "what are you retrieving?"
-- **Graph Engineering** (this chapter) — **Organizational** graphs. Which nodes exist, what authority and budget they hold, which loops monitor or veto which others. Answers "who can do what?"
+| Concept | What the graph means | Question it answers |
+|---|---|---|
+| [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow\|Graph Flow]] | Execution-flow graph (StateGraph, conditional edges, cycles) | How do you write the graph as code? |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG\|GraphRAG]] / [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entities and relations) | What do you retrieve? |
+| Graph Engineering | Organizational graph (node authority and budgets, monitoring and vetoes between loops) | Who can do what? |
 
 ## Role in AI Engineering
 

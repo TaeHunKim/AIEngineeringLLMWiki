@@ -101,7 +101,7 @@ AI Act는 2024년 8월 발효 후 단계적으로 적용된다. 2026년에는 **
 
 ### 미국
 
-연방 차원의 포괄적 AI 법안은 부재하나, 행정명령(Executive Order)과 주(state) 단위 법률(캘리포니아 SB 1047 계열 등)이 프론티어 모델 안전성·투명성을 부분적으로 규율한다. 섹터별 규제(의료의 FDA, 금융의 기존 규제기관)가 AI 애플리케이션에도 확장 적용되는 경우가 많다.
+연방 차원의 포괄적 AI 법안은 부재하고, 행정명령(Executive Order)과 주(state) 단위 법률이 프론티어 모델을 부분적으로 규율한다. 대표 사례인 캘리포니아 **SB 53**(Transparency in Frontier Artificial Intelligence Act, 2026-01-01 시행)은 10^26 FLOP 초과 연산으로 학습한 프론티어 모델 개발사에 안전 프레임워크 공개·투명성 보고서, 중대 안전 사고의 15일 내 주 정부(Cal OES) 보고, 내부 고발자 보호를 요구하며 위반 시 건당 최대 100만 달러의 민사 제재를 둔다. 2024년 거부권이 행사된 SB 1047과 달리 사전 승인·kill switch 의무 대신 **투명성과 사고 보고**에 초점을 맞췄다. 섹터별 규제(의료의 FDA, 금융의 기존 규제기관)가 AI 애플리케이션에도 확장 적용되는 경우가 많다.
 
 ### 영국
 
@@ -203,6 +203,7 @@ AI Governance and Compliance는 기술적 안전 조치([[AI/Engineering/Harness
 [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Loop_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology (노드 단위 거버넌스)]]
 
 ## 출처
+- WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)
 - Anthropic "Responsible Scaling Policy" — [anthropic.com](https://www.anthropic.com/rsp)

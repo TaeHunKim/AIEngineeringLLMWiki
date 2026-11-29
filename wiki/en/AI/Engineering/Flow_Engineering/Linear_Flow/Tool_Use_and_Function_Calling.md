@@ -36,7 +36,7 @@ sequenceDiagram
 
 ## API Implementation Examples
 
-This **illustrative Responses API example** uses Python 3.12 and OpenAI Python SDK 2.54.0. It requires `OPENAI_API_KEY` and an `OPENAI_MODEL` that supports Function Calling. Do not mix the nested `function` object in Chat Completions with the flat tool definition in Responses. No live API call was made; SDK request shape and tool-result delivery were verified with mocks.
+This **illustrative Responses API example** uses Python 3.12 and OpenAI Python SDK 2.54.0. It requires `OPENAI_API_KEY` and an `OPENAI_MODEL` that supports Function Calling. Do not mix the nested `function` object in Chat Completions with the flat tool definition in Responses.
 
 ```python
 import json

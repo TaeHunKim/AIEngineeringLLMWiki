@@ -28,7 +28,7 @@ Eigent distinguishes two kinds of graphs:
 | Type | Definition | Example |
 |------|------------|---------|
 | **Work Graph** | **What** the agent executes. Nodes = tools/skills/files/subtasks; edges = which tool produced which artifact and which artifact fed which step | The node/edge topology covered in [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology\|Multi-Agent Topology]] |
-| **Improvement Graph** | **How** the agent changes itself over time. Nodes = measurement points, optimization targets (latency/quality/cost), actions; edges = directional relationships encoding trust, authority, and cadence — which loop feeds, owns, monitors, or vetoes which other | Each of the 4 sub-documents in [[en/AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]] (Data Flywheel, Continuous Optimization, Runtime Optimization, Production Operations) is a single loop; this document is the layer that wires those 4 into a network |
+| **Improvement Graph** | **How** the agent changes itself over time. Nodes = measurement points, optimization targets (latency/quality/cost), actions; edges = directional relationships encoding trust, authority, and cadence — which loop feeds, owns, monitors, or vetoes which other | Data Flywheel, Continuous Optimization, Production Operations and the other loops in [[en/AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]] are each a single loop; this document is the layer that wires those loops into a network |
 
 ## 4 Structural Failure Modes
 
@@ -68,7 +68,7 @@ Quarterly loop network audit checklist:
 
 ## Role in AI Engineering
 
-Even a beautifully designed single loop from [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]]'s 4 sub-documents is exposed to the failure modes covered here if it runs in parallel, disconnected from the others. Loop Networks and Anchors raises the question from "how well is one loop designed?" to "is the network of loops, as a whole, still anchored to reality?"
+Even a beautifully designed single loop from [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] is exposed to the failure modes covered here if it runs in parallel, disconnected from the others. Loop Networks and Anchors raises the question from "how well is one loop designed?" to "is the network of loops, as a whole, still anchored to reality?"
 
 ## Related Concepts
 [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]

@@ -6,208 +6,137 @@ order: 2
 
 ## Overview
 
-How an agent system is structured greatly impacts performance, cost, and reliability. Key architecture patterns: **Orchestrator & Sub-Agents**, **Router**, **Multi-Agent**.
+How an agent system is structured greatly affects its performance, cost and stability. This page is an **architecture selection guide** — it summarizes the structure and selection criteria for Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent and Long-running Agent, and leaves detailed implementation of each pattern to [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic Workflow Patterns]] (workflow patterns), [[en/AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct Pattern]] (single-agent loop) and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] (collaboration and failure modes).
 
 ## 1. Single Agent
 
-Simplest form. One LLM handles all decisions and execution:
+The simplest form. One LLM calls tools and handles all decisions and execution.
 
 ```mermaid
 flowchart LR
     U[User] --> AG["Single Agent<br/>LLM + tools"] --> R[Response]
 ```
 
-**Good fit**: Tasks with a clear domain and limited scope.
-**Limitations**: Context overload and performance degradation on complex multi-step tasks.
+**Good fit**: Tasks with a clear domain and limited scope. Current models handle dozens of tools and long contexts, so before moving to another pattern, check whether a single agent with good tool design is enough.
+**Limitation**: As work gets longer, context accumulates and quality drops ([[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]).
 
 ## 2. Orchestrator & Sub-Agents
 
-An upper **Orchestrator** makes strategic decisions and delegates work to specialized **Sub-Agents**:
+A top-level **Orchestrator** plans and delegates work to specialized **Sub-Agents**. Each Sub-Agent starts from a clean context and returns only a summarized result, so the Orchestrator's context stays uncluttered.
 
 ```mermaid
 flowchart TD
-    U[User] --> ORC["Orchestrator<br/>Plan + distribute"]
+    U[User] --> ORC["Orchestrator<br/>Planning + Distribution"]
     ORC --> RS[Research Sub-Agent]
     ORC --> CD[Coding Sub-Agent]
-    ORC --> AN[Analysis Sub-Agent]
     ORC --> WR[Writing Sub-Agent]
-    RS & CD & AN & WR --> RES[Aggregate results → final response]
+    RS & CD & WR --> RES[Aggregate results → Final response]
 ```
 
-### LangGraph Implementation Example
+The simplest implementation **wraps each Sub-Agent as a tool** and gives it to the Orchestrator.
+
 ```python
-from langgraph.graph import StateGraph
-from langgraph_supervisor import create_supervisor
+import os
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-# Define specialized Sub-Agents
-research_agent = create_react_agent(llm, tools=[tavily_search])
-code_agent = create_react_agent(llm, tools=[python_repl])
-writer_agent = create_react_agent(llm, tools=[file_write])
+model = os.environ["LANGCHAIN_MODEL"]  # "provider:model"
+research_agent = create_agent(model, tools=[web_search])
 
-# Create Supervisor (Orchestrator)
-supervisor = create_supervisor(
-    agents={
-        "researcher": research_agent,
-        "coder": code_agent,
-        "writer": writer_agent
-    },
-    model=llm,
-    prompt="Delegate tasks to the appropriate agent to achieve the goal."
+@tool
+def research(question: str) -> str:
+    """Delegate a research question to the research sub-agent."""
+    result = research_agent.invoke({"messages": [{"role": "user", "content": question}]})
+    return result["messages"][-1].content  # return only the final summary
+
+orchestrator = create_agent(
+    model,
+    tools=[research, run_code, write_file],
+    system_prompt="Delegate the work needed to reach the goal to the appropriate tools (sub-agents).",
 )
 ```
 
-**Advantages**: Specialization → performance↑, efficient context window usage per agent.
-**Disadvantages**: Orchestrator becomes bottleneck, communication overhead between Sub-Agents.
+**Pros**: Specialization, context isolation, parallelization of independent work.
+**Cons**: The Orchestrator is a bottleneck, and vague delegation instructions lead Sub-Agents to duplicate or miss work. According to Anthropic's report on its multi-agent research system, this structure uses several times more tokens than a single agent, so reserve it for high-value, broad exploration tasks.
 
 ## 3. Router
 
-Routes to appropriate specialist agents or pipelines based on input:
+Classifies input and sends it to the appropriate specialized agent or pipeline.
 
 ```mermaid
 flowchart TD
-    Q[User query] --> R[Router]
+    Q[User Query] --> R[Router]
     R --> FA[FAQ]
     R --> SR[Search]
-    R --> DB[DB query]
-    R --> EX[Expert agent]
-    FA & SR & DB & EX --> RES[Unified response]
+    R --> DB[DB Lookup]
+    R --> EX[Expert Agent]
+    FA & SR & DB & EX --> RES[Integrated Response]
 ```
 
-### Implementation Example
-```python
-def route_query(query: str) -> str:
-    """Classify query and route"""
-    classification_prompt = f"""
-    Classify the following query:
-    - "faq": frequently asked question
-    - "search": requires external search
-    - "database": requires internal DB lookup
-    - "complex": requires complex analysis
-    
-    Query: {query}
-    Classification:
-    """
-    category = llm.invoke(classification_prompt).strip()
-    
-    routes = {
-        "faq": faq_handler,
-        "search": search_agent,
-        "database": db_query_agent,
-        "complex": complex_analysis_agent
-    }
-    return routes.get(category, default_handler)(query)
-```
+Implement classification with a small LLM, [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] or embedding similarity, and receive the result as an enum via [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]]. Routing from a cost perspective (choosing model size) is covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]].
 
-**Advantages**: Simple and fast, low cost.
-**Disadvantages**: Routing errors execute the wrong pipeline.
+**Pros**: Simple, fast, low cost.
+**Cons**: A routing error runs the wrong pipeline — a fallback that sends low-confidence classifications to a default path is needed.
 
 ## 4. Multi-Agent (Parallel/Collaborative Agents)
 
-Multiple agents work **in parallel** or **cooperate** with each other:
+Several agents **work in parallel** or **collaborate with each other**.
 
-### Parallel Execution
 ```mermaid
 flowchart TD
     G["Goal: Comprehensive analysis report"] --> A["Agent A<br/>Market analysis"] & B["Agent B<br/>Competitor analysis"] & C["Agent C<br/>Financial analysis"]
-    A & B & C -->|after all complete| D["Agent D<br/>Write comprehensive report"]
+    A & B & C -->|After all complete| D["Agent D<br/>Write comprehensive report"]
 ```
 
 ```python
 import asyncio
 
 async def parallel_research(topic: str):
-    tasks = [
-        market_agent.ainvoke({"task": f"Market analysis: {topic}"}),
-        competitor_agent.ainvoke({"task": f"Competitor analysis: {topic}"}),
-        financial_agent.ainvoke({"task": f"Financial analysis: {topic}"})
-    ]
-    results = await asyncio.gather(*tasks)
-    return synthesis_agent.invoke({"data": results})
-```
-
-### Debate Pattern (Inter-Agent Debate)
-
-```mermaid
-flowchart TD
-    P["Proposer Agent<br/>Present idea A"] --> C["Critic Agent<br/>Point out weaknesses of A"]
-    C --> D["Defense Agent<br/>Rebut weaknesses"]
-    D --> M["Moderator Agent<br/>Derive final conclusion"]
-```
-
-## 5. Long-running Agent *(May 2026)*
-
-Agent pattern that runs over minutes to days. Distinguished from traditional short-running patterns (seconds to minutes).
-
-```mermaid
-flowchart TD
-    LR["Long-running Agent"] --> T1["Execution time: minutes to max 7 days"]
-    LR --> T2["Wait for external triggers<br/>webhooks, human approval, API responses"]
-    LR --> T3["State persistence<br/>Resume from previous state after interruption (auto-resume)"]
-    LR --> T4["Async collaboration<br/>Wait for completion of other agents/systems"]
-```
-
-**Good fit:**
-- Large codebase refactoring (hours)
-- Multi-step compliance review (including external approvals)
-- Long-term research tasks (data collection/analysis over multiple days)
-- Human-in-the-Loop workflows (waiting for human review)
-
-```python
-# Agent Runtime auto-resume pattern (conceptual)
-async def long_running_agent(task: str):
-    state = await runtime.create_session(task)
-    
-    # Phase 1: Initial processing
-    result = await agent.process(state)
-    
-    # Wait for external event (webhook/human approval) — agent pauses
-    await runtime.wait_for_event(
-        session_id=state.id,
-        event_type="human_approval",
-        timeout_days=7
+    results = await asyncio.gather(
+        market_agent.ainvoke({"messages": [{"role": "user", "content": f"Market analysis: {topic}"}]}),
+        competitor_agent.ainvoke({"messages": [{"role": "user", "content": f"Competitor analysis: {topic}"}]}),
+        financial_agent.ainvoke({"messages": [{"role": "user", "content": f"Financial analysis: {topic}"}]}),
     )
-    # Auto-resume after approval (full context/state restoration)
-    
-    # Phase 2: Continue after approval
-    final_result = await agent.continue_processing(state)
-    return final_result
+    return await synthesis_agent.ainvoke({"messages": [{"role": "user", "content": str(results)}]})
 ```
 
-**Infrastructure requirements**: Long-running Agents are very complex to implement without Agent Runtime (sub-second cold start, up to 7-day operations, auto-resume). Details → [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+Collaboration protocols such as Debate, Voting and Blackboard, and the typical failure modes of multi-agent systems, are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]; topology from an organizational-structure perspective is covered in [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]].
 
-**Related framework**: LangChain **Deep Agents** (`pip install deepagents`) is an opinionated harness for this pattern, with built-in `write_todos`-based task planning, subagent spawning, and context offloading → [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent Frameworks]]
+## 5. Long-running Agent
+
+A pattern that runs for minutes to days, waiting for events such as webhooks, human approval or completion of external jobs and then resuming. Large-scale refactoring, compliance reviews with approval steps, and research spanning several days are typical cases.
+
+The key to implementation is the runtime, not the model — it needs **state persistence (checkpoints)**, resumption after interruption (durable execution), and context compression for long sessions. Typical options are LangGraph's checkpointer + `interrupt()`, a managed Agent Runtime ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]), and LangChain Deep Agents, which builds in planning, sub-agents and file-based context offloading ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent Frameworks]]). Usage where the user hands off work and walks away is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
 
 ## Architecture Selection Guide
 
 ```mermaid
 flowchart TD
-    T{Task type} -->|Simple FAQ/classification| RT[Router]
+    T{Task Type} -->|Simple FAQ/classification| RT[Router]
     T -->|Single specialized task| SA[Single Agent]
     T -->|Complex multi-step| OS["Orchestrator + Sub-Agents"]
-    T -->|Parallel processing, broad analysis| MA[Multi-Agent]
-    T -->|High trust needed| HITL["Any pattern + HITL"]
-    T -->|External events, long tasks| LRA[Long-running Agent]
+    T -->|Parallel broad analysis| MA[Multi-Agent]
+    T -->|High reliability needed| HITL["All patterns + HITL"]
+    T -->|External events / long tasks| LRA[Long-running Agent]
 ```
 
-## Architecture Cost Characteristics
-
-| Architecture | LLM calls | Cost | Speed | Execution time |
-|-------------|-----------|------|-------|----------------|
-| Single | Low | Low | Fast | Seconds~minutes |
-| Router | Low | Low | Fast | Seconds~minutes |
-| Orchestrator+Sub | Medium~high | Medium | Medium | Minutes |
-| Multi-Agent parallel | High | High | Fast (parallel) | Minutes |
-| Multi-Agent sequential | High | High | Slow | Minutes~hours |
-| Long-running | Variable | Variable | Async | Hours~days |
+| Architecture | LLM call count | Cost | Speed | Execution time |
+|-------------|---------------|------|-------|----------------|
+| Single | Low | Low | Fast | Seconds–minutes |
+| Router | Low | Low | Fast | Seconds–minutes |
+| Orchestrator+Sub | Medium–High | Medium–High | Medium | Minutes |
+| Multi-Agent Parallel | High | High | Fast (parallel) | Minutes |
+| Long-running | Variable | Variable | Async | Hours–days |
 
 ## Role in AI Engineering
 
-Architecture selection is the **core architectural decision** in AI system design. Best practice is to start simple (Single Agent) and only scale to Multi-Agent when complexity is truly needed. Complex architectures increase capability but also raise debugging difficulty and cost.
+Choosing an agent architecture is a **core architectural decision** in AI system design. Best practice is to start simple (Single Agent) and expand to Orchestrator or Multi-Agent only when evaluation confirms the limits. Complex architectures can raise performance, but debugging, cost and failure modes grow along with them.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
-- LangGraph Multi-Agent docs — [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/concepts/multi_agent/)
-- [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (existing wiki source, first published Nov 2025 → updated May 2026)
+- Anthropic "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)
+- LangChain Multi-agent docs — [docs.langchain.com](https://docs.langchain.com/oss/python/langchain/multi-agent)
+- [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (an existing source in this wiki, first published Nov 2025 → updated May 2026)

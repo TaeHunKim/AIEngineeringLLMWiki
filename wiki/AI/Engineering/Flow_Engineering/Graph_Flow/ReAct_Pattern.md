@@ -49,23 +49,24 @@ flowchart LR
 
 ## 구현
 
-### LangGraph ReAct Agent
+### LangChain `create_agent`
+
+LangChain v1의 `create_agent`는 LangGraph 위에서 ReAct 루프(모델 → 도구 호출 → 관찰 → 반복)를 실행한다. 예전 `langgraph.prebuilt.create_react_agent`를 대체한다.
 
 ```python
-from langgraph.prebuilt import create_react_agent
-from langchain_openai import ChatOpenAI
-from langchain_community.tools import TavilySearchResults, WikipediaQueryRun
+import os
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-# 도구 목록
-tools = [
-    TavilySearchResults(max_results=3),
-    WikipediaQueryRun(),
-]
+@tool
+def web_search(query: str) -> str:
+    """Search the web and return top snippets."""
+    return search_client.search(query, max_results=3)  # 검색 provider 연동
 
-# ReAct 에이전트 생성
-agent = create_react_agent(
-    model=ChatOpenAI(model="gpt-4o"),
-    tools=tools,
+# ReAct 에이전트 생성 — 모델은 "provider:model" 형식으로 지정
+agent = create_agent(
+    model=os.environ["LANGCHAIN_MODEL"],
+    tools=[web_search],
 )
 
 # 실행

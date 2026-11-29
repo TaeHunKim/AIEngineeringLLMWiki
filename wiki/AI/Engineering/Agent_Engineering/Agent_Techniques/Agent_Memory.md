@@ -236,7 +236,6 @@ LangMem은 memory 추출·통합과 관리·검색 tool을 제공한다. 공식 
 
 - **Hot path:** 현재 응답에 꼭 필요한 갱신을 동기 처리한다. latency 증가와 저장 실패 처리가 필요하다.
 - **Background:** 대화 이후 추출·통합한다. 비용을 응답 경로 밖으로 옮길 수 있지만, 새 사실이 보이기까지의 지연과 중복 event를 처리해야 한다.
-- Write·Select·Compress는 구현을 설명하는 관점이며, 특정 연구자의 "표준 3-Buckets"로 귀속하지 않는다.
 
 ## Memory ETL 파이프라인
 

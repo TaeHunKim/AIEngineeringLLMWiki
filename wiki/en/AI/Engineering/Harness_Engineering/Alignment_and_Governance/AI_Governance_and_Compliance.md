@@ -103,7 +103,7 @@ Practical implications: Although high-risk obligations have been delayed, they h
 
 ### United States
 
-No comprehensive federal AI law, but Executive Orders and state legislation (California SB 1047 series, etc.) partially regulate frontier model safety and transparency. Sector-specific regulations (FDA for healthcare, existing financial regulators) increasingly extend to AI applications.
+There is no comprehensive federal AI law; Executive Orders and state legislation partially regulate frontier models. The leading example, California's **SB 53** (Transparency in Frontier Artificial Intelligence Act, in effect since 2026-01-01), requires developers of frontier models trained with more than 10^26 FLOP to publish safety frameworks and transparency reports, report critical safety incidents to the state (Cal OES) within 15 days, and protect whistleblowers, with civil penalties of up to $1M per violation. Unlike SB 1047, vetoed in 2024, it focuses on **transparency and incident reporting** rather than pre-approval or kill-switch mandates. Sector-specific regulations (FDA for healthcare, existing financial regulators) increasingly extend to AI applications.
 
 ### United Kingdom
 
@@ -208,6 +208,7 @@ AI Governance and Compliance bridges the gap between technical safety measures (
 [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology (per-node governance)]]
 
 ## Sources
+- WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)
 - Anthropic "Responsible Scaling Policy" — [anthropic.com](https://www.anthropic.com/rsp)

@@ -36,7 +36,7 @@ sequenceDiagram
 
 ## API 구현 예시
 
-다음은 Python 3.12, OpenAI Python SDK 2.54.0의 **Responses API 설명용 예제**다. `OPENAI_API_KEY`와 Function Calling을 지원하는 `OPENAI_MODEL`이 필요하다. Chat Completions의 nested `function` object와 Responses의 flat tool definition을 섞지 않는다. 실제 API 호출은 실행하지 않았으며 SDK request shape와 tool 결과 전달을 mock으로 검증했다.
+다음은 Python 3.12, OpenAI Python SDK 2.54.0의 **Responses API 설명용 예제**다. `OPENAI_API_KEY`와 Function Calling을 지원하는 `OPENAI_MODEL`이 필요하다. Chat Completions의 nested `function` object와 Responses의 flat tool definition을 섞지 않는다.
 
 ```python
 import json

@@ -6,62 +6,62 @@ order: 2
 
 ## 개요
 
-에이전트 시스템을 어떻게 구성하는가에 따라 성능, 비용, 안정성이 크게 달라진다. 주요 아키텍처 패턴: **Orchestrator & Sub-Agents**, **Router**, **Multi-Agent**.
+에이전트 시스템을 어떻게 구성하는가에 따라 성능, 비용, 안정성이 크게 달라진다. 이 문서는 **아키텍처 선택 가이드**다 — Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent, Long-running Agent의 구조와 선택 기준을 정리하고, 각 패턴의 세부 구현은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]](워크플로 패턴), [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct_Pattern]](단일 에이전트 루프), [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]](협업·실패 모드)에 맡긴다.
 
 ## 1. Single Agent (단일 에이전트)
 
-가장 단순한 형태. 하나의 LLM이 모든 결정과 실행 담당:
+가장 단순한 형태. 하나의 LLM이 도구를 호출하며 모든 결정과 실행을 담당한다.
 
 ```mermaid
 flowchart LR
     U[사용자] --> AG["단일 에이전트<br/>LLM + 도구들"] --> R[응답]
 ```
 
-**적합 케이스**: 도메인이 명확하고 범위가 제한적인 태스크.
-**한계**: 복잡한 멀티스텝 태스크에서 컨텍스트 과부하, 성능 저하.
+**적합 케이스**: 도메인이 명확하고 범위가 제한적인 태스크. 최신 모델은 수십 개 도구와 긴 컨텍스트를 감당하므로, 다른 패턴으로 넘어가기 전에 단일 에이전트 + 좋은 도구 설계로 충분한지부터 확인한다.
+**한계**: 작업이 길어질수록 컨텍스트가 쌓여 품질이 떨어진다([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]).
 
 ## 2. Orchestrator & Sub-Agents
 
-상위의 **Orchestrator**가 전략적 결정을 내리고, 전문화된 **Sub-Agents**에게 작업을 위임:
+상위의 **Orchestrator**가 계획을 세우고, 전문화된 **Sub-Agents**에게 작업을 위임한다. 각 Sub-Agent는 깨끗한 컨텍스트에서 시작해 요약된 결과만 돌려주므로, Orchestrator의 컨텍스트가 오염되지 않는다.
 
 ```mermaid
 flowchart TD
     U[사용자] --> ORC["Orchestrator<br/>계획 수립 + 분배"]
     ORC --> RS[리서치 Sub-Agent]
     ORC --> CD[코딩 Sub-Agent]
-    ORC --> AN[분석 Sub-Agent]
     ORC --> WR[글쓰기 Sub-Agent]
-    RS & CD & AN & WR --> RES[결과 취합 → 최종 응답]
+    RS & CD & WR --> RES[결과 취합 → 최종 응답]
 ```
 
-### LangGraph 구현 예시
+가장 단순한 구현은 **Sub-Agent를 도구로 감싸** Orchestrator에게 주는 것이다.
+
 ```python
-from langgraph.graph import StateGraph
-from langgraph_supervisor import create_supervisor
+import os
+from langchain.agents import create_agent
+from langchain.tools import tool
 
-# 전문화된 Sub-Agent 정의
-research_agent = create_react_agent(llm, tools=[tavily_search])
-code_agent = create_react_agent(llm, tools=[python_repl])
-writer_agent = create_react_agent(llm, tools=[file_write])
+model = os.environ["LANGCHAIN_MODEL"]  # "provider:model"
+research_agent = create_agent(model, tools=[web_search])
 
-# Supervisor (Orchestrator) 생성
-supervisor = create_supervisor(
-    agents={
-        "researcher": research_agent,
-        "coder": code_agent,
-        "writer": writer_agent
-    },
-    model=llm,
-    prompt="목표를 달성하기 위해 적절한 에이전트에게 작업을 위임하세요."
+@tool
+def research(question: str) -> str:
+    """Delegate a research question to the research sub-agent."""
+    result = research_agent.invoke({"messages": [{"role": "user", "content": question}]})
+    return result["messages"][-1].content  # 최종 요약만 반환
+
+orchestrator = create_agent(
+    model,
+    tools=[research, run_code, write_file],
+    system_prompt="목표를 달성하기 위해 필요한 작업을 적절한 도구(하위 에이전트)에 위임하세요.",
 )
 ```
 
-**장점**: 전문화로 성능↑, 각 에이전트의 컨텍스트 창 효율적 사용.
-**단점**: Orchestrator가 병목, Sub-Agent 간 통신 오버헤드.
+**장점**: 전문화, 컨텍스트 격리, 독립 작업의 병렬화.
+**단점**: Orchestrator가 병목, 위임 지시가 모호하면 Sub-Agent가 중복·누락 작업을 한다. Anthropic의 multi-agent 리서치 시스템 보고에 따르면 이 구조는 단일 에이전트보다 토큰을 수 배 더 쓰므로 가치가 높은 넓은 탐색 작업에 한정한다.
 
 ## 3. Router (라우터)
 
-입력에 따라 적절한 전문 에이전트 또는 파이프라인으로 라우팅:
+입력을 분류해 적절한 전문 에이전트 또는 파이프라인으로 보낸다.
 
 ```mermaid
 flowchart TD
@@ -73,39 +73,15 @@ flowchart TD
     FA & SR & DB & EX --> RES[통합 응답]
 ```
 
-### 구현 예시
-```python
-def route_query(query: str) -> str:
-    """쿼리 분류 후 라우팅"""
-    classification_prompt = f"""
-    다음 쿼리를 분류하세요:
-    - "faq": 자주 묻는 질문
-    - "search": 외부 검색 필요
-    - "database": 내부 DB 조회 필요
-    - "complex": 복잡한 분석 필요
-    
-    쿼리: {query}
-    분류:
-    """
-    category = llm.invoke(classification_prompt).strip()
-    
-    routes = {
-        "faq": faq_handler,
-        "search": search_agent,
-        "database": db_query_agent,
-        "complex": complex_analysis_agent
-    }
-    return routes.get(category, default_handler)(query)
-```
+분류는 작은 LLM, [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]], 임베딩 유사도 중 하나로 구현하고, 분류 결과는 [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]의 enum으로 받는다. 비용 관점의 라우팅(모델 크기 선택)은 [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]에서 다룬다.
 
 **장점**: 간단하고 빠름, 낮은 비용.
-**단점**: 라우팅 오류 시 잘못된 파이프라인 실행.
+**단점**: 라우팅 오류 시 잘못된 파이프라인 실행 — 분류 confidence가 낮으면 기본 경로로 보내는 fallback이 필요하다.
 
 ## 4. Multi-Agent (병렬/협력 에이전트)
 
-여러 에이전트가 **병렬로 작업**하거나 **서로 협력**:
+여러 에이전트가 **병렬로 작업**하거나 **서로 협력**한다.
 
-### 병렬 실행
 ```mermaid
 flowchart TD
     G["목표: 종합 분석 보고서"] --> A["에이전트A<br/>시장 분석"] & B["에이전트B<br/>경쟁사 분석"] & C["에이전트C<br/>재무 분석"]
@@ -116,66 +92,21 @@ flowchart TD
 import asyncio
 
 async def parallel_research(topic: str):
-    tasks = [
-        market_agent.ainvoke({"task": f"시장 분석: {topic}"}),
-        competitor_agent.ainvoke({"task": f"경쟁사 분석: {topic}"}),
-        financial_agent.ainvoke({"task": f"재무 분석: {topic}"})
-    ]
-    results = await asyncio.gather(*tasks)
-    return synthesis_agent.invoke({"data": results})
-```
-
-### Debate 패턴 (에이전트 간 토론)
-
-```mermaid
-flowchart TD
-    P["제안 에이전트<br/>아이디어 A 제시"] --> C["비평 에이전트<br/>아이디어 A의 약점 지적"]
-    C --> D["방어 에이전트<br/>약점에 대한 반론"]
-    D --> M["중재 에이전트<br/>최종 결론 도출"]
-```
-
-## 5. Long-running Agent (장기 실행 에이전트) *(2026년 5월)*
-
-수 분~수 일에 걸쳐 실행되는 에이전트 패턴. 기존 단기 실행(수 초~수 분) 패턴과 구분된다.
-
-```mermaid
-flowchart TD
-    LR["Long-running Agent"] --> T1["실행 시간: 수 분 ~ 최대 7일"]
-    LR --> T2["외부 트리거 대기<br/>웹훅, 휴먼 승인, API 응답"]
-    LR --> T3["상태 영속성<br/>중단 후 이전 상태에서 재개 (auto-resume)"]
-    LR --> T4["비동기 협력<br/>다른 에이전트·시스템의 완료를 기다림"]
-```
-
-**적합 케이스:**
-- 대규모 코드베이스 리팩토링 (수 시간)
-- 멀티 단계 규정 준수 검토 (외부 승인 포함)
-- 장기 리서치 태스크 (여러 날에 걸친 데이터 수집·분석)
-- Human-in-the-Loop 워크플로우 (사람 검토 대기)
-
-```python
-# Agent Runtime의 auto-resume 패턴 (개념적 예시)
-async def long_running_agent(task: str):
-    state = await runtime.create_session(task)
-    
-    # Phase 1: 초기 처리
-    result = await agent.process(state)
-    
-    # 외부 이벤트 대기 (웹훅/휴먼 승인) — 에이전트 일시 중단
-    await runtime.wait_for_event(
-        session_id=state.id,
-        event_type="human_approval",
-        timeout_days=7
+    results = await asyncio.gather(
+        market_agent.ainvoke({"messages": [{"role": "user", "content": f"시장 분석: {topic}"}]}),
+        competitor_agent.ainvoke({"messages": [{"role": "user", "content": f"경쟁사 분석: {topic}"}]}),
+        financial_agent.ainvoke({"messages": [{"role": "user", "content": f"재무 분석: {topic}"}]}),
     )
-    # 승인 후 자동 재개 (컨텍스트·상태 완전 복원)
-    
-    # Phase 2: 승인 후 계속
-    final_result = await agent.continue_processing(state)
-    return final_result
+    return await synthesis_agent.ainvoke({"messages": [{"role": "user", "content": str(results)}]})
 ```
 
-**인프라 요구사항**: Long-running Agent는 Agent Runtime(sub-second cold start, 최대 7일 운영, auto-resume) 없이는 구현이 매우 복잡하다. 자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+Debate·Voting·Blackboard 같은 협력 프로토콜과 multi-agent 시스템의 대표 실패 모드는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]], 조직 구조 관점의 토폴로지는 [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi_Agent_Topology]]에서 다룬다.
 
-**관련 프레임워크**: LangChain **Deep Agents**(`pip install deepagents`)는 이 패턴을 위한 opinionated harness로, `write_todos` 기반 태스크 플래닝·subagent spawning·context offloading을 내장 제공한다 → [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent_Frameworks]]
+## 5. Long-running Agent (장기 실행 에이전트)
+
+수 분~수 일에 걸쳐 실행되며, 웹훅·사람 승인·외부 작업 완료 같은 이벤트를 기다렸다가 재개하는 패턴. 대규모 리팩토링, 승인 단계가 있는 규정 준수 검토, 여러 날에 걸친 리서치가 대표 사례다.
+
+구현의 핵심은 모델이 아니라 런타임이다 — **상태 영속화(checkpoint)**, 중단 후 재개(durable execution), 장기 세션의 컨텍스트 압축이 필요하다. LangGraph의 checkpointer + `interrupt()`, 관리형 Agent Runtime([[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]), 계획·하위 에이전트·파일 기반 컨텍스트 오프로딩을 내장한 LangChain Deep Agents([[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent_Frameworks]])가 대표적인 선택지다. 사용자가 작업을 맡기고 떠나는 사용 형태는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]에서 다룬다.
 
 ## 아키텍처 선택 가이드
 
@@ -189,25 +120,23 @@ flowchart TD
     T -->|외부 이벤트·장기 태스크| LRA[Long-running Agent]
 ```
 
-## 아키텍처별 비용 특성
-
 | 아키텍처 | LLM 호출 수 | 비용 | 속도 | 실행 시간 |
 |---------|-----------|------|------|---------|
 | Single | 낮음 | 낮음 | 빠름 | 초~분 |
 | Router | 낮음 | 낮음 | 빠름 | 초~분 |
-| Orchestrator+Sub | 중간~높음 | 중간 | 중간 | 분 |
+| Orchestrator+Sub | 중간~높음 | 중간~높음 | 중간 | 분 |
 | Multi-Agent 병렬 | 높음 | 높음 | 빠름 (병렬) | 분 |
-| Multi-Agent 순차 | 높음 | 높음 | 느림 | 분~시간 |
 | Long-running | 가변 | 가변 | 비동기 | 시간~일 |
 
 ## AI Engineering에서의 역할
 
-에이전트 아키텍처 선택은 AI 시스템 설계의 **핵심 아키텍처 결정**이다. 단순함에서 시작하고(Single Agent), 복잡성이 필요한 경우에만 Multi-Agent로 확장하는 것이 모범 사례다. 복잡한 아키텍처는 성능을 높이지만 디버깅과 비용도 함께 증가한다.
+에이전트 아키텍처 선택은 AI 시스템 설계의 **핵심 아키텍처 결정**이다. 단순함에서 시작하고(Single Agent), 평가로 한계가 확인된 경우에만 Orchestrator·Multi-Agent로 확장하는 것이 모범 사례다. 복잡한 아키텍처는 성능을 높일 수 있지만 디버깅·비용·실패 모드도 함께 늘어난다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]
+[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
 
 ## 출처
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
-- LangGraph Multi-Agent 문서 — [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/concepts/multi_agent/)
+- Anthropic "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)
+- LangChain Multi-agent 문서 — [docs.langchain.com](https://docs.langchain.com/oss/python/langchain/multi-agent)
 - [[AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
