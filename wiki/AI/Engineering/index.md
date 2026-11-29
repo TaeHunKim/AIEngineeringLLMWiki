@@ -19,7 +19,6 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] — Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka, InfoNCE, LLM 기반 임베더, MTEB/BEIR, 리랭커 모델 *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] — CLIP/SigLIP 정렬, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] — Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) *(2026)*
-    - [[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]] — 블록 확산 + 블록 간 자기회귀, DiffusionGemma·Mercury 2, Speculative Decoding과의 관계 *(신규)*
 - 학습·조정 — [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training and Tuning]]
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] — 초기 학습 + 지속 적응
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] — 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분
@@ -32,6 +31,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율 *(2026)*
     - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents *(2026)*
     - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] — INT8/INT4, GPTQ, AWQ, GGUF
+    - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] — Masked/Block Diffusion, DiffusionGemma·Mercury, 병렬 디노이징의 지연-품질 트레이드오프 *(신규)*
 
 ---
 
@@ -117,7 +117,6 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A (Agent-to-Agent Protocol)]] — 에이전트 간 통신 오픈 표준 (Google, 2025)
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI (Agent-User Interaction Protocol)]] — 에이전트↔사용자 UI 실시간 양방향 스트리밍 표준 (CopilotKit, 2025)
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — 카탈로그 기반 선언적 생성 UI, AG-UI·MCP Apps와의 경계 *(신규)*
-        - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]] — ACP·UCP·AP2·Verifiable Intent, FIDO Payments WG, Mandate 기반 의도 증명 *(신규)*
 - 인프라 — [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
     - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] — AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
     - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] — Agent Runtime, Memory Bank, Gateway, Registry, Identity, **Agent Optimizer** *(2026년 5월)*
@@ -130,6 +129,8 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]] — Claude/OpenAI CUA/Gemini 컴퓨터 사용, Pipecat/LiveKit 음성 에이전트
     - [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL, 정지·인터럽트 준수 *(2026)*
     - [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] — 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet *(2026-10)*
+    - [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]] — UCP·ACP·AP2·x402·MPP 계층, AgentCore Payments, 인프라 강제 지출 한도 *(신규)*
+    - [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]] — 자율 취약점 발견·패치(AIxCC·Big Sleep·Codex Security), GTIG 2026-11 자동화 공격, 듀얼유즈 거버넌스 *(신규)*
 
 ---
 
@@ -170,7 +171,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] — Draft 모델 기반 가속, EAGLE-3, Medusa, n-gram/Prompt Lookup
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, 콜드 스타트
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance *(2026)*
-    - [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — LiteRT-LM·Apple Foundation Models·llama.cpp, 온디바이스 에이전트, 클라우드-엣지 분할 *(신규)*
+    - [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, 로컬+클라우드 하이브리드 *(신규)*
 
 ---
 

@@ -14,14 +14,12 @@ noGraph: true
 
 ### 신규 추가 문서 (New Pages)
 
-- **[[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Model Types`): 토큰 블록을 병렬 denoising하는 확산 언어 모델 — masked vs uniform state diffusion, 블록 확산 + 블록 간 자기회귀 하이브리드 디코딩, AR 모델에서 전환 학습, LLaDA·Gemini Diffusion·Mercury 2·DiffusionGemma, Speculative Decoding과의 경계.
 - **[[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]** (`Model Engineering / Training & Tuning`): 규칙 verifier·Bradley-Terry RM·GenRM·PRM·rubric 보상 비교, RLVR에서 Rubrics as Rewards로의 확장, reward hacking 증상별 대응, RewardBench 2.
-- **[[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): LiteRT-LM(Gemma 4 E2B/E4B)·Apple Foundation Models·llama.cpp·MLX 스택, 온디바이스 에이전트 설계, 클라우드-엣지 분할 라우팅, 배포·평가·관측 고려사항.
-- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]]** (`Agent Engineering / Agent Skills & Protocols`): ACP(OpenAI·Stripe)·UCP(Google·Shopify)·AP2·Mastercard Verifiable Intent의 층위 구분, Mandate 기반 의도 증명, 2026-04 FIDO Alliance Payments/Agentic Authentication WG 이관.
 - **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]** (`Agent Engineering / Agent Skills & Protocols`): 카탈로그 기반 선언적 생성 UI 프로토콜을 별도 문서로 분리하고 AG-UI·MCP Apps와의 경계를 정리.
 
 ### 주요 보강 문서 (Major Content Updates)
 
+- **2026-11-22 신규 문서 보강**: [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]에 AR 모델에서의 전환 학습·uniform state diffusion, [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]에 Mastercard Verifiable Intent·FIDO 작업 그룹, [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]에 LiteRT-LM·Apple Foundation Models 플랫폼 런타임과 온디바이스 에이전트 설계를 추가.
 - **[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]]**: OWASP LLM Top 10을 2025판으로 정정하고 **OWASP Top 10 for Agentic Applications 2026**(ASI01~10) 매핑 표 추가, 공격자 LLM 기법(PAIR·TAP·GCG·AutoDAN) 표, ALERT 벤치마크 출처 정정.
 - **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: SKILL.md 형식(YAML frontmatter)·Progressive Disclosure·Skills vs Tools vs MCP를 재작성하고 2026-10 **AAIF 기증** 반영.
 - **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]**: 2026-07-28 spec 기준으로 재구성, 폐기 예정 기능(Sampling·Roots·세션 등)을 한 표로 정리, Python SDK 2.x `MCPServer` 예제.
@@ -38,6 +36,24 @@ noGraph: true
 - **중복 제거**: Google 관리형 에이전트 플랫폼 설명을 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]로 일원화하고 7개 문서의 반복 설명·검증 불가 SDK 코드 제거. 헤딩의 날짜 태그 삭제.
 - **대형 문서 다이어트**: [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]](435→약 130줄), [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]](오픈 guard 모델 표·프레임워크 중립 hook 패턴), [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]], [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]], [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]], [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]], [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]], [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]](선택 가이드로 축소).
 - **정확성**: LangChain v1 `create_agent`로 예제 통일, 하드코딩된 구형 모델명·가격 제거, 모든 Python 코드 블록 구문 검증, Plan-and-Solve 저자 등 인용 오류 정정, Graph Engineering 허브 축소.
+
+## 2026-11-22
+
+### 신규 추가 문서 (New Pages)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]** (`Agent Engineering / Agent Applications`): 에이전트 결제·커머스 프로토콜을 Checkout(UCP, ACP)·Authorization(AP2 Mandate)·Settlement(x402, MPP) 세 계층으로 정리하고, Bedrock AgentCore Payments(preview → GA → Marketplace x402)와 인프라 강제 지출 한도·결제 유도 prompt injection·멱등성·mandate 폐기 설계를 다룸.
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]** (`Agent Engineering / Agent Applications`): DARPA AIxCC·Big Sleep·Codex Security로 본 자율 취약점 발견·재현·패치 파이프라인, GTIG 2026-11-17 보고의 `exploit_agent` 패치-차분 자동 공격, CSA 패치 SLA 권고와 듀얼유즈 거버넌스.
+- **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Architecture & Efficiency`): Masked Diffusion·Block Diffusion·Fast-dLLM 원리, DiffusionGemma(26B MoE / 3.8B active, 256 토큰 블록)·Gemini Diffusion·Mercury 비교, 저동시성에서 커지고 고동시성에서 줄어드는 지연 이득.
+- **[[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): SLM·4-bit 모델 선택, prefill/decode별 CPU·GPU·NPU 적합성 연구, 지속 부하 thermal throttling, 로컬+클라우드 하이브리드 라우팅.
+
+### 주요 보강 문서 (Major Content Updates)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: MemoryDojo·MemForm 기반 **Memory Poisoning** 절(쓰기 경로 방어 표)과 on-policy self-distillation으로 학습하는 **Weight Memory** 절 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: Spec-driven 개발을 spec 엄격도 3단계와 Spec Kit·Kiro·OpenSpec 비교로 확장하고 병렬 에이전트 오케스트레이션 항목 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: 도구 호출 관문인 **Tool Gateway**(LangSmith Tool Gateway, AgentCore Gateway)와 Microsoft Entra Agent ID 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: AP2 현황(human-not-present, FIDO 작업 그룹 표준화)과 UCP·ACP·x402·MPP 계층 연결.
+
+---
 
 ## 2026-11-15
 

@@ -89,7 +89,7 @@ pdfplumber로 페이지별 텍스트를 읽는다 ...
 
 에이전트가 외부 세계와 통신하기 위한 주요 오픈 표준:
 
-| | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce\|커머스 프로토콜]] |
+| | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]] | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|커머스 프로토콜]] |
 |--|-----|-----|-----|-----|-----|
 | **대상** | LLM ↔ 도구/서비스 | 에이전트 ↔ 에이전트 | 에이전트 ↔ 사용자 UI | 에이전트 → UI 컴포넌트 생성 | 에이전트 ↔ 판매자·결제 시스템 |
 | **발표** | Anthropic, 2024년 11월 | Google, 2025년 4월 | CopilotKit, 2025년 6월 | Google | ACP(OpenAI·Stripe), UCP(Google), AP2(Google) |

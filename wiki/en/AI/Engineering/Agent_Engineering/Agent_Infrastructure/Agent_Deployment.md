@@ -72,6 +72,15 @@ The **Gateway** is the single control point for all agent traffic — unified au
 
 The **Registry** is the central catalog of agents, tools, skills and MCP Servers in the organization. Registering only items pre-reviewed by the security team blocks execution of unreviewed agents and tools; versioning enables rollback and gradual rollout; and per-team access control limits who can use sensitive agents. Gateways and Registries from the MCP perspective are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]].
 
+### Tool Gateway — A Dedicated Gate for Tool Calls
+
+Where Agent Gateway handles traffic coming **into** agents, a Tool Gateway consolidates the calls agents make **out** to external tools. If every agent holds its own OAuth tokens per SaaS, credentials scatter and policy and audit differ per agent. A Tool Gateway moves credential storage, delegated user auth, allow/deny policies, approval requests, and tracing into a managed layer.
+
+- **LangSmith Tool Gateway** (2026-11-19 public beta): Agents call a single kit URL, admins attach per-tool deny and approval policies, and every call is traced. It ships built-in servers for Google, Microsoft, Salesforce, GitHub, Linear, and others.
+- **AgentCore Gateway**: Exposes APIs and Lambdas as MCP tools, and also serves as the path for connecting a catalog of paid x402 endpoints (→ [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]).
+
+Injecting credentials outside the model context follows the same principle as the egress proxy pattern in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]].
+
 ## Agent Identity
 
 A system that gives agents cryptographically verifiable identities. When several agents share a service account, you can't answer "who read this DB?"
@@ -115,7 +124,9 @@ Work is converging on **composing existing identity standards for agents** rathe
 | IETF WIMSE WG | `draft-ietf-wimse-aims` (AI Identity Management System) | An individual draft (`draft-klrc-aiagent-auth`) adopted as a WG document. Best practices composing WIMSE identifiers, SPIFFE credentials, OAuth token exchange (RFC 8693), transaction tokens and more for agent authentication and authorization. Still an Internet-Draft |
 | FIDO Alliance | Agentic Authentication TWG (2026-04~) | Phishing-resistant authentication when users delegate actions to agents |
 
-Current OAuth alone struggles to express **multi-hop delegation chains** (user → agent A → sub-agent B → tool), and scopes don't map 1:1 to an agent's actual capabilities. In practice this is compensated by issuing a new, narrower-scoped token at each hop via token exchange and recording the delegation path in audit logs. When the delegated intent itself must be proven, as in payments, see the Mandate approach in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce]].
+Current OAuth alone struggles to express **multi-hop delegation chains** (user → agent A → sub-agent B → tool), and scopes don't map 1:1 to an agent's actual capabilities. In practice this is compensated by issuing a new, narrower-scoped token at each hop via token exchange and recording the delegation path in audit logs. When the delegated intent itself must be proven, as in payments, see the Mandate approach in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]].
+
+On the enterprise identity product side, **Microsoft Entra Agent ID** implements this direction. It extends Entra's identity and security capabilities to agents with agent identities and the **agent identity blueprints** (parent-child templates) that stamp them out, using these identities in OAuth 2.0, MCP, and A2A flows. Third-party agents can connect via the Entra ID Auth SDK (sidecar) or workload identity federation. The key point is treating agents as subjects of conditional access and lifecycle management in the same directory as human accounts.
 
 ## Pre- and Post-Deployment Validation: Simulation and Optimizer
 
@@ -170,7 +181,7 @@ Continuous improvement loop:
 Agent Deployment is **the layer that elevates an agent from prototype to enterprise system**. No matter how good an agent's Planning, Memory and Tools, without proper Deployment infrastructure, long-running operation, security, auditing and scaling are impossible. Especially in regulated industries (finance, healthcare, legal), the combination of Identity + Gateway + Registry is becoming a prerequisite for adopting AI automation.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]
 
 ## Sources
 - [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (existing wiki source, first published Nov 2025 → updated May 2026)
@@ -184,3 +195,5 @@ Agent Deployment is **the layer that elevates an agent from prototype to enterpr
 - NIST NCCoE "Accelerating the Adoption of Software and AI Agent Identity and Authorization" (concept paper, 2026-02-05) — [nccoe.nist.gov](https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf)
 - IETF "AI Identity Management System" (draft-ietf-wimse-aims) — [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims)
 - FIDO Alliance "FIDO Alliance to Develop Standards for Trusted AI Agent Interactions" (2026-04-28) — [fidoalliance.org](https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/)
+- LangChain (2026-11-19) "LangSmith Tool Gateway: Secure, governed tool use for agents" — [langchain.com](https://www.langchain.com/blog/langsmith-tool-gateway)
+- Microsoft Learn "What is Microsoft Entra Agent ID?" — [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id)

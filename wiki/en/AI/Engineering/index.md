@@ -19,7 +19,6 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] — Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka, InfoNCE, LLM-based Embedder, MTEB/BEIR, Reranker Model *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] — CLIP/SigLIP Alignment, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] — System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs trainable, calibration(ECE) *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]] — Block diffusion + autoregression across blocks, DiffusionGemma / Mercury 2, relation to Speculative Decoding *(New)*
 - Training & Tuning — [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training and Tuning]]
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] — Initial Training + Continuous Adaptation
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] — Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR)
@@ -32,6 +31,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, vocabulary size trade-off, multilingual/Korean token efficiency *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents *(2026)*
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] — INT8/INT4, GPTQ, AWQ, GGUF
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] — Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff of parallel denoising *(New)*
 
 ---
 
@@ -117,7 +117,6 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A (Agent-to-Agent Protocol)]] — Open standard for inter-agent communication (Google, 2025)
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI (Agent-User Interaction Protocol)]] — Real-time bidirectional streaming standard for agent↔user UI (CopilotKit, 2025)
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — Catalog-based declarative generative UI, boundaries with AG-UI and MCP Apps *(New)*
-        - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]] — ACP / UCP / AP2 / Verifiable Intent, FIDO Payments WG, Mandate-based proof of intent *(New)*
 - Infrastructure — [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
     - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] — AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
     - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] — Agent Runtime, Memory Bank, Gateway, Registry, Identity, **Agent Optimizer** *(May 2026)*
@@ -130,6 +129,8 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]] — Claude/OpenAI CUA/Gemini computer use, Pipecat/LiveKit voice agents
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL, stop/interrupt compliance *(2026)*
     - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] — Delegated, parallel, and proactive agents; triggers, approval gates, notifications; GPT-6 Pro parallel agents, Claude Duet *(2026-10)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]] — UCP·ACP·AP2·x402·MPP layers, AgentCore Payments, infrastructure-enforced spending limits *(New)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]] — Autonomous vulnerability discovery and patching (AIxCC, Big Sleep, Codex Security), GTIG 2026-11 automated attacks, dual-use governance *(New)*
 
 ---
 
@@ -170,7 +171,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] — Draft-model-based acceleration, EAGLE-3, Medusa, n-gram/Prompt Lookup
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, cold start
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA logit masking, Jump-Forward, XGrammar/Outlines/llguidance *(2026)*
-    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — LiteRT-LM / Apple Foundation Models / llama.cpp, on-device agents, cloud–edge split *(New)*
+    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, local + cloud hybrid *(New)*
 
 ---
 

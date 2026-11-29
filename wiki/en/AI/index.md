@@ -18,6 +18,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]]: Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR)
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT / LoRA / QLoRA]]: LoRA math, QLoRA NF4+double quantization, HuggingFace implementation
 - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]]: PTQ/GPTQ/AWQ/GGUF, memory calculation by precision
+- [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]: Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff vs. AR
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]]: Hinton 2015 origin, Teacher-Student, DistilBERT/Phi/DeepSeek-R1
 - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]: Dense vs MoE (Total/Active Params), RoPE/YaRN/LongRoPE long-context, SLM-for-Agents
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]]: Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse
@@ -26,7 +27,6 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]]: VLM architecture (adapter-bridged vs. native), image tokenization, audio/video, MMMU/DocVQA
 - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]]: BPE/WordPiece/SentencePiece, vocabulary-size trade-offs, multilingual/Korean token efficiency
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]]: Jev-style System One Models, Choice/Score/Noul primitives, logprob wrappers vs trained models, calibration (ECE)
-- [[en/AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]]: Block diffusion + autoregression across blocks, DiffusionGemma / Mercury 2
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]]: Bi/Cross-encoder/Late Interaction (ColBERT), Matryoshka Representation Learning, InfoNCE, LLM-based embedders, MTEB/BEIR, reranker models
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]]: Multimodal embedding models — CLIP/SigLIP alignment, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 comparison
 
@@ -84,7 +84,6 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]: Agent Card, task request/response structure, v1.0 spec (Google 2025)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]]: Real-time bidirectional streaming standard for agent↔user UI (CopilotKit 2025)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]: Catalog-based declarative generative UI (Google)
-- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce]]: ACP / UCP / AP2 / Verifiable Intent, FIDO Payments WG
 - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]]: AutoGen v0.4 → Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]: Coordination patterns, MASFT/MAST failure taxonomy (Cemri et al. NeurIPS 2025)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]]: Claude/OpenAI CUA/Gemini, Pipecat/LiveKit
@@ -95,6 +94,8 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]: AGENTS.md, spec-driven development, Plan→Edit→Verify loop, worktree parallelism, ACI
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]]: Planner/Researcher/Synthesizer, bounded sub-agents, citation verification, BrowseComp
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]: Delegated, parallel, and proactive agents; trigger, approval-gate, and notification design
+- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]: UCP·ACP·AP2·x402·MPP layers and spending-limit, approval, and audit design
+- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]: Autonomous vulnerability discovery and patching, responding to agent-driven attacks, dual-use governance
 - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]]: container/gVisor/microVM isolation, egress control, credential-injection proxy
 
 #### Harness Engineering
@@ -127,7 +128,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]]: Draft/Target models, acceptance rate, SpecInfer/Medusa/EAGLE-3/n-gram
 - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput scheduling, cold start
 - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]]: FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar/Outlines/llguidance
-- [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]: LiteRT-LM / Apple Foundation Models / llama.cpp, on-device agents
+- [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]: SLM and 4-bit on-device inference, per-stage NPU performance, thermal, hybrid routing
 
 #### Graph Engineering
 - [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]]: Node/edge types, LangGraph `Send()` dynamic routing, identity/budget/guardrail governance, Graph-of-Agents

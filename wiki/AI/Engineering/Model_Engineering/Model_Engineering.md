@@ -43,7 +43,6 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | 임베딩·리랭커 모델 자체 — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB |
 | [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | 멀티모달 임베딩 모델 — 정렬 학습, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 |
 | [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) |
-| [[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models\|Diffusion_Language_Models]] | 블록 확산 + 블록 간 자기회귀, AR vs Diffusion, DiffusionGemma·Mercury 2, Speculative Decoding과의 관계 |
 
 ### 학습·조정
 
@@ -66,6 +65,7 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]] | BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율 |
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents |
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 양자화, GPTQ/AWQ/GGUF |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion_Language_Models]] | Masked/Block Diffusion, DiffusionGemma·Mercury, 지연-품질 트레이드오프 |
 
 ## 언제 어떤 기술을 선택하는가
 

@@ -72,6 +72,15 @@ flowchart LR
 
 **Registry**는 조직 내 에이전트·도구·스킬·MCP Server의 중앙 카탈로그다. 보안 팀이 사전 검토한 항목만 등록해 미검토 에이전트·도구의 실행을 막고, 버전 관리로 롤백과 점진적 롤아웃을 가능하게 하며, 팀별 접근 제어로 민감 에이전트의 사용 범위를 제한한다. MCP 관점의 Gateway·Registry는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]에서 다룬다.
 
+### Tool Gateway — 도구 호출 전용 관문
+
+Agent Gateway가 에이전트로 **들어오는** 트래픽을 다룬다면, Tool Gateway는 에이전트가 외부 도구로 **나가는** 호출을 한곳에 모은다. 각 에이전트가 SaaS별 OAuth 토큰을 직접 들고 있으면 자격 증명이 흩어지고 정책·감사가 에이전트마다 달라진다. Tool Gateway는 자격 증명 보관·사용자 위임 인증·allow/deny 정책·승인 요청·trace를 관리형 계층으로 뺀다.
+
+- **LangSmith Tool Gateway** (2026-11-19 public beta): 에이전트는 하나의 kit URL만 호출하고, 관리자가 도구별 거부·승인 정책을 걸며 모든 호출이 trace된다. Google·Microsoft·Salesforce·GitHub·Linear 등의 내장 서버를 제공한다.
+- **AgentCore Gateway**: API·Lambda를 MCP 도구로 노출하고, 유료 x402 엔드포인트 카탈로그를 연결하는 경로로도 쓰인다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]).
+
+자격 증명을 모델 컨텍스트 밖에서 주입한다는 원리는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]의 egress proxy 패턴과 같다.
+
 ## Agent Identity
 
 에이전트에 암호화 기반의 검증 가능한 신원을 부여하는 시스템. 서비스 계정을 여러 에이전트가 공유하면 "누가 이 DB를 읽었나"를 답할 수 없다.
@@ -114,7 +123,9 @@ Agent Identity (예: SPIFFE 기반):
 | IETF WIMSE WG | `draft-ietf-wimse-aims` (AI Identity Management System) | 개인 draft(`draft-klrc-aiagent-auth`)가 WG 문서로 채택됨. WIMSE 식별자·SPIFFE 자격 증명·OAuth token exchange(RFC 8693)·transaction token 등을 에이전트 인증·인가에 조합하는 best practice. 아직 Internet-Draft 단계 |
 | FIDO Alliance | Agentic Authentication TWG (2026-04~) | 사용자가 에이전트에 행동을 위임할 때의 피싱 저항형 인증 |
 
-현행 OAuth만으로는 **다단계 위임 체인**(사용자 → 에이전트 A → 하위 에이전트 B → 도구)을 표현하기 어렵고, scope가 에이전트의 실제 능력과 1:1로 대응하지 않는다는 한계가 지적된다. 실무에서는 token exchange로 단계마다 scope를 좁힌 토큰을 새로 발급하고, 위임 경로를 감사 로그에 남기는 방식으로 보완한다. 결제처럼 위임 의도 자체를 증명해야 하는 경우는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic_Commerce]]의 Mandate 방식을 참고한다.
+현행 OAuth만으로는 **다단계 위임 체인**(사용자 → 에이전트 A → 하위 에이전트 B → 도구)을 표현하기 어렵고, scope가 에이전트의 실제 능력과 1:1로 대응하지 않는다는 한계가 지적된다. 실무에서는 token exchange로 단계마다 scope를 좁힌 토큰을 새로 발급하고, 위임 경로를 감사 로그에 남기는 방식으로 보완한다. 결제처럼 위임 의도 자체를 증명해야 하는 경우는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]의 Mandate 방식을 참고한다.
+
+기업 ID 제품 쪽에서는 **Microsoft Entra Agent ID**가 이 방향을 구현한다. Entra의 신원·보안 기능을 에이전트로 확장해 에이전트 신원과 이를 찍어내는 **agent identity blueprint**(부모-자식 템플릿)를 두고, OAuth 2.0·MCP·A2A 흐름에서 이 신원을 쓴다. 타사 에이전트도 Entra ID Auth SDK(sidecar)나 workload identity federation으로 연결할 수 있다. 사람 계정과 같은 디렉터리에서 에이전트를 조건부 접근·수명 주기 관리 대상으로 다룬다는 점이 핵심이다.
 
 ## 배포 전후 검증: Simulation과 Optimizer
 
@@ -169,7 +180,7 @@ flowchart TD
 Agent Deployment는 **에이전트를 프로토타입에서 엔터프라이즈 시스템으로 격상시키는 레이어**다. 아무리 뛰어난 Planning·Memory·Tools를 갖춘 에이전트도 적절한 Deployment 인프라 없이는 장기 운영·보안·감사·규모 확장이 불가능하다. 특히 규제 산업(금융, 의료, 법률)에서 Identity + Gateway + Registry의 조합은 AI 자동화 도입의 전제 조건이 되고 있다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic_Commerce]]
+[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]
 
 ## 출처
 - [[AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
@@ -183,3 +194,5 @@ Agent Deployment는 **에이전트를 프로토타입에서 엔터프라이즈 �
 - NIST NCCoE "Accelerating the Adoption of Software and AI Agent Identity and Authorization" (concept paper, 2026-02-05) — [nccoe.nist.gov](https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf)
 - IETF "AI Identity Management System" (draft-ietf-wimse-aims) — [datatracker.ietf.org](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims)
 - FIDO Alliance "FIDO Alliance to Develop Standards for Trusted AI Agent Interactions" (2026-04-28) — [fidoalliance.org](https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/)
+- LangChain (2026-11-19) "LangSmith Tool Gateway: Secure, governed tool use for agents" — [langchain.com](https://www.langchain.com/blog/langsmith-tool-gateway)
+- Microsoft Learn "What is Microsoft Entra Agent ID?" — [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id)

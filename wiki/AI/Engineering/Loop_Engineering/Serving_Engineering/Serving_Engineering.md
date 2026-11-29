@@ -69,7 +69,7 @@ Goodput
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup, 수락률(acceptance rate) |
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | 다중 GPU·다중 리전 — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP 병렬화, Goodput 스케줄링, 콜드 스타트 |
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | LiteRT-LM·Apple Foundation Models·llama.cpp/MLX, 온디바이스 에이전트, 클라우드-엣지 분할 |
+| [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 *(2026-11)* |
 
 ## 경계 정리
 
@@ -85,7 +85,7 @@ Goodput
 셀프호스팅이 API 호출보다 유리해지는 임계 규모(요청량이 일정 수준을 넘어서면 자체 GPU 인프라 비용이 API 종량제보다 저렴해지는 지점)에 도달한 조직에게 이 계층의 최적화는 총소유비용(TCO)에 직접 반영된다. PagedAttention·RadixAttention 같은 기법이 서빙 엔진에 기본 내장되면서, 실무자가 직접 구현할 일은 줄었지만 "어떤 엔진을 왜 선택하는가"는 여전히 아키텍처 결정이다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Loop_Engineering/Production_Operations|Production_Operations]]
+[[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Loop_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]]
 
 ## 출처
 - Kwon et al. (2023) "Efficient Memory Management for LLM Serving with PagedAttention" — [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)

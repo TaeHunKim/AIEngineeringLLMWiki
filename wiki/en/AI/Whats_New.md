@@ -14,14 +14,12 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ### New Pages
 
-- **[[en/AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Model Types`): Diffusion language models that denoise token blocks in parallel — masked vs uniform state diffusion, hybrid decoding with block diffusion + autoregression across blocks, conversion training from AR models, LLaDA / Gemini Diffusion / Mercury 2 / DiffusionGemma, and the boundary with Speculative Decoding.
 - **[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]** (`Model Engineering / Training & Tuning`): Comparison of rule-based verifiers, Bradley-Terry RMs, GenRMs, PRMs and rubric rewards; the extension from RLVR to Rubrics as Rewards; reward-hacking symptoms and mitigations; RewardBench 2.
-- **[[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): LiteRT-LM (Gemma 4 E2B/E4B), Apple Foundation Models, llama.cpp and MLX stacks; on-device agent design; cloud–edge split routing; distribution, evaluation and observability considerations.
-- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]]** (`Agent Engineering / Agent Skills & Protocols`): Layering of ACP (OpenAI·Stripe), UCP (Google·Shopify), AP2 and Mastercard Verifiable Intent; Mandate-based proof of intent; the 2026-04 move to the FIDO Alliance Payments / Agentic Authentication WGs.
 - **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]** (`Agent Engineering / Agent Skills & Protocols`): The catalog-based declarative generative UI protocol split into its own page, with boundaries against AG-UI and MCP Apps.
 
 ### Major Content Updates
 
+- **Enriching pages added on 2026-11-22**: added conversion training from AR models and uniform state diffusion to [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]], Mastercard Verifiable Intent and the FIDO working groups to [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]], and LiteRT-LM / Apple Foundation Models platform runtimes and on-device agent design to [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]].
 - **[[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]]**: Corrected the OWASP LLM Top 10 to the 2025 edition, added an **OWASP Top 10 for Agentic Applications 2026** (ASI01–10) mapping table and an attacker-LLM techniques table (PAIR, TAP, GCG, AutoDAN), and fixed the ALERT benchmark attribution.
 - **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: Rewrote the SKILL.md format (YAML frontmatter), Progressive Disclosure and Skills vs Tools vs MCP, reflecting the 2026-10 **donation to AAIF**.
 - **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]**: Restructured around the 2026-07-28 spec, consolidated deprecated features (Sampling, Roots, sessions, etc.) into one table, and added a Python SDK 2.x `MCPServer` example.
@@ -38,6 +36,24 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 - **Deduplication**: Consolidated the Google managed agent platform description into [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]], removing repeated descriptions and unverifiable SDK code from seven pages. Removed date tags from headings.
 - **Slimming large pages**: [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]] (435 → ~130 lines), [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] (open guard model table, framework-neutral hook pattern), [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]], [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]], [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]], [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]], [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]], [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] (reduced to a selection guide).
 - **Accuracy**: Unified examples on LangChain v1 `create_agent`, removed hard-coded legacy model names and prices, syntax-checked every Python code block, corrected citation errors such as the Plan-and-Solve authors, and shrank the Graph Engineering hub.
+
+## 2026-11-22
+
+### New Pages
+
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]** (`Agent Engineering / Agent Applications`): Organizes agent payment and commerce protocols into three layers — Checkout (UCP, ACP), Authorization (AP2 Mandate), and Settlement (x402, MPP) — and covers Bedrock AgentCore Payments (preview → GA → Marketplace x402) along with infrastructure-enforced spending limits, payment-steering prompt injection, idempotency, and mandate revocation.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]** (`Agent Engineering / Agent Applications`): Autonomous vulnerability discovery, reproduction, and patching pipelines seen through DARPA AIxCC, Big Sleep, and Codex Security; the `exploit_agent` patch-diffing automated attacks in the GTIG 2026-11-17 report; CSA patch-SLA recommendations and dual-use governance.
+- **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]** (`Model Engineering / Architecture & Efficiency`): Principles of Masked Diffusion, Block Diffusion, and Fast-dLLM; comparison of DiffusionGemma (26B MoE / 3.8B active, 256-token blocks), Gemini Diffusion, and Mercury; latency gains that grow at low concurrency and shrink at high concurrency.
+- **[[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]** (`Loop Engineering / Serving Engineering`): SLM and 4-bit model selection, research on CPU/GPU/NPU fit per prefill/decode stage, sustained-load thermal throttling, and local + cloud hybrid routing.
+
+### Major Content Updates
+
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]**: Added a **Memory Poisoning** section based on MemoryDojo and MemForm (with a write-path defense table) and a **Weight Memory** section trained via on-policy self-distillation.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: Expanded spec-driven development with three levels of spec rigor and a Spec Kit / Kiro / OpenSpec comparison, and added parallel agent orchestration.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]**: Added the **Tool Gateway** for tool calls (LangSmith Tool Gateway, AgentCore Gateway) and Microsoft Entra Agent ID.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]**: Updated AP2 status (human-not-present, standardization in FIDO working groups) and linked the UCP, ACP, x402, and MPP layers.
+
+---
 
 ## 2026-11-15
 

@@ -89,7 +89,7 @@ The three are not competitors but different layers. An MCP server exposes the Ji
 
 Key open standards for agents to communicate with the outside world:
 
-| | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce\|Commerce protocols]] |
+| | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]] | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Commerce protocols]] |
 |--|-----|-----|-----|-----|-----|
 | **Target** | LLM ↔ tools/services | Agent ↔ agent | Agent ↔ user UI | Agent → UI component generation | Agent ↔ merchant/payment systems |
 | **Announced** | Anthropic, Nov 2024 | Google, Apr 2025 | CopilotKit, Jun 2025 | Google | ACP (OpenAI·Stripe), UCP (Google), AP2 (Google) |

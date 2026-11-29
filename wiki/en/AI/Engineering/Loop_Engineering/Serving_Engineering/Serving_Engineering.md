@@ -69,7 +69,7 @@ Goodput
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative Decoding]] | Draft-model-based acceleration — EAGLE-3, Medusa, n-gram/Prompt Lookup, acceptance rate |
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Multi-GPU/multi-region — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP parallelism, goodput scheduling, cold start |
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained Decoding]] | FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | LiteRT-LM, Apple Foundation Models, llama.cpp/MLX, on-device agents, cloud–edge split |
+| [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, LiteRT-LM / Apple Foundation Models, local + cloud hybrid routing *(2026-11)* |
 
 ## Boundaries
 
@@ -85,7 +85,7 @@ Goodput
 For organizations that have reached the scale where self-hosting becomes more cost-effective than API calls (the point where request volume is high enough that self-hosted GPU infrastructure costs less than metered API pricing), optimization at this layer directly shows up in total cost of ownership (TCO). As techniques like PagedAttention and RadixAttention become built into serving engines by default, practitioners implement them less often themselves, but "which engine to choose and why" remains an architectural decision.
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]]
+[[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]
 
 ## Sources
 - Kwon et al. (2023) "Efficient Memory Management for LLM Serving with PagedAttention" — [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)
