@@ -176,7 +176,7 @@ class DataQualityPipeline:
         return {**raw_sample, "quality_score": quality}
 ```
 
-## Agent Quality Flywheel *(May 2026)*
+## Agent Quality Flywheel
 
 A Data Flywheel structure specialized for agent systems. Unlike general LLM flywheels, **execution trace** data is the core:
 

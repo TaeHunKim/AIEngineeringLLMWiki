@@ -159,9 +159,9 @@ scores = [e.evaluate(execution_trace) for e in evaluators]
 final_score = weighted_average(scores, weights=[0.2, 0.2, 0.3, 0.3])
 ```
 
-## Agent Simulation *(2026년 5월)*
+## Agent Simulation
 
-배포 전 에이전트를 수천 가지 시나리오로 사전 검증하는 규모 평가 방식. Critic Agent와 결합하면 자동 stress-test가 가능하다 [1][2].
+배포 전 에이전트를 수천 가지 시나리오로 사전 검증하는 규모 평가 방식. Critic Agent와 결합하면 자동 stress-test가 가능하다 [1][2]. 관리형 플랫폼의 Simulation 기능과 배포 파이프라인에서의 위치는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] 참고.
 
 ```mermaid
 flowchart TD

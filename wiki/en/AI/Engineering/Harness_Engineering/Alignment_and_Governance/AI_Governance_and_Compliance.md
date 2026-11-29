@@ -188,6 +188,18 @@ WMDP (Weapons of Mass Destruction Proxy) benchmark:
 
 RSP and Preparedness Framework CBRN risk assessments practically use this benchmark family.
 
+## Technical Trust Mechanisms: Watermarking, Differential Privacy, Fairness
+
+Some regulatory requirements are met not by output filters but by separate technical mechanisms.
+
+| Mechanism | Question it addresses | Representative techniques |
+|---|---|---|
+| **Watermarking / provenance** | Was this content made by AI? | SynthID (Google DeepMind, inserts statistical patterns into token selection probabilities), Stable Signature (Meta, embedded in image model weights), C2PA (cryptographically signed provenance metadata) |
+| **Differential privacy** | Does the model leak a specific individual's training data? | Adding controlled noise during training (DP-SGD) — guarantees via ε that the output distribution is nearly the same whether or not one individual's data is included |
+| **Fairness evaluation** | Are groups or individuals systematically treated differently? | Group / Individual / Counterfactual Fairness metrics |
+
+Because the EU AI Act's transparency obligations (Art. 50) require machine-readable marking of generated content, watermarking and C2PA are also regulatory compliance tools. Fairness criteria often cannot all be satisfied at once (the impossibility theorem of Kleinberg et al., 2016), so document which criterion takes priority given the domain and legal requirements. Unlike output filtering, differential privacy reduces the possibility of leakage at **training time**, which makes it especially important when fine-tuning on medical or financial data.
+
 ## Practitioner Checklist
 
 ```
@@ -223,3 +235,7 @@ AI Governance and Compliance bridges the gap between technical safety measures (
 - Mitchell et al. (2019) "Model Cards for Model Reporting" — [arXiv:1810.03993](https://arxiv.org/abs/1810.03993)
 - Ministry of Science and ICT (Republic of Korea), "Framework Act on the Development of Artificial Intelligence and the Establishment of a Foundation for Trust" — [law.go.kr](https://www.law.go.kr)
 - AI Engineering from Scratch, Phase 18 · Lessons 17-18, 24-30 (governance, regulation, cards, dual-use) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/18-ethics-safety-alignment)
+- Google DeepMind "SynthID" — [deepmind.google/technologies/synthid](https://deepmind.google/technologies/synthid/)
+- Meta AI "Stable Signature" — [ai.meta.com](https://ai.meta.com/blog/stable-signature-watermarking-generative-ai/)
+- C2PA official spec — [c2pa.org](https://c2pa.org)
+- Kleinberg, Mullainathan & Raghavan (2016) "Inherent Trade-Offs in the Fair Determination of Risk Scores" — [arXiv:1609.05807](https://arxiv.org/abs/1609.05807)

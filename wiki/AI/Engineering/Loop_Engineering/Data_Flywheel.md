@@ -176,7 +176,7 @@ class DataQualityPipeline:
         return {**raw_sample, "quality_score": quality}
 ```
 
-## Agent Quality Flywheel *(2026년 5월)*
+## Agent Quality Flywheel
 
 에이전트 시스템에 특화된 Data Flywheel 구조. 일반 LLM 플라이휠과 달리 **실행 궤적(execution trace)** 데이터가 핵심이다:
 

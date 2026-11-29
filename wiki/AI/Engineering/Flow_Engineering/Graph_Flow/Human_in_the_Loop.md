@@ -150,7 +150,7 @@ task_id = start_async_task(initial_state)
 resume_task(task_id, human_input={"approved": True})
 ```
 
-## Long-running Agent HITL *(2026년 5월)*
+## Long-running Agent HITL
 
 수 시간~수 일에 걸쳐 실행되는 에이전트에서 HITL은 기존과 다른 도전을 제시한다. 단순히 "잠시 멈추고 승인 받기"가 아니라 **며칠 후 재개**가 가능해야 한다.
 
@@ -167,60 +167,57 @@ flowchart LR
     end
 ```
 
-### 구현 패턴 (Agent Runtime 기반)
+### 구현 패턴 (LangGraph interrupt + 영속 checkpointer)
+
+핵심은 승인 대기 동안 프로세스를 붙잡지 않는 것이다. 그래프는 `interrupt()`에서 상태를 checkpoint에 저장하고 끝나며, 승인 이벤트가 오면 같은 `thread_id`로 `Command(resume=...)`를 보내 이어 간다.
 
 ```python
-# Long-running HITL 패턴 — Agent Runtime의 auto-resume 활용
-from google.adk.runtime import AgentRuntime
-from google.adk.types import HumanApprovalRequired
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import interrupt, Command
 
-runtime = AgentRuntime()
+class AuditState(TypedDict, total=False):
+    scope: str
+    findings: str
+    approved: bool
+    guidance: str
+    report: str
 
-async def multi_day_audit_agent(audit_scope: dict):
-    """수 일에 걸친 감사 에이전트 — 인간 검토 2단계 포함"""
-    
-    session = await runtime.create_session(
-        max_duration_days=5,  # 최대 5일
-        checkpoint_on_interrupt=True  # 중단 시 자동 체크포인트
-    )
-    
-    # Phase 1: 자동 데이터 수집 (수 시간)
-    raw_findings = await session.run(collect_audit_data, audit_scope)
-    
-    # HITL 포인트 1: 감사 팀장 검토 (최대 24시간 대기)
-    # → 에이전트 일시 중단, 이메일 발송
-    team_lead_review = await session.request_human_input(
-        prompt=f"감사 초안 검토 후 승인해주세요:\n{raw_findings.summary}",
-        notify_via="email",
-        timeout_hours=24,
-        on_timeout="escalate_to_manager"  # 타임아웃 시 에스컬레이션
-    )
-    
-    if not team_lead_review["approved"]:
-        return {"status": "rejected", "reason": team_lead_review["comments"]}
-    
-    # Phase 2: 심층 분석 (수 시간)
-    detailed_analysis = await session.run(
-        deep_analysis,
-        findings=raw_findings,
-        guidance=team_lead_review.get("guidance", "")
-    )
-    
-    # HITL 포인트 2: CFO 최종 승인 (최대 48시간 대기)
-    cfo_approval = await session.request_human_input(
-        prompt=f"최종 감사 보고서 승인:\n{detailed_analysis.executive_summary}",
-        notify_via="slack",
-        timeout_hours=48
-    )
-    
-    return {
-        "status": "completed",
-        "report": detailed_analysis,
-        "approved_by": cfo_approval["approver"]
-    }
+def collect(state: AuditState):
+    return {"findings": collect_audit_data(state["scope"])}      # Phase 1 (수 시간)
+
+def lead_review(state: AuditState):
+    # 그래프가 여기서 멈추고 checkpoint에 상태가 저장된다
+    decision = interrupt({"ask": "감사 초안을 승인하시겠습니까?", "summary": state["findings"]})
+    return {"approved": decision["approved"], "guidance": decision.get("guidance", "")}
+
+def analyze(state: AuditState):
+    return {"report": deep_analysis(state["findings"], state["guidance"])}  # Phase 2
+
+builder = StateGraph(AuditState)
+builder.add_node("collect", collect)
+builder.add_node("lead_review", lead_review)
+builder.add_node("analyze", analyze)
+builder.add_edge(START, "collect")
+builder.add_edge("collect", "lead_review")
+builder.add_conditional_edges("lead_review", lambda s: "analyze" if s["approved"] else END)
+builder.add_edge("analyze", END)
+# 수일 단위 대기이므로 프로세스 재시작에도 살아남는 영속 checkpointer 사용
+# (langgraph-checkpoint-postgres 패키지)
+from langgraph.checkpoint.postgres import PostgresSaver
+
+with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
+    graph = builder.compile(checkpointer=checkpointer)
+    config = {"configurable": {"thread_id": audit_id}}
+    graph.invoke({"scope": scope}, config)   # Phase 1 실행 후 lead_review에서 중단
+
+# --- 수 시간~수 일 후: 승인 웹훅/슬랙 핸들러 (다른 프로세스여도 무방) ---
+with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
+    graph = builder.compile(checkpointer=checkpointer)
+    graph.invoke(Command(resume={"approved": True, "guidance": "재무 항목 우선"}), config)
 ```
 
-**핵심 인프라 요구사항**: Long-running HITL은 Agent Runtime의 auto-resume(며칠 후 재개)과 Memory Bank(상태 영속)가 없으면 구현이 매우 복잡하다. 자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]
+**운영 포인트**: 승인 요청 알림(이메일·슬랙)은 interrupt 직후 별도 작업으로 보내고, 타임아웃·에스컬레이션은 스케줄러가 기한이 지난 thread를 찾아 `resume` 값(예: `{"approved": False, "reason": "timeout"}`)으로 재개하는 방식으로 구현한다. 관리형 Agent Runtime은 이 checkpoint·재개·알림을 플랫폼 기능으로 제공한다 → [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]
 
 ## AI Engineering에서의 역할
 

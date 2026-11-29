@@ -183,6 +183,18 @@ WMDP (Weapons of Mass Destruction Proxy) 벤치마크:
 
 RSP·Preparedness Framework의 CBRN 리스크 평가가 실무적으로 이 벤치마크 계열을 활용한다.
 
+## 기술적 신뢰 장치: 워터마킹·차등 프라이버시·공정성
+
+규제 요구사항 중 일부는 출력 필터가 아니라 별도의 기술 장치로 충족한다.
+
+| 장치 | 다루는 질문 | 대표 기법 |
+|---|---|---|
+| **워터마킹·출처 표시** | 이 콘텐츠를 AI가 만들었는가 | SynthID(Google DeepMind, 토큰 선택 확률에 통계적 패턴 삽입), Stable Signature(Meta, 이미지 모델 가중치에 삽입), C2PA(암호학적으로 서명된 출처 메타데이터) |
+| **차등 프라이버시** | 모델이 특정 개인의 학습 데이터를 유출하는가 | 학습 중 통제된 노이즈 추가(DP-SGD) — 한 개인의 데이터 포함 여부와 무관하게 출력 분포가 거의 같도록 ε로 보장 |
+| **공정성 평가** | 집단·개인을 체계적으로 차등 대우하는가 | Group / Individual / Counterfactual Fairness 지표 |
+
+EU AI Act의 투명성 의무(Art. 50)는 생성 콘텐츠의 기계 판독 가능한 표시를 요구하므로 워터마킹·C2PA는 규제 대응 수단이기도 하다. 공정성 기준은 서로 동시에 만족시킬 수 없는 경우가 많으므로(Kleinberg et al., 2016의 불가능성 정리), 도메인·법적 요구에 따라 어떤 기준을 우선할지 문서화해 선택한다. 차등 프라이버시는 출력 필터링과 달리 **학습 단계**에서 유출 가능성 자체를 줄이므로, 의료·금융 데이터로 파인튜닝할 때 특히 중요하다.
+
 ## 실무자를 위한 체크리스트
 
 ```
@@ -218,3 +230,7 @@ AI Governance and Compliance는 기술적 안전 조치([[AI/Engineering/Harness
 - Li et al. (2024) "The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning" — [arXiv:2403.03218](https://arxiv.org/abs/2403.03218)
 - Mitchell et al. (2019) "Model Cards for Model Reporting" — [arXiv:1810.03993](https://arxiv.org/abs/1810.03993)
 - AI Engineering from Scratch, Phase 18 · Lessons 17-18, 24-30 (거버넌스, 규제, 카드, Dual-Use) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/18-ethics-safety-alignment)
+- Google DeepMind "SynthID" — [deepmind.google/technologies/synthid](https://deepmind.google/technologies/synthid/)
+- Meta AI "Stable Signature" — [ai.meta.com](https://ai.meta.com/blog/stable-signature-watermarking-generative-ai/)
+- C2PA 공식 스펙 — [c2pa.org](https://c2pa.org)
+- Kleinberg, Mullainathan & Raghavan (2016) "Inherent Trade-Offs in the Fair Determination of Risk Scores" — [arXiv:1609.05807](https://arxiv.org/abs/1609.05807)

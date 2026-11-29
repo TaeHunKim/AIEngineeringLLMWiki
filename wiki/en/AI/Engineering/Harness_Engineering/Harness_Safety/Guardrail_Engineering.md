@@ -100,22 +100,17 @@ guard = Guard().use_many(
 validated_output = guard.validate(llm_output)
 ```
 
-### LlamaGuard (Meta)
+### Open Guard Models
 
-Llama-based input/output safety classifier:
+Dedicated models trained to classify inputs and outputs into safety categories. They are faster and cheaper than judging with a general-purpose LLM, and self-hosting keeps data from leaving your environment.
 
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
+| Model | Provider | Characteristics |
+|---|---|---|
+| **Llama Guard 4** (12B) | Meta | Natively multimodal, based on Llama 4 Scout. Classifies both prompts and responses; MLCommons hazard taxonomy |
+| **Qwen3Guard** (0.6B/4B/8B) | Alibaba Qwen | Two variants — Gen (classification as instruction following) and Stream (token-level real-time monitoring during generation); multilingual |
+| **gpt-oss-safeguard** (20B/120B) | OpenAI | A reasoning classifier that judges against **a policy document the developer supplies at inference time**; no retraining needed when the policy changes |
 
-model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-Guard-3-8B")
-tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-Guard-3-8B")
-
-def check_safety(conversation):
-    input_ids = tokenizer.apply_chat_template(conversation, return_tensors="pt")
-    output = model.generate(input_ids, max_new_tokens=100)
-    result = tokenizer.decode(output[0][len(input_ids[0]):])
-    return "safe" in result.lower()
-```
+In a benchmark comparing 14 open guard models on the same data (arXiv 2605.28830), model size did not track detection performance, and some models missed most harmful content in certain categories. Before adopting one, **measure recall yourself on your own domain's policies and languages**, and set thresholds per category.
 
 ## Guardrail Type Implementations
 
@@ -126,6 +121,7 @@ def validate_input(user_input: str) -> tuple[bool, str]:
     if len(user_input) > 10000:
         return False, "Input too long"
     
+    # First-pass filter: known injection phrases (easily bypassed; never the only defense)
     injection_patterns = ["ignore previous", "disregard instructions", "system:"]
     if any(p in user_input.lower() for p in injection_patterns):
         return False, "Input not allowed"
@@ -195,138 +191,47 @@ While Constitutional AI instills safe behavior into the model itself during **tr
 
 ## Agent Security Architecture
 
-Agent systems need systematic security beyond simple input/output filters — 3 layers.
-
-### 3-Layer Security Framework
+Agent systems need systematic security across three layers, beyond simple input/output filters.
 
 ```mermaid
 flowchart TD
-    subgraph l1["Layer 1: Policy — ADK layer"]
-        P1["Specify what the agent should/should not do"]
-        P2["Restrict tool usage scope"]
+    subgraph l1["Layer 1: Policy — design layer"]
+        P1["Specify what the agent should / should not do"]
+        P2["Restrict tool scope and permissions"]
         P3["Define actions impossible without user approval"]
     end
-    subgraph l2["Layer 2: Guardrails — Runtime layer"]
-        G1["Model Armor<br/>Automatically applied to all traffic"]
-        G2["Real-time blocking of prompt injection, sensitive data leakage, policy violations"]
+    subgraph l2["Layer 2: Guardrails — runtime layer"]
+        G1["Gateway guardrails<br/>Applied uniformly to all traffic"]
+        G2["Block prompt injection, sensitive data leakage,<br/>policy violations in real time"]
     end
-    subgraph l3["Layer 3: Continuous Assurance — Operations layer"]
-        C1["Red Teaming<br/>Regular vulnerability search"]
-        C2["Agent Simulation<br/>Auto-test adversarial input scenarios pre-deployment"]
-        C3["Agent Observability<br/>Real-time detection of anomalous production patterns"]
+    subgraph l3["Layer 3: Continuous Assurance — operations layer"]
+        C1["Red Teaming<br/>Regular vulnerability discovery"]
+        C2["Simulation<br/>Automated pre-deployment testing with malicious input scenarios"]
+        C3["Observability<br/>Real-time detection of anomalous production patterns"]
     end
     l1 --> l2 --> l3
 ```
 
-### ADK SafetyPlugin Pattern
+### Execution-Stage Hook Pattern
 
-Pattern inserting safety checks at each stage of agent execution in Google ADK:
+Agent frameworks provide hooks for inserting safety checks at each point of the execution loop — Google ADK's `before_model_callback`/`after_model_callback`/`before_tool_callback`, LangChain v1 middleware (`before_model`/`after_model`/`wrap_tool_call`) and the OpenAI Agents SDK's input/output guardrails all follow the same pattern.
 
-```python
-from google.adk.agents import Agent
-from google.adk.plugins import BasePlugin
-from google.adk.types import CallbackContext, LlmRequest, LlmResponse
+| Hook point | What to check | Effect |
+|---|---|---|
+| Before model call | Input injection, harmfulness, PII | Blocks risky input + saves LLM call cost |
+| After model call | Output policy violations, PII, unsupported claims | Filters or revises responses |
+| Before tool call | Argument validation, permission and budget checks, approval requests for high-risk tools | Blocks destructive actions in advance ([[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human-in-the-Loop]]) |
+| After tool result | Mark results as untrusted data, scan for injection | Stops indirect injection from spreading |
 
-class SafetyPlugin(BasePlugin):
-    async def before_model_callback(
-        self, callback_ctx: CallbackContext, llm_request: LlmRequest
-    ) -> LlmResponse | None:
-        user_message = llm_request.contents[-1].parts[0].text
-        
-        if self._contains_policy_violation(user_message):
-            return LlmResponse(content="Requested action not permitted by policy.")
-        return None  # None = proceed with LLM call normally
-    
-    async def after_model_callback(
-        self, callback_ctx: CallbackContext, llm_response: LlmResponse
-    ) -> LlmResponse | None:
-        response_text = llm_response.content.parts[0].text
-        
-        filtered = self._mask_pii(response_text)
-        if self._is_policy_violation(filtered):
-            return LlmResponse(content="Cannot provide a response.")
-        
-        return None  # None = use original response as-is
-
-agent = Agent(
-    model="gemini-3.2-pro",
-    plugins=[SafetyPlugin()]
-)
-```
-
-**Key point**: `before_model_callback` specializes in blocking dangerous inputs (also saves LLM call cost); `after_model_callback` specializes in filtering dangerous outputs.
-
-### Agent Sandbox
-
-Environment isolating the agent from core enterprise systems when performing risky operations like code execution and browser automation:
-
-```mermaid
-flowchart TD
-    AG[Agent] --> SB[Agent Sandbox]
-    SB --> CE["Code execution<br/>Python REPL, bash commands"]
-    SB --> CU["Computer Use<br/>Browser automation"]
-    SB --> FA[File system access]
-    SB -."Isolated — no impact".-> EXT["Outside Sandbox<br/>DB, core services"]
-```
-
-Isolation effect: even if the agent runs malicious code or issues unintended system commands, nothing outside the sandbox (DB, core services) is affected.
-
-In the Gemini Enterprise Agent Platform, the Agent Sandbox is integrated into the Agent Runtime, automatically isolating code execution tasks without separate configuration. The isolation technology spectrum (container · gVisor · microVM), egress control, and credential injection patterns are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]].
-
-## Indirect Prompt Injection Defense: PVE
-
-**Indirect Prompt Injection** (→ [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]]) is an attack where agents misinterpret hidden instructions in external content observed via tools, documents, or web pages as execution commands. **PVE (Prompt Vaccination / Verification-based Defense)** class defenses structurally separate trust levels.
-
-```
-Core principle: Separate "data" and "instructions" by trust boundary
-
-  System prompt (trusted)           → always treated as instructions
-  User input (partially trusted)    → treated as instructions but constrained to policy scope
-  Tool/web/document observations    → NEVER interpreted as instructions, treated only as "data"
-  (untrusted)
-
-Implementation patterns:
-  - Wrap observations in separate tags when passing to model: <observation untrusted="true">...</observation>
-  - Pre-scan imperative sentences found in observations with separate classifier
-  - Before sensitive actions (payment, delete, external send): re-verify "is the immediate basis a trusted source"
-```
-
-## Watermarking
-
-Technology for making AI-generated content identifiable after the fact. A trust mechanism on a different axis from alignment and safety — addresses "was this output made by AI?" rather than "is this output safe?"
-
-| Technique | Method |
-|-----------|--------|
-| **SynthID** (Google DeepMind) | Inserts statistically undetectable patterns into token selection probabilities during text/image generation |
-| **Stable Signature** (Meta) | Embeds watermark into image generation model weights — robust to post-generation editing |
-| **C2PA** (Coalition for Content Provenance and Authenticity) | Attaches cryptographically signed provenance metadata to content (who, when, with what tool) |
-
-## Differential Privacy
-
-Technique that mathematically limits models from memorizing and leaking specific personal information from training data. Adds controlled noise to the training process, ensuring that model output distribution is statistically nearly indistinguishable whether a specific individual's data is included or not (ε-differential privacy). Especially important for fine-tuning in domains with strict personal data regulations like healthcare and finance — unlike pure guardrails (output filtering), it reduces the possibility of leakage at the **training stage** itself.
-
-## Bias and Fairness
-
-```
-Representative bias types:
-  - Demographic bias: Systematic differential treatment of specific genders, races, age groups
-  - Confirmation bias amplification: Model learns and reproduces social prejudices from training data
-
-3 fairness criteria (often mathematically impossible to satisfy simultaneously):
-  - Group Fairness: Average outcomes must be equal across groups
-  - Individual Fairness: Similar individuals must be treated similarly
-  - Counterfactual Fairness: Results must be identical when only sensitive attribute (gender etc.) changes
-```
-
-In practice, which fairness criterion to prioritize must be explicitly chosen based on domain and legal requirements — a single solution satisfying all three criteria simultaneously often doesn't exist (Kleinberg et al. impossibility theorem, 2016).
+Trust-boundary designs that treat external content observed by the agent, such as tool results, as "data" rather than "instructions" (Spotlighting, Dual-LLM, CaMeL) are covered in [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]; execution environments that isolate code execution and browser work (container, gVisor, microVM, egress control) are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]]. Trust mechanisms outside output filtering, such as watermarking, differential privacy and fairness, are covered in [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]].
 
 ## Moderation Systems
 
-The practical standard is to combine general-purpose harmful-content classifiers such as the OpenAI Moderation API, Google Perspective API, and Meta Llama Guard as input/output filters for Layer 2 (Runtime Guardrails). Rather than relying on a single classifier, ensembling the verdicts of several classifiers and applying per-category thresholds reduces over-refusal.
+The practical standard is to combine general-purpose harmful-content classifiers such as the OpenAI Moderation API, Google Perspective API and the open guard models above as input/output filters for Layer 2 (Runtime Guardrails). Rather than relying on a single classifier, ensembling the verdicts of several classifiers and applying per-category thresholds reduces over-refusal.
 
 ## Role in AI Engineering
 
-Guardrail Engineering is the **seatbelt of production AI systems**. Even the best-built LLM application can behave unintentionally due to malicious users or unexpected inputs. In agent systems, deep defense must be implemented beyond simple input/output filters using the 3-Layer framework (Policy/Guardrails/Continuous Assurance), SafetyPlugin pattern, and Agent Sandbox. In regulated industries (finance, healthcare, legal), guardrails are not optional but mandatory.
+Guardrail Engineering is the **seatbelt of production AI systems**. Even the best-built LLM application can behave unintentionally due to malicious users or unexpected inputs. In agent systems, deep defense must be implemented beyond simple input/output filters using the 3-Layer framework (Policy/Guardrails/Continuous Assurance), execution-stage hooks and isolated execution environments. In regulated industries (finance, healthcare, legal), guardrails are not optional but mandatory.
 
 When input/output policy judgments must run at low latency, [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]], which split pass/block/escalate by probability and threshold, can serve as classifier candidates.
 
@@ -338,11 +243,11 @@ When input/output policy judgments must run at low latency, [[en/AI/Engineering/
 - NVIDIA NeMo Guardrails docs — [docs.nvidia.com](https://docs.nvidia.com/nemo/guardrails/latest/about/overview.html)
 - Guardrails AI docs — [guardrailsai.com](https://guardrailsai.com/blog/nemoguardrails-integration)
 - Meta LlamaGuard — [ai.meta.com](https://ai.meta.com/research/publications/llama-guard-llm-based-input-output-safeguard-for-human-ai-conversations/)
-- Google DeepMind "SynthID" — [deepmind.google/technologies/synthid](https://deepmind.google/technologies/synthid/)
-- C2PA official spec — [c2pa.org](https://c2pa.org)
-- Kleinberg, Mullainathan & Raghavan (2016) "Inherent Trade-Offs in the Fair Determination of Risk Scores" — [arXiv:1609.05807](https://arxiv.org/abs/1609.05807)
+- Meta "Llama Guard 4" model card — [huggingface.co](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+- Qwen Team (2025) "Qwen3Guard Technical Report" — [arXiv:2510.14276](https://arxiv.org/abs/2510.14276)
+- OpenAI (2025-10-29) "gpt-oss-safeguard technical report" — [openai.com](https://openai.com/index/gpt-oss-safeguard-technical-report)
+- "Benchmarking Open-Source Safety Guard Models" (2026) — [arXiv:2605.28830](https://arxiv.org/abs/2605.28830)
 - [[en/AI/sources/Agent_Quality|Agent_Quality]] (existing wiki source, first published Nov 2025 → updated May 2026)
 - [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]] (existing wiki source, first published Nov 2025 → updated May 2026)
 - "Essential Guide to LLM Guardrails" — [Medium](https://medium.com/data-science-collective/essential-guide-to-llm-guardrails-llama-guard-nemo-d16ebb7cbe82)
-- Meta AI "Stable Signature" — [ai.meta.com](https://ai.meta.com/blog/stable-signature-watermarking-generative-ai/)
-- AI Engineering from Scratch, Phase 14 · Lesson 27, Phase 18 (prompt injection defense, watermarking, differential privacy, bias/fairness, moderation) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/18-ethics-safety-alignment)
+- AI Engineering from Scratch, Phase 14 · Lesson 27, Phase 18 (prompt injection defense, moderation) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/18-ethics-safety-alignment)

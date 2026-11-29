@@ -110,41 +110,19 @@ memories = memory_store.search(
 ### MCP (Model Context Protocol)
 Anthropic이 제안한 도구 통합 표준. 자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]
 
-## Pillar 4: Deployment (배포) *(2026년 5월 추가)*
+## Pillar 4: Deployment (배포)
 
 에이전트가 실제 프로덕션 환경에서 안정적으로 운영되기 위한 런타임·인프라 레이어. 아무리 뛰어난 Planning·Memory·Tools를 가진 에이전트도 적절한 Deployment 없이는 엔터프라이즈 수준에서 작동할 수 없다.
 
-### Gemini Enterprise Agent Platform
+| 기능 축 | 해결하는 문제 |
+|---|---|
+| Runtime | 수 시간~수 일 실행, 이벤트 대기 후 자동 재개 |
+| Memory | 세션 경계를 넘는 컨텍스트·상태 영속 |
+| Gateway · Registry | 트래픽 중앙 제어, 가드레일, 승인된 에이전트·도구 카탈로그 |
+| Identity | 에이전트별 검증 가능한 신원과 위임 관계, 감사 추적 |
+| Observability · Simulation | 실행 추적, 배포 전 스트레스 테스트, 배포 후 개선 루프 |
 
-Google의 에이전트 프로덕션 인프라:
-
-```mermaid
-flowchart TD
-    subgraph build["Build 레이어"]
-        AS["Agent Studio<br/>빌드·테스트·배포 통합 환경"]
-    end
-    subgraph scale["Scale 레이어"]
-        AR["Agent Runtime<br/>sub-second cold start, 최대 7일<br/>auto-resume"]
-        MB["Memory Bank<br/>세션 간 영속적 컨텍스트·상태 유지"]
-    end
-    subgraph govern["Govern 레이어"]
-        AG["Agent Gateway<br/>모든 트래픽 중앙 제어점<br/>Model Armor 네이티브 적용"]
-        AREG["Agent Registry<br/>에이전트·도구·스킬 중앙 카탈로그<br/>보안 검토, 버전 관리"]
-        AI["Agent Identity<br/>SPIFFE 기반 암호화 ID<br/>감사 추적 자동 생성"]
-    end
-    subgraph optimize["Optimize 레이어"]
-        AO["Agent Observability<br/>OTel 텔레메트리, 실행 추적"]
-        ASIM["Agent Simulation<br/>배포 전 스트레스 테스트"]
-        AOPT["Agent Optimizer<br/>실패 클러스터링 + 프롬프트 개선"]
-    end
-    build --> scale --> govern --> optimize
-```
-
-### 대안: Cloud Run / GKE
-
-플랫폼 독립 배포가 필요한 경우:
-- Cloud Run: 서버리스, 간단한 에이전트에 적합
-- GKE: 고성능 멀티-에이전트 오케스트레이션
+Google Gemini Enterprise Agent Platform, AWS Bedrock AgentCore, Azure AI Foundry Agent Service 같은 관리형 플랫폼이 이 축을 묶어 제공하며, 구성요소별 상세와 플랫폼 비교는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]에서 다룬다.
 
 ## 4 Pillars의 상호작용
 
@@ -165,9 +143,8 @@ Memory:
   → 수집된 데이터 임시 저장 [외부 메모리]
 
 Deployment:
-  → Agent Runtime에서 실행 (서브-초 콜드 스타트)
-  → 장기 실행 시 Agent Runtime이 상태 유지 (최대 7일)
-  → Agent Gateway가 트래픽·보안 중앙 제어
+  → Agent Runtime에서 실행, 장기 실행 시 상태 checkpoint·자동 재개
+  → Gateway가 트래픽·보안 중앙 제어
   → Agent Identity로 모든 액션에 감사 추적
 
 결과: 완성된 보고서 (엔터프라이즈 수준 보안·운영 보장)

@@ -150,7 +150,7 @@ task_id = start_async_task(initial_state)
 resume_task(task_id, human_input={"approved": True})
 ```
 
-## Long-running Agent HITL *(May 2026)*
+## Long-running Agent HITL
 
 In agents running over hours to days, HITL presents different challenges than traditional cases. It must support **resuming after days**, not just "pause briefly and get approval."
 
@@ -167,60 +167,57 @@ flowchart LR
     end
 ```
 
-### Implementation Pattern (Agent Runtime-based)
+### Implementation Pattern (LangGraph interrupt + durable checkpointer)
+
+The key is not holding a process open while waiting for approval. The graph saves its state to a checkpoint at `interrupt()` and exits; when the approval event arrives, sending `Command(resume=...)` with the same `thread_id` continues it.
 
 ```python
-# Long-running HITL pattern — uses Agent Runtime's auto-resume
-from google.adk.runtime import AgentRuntime
-from google.adk.types import HumanApprovalRequired
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import interrupt, Command
 
-runtime = AgentRuntime()
+class AuditState(TypedDict, total=False):
+    scope: str
+    findings: str
+    approved: bool
+    guidance: str
+    report: str
 
-async def multi_day_audit_agent(audit_scope: dict):
-    """Multi-day audit agent — includes two human review stages"""
-    
-    session = await runtime.create_session(
-        max_duration_days=5,  # up to 5 days
-        checkpoint_on_interrupt=True  # automatic checkpoint on interrupt
-    )
-    
-    # Phase 1: automated data collection (hours)
-    raw_findings = await session.run(collect_audit_data, audit_scope)
-    
-    # HITL point 1: audit team lead review (waits up to 24 hours)
-    # → the agent pauses and an email is sent
-    team_lead_review = await session.request_human_input(
-        prompt=f"Please review and approve the audit draft:\n{raw_findings.summary}",
-        notify_via="email",
-        timeout_hours=24,
-        on_timeout="escalate_to_manager"  # escalate on timeout
-    )
-    
-    if not team_lead_review["approved"]:
-        return {"status": "rejected", "reason": team_lead_review["comments"]}
-    
-    # Phase 2: deep analysis (hours)
-    detailed_analysis = await session.run(
-        deep_analysis,
-        findings=raw_findings,
-        guidance=team_lead_review.get("guidance", "")
-    )
-    
-    # HITL point 2: final CFO approval (waits up to 48 hours)
-    cfo_approval = await session.request_human_input(
-        prompt=f"Approve the final audit report:\n{detailed_analysis.executive_summary}",
-        notify_via="slack",
-        timeout_hours=48
-    )
-    
-    return {
-        "status": "completed",
-        "report": detailed_analysis,
-        "approved_by": cfo_approval["approver"]
-    }
+def collect(state: AuditState):
+    return {"findings": collect_audit_data(state["scope"])}      # Phase 1 (hours)
+
+def lead_review(state: AuditState):
+    # The graph pauses here and its state is saved in the checkpoint
+    decision = interrupt({"ask": "Approve the audit draft?", "summary": state["findings"]})
+    return {"approved": decision["approved"], "guidance": decision.get("guidance", "")}
+
+def analyze(state: AuditState):
+    return {"report": deep_analysis(state["findings"], state["guidance"])}  # Phase 2
+
+builder = StateGraph(AuditState)
+builder.add_node("collect", collect)
+builder.add_node("lead_review", lead_review)
+builder.add_node("analyze", analyze)
+builder.add_edge(START, "collect")
+builder.add_edge("collect", "lead_review")
+builder.add_conditional_edges("lead_review", lambda s: "analyze" if s["approved"] else END)
+builder.add_edge("analyze", END)
+# Waits last days, so use a durable checkpointer that survives process restarts
+# (langgraph-checkpoint-postgres package)
+from langgraph.checkpoint.postgres import PostgresSaver
+
+with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
+    graph = builder.compile(checkpointer=checkpointer)
+    config = {"configurable": {"thread_id": audit_id}}
+    graph.invoke({"scope": scope}, config)   # runs Phase 1, then pauses at lead_review
+
+# --- hours to days later: approval webhook/Slack handler (may be a different process) ---
+with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
+    graph = builder.compile(checkpointer=checkpointer)
+    graph.invoke(Command(resume={"approved": True, "guidance": "prioritize financial items"}), config)
 ```
 
-**Core infrastructure requirements**: Long-running HITL is very complex to implement without Agent Runtime's auto-resume (resuming after days) and Memory Bank (state persistence). More details → [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+**Operational notes**: send the approval request notification (email, Slack) as a separate job right after the interrupt, and implement timeouts and escalation with a scheduler that finds overdue threads and resumes them with a `resume` value (e.g., `{"approved": False, "reason": "timeout"}`). A managed Agent Runtime provides this checkpointing, resuming and notification as platform features → [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
 
 ## Role in AI Engineering
 

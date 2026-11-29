@@ -156,7 +156,7 @@ final_score = weighted_average(scores, weights=[0.2, 0.2, 0.3, 0.3])
 
 ## Agent Simulation
 
-Large-scale pre-deployment validation that stress-tests agents with thousands of scenarios. Combined with Critic Agent, enables automated stress-testing.
+Large-scale pre-deployment validation that stress-tests agents with thousands of scenarios. Combined with Critic Agent, enables automated stress-testing. For the Simulation features of managed platforms and their place in the deployment pipeline, see [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]].
 
 ```mermaid
 flowchart TD

@@ -110,41 +110,19 @@ The interface through which agents interact with the external world. Extends LLM
 ### MCP (Model Context Protocol)
 Tool integration standard proposed by Anthropic. Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]
 
-## Pillar 4: Deployment *(Added May 2026)*
+## Pillar 4: Deployment
 
-The runtime/infrastructure layer for agents to operate reliably in actual production environments. Even agents with excellent Planning, Memory, and Tools cannot function at enterprise level without proper Deployment.
+The runtime and infrastructure layer that lets agents operate reliably in real production environments. No matter how good an agent's Planning, Memory and Tools, it cannot work at enterprise level without proper Deployment.
 
-### Gemini Enterprise Agent Platform
+| Functional axis | Problem it solves |
+|---|---|
+| Runtime | Execution over hours to days; automatic resume after waiting on events |
+| Memory | Persisting context and state across session boundaries |
+| Gateway · Registry | Central traffic control, guardrails, catalog of approved agents and tools |
+| Identity | Verifiable per-agent identity and delegation relationships, audit trail |
+| Observability · Simulation | Execution tracing, pre-deployment stress testing, post-deployment improvement loop |
 
-Google's agent production infrastructure:
-
-```mermaid
-flowchart TD
-    subgraph build["Build layer"]
-        AS["Agent Studio<br/>Integrated build·test·deploy environment"]
-    end
-    subgraph scale["Scale layer"]
-        AR["Agent Runtime<br/>sub-second cold start, up to 7-day<br/>auto-resume"]
-        MB["Memory Bank<br/>Persistent context·state across sessions"]
-    end
-    subgraph govern["Govern layer"]
-        AG["Agent Gateway<br/>Central control point for all traffic<br/>Native Model Armor"]
-        AREG["Agent Registry<br/>Central catalog of agents·tools·skills<br/>Security review, version management"]
-        AI["Agent Identity<br/>SPIFFE-based cryptographic ID<br/>Automatic audit trail"]
-    end
-    subgraph optimize["Optimize layer"]
-        AO["Agent Observability<br/>OTel telemetry, execution tracing"]
-        ASIM["Agent Simulation<br/>Pre-deployment stress testing"]
-        AOPT["Agent Optimizer<br/>Failure clustering + prompt improvement"]
-    end
-    build --> scale --> govern --> optimize
-```
-
-### Alternatives: Cloud Run / GKE
-
-For platform-independent deployment:
-- Cloud Run: serverless, suited to simple agents
-- GKE: high-performance multi-agent orchestration
+Managed platforms such as Google Gemini Enterprise Agent Platform, AWS Bedrock AgentCore and Azure AI Foundry Agent Service bundle these axes; component details and a platform comparison are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]].
 
 ## 4 Pillars in Interaction
 
@@ -165,10 +143,9 @@ Memory:
   → Temporarily store collected data [external memory]
 
 Deployment:
-  → Run in Agent Runtime (sub-second cold start)
-  → Agent Runtime maintains state for long runs (up to 7 days)
-  → Agent Gateway centrally controls traffic and security
-  → Agent Identity creates audit trail for all actions
+  → Runs on the Agent Runtime; long runs get state checkpoints and automatic resume
+  → Gateway centrally controls traffic and security
+  → Agent Identity provides an audit trail for every action
 
 Result: Completed report (enterprise-level security and operations guaranteed)
 ```

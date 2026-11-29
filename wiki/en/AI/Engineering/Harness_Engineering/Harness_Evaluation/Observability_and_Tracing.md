@@ -6,278 +6,191 @@ order: 5
 
 ## Overview
 
-**LLM Observability** is the practice of real-time monitoring, tracing, and analyzing the behavior of LLM-based applications. It's the concept of traditional APM (Application Performance Monitoring) enhanced with LLM-specific metrics (token usage, hallucination rate, response quality, etc.).
+**LLM Observability** is the practice of monitoring, tracing and analyzing the behavior of LLM-based applications in real time. It adds LLM-specific metrics (token usage, hallucination rate, response quality, etc.) to traditional APM (Application Performance Monitoring).
 
 ## Why It's Needed
 
 ```
 Limits of traditional APM:
   Server CPU 100% → "overloaded"
-  Response time 5 seconds → "slow"
+  Response time 5 s → "slow"
 
 Why LLM Observability is needed:
   "Is the model hallucinating?"
   "Which prompts are expensive?"
-  "Which step is failing?"
-  "Do users find responses useful?"
+  "At which step does it fail?"
+  "Do users find the responses useful?"
 ```
 
 ## Core Tracking Metrics
 
-### Cost Tracking
-```python
-response = openai.chat.completions.create(...)
-usage = response.usage
-cost = (usage.prompt_tokens / 1000 * 0.01 +   # input token cost
-        usage.completion_tokens / 1000 * 0.03)  # output token cost
+| Category | Metrics | How to collect |
+|---|---|---|
+| Cost | Input, output and cached tokens; cost per request and per user | `usage` field of API responses × per-model price table |
+| Latency | TTFT (Time to First Token), TPOT (time per output token), end-to-end latency P50/P95/P99 | Time of first streamed chunk, span duration |
+| Quality | Faithfulness, relevance and hallucination scores; user feedback | Online evaluation with [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge\|LLM-as-a-Judge]] on sampled traces |
+| Agent | Tool-call success rate, step count, retries, task completion rate | Tool span attributes, trajectory evaluation |
 
-metrics.record({
-    "cost_usd": cost,
-    "prompt_tokens": usage.prompt_tokens,
-    "completion_tokens": usage.completion_tokens
-})
+```python
+# Cost calculation — read prices from config instead of hard-coding (models and prices change often)
+PRICES = load_price_table()  # {"model-id": {"input": USD per 1M, "output": USD per 1M}}
+
+def record_cost(model: str, usage) -> float:
+    p = PRICES[model]
+    cost = (usage.input_tokens * p["input"] + usage.output_tokens * p["output"]) / 1_000_000
+    metrics.record({"model": model, "cost_usd": cost,
+                    "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens})
+    return cost
 ```
 
-### Latency Tracking
-```python
-import time
+## Instrumentation Standards: OpenTelemetry GenAI & OpenInference
 
-start = time.time()
-response = llm.invoke(prompt)
-latency = time.time() - start
+To avoid lock-in to a particular platform SDK, instrument with **vendor-neutral OpenTelemetry standard attributes**. Then you can switch backends (LangSmith, Langfuse, Phoenix, Datadog, etc.) without changing instrumentation code.
 
-metrics.record({
-    "latency_ms": latency * 1000,
-    "ttfb_ms": time_to_first_token * 1000  # Time to First Token (streaming)
-})
+- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: standard attributes defined by the official OpenTelemetry working group — `gen_ai.provider.name` (formerly `gen_ai.system`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name` (`chat`, `execute_tool`, `invoke_agent`) and more. They are still in development status and attribute names can change, so pin instrumentation library versions.
+- **OpenInference (Arize)**: an open spec extending OTel to express RAG and agent workflows in detail (retriever document lists, tool schemas, reranker scores, etc.). Many tools including Phoenix and Langfuse support it as an ingestion format.
+
+## Distributed Tracing
+
+For multi-step systems such as agents, the whole flow is tracked as a span tree under a single trace:
+
+```mermaid
+flowchart TD
+    REQ[User request] --> ORC["Span: orchestrator (2.3 s)"]
+    ORC --> RA["Span: research_agent (1.1 s)"]
+    ORC --> AA["Span: analysis_agent (0.9 s)"]
+    ORC --> FR["Span: final_response (0.3 s) ✓"]
+    RA --> WS["Span: web_search (0.8 s) ✓"]
+    RA --> RP["Span: result_processing (0.3 s) ✓"]
+    AA --> LC["Span: llm_call (0.7 s) ✓"]
+    AA --> OP["Span: output_parse (0.2 s) ✓"]
 ```
 
-### Quality Metrics
-```python
-# Automated quality scoring via LLM-as-a-Judge
-quality_score = judge_llm.evaluate(
-    query=user_input,
-    response=llm_output
-)
-metrics.record({"quality_score": quality_score})
-```
+The [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] 2026-07-28 spec pins `traceparent` in `_meta` to W3C Trace Context, so a single trace continues across the agent → MCP Server boundary.
 
 ## Major Platforms
 
 ### LangSmith (LangChain)
 
-Tightest integration with the LangChain ecosystem:
+The tightest integration with LangChain/LangGraph. Setting environment variables is enough for subsequent runs to be traced automatically.
 
-```python
-import os
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_API_KEY"] = "lsv2_..."
-os.environ["LANGCHAIN_PROJECT"] = "my-rag-project"
-
-# All subsequent LangChain code automatically traced
-result = rag_chain.invoke({"question": "What is an LLM?"})
-# → Full execution trace, per-step I/O, token cost viewable in LangSmith
+```bash
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY=lsv2_...
+export LANGSMITH_PROJECT=my-rag-project
 ```
 
-**Features**:
-- Polly AI Assistant: debug traces in natural language
-- Topic Clustering: auto-classify usage patterns
-- Prompt version management
+It provides prompt versioning, dataset-based offline evaluation and online evaluation on traces in one place.
 
 ### Langfuse (Open-source)
 
-Fully open-source, self-hostable:
+Open source and self-hostable; from Python SDK v3 it is built on OpenTelemetry. Acquired by ClickHouse in 2026-01.
 
 ```python
-from langfuse import Langfuse
-from langfuse.decorators import observe
+from langfuse import observe, get_client  # uses LANGFUSE_PUBLIC_KEY / SECRET_KEY / HOST env vars
 
-langfuse = Langfuse(public_key="pk-lf-...", secret_key="sk-lf-...")
+@observe()  # creates a span per function automatically; nested calls become child spans
+def retrieve(query: str) -> list[str]:
+    return retriever.invoke(query)
 
-@observe()  # auto-trace entire function
-def generate_response(user_query: str) -> str:
-    docs = retriever.invoke(user_query)
-    response = llm.invoke(user_query, context=docs)
-    return response
+@observe()
+def answer(query: str) -> str:
+    docs = retrieve(query)
+    return llm.invoke(build_prompt(query, docs)).content
 
-# Manual tracing
-with langfuse.trace(name="rag_pipeline") as trace:
-    with trace.span(name="retrieval") as span:
-        docs = retriever.invoke(query)
-        span.update(output={"docs_count": len(docs)})
-    
-    with trace.span(name="generation") as span:
-        response = llm.invoke(query)
-        span.update(output={"response": response})
+answer("What is an LLM?")
+get_client().flush()  # short-lived scripts should flush before exit
 ```
 
-**Features (2026)**:
-- Acquired by Clickhouse (January 2026)
-- Self-hosting free
-- Strengths in cost analysis and prompt management
+Its strengths are cost analysis, prompt management and self-hosting.
 
 ### Arize Phoenix (Open-source)
 
-Observation platform specialized for RAG evaluation:
+Built on OpenInference and strong at RAG and agent evaluation. `register()` sets up the OTel tracer and automatically applies installed OpenInference instrumentors.
 
 ```python
-import phoenix as px
 from phoenix.otel import register
 
-tracer_provider = register(project_name="my-llm-app", endpoint="http://localhost:6006")
-
-from phoenix.evals import HallucinationEvaluator, RelevanceEvaluator
-
-hallucination_eval = HallucinationEvaluator(model=eval_model)
-relevance_eval = RelevanceEvaluator(model=eval_model)
-
-px.run_evals(
-    dataframe=production_traces,
-    evaluators=[hallucination_eval, relevance_eval]
-)
+register(project_name="my-llm-app", auto_instrument=True)
+# Subsequent OpenAI, LangChain, etc. calls are collected as OpenInference spans
 ```
 
-**Features**: 50+ research-based metrics, strengths in Faithfulness and Hallucination detection.
+## Platform Selection Guide
 
-## Distributed Tracing
-
-Tracking the entire flow for multi-step systems like agent systems:
-
-```mermaid
-flowchart TD
-    REQ[User request] --> ORC["Span: orchestrator (2.3s)"]
-    ORC --> RA["Span: research_agent (1.1s)"]
-    ORC --> AA["Span: analysis_agent (0.9s)"]
-    ORC --> FR["Span: final_response (0.3s) ✓"]
-    RA --> WS["Span: web_search (0.8s) ✓"]
-    RA --> RP["Span: result_processing (0.3s) ✓"]
-    AA --> LC["Span: llm_call (0.7s) ✓"]
-    AA --> OP["Span: output_parse (0.2s) ✓"]
-```
-
-**OpenTelemetry**: Standard distributed tracing framework. All LLM observability tools support it.
-
-### OpenTelemetry GenAI Semantic Conventions & OpenInference
-
-To avoid lock-in to a specific platform SDK (LangSmith/Langfuse decorators), instrument traces with **vendor-neutral OpenTelemetry standard attributes**:
-- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: Standard attribute namespace defined by the OpenTelemetry GenAI working group (`gen_ai.system`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name` such as `chat`, `execute_tool`, `invoke_agent`).
-- **OpenInference (Arize)**: An open specification extending OTel to capture RAG and agent workflow details (retrieved documents, tool schemas, reranker scores), supported as an ingestion format by Phoenix, Langfuse, Traceloop, and others.
-
-## Alerts and Monitoring
-
-```python
-monitoring_config = {
-    "alerts": [
-        {
-            "name": "high_latency",
-            "condition": "avg_latency_p99 > 10s",
-            "action": "slack_notify"
-        },
-        {
-            "name": "high_error_rate",
-            "condition": "error_rate > 5%",
-            "action": "pagerduty"
-        },
-        {
-            "name": "quality_degradation",
-            "condition": "avg_quality_score < 0.7",
-            "action": "email_team"
-        },
-        {
-            "name": "cost_spike",
-            "condition": "hourly_cost > $100",
-            "action": "slack_notify"
-        }
-    ]
-}
-```
-
-## Platform Selection Guide (2026)
-
-| Criteria | Recommendation |
-|----------|---------------|
+| Criterion | Recommendation |
+|------|------|
 | LangChain ecosystem | LangSmith |
 | Self-hosting required | Langfuse |
-| RAG evaluation focus | Arize Phoenix |
-| Experiments and prompt research | W&B Weave |
-| Enterprise RAG | Arize AX |
+| RAG-evaluation focus | Arize Phoenix |
+| Experiments / prompt research | W&B Weave |
+| Consolidate into existing APM | OTel GenAI instrumentation + existing backend such as Datadog/Grafana |
 
 ## Agent Observability
 
-Agent systems require much more complex observation than simple LLM calls. Multi-step execution, tool calls, and inter-agent communication are all tracked.
-
-### Three Pillars of Agent Observability
-
-| Pillar | Role and agent-specific content |
-|--------|-------------------------------|
-| **Logs** | Record agent decision and tool call events. Descriptive record of when, which tool, and why it was chosen |
-| **Traces** | Visualize entire execution trajectory. Layer-by-layer tracking of Orchestrator → Sub-Agent → Tool calls. Identify where delays/failures occurred |
-| **Metrics** | Quantitative performance and quality indicators. Tool call success rate, task completion rate, retry count. Beyond simple latency/cost to "is the agent working well?" |
+In agent systems, multi-step execution, tool calls and inter-agent communication are all things to trace. The logs/traces/metrics axes and the agent operations view are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]], and the built-in observability of managed platforms (OTel-compatible automatic instrumentation, Agent Identity integration) in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]].
 
 ### Dynamic Sampling Strategy
 
-Sampling all executions equally causes cost explosion. Importance-based differential sampling:
+Storing and evaluating every run equally blows up cost. Importance-based differential sampling:
 
 ```python
-def sampling_strategy(execution: dict) -> bool:
-    """Decide whether to sample this execution trace"""
-    
-    # Errors captured 100% (never miss)
-    if execution.get("has_error"):
+import random
+
+def should_keep_trace(execution: dict) -> bool:
+    if execution.get("has_error"):                  # keep 100% of errors
         return True
-    
-    # Unusual patterns captured 100%
-    if execution.get("tool_retry_count", 0) > 2:
+    if execution.get("tool_retry_count", 0) > 2:    # keep 100% of anomalies
         return True
-    if execution.get("latency_ms", 0) > 30_000:  # over 30 seconds
+    if execution.get("latency_ms", 0) > 30_000:
         return True
-    
-    # Normal successful executions sampled 10%
-    import random
-    return random.random() < 0.10
+    return random.random() < 0.10                   # sample 10% of normal runs
 ```
 
 ### Dual Operational vs Quality Dashboard System
 
-Since agent monitoring serves two different purposes, separating dashboards is best practice:
+Agent monitoring serves two different purposes, so separating the dashboards is best practice:
 
 ```mermaid
 flowchart LR
-    subgraph op["Operational Dashboard (for operations team)"]
+    subgraph op["Operational Dashboard (for ops team)"]
         O1[System availability / uptime]
-        O2[Agent execution success rate]
-        O3["Average execution time (P50/P95/P99)"]
+        O2[Agent run success rate]
+        O3["Average run time (P50/P95/P99)"]
         O4["Cost (token usage, API call cost)"]
-        O5[Error rate and alerts]
+        O5[Error rate and alarms]
     end
     subgraph qa["Quality Dashboard (for AI/ML team)"]
-        Q1["Task achievement rate (automated evaluation-based)"]
+        Q1["Task completion rate (auto-evaluated)"]
         Q2[Tool selection accuracy]
-        Q3["Execution path efficiency (ratio of unnecessary steps)"]
-        Q4[Reasoning Drift metrics]
+        Q3["Execution path efficiency (share of unnecessary steps)"]
+        Q4[Reasoning Drift indicators]
         Q5["User satisfaction signals (thumbs up/down, etc.)"]
     end
 ```
 
-### Agent Observability Suite (Google Cloud)
+### Alert Criteria
 
-Native observability tooling built into Gemini Enterprise Agent Platform:
-- **OTel (OpenTelemetry) compliant**: Compatible with existing tools such as LangSmith/Langfuse
-- **Automatic execution trace collection**: Agent Runtime automatically instruments every step
-- **Agent Identity integration**: Audit trail of which agent performed which action
-- The same OTel data can be consumed by third-party tools such as LangSmith/Langfuse
+| Alert | Example condition | Channel |
+|---|---|---|
+| Latency spike | P99 latency > 10 s | Slack |
+| Error rate | error rate > 5% | PagerDuty |
+| Quality degradation | Mean online evaluation score < baseline − tolerance | Team email |
+| Cost spike | Hourly cost > budget cap | Slack |
+
+Set the quality-alert baseline from the first 1–2 weeks of data after deployment, and reset it whenever the model or prompt version changes.
 
 ## Role in AI Engineering
 
-Observability is the **nervous system of production AI systems**. It enables data-driven answers to questions like "why are user complaints increasing?", "which queries are expensive?", "did fine-tuning improve performance?" For agent systems, observing beyond simple LLM tracing to agent quality requires Three Pillars + Dynamic Sampling + dual dashboards. Without it, operations become a black box and improvement becomes impossible.
+Observability is **the nervous system of production AI systems**. It lets you answer with data questions like "why are user complaints rising?", "which queries cost the most?" and "did performance improve after fine-tuning?" In agent systems, standard instrumentation + Dynamic Sampling + dual dashboards are needed to observe agent quality, not just LLM calls. Without it you operate a black box that can't be improved.
 
 ## Related Concepts
-[[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]
+[[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]]
 
 ## Sources
 - MLflow "Top 5 LLM and Agent Observability Tools in 2026" — [mlflow.org](https://mlflow.org/top-5-agent-observability-tools/)
+- LangSmith docs — [docs.langchain.com](https://docs.langchain.com/langsmith/home)
 - Langfuse official docs — [langfuse.com](https://langfuse.com)
 - Arize Phoenix docs — [docs.arize.com/phoenix](https://docs.arize.com/phoenix)
 - OpenTelemetry "Semantic Conventions for Generative AI" — [opentelemetry.io](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
-- [[en/AI/sources/Agent_Quality|Agent_Quality]] (existing wiki source, first published Nov 2025 → updated May 2026)
 - "LLMOps Observability: LangSmith vs Arize vs Langfuse" — [Medium](https://medium.com/@kanerika/llmops-observability-langsmith-vs-arize-vs-langfuse-vs-w-b-f1baeabd1bbf)
+- [[en/AI/sources/Agent_Quality|Agent_Quality]] (existing wiki source, first published Nov 2025 → updated May 2026)
