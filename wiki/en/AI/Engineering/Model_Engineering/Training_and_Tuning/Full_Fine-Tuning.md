@@ -52,6 +52,8 @@ flowchart TD
 
 **RLVR (Reinforcement Learning with Verifiable Rewards)** is a training setup where rewards are calculated using answer validators and execution tests. GRPO and RLVR are on different axes, representing different algorithmic and reward construction methods, respectively. DeepSeek-R1 (2025) is an example of applying this approach to reasoning learning. The potential for verifier omissions/workarounds and reward hacking must be evaluated.
 
+**GRPO variants and asynchronous RL**: as GRPO was applied to large-scale reasoning training, variants fixing its stability issues followed. DAPO (2025) decouples the upper and lower clip ranges (Clip-Higher) to prevent entropy collapse, dynamically filters out prompts whose group responses are all right or all wrong (zero advantage), and adds a token-level loss and reward shaping for overlong outputs. GSPO (Qwen, 2025) computes the importance ratio at the **sequence level** instead of per token, stabilizing RL training of MoE models. And because agent rollouts spanning dozens of turns vary widely in length, binding generation and training synchronously leaves GPUs idle, so **asynchronous (off-policy) RL systems** that decouple rollout generation from policy updates (AReaL, etc.) spread. The trade-off is that rollouts from stale policies get mixed in, requiring importance-sampling correction and a cap on staleness. Where rewards come from (rule-based verifiers, reward models, rubrics) is covered in [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]].
+
 The process of creating candidates from operational data and subsequently verifying and deploying them is covered in [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]], while the design of the verifier and environment is discussed in [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]].
 
 ## Full FT vs PEFT Comparison
@@ -91,7 +93,7 @@ Activation·Temporary buffer·Communication·allocator overhead is separate
 Compare and select between Full FT and LoRA/QLoRA (→ [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]]) under identical data and evaluation conditions. Full FT is a candidate when it is difficult to achieve the goal with only adapters and when the entire update cost can be managed.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]]
+[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
 
 ## References
 - Ouyang et al. (2022) "Training language models to follow instructions with human feedback" (InstructGPT) — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
@@ -100,3 +102,6 @@ Compare and select between Full FT and LoRA/QLoRA (→ [[en/AI/Engineering/Model
 - DeepSeek-AI (2025) "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning" — [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
 
 - Shao et al. (2024), [DeepSeekMath](https://arxiv.org/abs/2402.03300) — Proposed GRPO
+- Yu et al. (2025) "DAPO: An Open-Source LLM Reinforcement Learning System at Scale" — [arXiv:2503.14476](https://arxiv.org/abs/2503.14476)
+- Zheng et al. (2025) "Group Sequence Policy Optimization" (GSPO) — [arXiv:2507.18071](https://arxiv.org/abs/2507.18071)
+- Fu et al. (2025) "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning" — [arXiv:2505.24298](https://arxiv.org/abs/2505.24298)

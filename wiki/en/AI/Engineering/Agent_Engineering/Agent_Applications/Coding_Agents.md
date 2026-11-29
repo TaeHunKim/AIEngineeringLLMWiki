@@ -64,6 +64,10 @@ For details and limitations (contamination, saturation) see [[en/AI/Engineering/
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous Systems]] | Permission modes, safety controls, long-running execution |
 | **This document** | Integrated view of coding-specific elements (context files, spec, verify loop, worktree) |
 
+## Role in AI Engineering
+
+Coding agents are the **testbed** of agent engineering. Because objective verifiers (tests, compilers) exist, new techniques — context files, Skills, sub-agent delegation, sandboxed permission models, background execution — are validated here first and then spread to other domains. For the same reason failure modes surface here first: code that edits or special-cases tests just to pass is a reward-hacking case in both training and evaluation ([[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]), so include hidden tests, change-scope checks and human review in the verification loop. From a team's perspective, **making the repository itself agent-friendly** (instruction files, tests, lint rules) shapes productivity as much as the choice of model.
+
 ## Related Concepts
 [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval-Driven Development & Agent Workbench]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 

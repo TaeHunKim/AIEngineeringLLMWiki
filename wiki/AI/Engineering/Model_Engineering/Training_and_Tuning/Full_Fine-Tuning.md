@@ -52,6 +52,8 @@ flowchart TD
 
 **RLVR(Reinforcement Learning with Verifiable Rewards)**은 정답 검증기·실행 테스트 등으로 reward를 계산하는 학습 설정이다. GRPO와 RLVR은 각각 알고리즘과 reward 구성 방식으로 서로 다른 축이다. DeepSeek-R1(2025)은 이러한 접근을 reasoning 학습에 활용한 사례다. Verifier의 누락·편법과 reward hacking을 평가해야 한다.
 
+**GRPO 변형과 비동기 RL**: GRPO를 대규모 reasoning 학습에 쓰면서 안정성 문제를 고친 변형이 이어졌다. DAPO(2025)는 clip 범위를 상·하한 분리(Clip-Higher)해 entropy 붕괴를 막고, 그룹 내 응답이 전부 맞거나 전부 틀려 advantage가 0이 되는 프롬프트를 동적으로 걸러내며, 토큰 단위 loss와 과도한 길이에 대한 보상 조정을 더했다. GSPO(Qwen, 2025)는 importance ratio를 토큰이 아닌 **시퀀스 단위**로 계산해 MoE 모델 RL 학습을 안정화했다. 또 수십 턴짜리 에이전트 rollout은 길이 편차가 커서 생성과 학습을 동기식으로 묶으면 GPU가 놀기 때문에, rollout 생성과 정책 업데이트를 분리한 **비동기(off-policy) RL 시스템**(AReaL 등)이 확산됐다. 대신 오래된 정책으로 만든 rollout이 섞이므로 importance sampling 보정·staleness 상한 관리가 필요하다. 보상의 출처(규칙 verifier, reward model, rubric)는 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]에서 다룬다.
+
 운영 데이터로 후보를 만들고 검증·배포하는 과정은 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]], verifier와 환경 설계는 [[AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]]에서 다룬다.
 
 ## Full FT vs PEFT 비교
@@ -91,7 +93,7 @@ Activation·임시 buffer·통신·allocator overhead는 별도
 Full FT와 LoRA/QLoRA(→ [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]])를 동일 데이터·평가 조건에서 비교해 선택한다. Full FT는 adapter만으로 목표를 달성하기 어렵고 전체 업데이트 비용을 감당할 수 있을 때 후보가 된다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training_and_Continual_Learning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]]
+[[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training_and_Continual_Learning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]
 
 ## 출처
 - Ouyang et al. (2022) "Training language models to follow instructions with human feedback" (InstructGPT) — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
@@ -100,3 +102,6 @@ Full FT와 LoRA/QLoRA(→ [[AI/Engineering/Model_Engineering/Training_and_Tuning
 - DeepSeek-AI (2025) "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning" — [arXiv:2501.12948](https://arxiv.org/abs/2501.12948)
 
 - Shao et al. (2024), [DeepSeekMath](https://arxiv.org/abs/2402.03300) — GRPO 제안
+- Yu et al. (2025) "DAPO: An Open-Source LLM Reinforcement Learning System at Scale" — [arXiv:2503.14476](https://arxiv.org/abs/2503.14476)
+- Zheng et al. (2025) "Group Sequence Policy Optimization" (GSPO) — [arXiv:2507.18071](https://arxiv.org/abs/2507.18071)
+- Fu et al. (2025) "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning" — [arXiv:2505.24298](https://arxiv.org/abs/2505.24298)

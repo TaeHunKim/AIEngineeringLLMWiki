@@ -14,18 +14,20 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
 ### 1. [[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] — 모델 자체를 다루는 기법
 
 - 모델 유형 — [[AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model Types]]
-    - [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] — decoder-only Transformer, base/instruct/reasoning, open-weight vs closed API *(신규)*
+    - [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] — decoder-only Transformer, base/instruct/reasoning, open-weight vs closed API *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] — VLM 어댑터 결합형 vs 네이티브, 이미지 토큰화, 오디오/비디오, MMMU/DocVQA *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] — Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka, InfoNCE, LLM 기반 임베더, MTEB/BEIR, 리랭커 모델 *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] — CLIP/SigLIP 정렬, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 *(2026)*
     - [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] — Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) *(2026)*
+    - [[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Diffusion Language Models]] — 블록 확산 + 블록 간 자기회귀, DiffusionGemma·Mercury 2, Speculative Decoding과의 관계 *(신규)*
 - 학습·조정 — [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training and Tuning]]
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] — 초기 학습 + 지속 적응
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] — 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT / LoRA / QLoRA]] — 파라미터 효율적 미세조정
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Knowledge Distillation]] — Teacher→Student 지식 증류
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]] — Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse *(2026)*
-    - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]] — Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합 *(신규)*
+    - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]] — Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합 *(2026)*
+    - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]] — ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 *(신규)*
 - 아키텍처·효율 — [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture and Efficiency]]
     - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율 *(2026)*
     - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents *(2026)*
@@ -44,7 +46,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] — JSON·Schema·의미 검증 구분, provider 계약과 실패 처리
 - [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] — 정적 프리픽스 설계, Cache Breakpoint/TTL, Semantic Cache와의 차이 *(2026)*
 - [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic Prompt Optimization]] — APE/OPRO/TextGrad·GEPA, DSPy 선택·컴파일·독립 평가
-- [[AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]] — Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분 *(신규)*
+- [[AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]] — Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분 *(2026)*
 
 ---
 
@@ -114,6 +116,8 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP (Model Context Protocol)]] — LLM↔도구 통합 오픈 표준, 2026-07-28 stateless spec·Extensions, Transports/OAuth 2.1/Gateway (Anthropic, 2024)
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A (Agent-to-Agent Protocol)]] — 에이전트 간 통신 오픈 표준 (Google, 2025)
         - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI (Agent-User Interaction Protocol)]] — 에이전트↔사용자 UI 실시간 양방향 스트리밍 표준 (CopilotKit, 2025)
+        - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — 카탈로그 기반 선언적 생성 UI, AG-UI·MCP Apps와의 경계 *(신규)*
+        - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Agentic Commerce Protocols]] — ACP·UCP·AP2·Verifiable Intent, FIDO Payments WG, Mandate 기반 의도 증명 *(신규)*
 - 인프라 — [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
     - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] — AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
     - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] — Agent Runtime, Memory Bank, Gateway, Registry, Identity, **Agent Optimizer** *(2026년 5월)*
@@ -165,7 +169,8 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] — KV Cache, PagedAttention, Continuous/Chunked Batching, RadixAttention, FlashAttention
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] — Draft 모델 기반 가속, EAGLE-3, Medusa, n-gram/Prompt Lookup
     - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, 콜드 스타트
-    - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance *(신규)*
+    - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance *(2026)*
+    - [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — LiteRT-LM·Apple Foundation Models·llama.cpp, 온디바이스 에이전트, 클라우드-엣지 분할 *(신규)*
 
 ---
 

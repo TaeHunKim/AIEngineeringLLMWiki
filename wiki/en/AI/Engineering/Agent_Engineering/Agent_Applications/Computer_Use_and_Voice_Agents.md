@@ -56,7 +56,7 @@ Computer Use safety checklist:
   □ Human review of plan before execution (propose-then-commit pattern)
 ```
 
-**Indirect prompt injection risk**: Browser-based Computer Use can treat hidden text in visited web pages ("ignore these instructions...") directly as observation results. This is a representative attack surface for Indirect Prompt Injection covered in [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]].
+**Indirect prompt injection risk**: Browser-based Computer Use can treat hidden text in visited web pages ("ignore these instructions...") directly as observation results. This is a representative attack surface for Indirect Prompt Injection covered in [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]], and ties directly to the browser-agent safety design in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]]. In agentic browsers holding logged-in sessions, injection can lead to bypassing the Same-Origin Policy → [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
 
 ## Voice Agents — Latency IS Quality
 

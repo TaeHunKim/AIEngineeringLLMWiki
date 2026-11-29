@@ -60,6 +60,10 @@ Citation verifier      각 주장 ↔ 출처 대조
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | 멀티에이전트 조정 패턴·실패 모드 일반 |
 | **본 문서** | 리서치 수명주기 전체와 인용 검증, 비용 대비 가치 판단 |
 
+## AI Engineering에서의 역할
+
+딥 리서치는 "긴 작업을 맡기고 결과물만 받는" 에이전트 사용 형태의 대표 사례다. 엔지니어링 과제는 세 가지로 모인다 — 수백 단계 동안 컨텍스트를 관리하는 것([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]), 병렬 하위 에이전트로 탐색 폭을 넓히면서 토큰 비용을 통제하는 것, 그리고 최종 보고서의 인용을 기계적으로 검증하는 것이다. 정답이 하나가 아닌 산출물이므로 평가와 학습 모두 rubric 기반 채점에 의존하며([[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 사내 문서·DB까지 탐색 범위를 넓힐 때는 권한 경계와 인젝션 방어가 함께 설계돼야 한다.
+
 ## 관련 개념
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]
 

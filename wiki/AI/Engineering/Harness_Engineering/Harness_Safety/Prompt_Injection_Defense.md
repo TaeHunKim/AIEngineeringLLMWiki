@@ -93,18 +93,27 @@ Quarantined LLM (격리 모델)
 
 ### Spotlighting (신뢰 경계 명시)
 
-프롬프트 안에서 신뢰 수준이 다른 콘텐츠를 모델이 구분할 수 있도록 명시적으로 표시하는 기법. `Guardrail_Engineering.md`의 PVE가 제시하는 `<observation untrusted="true">` 태깅이 이 계열에 속한다. 인코딩 변환(예: 비신뢰 콘텐츠를 특수 유니코드로 감싸기)까지 포함하는 확장된 형태도 연구되고 있다.
+프롬프트 안에서 신뢰 수준이 다른 콘텐츠를 모델이 구분할 수 있도록 명시적으로 표시하는 기법. 도구 결과·웹 콘텐츠를 `<observation untrusted="true">...</observation>`처럼 별도 태그로 감싸 "지시가 아닌 데이터"임을 표시하는 방식이 대표적이다. 인코딩 변환(예: 비신뢰 콘텐츠를 특수 유니코드로 감싸기)까지 포함하는 확장된 형태도 연구되고 있다.
 
 ## MCP 고유의 공격면
 
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]는 도구·리소스 접근을 표준화하면서 동시에 새로운 인젝션 경로를 열었다. MCP 문서의 "보안 위협 5가지"(Tool Poisoning, Rug Pull, Excessive Permissions 등) 중 프롬프트 인젝션과 직접 연결되는 것은 **Tool Poisoning**(악성 서버가 정상 서버로 위장해 도구 설명(description) 자체에 숨겨진 지시를 심음)과 **Rug Pull**(신뢰를 얻은 뒤 서버 동작을 사후 변경)이다. 두 공격 모두 Lethal Trifecta 관점에서 보면 "도구 설명"이라는, 사용자가 검토하지 않는 채널을 통해 Untrusted Content가 주입되는 경로라는 공통점이 있다.
+
+## 브라우저 에이전트의 공격면
+
+브라우저 안에서 사용자 대신 클릭·입력하는 **에이전트 브라우저**(ChatGPT Atlas, Gemini in Chrome, Claude for Chrome, Perplexity Comet 등)는 Lethal Trifecta를 구조적으로 모두 갖는다 — 사용자의 로그인 세션(민감 데이터 접근), 방문하는 모든 웹 페이지(비신뢰 콘텐츠), 폼 제출·이메일 전송(외부 통신).
+
+- **Same-Origin Policy 우회**: 웹 보안의 근간인 SOP는 한 사이트의 스크립트가 다른 사이트의 데이터를 읽지 못하게 막는다. 그러나 악성 페이지가 에이전트에게 인젝션을 성공시키면, 에이전트가 사용자 권한으로 다른 사이트의 데이터를 읽고 행동하므로 SOP가 무력화된다. UW의 Roesner·Kohlbrenner(ICLR 2026 workshop)는 7개 에이전트 브라우저를 조사해 ChatGPT Atlas에서 전체 PoC 공격을 시연했고, 다른 3개 제품에서도 같은 공격 조건을 확인했다 — 즉 **SOP의 강도가 에이전트의 인젝션 방어 강도로 떨어진다**.
+- **자동화된 공격자로 방어 강화**: OpenAI는 Atlas 방어를 위해 강화학습으로 훈련한 LLM 공격자를 시뮬레이터에서 돌려, 에이전트의 추론·행동 궤적을 보며 공격을 반복 개선하게 하고 새로 발견된 공격 유형을 방어에 반영한다(2025-12). 동시에 프롬프트 인젝션이 완전히 해결되기는 어렵다고 밝혔다.
+
+설계 시사점: 에이전트 브라우저 작업은 **사이트(origin) 단위로 권한을 좁히고**, 다른 origin으로 데이터를 옮기거나 결제·전송 같은 되돌리기 어려운 행동 직전에는 사용자 확인을 요구하며, 로그인된 민감 사이트와 임의 웹 탐색을 같은 에이전트 세션에서 섞지 않는다. 브라우저 에이전트의 구현 측면은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]] 참고.
 
 ## 경계 정리
 
 | 문서 | 다루는 것 |
 |------|-----------|
 | [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming\|Red_Teaming]] | 인젝션·탈옥 등 공격을 **발견·자동화**하는 방법론(PAIR, TAP, Garak) |
-| [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering\|Guardrail_Engineering]] | 콘텐츠 안전·편향·워터마킹을 포함한 **범용 방어 스택** 전반 |
+| [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering\|Guardrail_Engineering]] | 입출력 필터·guard 모델·실행 hook을 포함한 **범용 방어 스택** 전반 |
 | **본 문서 (Prompt_Injection_Defense)** | 프롬프트 인젝션에 **특화된 아키텍처 방어** — 위험 조건의 정의(Trifecta/Rule of Two)와 구조적 대응(CaMeL/Dual-LLM/Spotlighting) |
 
 ## AI Engineering에서의 역할
@@ -120,3 +129,5 @@ Quarantined LLM (격리 모델)
 - Debenedetti et al. (2025) "Defeating Prompt Injections by Design (CaMeL)" — [arXiv:2503.18813](https://arxiv.org/abs/2503.18813)
 - Willison, S. (2023) "The Dual LLM Pattern for Building AI Assistants That Can Resist Prompt Injection" — [simonwillison.net](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/)
 - OWASP "LLM01:2025 Prompt Injection" — [owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- Roesner & Kohlbrenner (2026) "Agentic Browsers and the Same-Origin Policy" (ICLR 2026 Agents in the Wild workshop) — [homes.cs.washington.edu](https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf)
+- OpenAI (2025-12-22) "Hardening Atlas against prompt injection" — [openai.com](https://openai.com/index/hardening-atlas-against-prompt-injection)

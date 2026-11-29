@@ -66,7 +66,7 @@ flowchart LR
 Test-Time Compute Scaling은 "모든 요청에 최고가 대형 모델을 1회 호출한다"는 기존 설계를 넘어, **질의 난이도에 비례해 추론 토큰과 검증 연산을 동적으로 투자**하는 아키텍처를 가능하게 한다. 특히 코드 생성(단위 테스트 검증기 결합)과 수학·논리 추론, 복잡한 계획 수립에서 비용 대비 성능을 극대화하는 핵심 레버다.
 
 ## 관련 개념
-[[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]]
+[[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]
 
 ## 출처
 - [1] Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)

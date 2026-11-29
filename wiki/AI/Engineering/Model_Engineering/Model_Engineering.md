@@ -43,6 +43,7 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | 임베딩·리랭커 모델 자체 — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB |
 | [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | 멀티모달 임베딩 모델 — 정렬 학습, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 |
 | [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) |
+| [[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models\|Diffusion_Language_Models]] | 블록 확산 + 블록 간 자기회귀, AR vs Diffusion, DiffusionGemma·Mercury 2, Speculative Decoding과의 관계 |
 
 ### 학습·조정
 
@@ -54,6 +55,8 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA\|PEFT_LoRA_QLoRA]] | 파라미터 효율적 파인튜닝, LoRA/QLoRA 수학 |
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi 계열 |
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합 |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
 
 ### 아키텍처·효율
 

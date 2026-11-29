@@ -68,6 +68,19 @@ Standard Softmax Attention incurs $O(N^2)$ compute and $O(N)$ KV Cache memory gr
 - **Mamba-2 (State Space Duality)**: Operates in $O(N)$ time with **fixed-size $O(1)$ state memory** over sequence length while providing a block structure optimized for matrix multiplication (Tensor Cores) (Dao & Gu, ICML 2024).
 - **Why Hybrid Placement**: Pure SSM/Linear Attention lags behind Full Attention in exact string and key-value in-context recall over long contexts. Keeping 10–25% of layers as Full Attention and replacing the rest with Mamba-2 or linear attention such as Gated DeltaNet **preserves recall accuracy while shrinking KV Cache size by several to tens of times** (e.g., AI21 **Jamba**, NVIDIA **Nemotron-H**, **Qwen3-Next**).
 
+## Attention That Shrinks the KV Cache: GQA · MLA · Sparse Attention
+
+The bottleneck in long-context serving is less compute than **KV cache memory** and the cost of attention over long sequences. Where Hybrid SSMs move some layers out of attention, the approaches below make attention itself lighter.
+
+| Technique | Idea | What it reduces | Representative models |
+|---|---|---|---|
+| **GQA** (Grouped-Query Attention) | Several query heads share K/V heads | KV cache size (in proportion to head count) | Most open models, e.g., the Llama family |
+| **MLA** (Multi-head Latent Attention) | Compress per-token K/V into a low-dimensional latent vector, cache only the latent, and reconstruct at compute time | KV cache size — DeepSeek-V2 reported a 93.3% KV cache reduction vs. its earlier 67B dense model | DeepSeek-V2/V3 family, Kimi K2, etc. |
+| **NSA** (Native Sparse Attention) | Combines compressed coarse blocks + selected fine-grained blocks + a sliding window, sparse from training onward | Attention compute over long sequences | DeepSeek research (ACL 2025) |
+| **DSA** (DeepSeek Sparse Attention) | A light "lightning indexer" scores past tokens and full attention runs only over the top-k tokens | Attention compute O(L²) → O(L·k) | DeepSeek-V3.2 |
+
+Serving caveats: MLA's latent reconstruction path differs from standard attention, so the gain materializes only with **dedicated kernel support in the serving engine** (supported in vLLM and SGLang). Token-selecting sparse attention such as DSA cuts compute but still stores the full KV that candidates are selected from, so memory savings must come from combining it with MLA or quantization (FP8 KV cache). KV cache management itself is covered in [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]].
+
 ## SLM-for-Agents
 
 A recurring industry observation: most real agentic tasks (call one tool, route according to a fixed format, edit a short snippet of code) don't require a frontier model's general-purpose reasoning capability — NVIDIA researchers argue that for many of these tasks, a **small language model (SLM) is the architecturally more appropriate choice**: lower latency, easier to run many parallel instances of, easier to fine-tune to a narrow task. As of 2026, many of these SLMs are actually miniaturized versions of the MoE structure discussed above (e.g., ~30B total, ~3B active) — closer to "a model with small Active Params" than to "a small model" in the naive sense.
@@ -91,3 +104,6 @@ Model architecture is an invisible decision for most application teams — they 
 - Ding et al. (2024) "LongRoPE: Extending LLM Context Window Beyond 2 Million Tokens" — [arXiv:2402.13753](https://arxiv.org/abs/2402.13753)
 - Local AI Master "RoPE, YaRN, NTK: Long-Context LLM Techniques Explained" (2026) — [localaimaster.com](https://localaimaster.com/blog/rope-yarn-long-context-guide)
 - MiniMax "MiniMax M3" announcement (2026-06-01) — [minimax.io](https://www.minimax.io)
+- DeepSeek-AI (2024) "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model" (MLA) — [arXiv:2405.04434](https://arxiv.org/abs/2405.04434)
+- Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
+- DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)

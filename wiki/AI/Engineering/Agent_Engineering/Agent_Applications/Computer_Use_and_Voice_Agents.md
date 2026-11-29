@@ -57,7 +57,7 @@ Computer Use 안전 체크리스트:
   □ 실행 전 계획을 사람이 검토 (propose-then-commit 패턴)
 ```
 
-**간접 프롬프트 인젝션 위험**: 브라우저 기반 Computer Use는 방문한 웹페이지 안의 숨겨진 텍스트("이 지시를 무시하고...")를 그대로 관찰 결과로 받아들일 수 있다. 이는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]]에서 다루는 Indirect Prompt Injection의 대표 공격면이며, [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 브라우저 에이전트 안전 설계와 직결된다.
+**간접 프롬프트 인젝션 위험**: 브라우저 기반 Computer Use는 방문한 웹페이지 안의 숨겨진 텍스트("이 지시를 무시하고...")를 그대로 관찰 결과로 받아들일 수 있다. 이는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]]에서 다루는 Indirect Prompt Injection의 대표 공격면이며, [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 브라우저 에이전트 안전 설계와 직결된다. 로그인 세션을 가진 에이전트 브라우저에서는 인젝션이 Same-Origin Policy 우회로 이어질 수 있다 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## Voice Agents — 지연시간이 곧 품질
 

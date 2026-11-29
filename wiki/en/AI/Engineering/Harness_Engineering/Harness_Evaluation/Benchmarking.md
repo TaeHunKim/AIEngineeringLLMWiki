@@ -129,6 +129,10 @@ Measurement goal: "Generalization across diverse environments" not single-task
 
 Both GAIA and AgentBench fall under the "static benchmarks" layer covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval-Driven Development & Agent Workbench]] — actual product evaluation also needs complementary custom offline and online evaluation.
 
+### GDPval (OpenAI, 2025)
+
+Evaluates models on real work products with economic value. It consists of 1,320 tasks (a public gold subset of 220) across 44 occupations in the 9 industries contributing most to US GDP, built by professionals averaging over 10 years of experience — reports, legal documents, slides, spreadsheets and more — and other experts blindly compare model deliverables against human expert deliverables pairwise. It is a leading example of asking "can it actually do the job?" after multiple-choice and short-answer benchmarks saturated, though its tasks are close to single-deliverable generation and don't cover iterative collaboration or context gathering.
+
 ## Benchmark Limitations
 
 ### 1. Data Contamination
@@ -207,3 +211,4 @@ Benchmarking provides **objective criteria for model selection, prompt optimizat
 - IBM "What Are LLM Benchmarks?" — [ibm.com](https://www.ibm.com/think/topics/llm-benchmarks)
 - DataCamp "LLM Benchmarks Explained" — [datacamp.com](https://www.datacamp.com/tutorial/llm-benchmarks)
 - AI Engineering from Scratch, Phase 14 · Lesson 19 (Benchmarks — SWE-bench, GAIA, AgentBench) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
+- Patwardhan et al. (2025) "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks" — [arXiv:2510.04374](https://arxiv.org/abs/2510.04374)

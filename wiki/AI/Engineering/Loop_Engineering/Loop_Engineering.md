@@ -36,6 +36,8 @@ flowchart TD
 | &nbsp;&nbsp;└ [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
 | &nbsp;&nbsp;└ [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup |
 | &nbsp;&nbsp;└ [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, 콜드 스타트 |
+| &nbsp;&nbsp;└ [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance |
+| &nbsp;&nbsp;└ [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | LiteRT-LM·Apple Foundation Models·llama.cpp/MLX, 온디바이스 에이전트, 클라우드-엣지 분할 |
 
 ## 루프 없이는 무엇이 문제인가
 

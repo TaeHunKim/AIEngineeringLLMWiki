@@ -36,6 +36,8 @@ flowchart TD
 | &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
 | &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Acceleration based on Draft Models — EAGLE-3, Medusa, n-gram/Prompt Lookup |
 | &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Cold Start |
+| &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA logit masking, Jump-Forward, XGrammar / Outlines / llguidance |
+| &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | LiteRT-LM, Apple Foundation Models, llama.cpp/MLX, on-device agents, cloud–edge split |
 
 ## What Goes Wrong Without a Loop
 

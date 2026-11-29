@@ -64,6 +64,10 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | 권한 모드, 안전 제어, 장기 실행 |
 | **본 문서** | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 
+## AI Engineering에서의 역할
+
+코딩 에이전트는 에이전트 엔지니어링의 **테스트베드**다. 객관적 verifier(테스트·컴파일러)가 있어 새로운 기법 — 컨텍스트 파일, Skills, 서브에이전트 위임, 샌드박스 권한 모델, 백그라운드 실행 — 이 가장 먼저 검증되고 다른 도메인으로 퍼진다. 같은 이유로 실패 모드도 먼저 드러난다: 테스트를 고치거나 특수 처리해 통과만 하는 코드는 학습·평가 양쪽의 reward hacking 사례이므로([[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 숨은 테스트·변경 범위 검사·사람 리뷰를 검증 루프에 포함한다. 팀 관점에서는 에이전트가 읽는 저장소 자체(지침 파일, 테스트, 린트 규칙)를 **에이전트 친화적으로 정비하는 일**이 모델 선택만큼 생산성을 좌우한다.
+
 ## 관련 개념
 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
 

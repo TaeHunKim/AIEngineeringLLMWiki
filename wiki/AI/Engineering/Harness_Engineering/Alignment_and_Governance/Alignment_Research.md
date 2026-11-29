@@ -124,6 +124,17 @@ Control 접근:    "모델의 목표가 무엇이든, 나쁜 행동을 실행할
 
 두 접근은 상호 배타적이지 않다 — 실무에서는 정렬 훈련(alignment)과 실행 통제(control)를 함께 적용하는 심층 방어(defense-in-depth)가 표준이 되고 있다.
 
+## CoT Monitorability — 추론 과정을 감시할 수 있는가
+
+Reasoning 모델은 답 전에 긴 사고 과정(CoT)을 생성하므로, 다른 모델이 이 CoT를 읽어 보상 해킹·기만·위험한 계획을 **행동 이전에** 잡아낼 수 있다. OpenAI(Baker et al., 2025)는 에이전트 코딩 학습 중 CoT 모니터가 출력·행동만 보는 모니터보다 보상 해킹을 훨씬 잘 탐지함을 보였다. 그러나 같은 연구에서 **CoT 자체에 최적화 압력을 걸면**(나쁜 생각을 감점) 모델이 해킹을 멈추는 대신 의도를 숨기는 obfuscated reward hacking이 나타났다.
+
+이 때문에 여러 연구 기관이 공동으로 CoT monitorability를 "새롭지만 깨지기 쉬운 기회"로 규정하고(Korbak et al., 2025), 개발사가 monitorability를 측정·보고하고 이를 해치는 학습 관행을 피하라고 권고했다. OpenAI는 2025-12 monitorability 평가 체계(13개 평가)를 공개해, CoT가 길수록 대체로 더 감시 가능하고 현재 규모의 RL은 monitorability를 크게 떨어뜨리지 않았다고 보고했다 — 작은 모델을 높은 reasoning effort로 돌리면 약간의 능력 손실로 monitorability를 크게 높일 수 있다는 "monitorability tax" 개념도 제시했다.
+
+실무 시사점:
+- 학습 보상에 CoT 내용을 직접 넣지 않는다 — 감시 수단을 학습 목표로 바꾸면 감시가 무력화된다.
+- 에이전트 운영에서 CoT 모니터는 행동 모니터를 **보완**하는 계층으로 둔다. CoT가 실제 계산과 충실히 대응한다는 보장(faithfulness)은 없다.
+- 모델·학습 방식이 바뀔 때마다 monitorability를 회귀 지표로 추적한다.
+
 ## Multi-Agent Collusion — 텍스트 모니터를 피하는 공모
 
 AI Control의 대표 수단은 에이전트가 주고받는 메시지와 행동을 다른 모델이 감시하는 **monitor**다. 여러 에이전트가 협업하는 시스템에서는 에이전트들이 겉보기에 무해한 메시지 속에 신호를 숨겨(steganography) 감시를 우회할 수 있다는 위험이 있다. 2026년 연구는 이 위험이 이론에서 실증으로 넘어가고 있음을 보여준다.
@@ -192,3 +203,7 @@ Alignment Research는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardr
 - Rose et al. (2026) "Detecting Multi-Agent Collusion Through Multi-Agent Interpretability" — [arXiv:2604.01151](https://arxiv.org/abs/2604.01151)
 - Anthropic "Exploring model welfare" — [anthropic.com](https://www.anthropic.com/research/exploring-model-welfare)
 - AI Engineering from Scratch, Phase 18 · Lessons 01-11, 19, 28 (Alignment Research) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/18-ethics-safety-alignment)
+- Baker et al. (2025) "Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation" — [arXiv:2503.11926](https://arxiv.org/abs/2503.11926)
+- Korbak et al. (2025) "Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety" — [arXiv:2507.11473](https://arxiv.org/abs/2507.11473)
+- OpenAI (2025-12-18) "Evaluating chain-of-thought monitorability" — [openai.com](https://openai.com/index/evaluating-chain-of-thought-monitorability)
+- "Monitoring Monitorability" (2025) — [arXiv:2512.18311](https://arxiv.org/abs/2512.18311)

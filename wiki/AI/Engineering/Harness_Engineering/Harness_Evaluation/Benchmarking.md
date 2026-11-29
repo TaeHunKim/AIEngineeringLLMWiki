@@ -129,6 +129,10 @@ AgentBench의 8개 환경 유형:
 
 GAIA·AgentBench 모두 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]]에서 다룬 "정적 벤치마크" 레이어에 해당하며, 실제 제품 평가에는 이를 보완하는 커스텀 오프라인·온라인 평가가 함께 필요하다.
 
+### GDPval (OpenAI, 2025)
+
+경제적 가치가 있는 실제 직무 산출물로 모델을 평가한다. 미국 GDP 기여가 큰 9개 산업의 44개 직업에서, 평균 10년 이상 경력의 전문가가 만든 1,320개 과제(공개 gold subset 220개)로 구성되며 — 보고서, 법률 문서, 슬라이드, 스프레드시트 등 — 다른 전문가가 모델 산출물과 사람 전문가 산출물을 블라인드로 쌍대 비교한다. 객관식·단답 벤치마크가 포화된 뒤 "실제 업무를 대신할 수 있는가"를 묻는 방향의 대표 사례지만, 과제가 단일 산출물 생성에 가깝고 반복 협업·맥락 수집은 다루지 않는다.
+
 ## 벤치마크의 한계
 
 ### 1. 데이터 오염 (Data Contamination)
@@ -207,3 +211,4 @@ Benchmarking은 **모델 선택, 프롬프트 최적화, 파인튜닝 효과 측
 - EleutherAI "lm-evaluation-harness" — [github.com](https://github.com/EleutherAI/lm-evaluation-harness)
 - UK AI Security Institute "Inspect AI" — [inspect.aisi.org.uk](https://inspect.aisi.org.uk)
 - AI Engineering from Scratch, Phase 14 · Lesson 19 (Benchmarks — SWE-bench, GAIA, AgentBench) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
+- Patwardhan et al. (2025) "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks" — [arXiv:2510.04374](https://arxiv.org/abs/2510.04374)

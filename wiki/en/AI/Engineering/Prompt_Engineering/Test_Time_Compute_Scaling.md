@@ -66,7 +66,7 @@ Increasing inference budget unconditionally does not yield proportional gains.
 Test-Time Compute Scaling moves architectures beyond "calling the most expensive frontier model once per request," enabling **dynamic investment of reasoning tokens and verification compute proportional to query difficulty**. It is a primary lever for maximizing performance per dollar in code generation (paired with unit-test verifiers), mathematical/logical reasoning, and complex planning.
 
 ## Related Concepts
-[[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]]
+[[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
 
 ## Sources
 - [1] Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)

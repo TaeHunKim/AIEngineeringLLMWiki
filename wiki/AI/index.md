@@ -23,9 +23,11 @@ order: 0
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Engineering/Model_Engineering/Model_Architectures_and_MoE]]: Dense vs MoE(Total/Active Params), RoPE/YaRN/LongRoPE 롱컨텍스트, SLM-for-Agents
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Engineering/Model_Engineering/Synthetic_Data_and_Curation]]: Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Engineering/Model_Engineering/Model_Merging]]: Task Arithmetic/TIES/DARE/SLERP, MergeKit 기반 Zero-Training 모델 병합
+- [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Engineering/Model_Engineering/Reward_Models_and_Verifiers]]: ORM/PRM/GenRM, Rubrics as Rewards, reward hacking, RewardBench 2
 - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Engineering/Model_Engineering/Multimodal_Models]]: VLM 아키텍처(어댑터 결합형 vs 네이티브), 이미지 토큰화, 오디오/비디오, MMMU/DocVQA
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Engineering/Model_Engineering/Tokenization]]: BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율
 - [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Engineering/Model_Engineering/Decision_Models]]: Jev 계열 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE)
+- [[AI/Engineering/Model_Engineering/Model_Types/Diffusion_Language_Models|Engineering/Model_Engineering/Diffusion_Language_Models]]: 블록 확산 + 블록 간 자기회귀, DiffusionGemma·Mercury 2
 - [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Engineering/Model_Engineering/Embedding_Models]]: Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka Representation Learning, InfoNCE, LLM 기반 임베더, MTEB/BEIR, 리랭커 모델
 - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Engineering/Model_Engineering/Multimodal_Embeddings]]: 멀티모달 임베딩 모델 — CLIP/SigLIP 정렬, modality gap, EmbeddingGemma 2·Gemini Embedding 2 비교
 
@@ -82,6 +84,8 @@ order: 0
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/MCP]]: Host-Client-Server, 4 Primitives, Transports/Sampling/OAuth 2.1, Gateway/Registry 생태계
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2A]]: Agent Card, 태스크 요청/응답 구조, v1.0 스펙 (Google 2025)
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/AG_UI]]: 에이전트↔사용자 UI 실시간 양방향 스트리밍 표준 (CopilotKit 2025)
+- [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2UI]]: 카탈로그 기반 선언적 생성 UI (Google)
+- [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/Agentic_Commerce|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/Agentic_Commerce]]: ACP·UCP·AP2·Verifiable Intent, FIDO Payments WG
 - [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Engineering/Agent_Engineering/Agent_Frameworks]]: AutoGen v0.4→Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Engineering/Agent_Engineering/Multi_Agent_Coordination]]: 조정 패턴, MASFT/MAST 실패 분류 (Cemri et al. NeurIPS 2025)
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Engineering/Agent_Engineering/Computer_Use_and_Voice_Agents]]: Claude/OpenAI CUA/Gemini, Pipecat/LiveKit
@@ -124,6 +128,7 @@ order: 0
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding]]: Draft/Target 모델, 수락률, SpecInfer/Medusa/EAGLE-3/n-gram
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput 스케줄링, 콜드 스타트
 - [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding]]: FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
+- [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference]]: LiteRT-LM·Apple Foundation Models·llama.cpp, 온디바이스 에이전트
 
 #### Graph Engineering
 - [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Engineering/Graph_Engineering/Multi_Agent_Topology]]: 노드/엣지 유형, LangGraph `Send()` 동적 라우팅, identity/budget/guardrail 거버넌스, Graph-of-Agents

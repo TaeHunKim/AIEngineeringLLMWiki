@@ -68,6 +68,19 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 - **Mamba-2 (State Space Duality)**: 시퀀스 길이에 대해 $O(N)$ 시간, **고정 크기 $O(1)$ 상태 메모리**로 동작하면서도 행렬 곱셈(Tensor Core)에 최적화된 블록 구조를 제공한다(Dao & Gu, ICML 2024).
 - **하이브리드 배치의 이유**: 순수 SSM/Linear Attention은 긴 문맥에서 정확한 문자열·키-값 회상(in-context recall) 능력이 Full Attention보다 떨어지는 반면, 전체 레이어의 10~25%만 Full Attention으로 두고 나머지를 Mamba-2 또는 Gated DeltaNet 같은 선형 어텐션으로 대체하면 **회상 정확도를 유지하면서 KV Cache 크기를 수배~수십 배 줄일 수 있다** (예: AI21 **Jamba**, NVIDIA **Nemotron-H**, **Qwen3-Next** 등).
 
+## KV Cache를 줄이는 어텐션: GQA · MLA · Sparse Attention
+
+긴 컨텍스트 서빙의 병목은 연산보다 **KV cache 메모리**와 긴 시퀀스 어텐션 비용이다. Hybrid SSM이 일부 레이어를 어텐션 밖으로 빼는 접근이라면, 아래는 어텐션 자체를 가볍게 만드는 접근이다.
+
+| 기법 | 아이디어 | 줄이는 것 | 대표 모델 |
+|---|---|---|---|
+| **GQA** (Grouped-Query Attention) | 여러 query head가 K/V head를 공유 | KV cache 크기 (head 수에 비례해) | Llama 계열 등 대부분의 오픈 모델 |
+| **MLA** (Multi-head Latent Attention) | 토큰별 K/V를 저차원 latent 벡터로 압축해 latent만 캐시하고, 계산 시 복원 | KV cache 크기 — DeepSeek-V2는 이전 67B dense 대비 KV cache 93.3% 절감 보고 | DeepSeek-V2/V3 계열, Kimi K2 등 |
+| **NSA** (Native Sparse Attention) | 압축된 거친 블록 + 선택된 세밀한 블록 + sliding window를 결합, 학습 단계부터 sparse | 긴 시퀀스 어텐션 연산 | DeepSeek 연구 (ACL 2025) |
+| **DSA** (DeepSeek Sparse Attention) | 가벼운 "lightning indexer"가 과거 토큰 점수를 매기고 top-k 토큰에만 full attention | 어텐션 연산 O(L²) → O(L·k) | DeepSeek-V3.2 |
+
+서빙 관점의 주의점: MLA는 latent 복원 경로가 표준 어텐션과 달라 **서빙 엔진의 전용 커널 지원**이 있어야 이득이 난다(vLLM·SGLang 지원). DSA 같은 토큰 선택형 sparse attention은 연산을 줄이지만 선택 후보가 되는 전체 KV는 여전히 보관하므로, 메모리 절감은 MLA·양자화(FP8 KV cache)와 조합해야 한다. KV cache 관리 자체는 [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]에서 다룬다.
+
 ## SLM-for-Agents
 
 대부분의 실제 에이전트 태스크(도구 하나 호출하기, 정해진 형식으로 라우팅하기, 짧은 코드 조각 수정하기)는 프론티어 모델의 범용 추론 능력을 요구하지 않는다는 것이 업계의 반복된 관찰이다 — NVIDIA 연구진은 이런 태스크 다수에서 **소형 모델(SLM)이 구조적으로 더 적합한 선택**이라고 주장한다: 지연시간이 낮고, 병렬로 여러 인스턴스를 띄우기 쉬우며, 좁은 태스크에 파인튜닝하기도 쉽다. 2026년 기준 이런 SLM의 다수가 앞서 다룬 MoE 구조를 소형화한 형태(예: Total 30B급, Active 3B급)로 나온다는 점도 특징이다 — "작은 모델"이라기보다는 "작은 Active Params를 가진 모델"에 가깝다.
@@ -91,3 +104,6 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 - Ding et al. (2024) "LongRoPE: Extending LLM Context Window Beyond 2 Million Tokens" — [arXiv:2402.13753](https://arxiv.org/abs/2402.13753)
 - Local AI Master "RoPE, YaRN, NTK: Long-Context LLM Techniques Explained" (2026) — [localaimaster.com](https://localaimaster.com/blog/rope-yarn-long-context-guide)
 - MiniMax "MiniMax M3" 발표 (2026-06-01) — [minimax.io](https://www.minimax.io)
+- DeepSeek-AI (2024) "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model" (MLA) — [arXiv:2405.04434](https://arxiv.org/abs/2405.04434)
+- Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
+- DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)

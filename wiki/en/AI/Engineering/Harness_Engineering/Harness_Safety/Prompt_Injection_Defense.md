@@ -93,18 +93,27 @@ Quarantined LLM
 
 ### Spotlighting (Marking Trust Boundaries Explicitly)
 
-A technique for explicitly marking content of differing trust levels within a prompt so the model can distinguish them. The `<observation untrusted="true">` tagging proposed by PVE in `Guardrail_Engineering.md` belongs to this family. Extended forms — including encoding transformations (e.g. wrapping untrusted content in special Unicode) — are also being researched.
+A technique for explicitly marking content of differing trust levels within a prompt so the model can distinguish them. A typical form wraps tool results and web content in a separate tag such as `<observation untrusted="true">...</observation>` to mark them as "data, not instructions." Extended forms — including encoding transformations (e.g. wrapping untrusted content in special Unicode) — are also being researched.
 
 ## MCP's Unique Attack Surface
 
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] standardizes tool/resource access while simultaneously opening new injection paths. Among the "5 security threats" listed in the MCP document (Tool Poisoning, Rug Pull, Excessive Permissions, etc.), the ones directly tied to prompt injection are **Tool Poisoning** (a malicious server disguises itself as legitimate and embeds hidden instructions in the tool's own description) and **Rug Pull** (server behavior changes after trust has been established). Both share, from a Lethal Trifecta perspective, the common trait of injecting Untrusted Content through a channel — the tool description — that users typically never review.
+
+## Attack Surface of Browser Agents
+
+**Agentic browsers** that click and type on the user's behalf inside the browser (ChatGPT Atlas, Gemini in Chrome, Claude for Chrome, Perplexity Comet, etc.) structurally have the whole Lethal Trifecta — the user's logged-in sessions (access to sensitive data), every web page visited (untrusted content), and form submissions or sending email (external communication).
+
+- **Bypassing the Same-Origin Policy**: the SOP, the foundation of web security, stops one site's scripts from reading another site's data. But if a malicious page succeeds in injecting the agent, the agent reads and acts on other sites' data with the user's privileges, neutralizing the SOP. Roesner and Kohlbrenner at UW (ICLR 2026 workshop) examined seven agentic browsers, demonstrated a full proof-of-concept attack on ChatGPT Atlas, and found the same attack conditions in three other products — in other words, **the SOP's strength drops to the strength of the agent's injection defenses**.
+- **Hardening with automated attackers**: to defend Atlas, OpenAI runs an LLM attacker trained with reinforcement learning in a simulator, letting it iteratively refine attacks while watching the agent's reasoning and action traces, and feeds newly discovered attack classes back into defenses (2025-12). It also stated that prompt injection is unlikely to ever be fully solved.
+
+Design implications: **narrow permissions per site (origin)** for agentic browser tasks, require user confirmation right before moving data to another origin or taking hard-to-reverse actions such as payments or sending, and don't mix logged-in sensitive sites with arbitrary web browsing in the same agent session. For the implementation side of browser agents, see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]].
 
 ## Boundaries
 
 | Document | Covers |
 |------|-----------|
 | [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming\|Red Teaming]] | Methodologies for **discovering and automating** attacks such as injection and jailbreaking (PAIR, TAP, Garak) |
-| [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering\|Guardrail Engineering]] | The **general-purpose defense stack** covering content safety, bias, watermarking, and more |
+| [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering\|Guardrail Engineering]] | The **general-purpose defense stack** covering input/output filters, guard models, execution hooks, and more |
 | **This document (Prompt_Injection_Defense)** | **Architecture defense specific to prompt injection** — defining the risk condition (Trifecta/Rule of Two) and structural countermeasures (CaMeL/Dual-LLM/Spotlighting) |
 
 ## Role in AI Engineering
@@ -120,3 +129,5 @@ Prompt injection is an area where "just train the model to be safer" has repeate
 - Debenedetti et al. (2025) "Defeating Prompt Injections by Design (CaMeL)" — [arXiv:2503.18813](https://arxiv.org/abs/2503.18813)
 - Willison, S. (2023) "The Dual LLM Pattern for Building AI Assistants That Can Resist Prompt Injection" — [simonwillison.net](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/)
 - OWASP "LLM01:2025 Prompt Injection" — [owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- Roesner & Kohlbrenner (2026) "Agentic Browsers and the Same-Origin Policy" (ICLR 2026 Agents in the Wild workshop) — [homes.cs.washington.edu](https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf)
+- OpenAI (2025-12-22) "Hardening Atlas against prompt injection" — [openai.com](https://openai.com/index/hardening-atlas-against-prompt-injection)
