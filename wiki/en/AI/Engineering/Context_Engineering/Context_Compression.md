@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 3
 ---
 
 # Context Compression / Prompt Pruning

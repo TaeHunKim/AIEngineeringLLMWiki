@@ -13,9 +13,10 @@ order: 0
 | Document | Content |
 |------|------|
 | [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]] | BPE/WordPiece/SentencePiece, vocabulary size trade-off, multilingual/Korean token efficiency |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN long context, SLM-for-Agents |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 quantization, GPTQ/AWQ/GGUF |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion Language Models]] | Masked/Block Diffusion, parallel denoising, DiffusionGemma·Mercury, latency-quality tradeoff vs. AR *(2026-11)* |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN long context, Hybrid SSM, MLA/NSA/DSA & mHC, SLM-for-Agents |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4/FP8/FP4 quantization, GPTQ/AWQ/GGUF |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion Language Models]] | Masked/Block Diffusion, parallel denoising, DiffusionGemma·Mercury, latency-quality tradeoff vs. AR |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training\|Neural Memory & Test-Time Training]] | Test-Time Training (TTT, In-Place TTT), Google Titans/MIRAS, DeepSeek Engram conditional memory |
 
 ## Related Concepts
 [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model Types]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training and Tuning]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]]

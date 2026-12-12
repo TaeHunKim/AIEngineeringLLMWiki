@@ -14,7 +14,7 @@ order: 3
 - **Authors**: Hendrycks et al. (2021)
 - **Content**: 57 subjects × 15,000+ multiple choice questions (elementary math to professional law and medicine)
 - **Measures**: General world knowledge + problem-solving ability
-- **Scores**: GPT-3.5 ~70%, GPT-4 ~87%, Claude 3 Opus ~86%
+- **Status**: Saturated as frontier models converged past 85–90%; now mainly used as a baseline floor alongside harder variants such as MMLU-Pro and GPQA.
 
 ```
 Subject examples:
@@ -59,13 +59,11 @@ Wrong: "He jumped out of the car." (statistically plausible but contextually wro
 
 ### GSM8K
 - 8,500 elementary to middle school math word problems
-- Frequently used for Chain-of-Thought evaluation
-- GPT-4 achieves 95%+ accuracy
+- Historically popular for Chain-of-Thought evaluation; now effectively saturated on frontier models
 
 ### MATH
 - High school to college mathematics competition problems
-- Includes calculus, linear algebra, probability
-- Very hard (even GPT-4 scores ~40~50%)
+- Includes calculus, linear algebra, probability (with reasoning models shifting evaluation toward AIME and FrontierMath)
 
 ### GPQA (Graduate-level Google-Proof Q&A)
 - Problems difficult even for PhD-level experts (biology, chemistry, physics)
@@ -73,8 +71,7 @@ Wrong: "He jumped out of the car." (statistically plausible but contextually wro
 
 ### SWE-bench
 - Real GitHub issue resolution benchmark
-- Measures LLM ability to fix actual code bugs
-- Claude 3.5 Sonnet achieved 49% in 2024 (first in the industry)
+- Measures an LLM's ability to fix real repository bugs and pass unit tests
 
 #### SWE-bench Verified (2024)
 - **Created by**: OpenAI, which removed issues with insufficient descriptions or that were inherently unsolvable from the original SWE-bench, producing a human-validated **500-problem subset**
@@ -95,6 +92,7 @@ A harder problem set than Verified — requiring changes spanning multiple files
 | **ARC-AGI-2** | Pure pattern reasoning — designed to resist solving via pretraining-data memorization, isolating "reasoning about novel problems" separately from agentic tool-use ability |
 | **GAIA** | General AI assistant capabilities |
 | **AgentBench** | Multi-environment agent capabilities |
+| **RULER / NoLiMa** | Effective long-context window measurement via multi-hop tracing and non-literal semantic inference beyond vanilla NIAH (→ [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost in the Middle]]) |
 
 ### GAIA (General AI Assistants)
 

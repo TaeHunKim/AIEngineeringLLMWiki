@@ -14,7 +14,7 @@ order: 3
 - **저자**: Hendrycks et al. (2021)
 - **내용**: 57개 과목 × 15,000+ 객관식 문제 (초등수학 ~ 전문 법률·의학)
 - **측정**: 일반 세계 지식 + 문제 해결 능력
-- **점수**: GPT-3.5 ~70%, GPT-4 ~87%, Claude 3 Opus ~86%
+- **현황**: 프론티어 모델들이 85~90% 이상으로 수렴하면서 포화(saturation)되어, 현재는 기초 하한선 점검이나 MMLU-Pro·GPQA 등 고난도 변형으로 보완된다.
 
 ```
 포함 과목 예시:
@@ -59,13 +59,11 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 
 ### GSM8K
 - 초등~중학교 수학 단어 문제 8,500개
-- Chain-of-Thought 평가에 자주 사용
-- GPT-4는 95%+ 정확도
+- Chain-of-Thought 평가에 자주 사용됐으나 프론티어 모델 기준 사실상 포화
 
 ### MATH
 - 고등~대학 수학 경시대회 문제
-- 미적분, 선형대수, 확률 등 포함
-- 매우 어려움 (GPT-4도 ~40~50%)
+- 미적분, 선형대수, 확률 등 포함 (추론 모델 도입 이후 AIME·FrontierMath 등으로 난이도 상향 이동)
 
 ### GPQA (Graduate-level Google-Proof Q&A)
 - 박사급 전문가도 어려운 문제 (생물학, 화학, 물리)
@@ -73,8 +71,7 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 
 ### SWE-bench
 - 실제 GitHub 이슈 해결 벤치마크
-- LLM이 실제 코드 버그를 고치는 능력 측정
-- Claude 3.5 Sonnet이 2024년 49% 달성 (업계 최초)
+- LLM이 실제 코드 버그를 고치고 단위 테스트를 통과하는 능력 측정
 
 #### SWE-bench Verified (2024)
 - **제작**: OpenAI가 원본 SWE-bench 중 이슈 설명이 불충분하거나 애초에 풀 수 없는 문제를 제거하고, 사람이 직접 검증한 **500개 문제 서브셋**으로 재구성
@@ -95,6 +92,7 @@ Verified보다 더 어려운 문제 셋 — 여러 파일에 걸친 변경, 더 
 | **ARC-AGI-2** | 순수 패턴 추론 — 사전 학습 데이터 암기로는 풀 수 없도록 설계되어 에이전트 도구 사용 능력과 별도로 "새로운 문제에 대한 추론"만 격리해 측정 |
 | **GAIA** | 범용 어시스턴트 능력 (아래 상세) |
 | **AgentBench** | 다중 환경 에이전트 능력 (아래 상세) |
+| **RULER / NoLiMa** | 단순 문자열 매칭(NIAH)을 넘어 다중 홉 추적·잠재 의미 추론 기반 실질 컨텍스트 크기 측정 (→ [[AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]]) |
 
 ### GAIA (General AI Assistants)
 

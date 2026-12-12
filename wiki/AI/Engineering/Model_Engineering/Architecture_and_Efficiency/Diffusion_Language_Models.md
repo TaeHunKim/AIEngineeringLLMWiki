@@ -66,7 +66,7 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 
 - **에이전트 내부 루프**: 도구 호출 인자 생성·라우팅·짧은 판단을 여러 번 반복하는 루프는 총 지연시간이 호출 수 × 단일 호출 지연이라, 단일 호출 지연 단축이 체감 성능을 좌우한다.
 - **코드 편집·채우기(infilling)**: 양방향 문맥을 쓰므로 중간 삽입·부분 수정에 자연스럽다.
-- **실시간 음성**: 첫 응답까지의 지연이 사용자 경험을 결정한다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]).
+- **실시간 음성**: 첫 응답까지의 지연이 사용자 경험을 결정한다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]).
 - **로컬·온디바이스**: 동시성이 낮아 dLLM의 이점이 가장 잘 드러난다(→ [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]).
 
 품질이 최우선인 복잡한 추론·계획은 여전히 AR reasoning 모델이 기본이며, [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]으로 단순·지연 민감 호출만 dLLM에 보내는 조합이 현실적이다.
@@ -76,7 +76,7 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 dLLM은 "더 똑똑한 모델"이 아니라 **지연시간-품질 곡선의 다른 점**을 제공한다. 에이전트 시스템 설계자는 모델 선택을 품질 하나로 하지 않고, 호출 유형별로 지연 예산을 정한 뒤 AR·dLLM·speculative decoding 중 어디에 둘지 결정하게 된다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]
+[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## 출처
 - [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)

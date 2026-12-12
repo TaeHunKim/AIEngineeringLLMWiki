@@ -201,6 +201,30 @@ Sub-questions:
   5. Calculate growth rate from each answer
 ```
 
+### HyDE (Hypothetical Document Embeddings)
+A zero-shot query expansion technique proposed by Gao et al. (2022) [10]. To bridge the **Query-Document Gap** between short questions and long explanatory documents, the LLM first generates a hypothetical answer document, and the system searches the vector DB using the **embedding of that hypothetical document**. Thanks to the dense encoder bottleneck, semantic direction is preserved even when the hypothetical passage contains factual errors, improving recall in specialized domains (medical, legal, technical docs). A **Multi-HyDE** variant generates multiple hypothetical passages and averages their embeddings.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI()
+
+def hyde_embed(query: str) -> list[float]:
+    hypothetical_doc = client.responses.create(
+        model=os.environ["OPENAI_MODEL"],
+        instructions="Write a concise encyclopedia-style paragraph answering the question.",
+        input=query,
+    ).output_text
+    return (
+        client.embeddings.create(input=hypothetical_doc, model="text-embedding-3-small")
+        .data[0]
+        .embedding
+    )
+```
+
+**Trade-offs**: Adds LLM generation latency and cost to every query, and hallucinated hypotheticals can steer retrieval off-course for exact fact lookups (dates, numbers) or queries that already match document terminology. Apply selectively alongside reranking for conceptual queries in specialized domains when latency budget permits.
+
 ## RAG Fusion
 
 Pattern combining Multi-query + RRF:
@@ -245,7 +269,7 @@ compressed_docs = [
 Advanced Retrieval is the **precision layer** of the RAG pipeline. If basic retrieval "finds relevant documents," advanced retrieval "provides the most useful context in optimal form." Reranking alone can improve RAG response quality by 15~30%.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE|HyDE]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]
 
 ## Sources
 1. Reranking for RAG: +40% Accuracy with Cross-Encoders (2025 Guide) — [ailog.fr](https://app.ailog.fr/en/blog/guides/reranking)
@@ -257,4 +281,5 @@ Advanced Retrieval is the **precision layer** of the RAG pipeline. If basic retr
 7. Top 7 Rerankers for RAG — [analyticsvidhya.com](https://www.analyticsvidhya.com/blog/2025/06/top-rerankers-for-rag/)
 8. Houir Alami (2025) "Should You Use LLMs for Reranking?" — [zeroentropy.dev](https://zeroentropy.dev/articles/should-you-use-llms-for-reranking-a-deep-dive-into-pointwise-listwise-and-cross-encoders/)
 9. "A Thorough Comparison of Cross-Encoders and LLMs for Reranking SPLADE" — [arXiv:2403.10407](https://arxiv.org/html/2403.10407v1)
+10. Gao et al. (2022) "Precise Zero-Shot Dense Retrieval without Relevance Labels" (HyDE) — [arXiv:2212.10496](https://arxiv.org/abs/2212.10496)
 - LangChain Advanced RAG docs — [python.langchain.com](https://python.langchain.com/docs/how_to/multi_query/)

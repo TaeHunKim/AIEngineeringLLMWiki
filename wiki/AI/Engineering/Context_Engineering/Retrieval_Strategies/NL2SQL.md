@@ -1,6 +1,5 @@
 ---
-order: 0
-nav_order: 30
+order: 3
 ---
 
 # NL2SQL (Natural Language to SQL)
@@ -127,7 +126,7 @@ Synthesizing NL2SQL Data (2024):
 
 - **Text-to-Metric**: LLM이 복잡한 `JOIN`/`GROUP BY` SQL을 직접 작성하는 대신, Semantic Layer에 사전 정의된 메트릭·디멘션·필터 스키마(YAML/JSON)를 선택하는 **도구 호출(Tool Use)** 로 변환한다.
 - **결정론적 SQL 컴파일**: 선택된 메트릭 조합은 Semantic Layer 엔진이 검증된 SQL로 컴파일하므로, 동일 지표에 대해 항상 일관된 수치와 조인 경로가 보장된다.
-- **역할 분리**: `NL2SQL`이 자연어→쿼리 변환 정확도와 Schema Linking·Semantic Layer 매핑을 다룬다면, 이를 비정형 벡터 검색과 라우팅·하이브리드로 결합해 프로덕션 시스템으로 통합하는 아키텍처는 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL_RAG]]에서 다룬다.
+- **역할 분리**: `NL2SQL`이 자연어→쿼리 변환 정확도와 Schema Linking·Semantic Layer 매핑을 다룬다면, 이를 비정형 벡터 검색과 라우팅·하이브리드로 결합해 프로덕션 시스템으로 통합하는 아키텍처는 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL_RAG]]에서 다룬다.
 
 ## 벤치마크
 
@@ -194,11 +193,11 @@ Synthesizing NL2SQL Data (2024):
 
 ## AI Engineering에서의 역할
 
-NL2SQL은 **정형 데이터 대상 Retrieval Strategy의 핵심**이다. 기업 내 ERP, CRM, 데이터웨어하우스에 자연어로 접근하는 BI Chatbot, 데이터 분석 에이전트 구현에 필수적이다. [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]]와 결합하면 벡터 검색(비정형 지식) + SQL 검색(정형 데이터)을 동시에 활용하는 Hybrid 시스템을 구축할 수 있다.
+NL2SQL은 **정형 데이터 대상 Retrieval Strategy의 핵심**이다. 기업 내 ERP, CRM, 데이터웨어하우스에 자연어로 접근하는 BI Chatbot, 데이터 분석 에이전트 구현에 필수적이다. [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]와 결합하면 벡터 검색(비정형 지식) + SQL 검색(정형 데이터)을 동시에 활용하는 Hybrid 시스템을 구축할 수 있다.
 
 ## 관련 개념
 
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|RAG/Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|RAG/Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
 
 ## 출처
 

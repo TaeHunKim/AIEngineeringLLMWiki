@@ -49,7 +49,7 @@ flowchart TD
 
 ## Role in AI Engineering
 
-Linear Flow is the **simplest and most reliable LLM pipeline pattern**. Predictable behavior, easy debugging, and low latency are advantages, forming the foundation of many production RAG systems.
+Linear Flow is the **simplest and most reliable deterministic workflow pattern**. Predictable behavior, easy debugging, and low latency make it the foundation of production RAG, extraction, and transformation pipelines. Note that LangChain v1 (`create_agent`) and LlamaIndex (`Workflows 1.0`) evolved from linear chains to cover event- and state-driven agent orchestration as well; see [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] for cyclic execution patterns.
 
 ## Related Concepts
 [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]

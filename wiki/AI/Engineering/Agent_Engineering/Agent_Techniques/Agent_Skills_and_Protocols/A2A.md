@@ -24,8 +24,8 @@ flowchart LR
 
 - **2025년 4월**: Google Cloud Next에서 발표. Google 주도, Anthropic·AWS·Microsoft·SAP 등 지지
 - **2025년 6월**: Linux Foundation에 기증, 중립 거버넌스 확보. Apache 2.0 라이선스로 오픈소스
-- **2025년 하반기**: v1.0 안정 스펙 릴리즈 — 멀티 프로토콜 지원, 엔터프라이즈 멀티테넌시, 보안 강화
-- **2026년 4월 기준**: 150개 이상 조직 지지, Google/Microsoft/AWS 플랫폼에 통합, 프로덕션 배포 사례 다수
+- **2025년 하반기**: IBM의 Agent Communication Protocol(ACP)이 A2A로 합류하고 v1.0 안정 스펙(서명된 Agent Card, 멀티 프로토콜, 엔터프라이즈 멀티테넌시) 릴리즈
+- **2026년**: Linux Foundation 산하 **Agentic AI Foundation(AAIF)** Growth Stage 프로젝트로 합류해 MCP와 단일 거버넌스 지붕 아래 통합. Vertex AI Agent Builder, AWS Bedrock AgentCore, Azure AI Foundry·Copilot Studio 등 주요 클라우드 플랫폼에서 GA 지원, 결제 확장(AP2)과 연동
 
 ## 핵심 개념
 
@@ -125,7 +125,8 @@ flowchart TD
 | **상태** | Stateless | Stateful (장기 태스크 지원) |
 | **메시지 성격** | "이 함수를 실행하라" | "이 복잡한 목표를 달성하라" |
 | **발표 주체** | Anthropic (2024년 11월) | Google (2025년 4월) |
-| **거버넌스** | Linux Foundation (2025년 12월~) | Linux Foundation (2025년 6월~) |
+| **역할 (AAIF 2계층)** | **North-South** (에이전트 ↔ 수직 도구·데이터) | **East-West** (에이전트 ↔ 수평 협력·위임) |
+| **거버넌스** | Linux Foundation AAIF (2025년 12월~) | Linux Foundation AAIF (2025년 6월 기증 → AAIF 합류) |
 
 **자동차 수리점 비유**:
 - Shop Manager(A2A)가 Mechanic(A2A)에게 진단 태스크 위임

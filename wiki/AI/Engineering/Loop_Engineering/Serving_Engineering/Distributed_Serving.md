@@ -44,7 +44,7 @@ Prefill 풀에서 계산된 KV Cache를 Decode 풀로 옮기는 과정 자체가
 
 **전송량 감각**: Llama-3.1-70B(BF16)의 KV Cache는 토큰당 약 320 KiB다. 10k 토큰 프롬프트면 Prefill에서 Decode로 약 3 GB를 넘겨야 하고, 400 Gb/s 회선에서도 오버헤드 전에 약 65 ms가 걸린다. 이 시간은 전부 TTFT에 더해진다. GPU 간 P2P가 없는 환경(L40S 2장, NVLink 없음)에서는 Qwen2.5-7B의 8k 토큰 KV(약 470 MB)가 Decode에 도착하는 데 약 1.3초가 걸렸다.
 
-**KV 커넥터**: vLLM은 NIXL, LMCache, Mooncake, FlexKV, AMD MoRI-IO 등 10여 개 KV 커넥터와 이를 연결하는 `MultiConnector`를 제공한다. NIXL은 KV Cache 메모리를 직접 등록해 RDMA로 GPU 간 전송한다. 대화·에이전트 루프처럼 컨텍스트가 계속 자라는 워크로드에는 LMCache·Mooncake 같은 **KV offload·공유 KV 캐시**를 함께 쓰고, 후속 턴을 이미 이력을 가진 워커로 보내는 **cache-aware routing**을 붙이는 것이 권장된다. 예제 proxy는 개발용이고, 프로덕션 라우팅은 llm-d나 Dynamo가 맡는다.
+**KV 커넥터와 계층형 KV Cache 오프로딩**: vLLM은 NIXL, LMCache, Mooncake, FlexKV, AMD MoRI-IO 등 10여 개 KV 커넥터와 이를 연결하는 `MultiConnector`를 제공하며, SGLang은 RadixAttention 위에 계층형 캐시(`HiCache`)를 올려 외부 저장소와 연동한다. NIXL은 KV Cache 메모리를 직접 등록해 RDMA로 GPU 간 전송한다. 대화·에이전트 루프처럼 컨텍스트가 계속 자라는 워크로드에는 **GPU HBM → 호스트 CPU RAM → 로컬 NVMe → 분산 공유 풀(Mooncake Store / 오브젝트 스토리지 S3)**로 이어지는 계층형 KV 오프로딩(LMCache·Mooncake)을 두고, 후속 턴을 이미 이력을 가진 워커로 보내는 **cache-aware routing**을 붙이는 것이 권장된다. 예제 proxy는 개발용이고, 프로덕션 라우팅은 llm-d나 NVIDIA Dynamo가 맡는다.
 
 ```
 분리가 이득인 경우:

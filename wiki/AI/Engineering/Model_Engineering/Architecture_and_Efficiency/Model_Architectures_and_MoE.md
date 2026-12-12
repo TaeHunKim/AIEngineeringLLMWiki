@@ -77,9 +77,15 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 | **GQA** (Grouped-Query Attention) | 여러 query head가 K/V head를 공유 | KV cache 크기 (head 수에 비례해) | Llama 계열 등 대부분의 오픈 모델 |
 | **MLA** (Multi-head Latent Attention) | 토큰별 K/V를 저차원 latent 벡터로 압축해 latent만 캐시하고, 계산 시 복원 | KV cache 크기 — DeepSeek-V2는 이전 67B dense 대비 KV cache 93.3% 절감 보고 | DeepSeek-V2/V3 계열, Kimi K2 등 |
 | **NSA** (Native Sparse Attention) | 압축된 거친 블록 + 선택된 세밀한 블록 + sliding window를 결합, 학습 단계부터 sparse | 긴 시퀀스 어텐션 연산 | DeepSeek 연구 (ACL 2025) |
-| **DSA** (DeepSeek Sparse Attention) | 가벼운 "lightning indexer"가 과거 토큰 점수를 매기고 top-k 토큰에만 full attention | 어텐션 연산 O(L²) → O(L·k) | DeepSeek-V3.2 |
+| **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | 가벼운 인덱서(lightning indexer)로 top-k 토큰 선택 또는 압축된 토큰 스트림과 sliding window 결합 | 어텐션 연산 $O(L^2) \to O(L\cdot k)$ 및 1M급 컨텍스트 KV 비용 | DeepSeek-V3.2 / V4 계열 |
 
 서빙 관점의 주의점: MLA는 latent 복원 경로가 표준 어텐션과 달라 **서빙 엔진의 전용 커널 지원**이 있어야 이득이 난다(vLLM·SGLang 지원). DSA 같은 토큰 선택형 sparse attention은 연산을 줄이지만 선택 후보가 되는 전체 KV는 여전히 보관하므로, 메모리 절감은 MLA·양자화(FP8 KV cache)와 조합해야 한다. KV cache 관리 자체는 [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]에서 다룬다.
+
+## 잔차 연결 확장과 안정화: mHC (Manifold-Constrained Hyper-Connections)
+
+표준 Transformer의 단일 스트림 잔차 연결(residual connection)을 여러 병렬 스트림으로 확장하는 **Hyper-Connections(HC)**는 표현력을 높이지만, 대규모 학습에서 항등 사상(identity mapping) 성질이 깨져 그래디언트 발산과 학습 불안정을 일으키기 쉽다. DeepSeek-AI가 제안한 **mHC(Manifold-Constrained Hyper-Connections)** [11]는 멀티 스트림 혼합 행렬을 특정 수학적 다양체(manifold) 위로 사영해 항등 사상 안정성을 회복시킴으로써 초대형 MoE·장문 아키텍처의 다중 경로 학습을 안정화한다.
+
+한편 추론 시점에 모델 내부 가중치를 직접 갱신하거나(TTT·Titans) 정적 지식을 $O(1)$ 해시 룩업 테이블로 분리(Engram)하는 신경 메모리 계열 아키텍처는 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural_Memory_and_Test_Time_Training]]에서 다룬다.
 
 ## SLM-for-Agents
 
@@ -94,7 +100,7 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 모델 아키텍처 선택은 대부분의 애플리케이션 팀에게는 보이지 않는 결정이다 — API로 제공되는 모델을 쓸 뿐 그 내부 구조를 바꾸지 않는다. 하지만 자체 호스팅, 온프레미스 배포, 비용에 극도로 민감한 대규모 에이전트 워크로드를 설계할 때는 이 선택이 직접적인 비용·지연시간 결정 요인이 된다 — Total/Active Params 비율이 곧 메모리 요구량과 토큰당 비용을 가르고, 컨텍스트 길이 아키텍처가 [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] 전체가 다룰 수 있는 상한선을 정한다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Loop_Engineering/Serving_Engineering/Distributed_Serving]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
+[[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural_Memory_and_Test_Time_Training]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Loop_Engineering/Serving_Engineering/Distributed_Serving]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
 
 ## 출처
 - Turing Post "10 Small Language Models to Know in 2026" — [turingpost.com](https://www.turingpost.com/p/slmslist)
@@ -107,3 +113,4 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 - DeepSeek-AI (2024) "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model" (MLA) — [arXiv:2405.04434](https://arxiv.org/abs/2405.04434)
 - Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
 - DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)
+- [11] DeepSeek-AI (2025) "mHC: Manifold-Constrained Hyper-Connections" — [arXiv:2512.24880](https://arxiv.org/abs/2512.24880)

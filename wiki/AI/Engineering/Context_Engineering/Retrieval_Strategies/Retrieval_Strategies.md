@@ -16,13 +16,15 @@ flowchart TD
     B -->|"복잡한 관계·전역 분석"| D[GraphRAG]
     B -->|"정형 DB 조회 집계·필터"| E["NL2SQL + SQL RAG"]
     B -->|"복합 정형+비정형"| F["Hybrid (SQL RAG + RAG)"]
+    B -->|"코드베이스·실시간 파일 트리"| H["Agentic Search (grep/LSP)"]
     C --> G["검색 결과 → LLM 컨텍스트 주입 → 최종 응답"]
     D --> G
     E --> G
     F --> G
+    H --> G
 ```
 
-## 4가지 핵심 전략
+## 5가지 핵심 전략
 
 ### 1. RAG (Retrieval-Augmented Generation)
 
@@ -63,7 +65,7 @@ Knowledge Graph의 구조적 관계와 커뮤니티 클러스터를 활용해 �
 핵심 과제: Schema Linking, SQL 생성 정확도
 ```
 
-→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]]
+→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]
 
 ---
 
@@ -77,7 +79,21 @@ SQL을 검색 메커니즘으로 활용하는 RAG 아키텍처 패턴. NL2SQL을
 검색 방식: SQL 실행 + 벡터 검색 (Hybrid)
 ```
 
-→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]]
+→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]
+
+---
+
+### 5. Agentic Search & Code Retrieval
+
+사전 벡터 인덱싱 없이 에이전트가 `ripgrep`·`glob`·AST/LSP 도구를 반복 호출해 실시간 파일시스템·코드베이스를 능동 탐색하는 전략.
+
+```
+적합 데이터: 소스 코드 저장소, 설정 파일, 로그, 빈번히 바뀌는 로컬 문서
+적합 질문: "이 심볼이 어디서 호출되나?", "인증 미들웨어의 실행 경로를 추적해줘"
+검색 방식: 결정론적 어휘·심볼 탐색 (grep/glob/LSP) + 선택적 시맨틱 보조
+```
+
+→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]
 
 ---
 
@@ -91,6 +107,7 @@ SQL을 검색 메커니즘으로 활용하는 RAG 아키텍처 패턴. NL2SQL을
 | 정형 DB | 단순 조회 | **NL2SQL** | — |
 | 정형 + 비정형 혼합 | 복합 분석 | **Hybrid (SQL + Vector)** | — |
 | 지식 그래프 / 온톨로지 | 관계 추론 | **GraphRAG** | RAG |
+| 코드베이스 · 라이브 파일 트리 | 심볼 추적, 정확한 참조 탐색 | **Agentic Search** | Hybrid (LSP + Vector) |
 
 ### 비용-복잡도 트레이드오프
 
@@ -127,7 +144,6 @@ flowchart TD
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]] | 문서 분할 전략 5가지 |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector Storage]] | 벡터 DB, HNSW, FAISS |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced Retrieval]] | Reranking, Multi-Query, RAG Fusion |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE\|HyDE]] | 가상 문서 임베딩 검색 개선 |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic RAG]] | Self-RAG, CRAG, Multi-Agent RAG |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG\|Hybrid RAG]] | Dense+Sparse, Vector+Graph, Multi-Store 하이브리드 |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]] | 이미지·표를 포함한 검색·생성 |
@@ -136,10 +152,11 @@ flowchart TD
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | Neo4j Cypher vs SPARQL |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology\|Ontology]] | OWL, 도메인 온톨로지 |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | 에이전트 기반 지식 그래프 자동 구축 파이프라인 |
-| **NL2SQL** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL\|NL2SQL]] | Text-to-SQL 파이프라인, 벤치마크, 최신 기법 |
-| **SQL RAG** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG\|SQL RAG]] | 정형 데이터 RAG, Hybrid 아키텍처 |
+| **NL2SQL** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]] | Text-to-SQL 파이프라인, 벤치마크, 최신 기법 |
+| **SQL RAG** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG\|SQL RAG]] | 정형 데이터 RAG, Hybrid 아키텍처 |
+| **Agentic Search** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval\|Agentic Search & Code Retrieval]] | 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교 |
 
-네 전략 모두 검색 결과의 품질이 임베딩 모델의 표현력에 상한이 걸린다는 전제를 공유한다. 그 임베딩·리랭커 모델 자체의 아키텍처와 선택 기준은 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]·[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]]에서 다룬다.
+벡터·그래프 검색 전략의 품질은 임베딩 모델의 표현력에 상한이 걸린다. 임베딩·리랭커 모델 자체의 아키텍처와 선택 기준은 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]·[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]]에서 다룬다.
 
 ## 관련 개념
 

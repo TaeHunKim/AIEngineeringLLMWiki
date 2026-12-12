@@ -87,7 +87,7 @@ flowchart TD
 RAG 파이프라인 품질 저하의 상당수는 리랭킹이나 임베딩 모델이 아니라 **이 첫 단계**에서 이미 결정된다 — 표가 깨진 채로 청킹되거나, 페이지 순서가 뒤섞인 채로 임베딩되면 그 뒤의 모든 최적화는 손상된 입력 위에서 이루어진다. RAG 프로젝트 트러블슈팅 시 검색 알고리즘을 의심하기 전에 이 단계의 출력을 먼저 육안으로 검사하는 것이 실무에서 가장 빠른 디버깅 경로인 경우가 많다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal_RAG]] · [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal_RAG]] · [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]
 
 ## 출처
 - Unstructured.io 공식 문서 — [docs.unstructured.io](https://docs.unstructured.io)

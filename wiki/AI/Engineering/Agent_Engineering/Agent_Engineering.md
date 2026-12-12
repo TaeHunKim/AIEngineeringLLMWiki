@@ -49,11 +49,12 @@ flowchart LR
 | 문서 | 내용 |
 |------|------|
 | [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure\|Agent_Infrastructure]] | 카테고리 개요 |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks\|Agent_Frameworks]] | AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity·인가(JIT, NIST NCCoE), Simulation *(2026년 5월)* |
+| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks\|Agent_Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
+| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity·인가(JIT, NIST NCCoE), Simulation |
 | [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps\|AgentOps]] | AgentOps 방법론 3 Pillars, agentops.ai 플랫폼, 도구 비교 (LangSmith/Langfuse/Braintrust 등) |
 | [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench\|Eval_Driven_Development_and_Agent_Workbench]] | 3단계 평가 레이어, Agent Workbench 7가지 표면 |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent_Sandboxes]] | 격리 스펙트럼(container/gVisor/microVM), E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy *(2026-10)* |
+| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent_Sandboxes]] | 격리 스펙트럼(container/gVisor/microVM), E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy |
+| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution\|Durable_Execution]] | 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest |
 
 ### 적용 사례
 
@@ -62,11 +63,12 @@ flowchart LR
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Agent_Applications\|Agent_Applications]] | 카테고리 개요 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] | 컨텍스트 파일(AGENTS.md), spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬, ACI |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents\|Deep_Research_Agents]] | Planner/Researcher/Synthesizer 구조, bounded sub-agent, 인용 검증, BrowseComp |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents\|Computer_Use_and_Voice_Agents]] | Claude/OpenAI CUA/Gemini 컴퓨터 사용, Pipecat/LiveKit 음성 에이전트 |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] | Claude/OpenAI CUA/Gemini 화면·브라우저 조작, Vision vs DOM 하이브리드, 샌드박스 안전 설계 |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice Agents]] | Pipecat/LiveKit WebRTC, 턴 테이킹·VAD, Cascaded vs Native S2S 초저지연 음성 에이전트 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, kill switch/HITL, 정지·인터럽트 준수 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet *(2026-10)* |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic_Commerce]] | UCP·ACP(checkout), AP2(Mandate), x402·MPP(정산) 계층, AgentCore Payments, 인프라 강제 지출 한도 *(2026-11)* |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]] | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 *(2026-11)* |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic_Commerce]] | UCP·ACP(checkout), AP2(Mandate), x402·MPP(정산) 계층, AgentCore Payments, 인프라 강제 지출 한도 |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]] | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 |
 
 ## 에이전트 적용 기준
 

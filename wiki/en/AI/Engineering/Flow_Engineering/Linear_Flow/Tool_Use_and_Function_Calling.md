@@ -149,103 +149,24 @@ tool_calls = [
 }
 ```
 
-## Tool Type Classification
+## Tool Classification and Functional Use Cases
 
-Tools used in Tool Use are classified into three types by **who defines them and how they are executed** [1].
+Tools divide into three types by **who defines and executes them** [1]:
 
-### 1. Built-in Tools
+| Type | Executor | Examples | Characteristics |
+|---|---|---|---|
+| **Built-in Tools** | Model provider platform | Gemini (Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses (Web/File Search, Code Interpreter, Remote MCP) · Claude (Web Search/Fetch, Code Execution, Bash, Text Editor) | Zero implementation, provider-specific |
+| **Function Tools** | Application code | Developer-defined JSON Schema functions (see Responses API example above) | Full customization, standardizable via [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
+| **Agent Tools / Sub-Agent** | Specialized sub-agent | Orchestrator invokes a sub-agent as a tool ([[en/AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent Architectures]], [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | Separation of concerns and recursive delegation |
 
-Tools provided at the platform level by model service providers. Developers activate them with a single API parameter without separate implementation; they are tightly integrated with model training.
+By functional role, tools fall into four categories [1][2]:
 
-| Platform | Built-in tool examples (as of 2026-11; availability varies by model and plan) |
-|---------|----------------------|
-| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Google Maps, File Search, Computer Use |
-| OpenAI (Responses API) | Web Search, File Search, Code Interpreter, Computer Use, Image Generation, Remote MCP |
-| Claude (Anthropic) | Web Search, Web Fetch, Code Execution, Computer Use, Text Editor, Bash, Memory |
-
-**Characteristics**: No implementation needed, platform-specific, high performance due to model integration.
-
-### 2. Function Tools
-
-Custom tools defined by developers in JSON Schema, where the LLM decides whether and with what arguments to call them, and the application code handles actual execution [1]. This is the core pattern described in "How It Works" and "API Implementation Examples" above.
-
-```python
-# Google ADK example: docstring is automatically converted to description
-def set_light_values(brightness: int, color_temp: str):
-    """Set living room light brightness and color temperature.
-
-    Args:
-        brightness: Brightness (0-100%)
-        color_temp: Color temperature ("warm" | "cool")
-    """
-    ...
-```
-
-**Characteristics**: Fully customizable, platform-independent, can be standardized with MCP.
-
-### 3. Agent Tools / Sub-Agent
-
-A pattern that abstracts an entire other agent as a single tool [1]. An Orchestrator calls specialized Sub-Agents like functions, and remote agents can also be made into tools using the A2A (Agent-to-Agent) protocol.
-
-```python
-# Google ADK: wrap Sub-Agent as tool with AgentTool
-from google.adk.tools import AgentTool
-
-research_agent = LlmAgent(name="researcher", tools=[search_tool])
-writer_agent = LlmAgent(
-    name="writer",
-    tools=[AgentTool(agent=research_agent)]  # Sub-Agent as a tool
-)
-```
-
-**Characteristics**: Delegate complex tasks to specialized agents, recursive composition possible, separation of agent responsibilities.
-
-→ See: [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] (Orchestrator & Sub-Agents pattern), [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]
-
----
-
-## Tool Use Cases by Function
-
-Tools are classified into four categories by their role [1][2].
-
-### 1. Information Retrieval
-
-Tools that fetch data from external knowledge sources. Access latest information after LLM training cutoff or internal data.
-
-- **Examples**: [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Toolbox, [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]] (natural language → SQL), [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] (vector DB search), [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] queries
-- **Characteristics**: Usually read-oriented, but query logs, costs, and data exposure remain possible; cache with authorization and freshness in mind
-
-### 2. API Integration
-
-Tools that call external service APIs to fetch real-time data or execute simple actions.
-
-- **Examples**: Weather API, stock price API, payment API, GitHub REST API
-- **Characteristics**: Real-time data access, authentication (API Key/OAuth) required, idempotency consideration
-
-### 3. System Integration
-
-Tools that connect to internal enterprise systems or SaaS services to perform actual actions.
-
-- **Examples**: Gmail, Google Drive, Calendar, Slack, Jira, Salesforce (Google Connectors, etc.)
-- **Characteristics**: Permanent side effects (email sending, file modification, etc.), fine-grained permission management essential, HITL review recommended
-
-### 4. Human-in-the-Loop (HITL) ([[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]])
-
-Tools that request human approval/input at stages where agents cannot make autonomous judgments [1][2].
-
-```python
-def ask_for_confirmation(action: str, details: dict) -> bool:
-    """Request human approval before irreversible actions"""
-    # UI approval dialog → wait for user response
-    return user_approved
-
-def ask_for_input(prompt: str) -> str:
-    """Request information from user that the agent cannot determine"""
-    ...
-```
-
-- **When to use**: Irreversible operations (mass email sending, file deletion), sensitive data access, low model confidence
-- **Characteristics**: Balance between autonomy and safety, can integrate with [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Elicitation, which standardizes it on the Server side too
+| Category | Representative Examples | Design Considerations |
+|---|---|---|
+| **Information Retrieval** | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Read-oriented, yet requires authorization, freshness, and exfiltration controls |
+| **API Integration** | Weather, market quote, payment, GitHub REST APIs | Isolate OAuth/API keys; enforce timeouts and idempotency |
+| **System Integration** | Gmail, Drive, Slack, Jira, Salesforce | Permanent side effects (sends, edits, deletes) → least privilege & approval gates |
+| **Human-in-the-Loop** | Confirmation or input requests before irreversible actions ([[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human-in-the-Loop]]) | Balances autonomy and safety; standardized server-side via MCP Elicitation |
 
 ---
 

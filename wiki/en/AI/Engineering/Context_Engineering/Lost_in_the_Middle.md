@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 4
 ---
 
 # Lost in the Middle
@@ -152,19 +152,14 @@ flowchart TD
 
 When reordering documents by relevance score in the Reranking step of [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]], instead of simply sorting in descending order, apply the front/back placement principle from Strategy 1.
 
-## Current Status: Improvements in Latest Models
+## Current Status: Modern Long-Context Benchmarks (RULER & NoLiMa)
 
-Latest long-context models have partially improved the Lost in the Middle phenomenon, but it is **not completely resolved** [3][4].
+Modern long-context models score near-perfect on basic literal Needle-in-a-Haystack (NIAH) tests, yet **middle-position degradation and effective context shrinkage persist whenever tasks require reasoning, multi-hop tracking, or aggregation** [3][4].
 
-```
-Improvement trend by model (Multi-Doc QA, middle position performance):
-  GPT-3.5-Turbo (2023):  ~35% Exact Match
-  Claude-2 (2023):        ~38% Exact Match
-  GPT-4 (2024):           ~50% Exact Match (improved)
-  Latest models (2025~):  Further improved but front/back still advantaged
-```
+- **RULER** (Hsieh et al., NVIDIA, 2024) [6]: Extends NIAH into four families—multi-key/multi-value retrieval, multi-hop variable tracing, distributed aggregation, and QA with distractors—revealing that almost all models degrade sharply well below their advertised context limit.
+- **NoLiMa** (Modarressi et al., 2025) [7]: Removes surface lexical overlap between question and needle so models must infer latent semantic associations rather than perform literal string matching, exposing steep accuracy drops as context length grows.
 
-That is, even as models advance, **the front/back placement principle remains a valid design guideline**.
+Accordingly, **front/back placement, aggressive token pruning ([[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]), and total context budgeting ([[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Context Rot mitigation]]) remain valid design guidelines**.
 
 ## Role in AI Engineering
 
@@ -179,3 +174,5 @@ Lost in the Middle is a trap that's easy to overlook in RAG pipeline design. Eve
 3. arXiv (2025): "Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs" — [arxiv.org/html/2510.10276v1](https://arxiv.org/html/2510.10276v1)
 4. arXiv (2025): "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations" — [arxiv.org/html/2511.13900v1](https://arxiv.org/html/2511.13900v1)
 5. GitHub: "lost-in-the-middle (Nelson Liu)" — [github.com/nelson-liu/lost-in-the-middle](https://github.com/nelson-liu/lost-in-the-middle)
+6. Hsieh et al. (NVIDIA, 2024) "RULER: What's the Real Context Size of Your Long-Context Language Models?" — [arXiv:2404.06654](https://arxiv.org/abs/2404.06654)
+7. Modarressi et al. (2025) "NoLiMa: Long-Context Evaluation Beyond Literal Matching" — [arXiv:2502.05167](https://arxiv.org/abs/2502.05167)

@@ -40,7 +40,7 @@ Citation verifier      각 주장 ↔ 출처 대조
 | **브라우저 탐색** | 동적 페이지·로그인 뒤 콘텐츠 접근 | 느림, 비쌈, **간접 프롬프트 인젝션** 노출 |
 | **사내 소스(MCP)** | 비공개 문서·DB 포함 | 권한·신원 관리 필요 |
 
-브라우저·웹 콘텐츠는 모두 비신뢰 입력이므로 방어는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]를 따른다. 도구 연결 표준은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], 브라우저 조작은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]].
+브라우저·웹 콘텐츠는 모두 비신뢰 입력이므로 방어는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]를 따른다. 도구 연결 표준은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], 브라우저 조작은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]].
 
 ## 신뢰성: 출처와 인용 검증
 
@@ -65,7 +65,7 @@ Citation verifier      각 주장 ↔ 출처 대조
 딥 리서치는 "긴 작업을 맡기고 결과물만 받는" 에이전트 사용 형태의 대표 사례다. 엔지니어링 과제는 세 가지로 모인다 — 수백 단계 동안 컨텍스트를 관리하는 것([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]), 병렬 하위 에이전트로 탐색 폭을 넓히면서 토큰 비용을 통제하는 것, 그리고 최종 보고서의 인용을 기계적으로 검증하는 것이다. 정답이 하나가 아닌 산출물이므로 평가와 학습 모두 rubric 기반 채점에 의존하며([[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 사내 문서·DB까지 탐색 범위를 넓힐 때는 권한 경계와 인젝션 방어가 함께 설계돼야 한다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
 - [1] Huang et al. (2025) "Deep Research Agents: A Systematic Examination and Roadmap" — [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)

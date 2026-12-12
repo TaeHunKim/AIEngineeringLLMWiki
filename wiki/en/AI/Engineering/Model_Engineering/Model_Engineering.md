@@ -43,6 +43,7 @@ It is divided into three subcategories. **Model Types** covers model classificat
 | [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | The embedding/reranker models themselves — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB |
 | [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | Multimodal Embedding Models — Alignment Learning, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 |
 | [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs Learned, calibration(ECE) |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA\|World_Models_and_VLA]] | VLA → World Action Models (WAM), Diffusion/Flow Matching action heads, System 1/2 dual-process, Cosmos·$\pi_0$·OpenVLA |
 
 ### Training and Fine-tuning
 
@@ -66,6 +67,7 @@ It is divided into three subcategories. **Model Types** covers model classificat
 | [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents |
 | [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 Quantization, GPTQ/AWQ/GGUF |
 | [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion Language Models]] | Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training\|Neural Memory & Test-Time Training]] | Test-Time Training (TTT, In-Place TTT), Titans/MIRAS, DeepSeek Engram conditional memory |
 
 ## When to Choose Which Technique
 

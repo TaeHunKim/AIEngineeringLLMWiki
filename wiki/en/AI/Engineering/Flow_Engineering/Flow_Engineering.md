@@ -51,11 +51,11 @@ flowchart TD
     T -->|.NET/MS ecosystem integration| MAF[Microsoft Agent Framework]
 ```
 
-**Microsoft Agent Framework 1.0** (2026-04-03 GA) integrates **Semantic Kernel** (enterprise state management · type safety) and **AutoGen** (multi-agent orchestration), which were previously separate, into a single .NET+Python SDK — natively supporting MCP and A2A from 1.0. AutoGen and Semantic Kernel have been moved to maintenance mode. It is considered an alternative to LangGraph for .NET/Azure-centric organizations. See [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]] for a detailed comparison of the frameworks.
+**Microsoft Agent Framework 1.0** (2026-04-03 GA) integrates **Semantic Kernel** (enterprise state management · type safety) and **AutoGen** (multi-agent orchestration), which were previously separate, into a single .NET+Python SDK — natively supporting MCP and A2A from 1.0. AutoGen and Semantic Kernel have been moved to maintenance mode. It is considered an alternative to LangGraph for .NET/Azure-centric organizations. See [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]] for a detailed comparison of frameworks, and [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable Execution]] for underlying fault-tolerant execution engines (Temporal, Restate, DBOS).
 
 ## Role in AI Engineering
 
-Flow Engineering is the **layer that solves tasks impossible for a single LLM call by building a system around it**. It overcomes the limitations of single model calls (context length, step-by-step reasoning) through pipelines, and serves as the direct foundation for Agent Engineering.
+Flow Engineering is the **layer that solves tasks impossible for a single LLM call by building a system around it**. In production, predictable paths are fixed as **deterministic workflows (Linear/DAG)** while **stateful cyclic graphs (Graph Flow)** are reserved for dynamic branching and iterative verification loops.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]]
+[[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable Execution]]

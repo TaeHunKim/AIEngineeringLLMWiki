@@ -45,14 +45,14 @@ Compared with having an LLM generate HTML/JS directly into an iframe, expressive
 | A2UI | **Declarative UI payload** describing what to draw | Generating situation-specific interactive interfaces |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP Apps]] | UI resources provided by an MCP server, rendered by the host | Tool providers shipping their own UI alongside their tools |
 
-AG-UI and A2UI sit at different layers and are used together — A2UI payloads can be carried on top of an AG-UI event stream. By contrast, [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use]] is an agent **operating** an existing UI, while A2UI is an agent **generating** UI.
+AG-UI and A2UI sit at different layers and are used together — A2UI payloads can be carried on top of an AG-UI event stream. By contrast, [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use]] is an agent **operating** an existing UI, while A2UI is an agent **generating** UI.
 
 ## Role in AI Engineering
 
 Generative UI extends the "output format" problem of agent responses beyond text. Just as [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] enforces output structure with JSON Schema, A2UI enforces UI structure with a catalog. The core engineering tasks are therefore the same — schema (catalog) design, validation, and a text fallback when rendering fails.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
 - Google Developers Blog "Introducing A2UI: An open project for agent-driven interfaces" — [developers.googleblog.com](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)

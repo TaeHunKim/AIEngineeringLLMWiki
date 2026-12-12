@@ -69,7 +69,7 @@ Goodput
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative Decoding]] | Draft-model-based acceleration — EAGLE-3, Medusa, n-gram/Prompt Lookup, acceptance rate |
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Multi-GPU/multi-region — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP parallelism, goodput scheduling, cold start |
 | [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained Decoding]] | FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, LiteRT-LM / Apple Foundation Models, local + cloud hybrid routing *(2026-11)* |
+| [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, LiteRT-LM / Apple Foundation Models, local + cloud hybrid routing |
 
 ## Boundaries
 

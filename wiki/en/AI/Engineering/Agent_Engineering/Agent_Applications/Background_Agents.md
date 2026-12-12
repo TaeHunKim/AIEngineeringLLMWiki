@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 ---
 
 # Background Agents (Proactive Agents)
@@ -67,7 +67,7 @@ Even if running in the background, users must be able to change direction midway
 |------|------|------|
 | Cloud Coding Agent | Delegated execution of code domains, worktree parallelism | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
 | Long-running Autonomous Systems | Reliability, safety mechanisms, and self-improvement of single long-running systems | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Computer Use | The ability to operate screen and browser | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents\|Computer_Use_and_Voice_Agents]] |
+| Computer Use | The ability to operate screen and browser | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
 | HITL Pattern | Design of approval and suspension graphs | [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] |
 | **Background Agents** | Triggers, notifications, approvals, and reviews for executions separated from sessions | This document |
 

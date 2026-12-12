@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 ---
 
 # Autonomous Systems (자율 시스템과 장기 실행 에이전트)
@@ -116,7 +116,7 @@ SWE-bench·CodeAct 계열 벤치마크가 촉발한 자율 코딩 에이전트 �
 
 ## 브라우저 에이전트와 간접 프롬프트 인젝션
 
-브라우저를 조작하는 자율 에이전트([[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]] 참고)는 방문한 웹페이지의 숨겨진 텍스트를 그대로 지시로 오인할 수 있다. 장기 실행 에이전트에서는 이 공격면이 특히 위험한데, **긴 실행 동안 여러 페이지를 거치며 공격 표면이 누적**되기 때문이다. 상세 방어 기법 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]]
+브라우저를 조작하는 자율 에이전트([[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] 참고)는 방문한 웹페이지의 숨겨진 텍스트를 그대로 지시로 오인할 수 있다. 장기 실행 에이전트에서는 이 공격면이 특히 위험한데, **긴 실행 동안 여러 페이지를 거치며 공격 표면이 누적**되기 때문이다. 상세 방어 기법 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]]
 
 ## 신뢰성 인프라: Durable Execution
 
@@ -190,7 +190,7 @@ Propose-then-Commit 적용 기준:
 Autonomous Systems는 에이전트 엔지니어링의 최전선이다. Time Horizon이 계속 증가한다는 것은 "에이전트를 얼마나 오래, 얼마나 적은 감독으로 풀어놓을 것인가"가 갈수록 더 중요한 설계 질문이 된다는 뜻이다. 자기개선 시스템(STaR, AlphaEvolve, Darwin Gödel Machine)이 능력의 상한을 밀어올리는 동안, 이 문서의 후반부(budget, kill switch, HITL, checkpoint)는 그 능력을 실제로 신뢰하고 배포하기 위한 최소한의 안전장치를 제공한다. 능력과 통제는 항상 쌍으로 설계해야 한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
+[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
 
 ## 출처
 - METR "Measuring AI Ability to Complete Long Tasks" — [metr.org](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)

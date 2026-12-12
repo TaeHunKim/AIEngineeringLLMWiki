@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 2
 ---
 
 # Semantic Cache (시맨틱 캐시)

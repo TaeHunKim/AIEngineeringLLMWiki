@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 ---
 
 # Agentic Commerce (에이전트 커머스·결제)

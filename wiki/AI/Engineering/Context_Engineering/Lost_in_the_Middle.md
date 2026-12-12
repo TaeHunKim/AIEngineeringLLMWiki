@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 4
 ---
 
 # Lost in the Middle
@@ -151,19 +151,14 @@ flowchart TD
 
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]의 Reranking 단계에서 relevance score를 기준으로 문서를 재정렬할 때, 단순히 내림차순으로 정렬하는 것이 아니라 전략 1의 앞/뒤 배치 원칙을 적용한다.
 
-## 현재 상황: 최신 모델에서의 개선
+## 현재 상황: 현대 장문 벤치마크(RULER · NoLiMa)와 유효 컨텍스트
 
-최신 장문 컨텍스트 모델들은 Lost in the Middle 현상이 일부 개선되었으나 **완전히 해소되지는 않았다** [3][4].
+최신 장문 컨텍스트 모델들은 단순 문자열 찾기(Vanilla Needle-in-a-Haystack)에서는 거의 완벽한 점수를 기록하지만, **실제 추론·다중 홉 추적·집계가 필요한 과제에서는 여전히 중간 위치 저하와 유효 컨텍스트 축소가 발생한다** [3][4].
 
-```
-모델별 개선 추이 (Multi-Doc QA 기준, 중간 위치 성능):
-  GPT-3.5-Turbo (2023):  ~35% Exact Match
-  Claude-2 (2023):        ~38% Exact Match
-  GPT-4 (2024):           ~50% Exact Match (개선)
-  최신 모델 (2025~):       더 개선되었으나 여전히 앞/뒤가 유리
-```
+- **RULER** (Hsieh et al., NVIDIA, 2024) [6]: 단순 NIAH를 넘어 다중 키/값 검색, 다중 홉 참조 추적(multi-hop tracing), 분산 정보 집계, 방해 텍스트가 섞인 QA 등 4개 범주로 실질 컨텍스트 크기(effective context size)를 측정한 결과, 거의 모든 모델이 광고된 최대 길이보다 훨씬 짧은 구간에서 급격한 성능 저하를 보였다.
+- **NoLiMa** (Modarressi et al., 2025) [7]: 질문과 정답(needle) 사이의 표면적 어휘 중복을 제거해 문자 그대로의 매칭(literal matching)이 아닌 잠재 의미 추론을 강제했을 때, 컨텍스트가 길어질수록 상위 모델들의 성능이 크게 하락함을 보였다.
 
-즉, 모델이 발전해도 **앞/뒤 배치 원칙은 여전히 유효한 설계 지침**이다.
+즉 모델이 발전해도 **앞/뒤 배치 원칙, 불필요한 토큰 제거([[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]]), 그리고 컨텍스트 총량 관리([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context Rot 대응]])는 여전히 유효한 설계 지침**이다.
 
 ## AI Engineering에서의 역할
 
@@ -178,3 +173,5 @@ Lost in the Middle은 RAG 파이프라인 설계에서 간과하기 쉬운 함�
 3. arXiv (2025): "Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs" — [arxiv.org/html/2510.10276v1](https://arxiv.org/html/2510.10276v1)
 4. arXiv (2025): "What Works for 'Lost-in-the-Middle' in LLMs? A Study on GM-Extract and Mitigations" — [arxiv.org/html/2511.13900v1](https://arxiv.org/html/2511.13900v1)
 5. GitHub: "lost-in-the-middle (Nelson Liu)" — [github.com/nelson-liu/lost-in-the-middle](https://github.com/nelson-liu/lost-in-the-middle)
+6. Hsieh et al. (NVIDIA, 2024) "RULER: What's the Real Context Size of Your Long-Context Language Models?" — [arXiv:2404.06654](https://arxiv.org/abs/2404.06654)
+7. Modarressi et al. (2025) "NoLiMa: Long-Context Evaluation Beyond Literal Matching" — [arXiv:2502.05167](https://arxiv.org/abs/2502.05167)

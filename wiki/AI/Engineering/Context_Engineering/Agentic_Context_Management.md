@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 6
 ---
 
 # Agentic Context Management (에이전틱 컨텍스트 관리)
@@ -89,7 +89,18 @@ Anthropic의 멀티 에이전트 리서치 시스템은 이 패턴이 복잡한 
 
 ## 파일시스템 오프로딩과 Note-taking
 
-Write 전략의 구체적 구현으로, 에이전트가 컨텍스트 대신 **파일시스템에 직접 기록**하고 필요할 때만 다시 읽는 패턴이 2025~2026년 실무 표준으로 자리잡았다. 무거운 도구 호출 결과(예: 전체 웹페이지, 로그 전체)를 디스크나 에이전트 상태에 저장하고, 컨텍스트에는 요약이나 파일 경로만 남긴 뒤 필요할 때 `read_file`로 다시 불러온다. 장기 실행 코딩 에이전트의 `scratchpad.md`, `TODO.md` 같은 진행 상황 기록도 같은 원리 — 컨텍스트가 리셋되거나 압축되더라도 파일에는 상태가 남는다.
+Write 전략의 구체적 구현으로, 에이전트가 컨텍스트 대신 **파일시스템에 직접 기록**하고 필요할 때만 다시 읽는 패턴이 실무 표준으로 자리잡았다. 무거운 도구 호출 결과(예: 전체 웹페이지, 로그 전체)를 디스크나 에이전트 상태에 저장하고, 컨텍스트에는 요약이나 파일 경로만 남긴 뒤 필요할 때 `read_file`이나 `grep`으로 다시 불러온다(→ [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]]). 장기 실행 코딩 에이전트의 `scratchpad.md`, `TODO.md` 같은 진행 상황 기록도 같은 원리 — 컨텍스트가 리셋되거나 압축되더라도 파일에는 상태가 남는다.
+
+## Recursive Language Models (RLMs): REPL 기반 재귀 컨텍스트 처리
+
+파일시스템 오프로딩을 추론 패러다임 자체로 일반화한 접근이 MIT CSAIL(Zhang, Kraska & Khattab, 2025)이 제안한 **Recursive Language Models (RLMs)** [7]다. 초대형 입력(수백만~천만 토큰)을 단일 Transformer 컨텍스트 창에 밀어 넣는 대신, **프롬프트 전체를 Python REPL 샌드박스의 외부 환경 변수로 보관**하고 모델이 코드로 슬라이싱·검색·분해한 뒤 작은 조각에 대해 **자기 자신의 하위 인스턴스(sub-LLM)를 재귀 호출**한다.
+
+```
+전통 장문 입력: [10M 토큰 전체] → 어텐션 직접 통과 → Context Rot · 비용 폭증
+RLM 패러다임:   [REPL 변수: prompt] → 모델이 코드로 탐색·분할 → sub_llm(조각) 재귀 호출 → 결과 종합
+```
+
+이 방식으로 네이티브 컨텍스트 창보다 최대 두 자릿수(100×) 큰 입력을 Context Rot 없이 처리하며, 소형 오픈웨이트 모델(예: RLM-Qwen3-8B)을 RLM 궤적으로 사후학습하면 장문 복합 과제에서 훨씬 큰 프론티어 모델에 근접하는 성능을 낼 수 있음이 보고됐다 [7]. 다만 REPL 샌드박스 격리([[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]])와 재귀 깊이·비용 상한 제어가 필수다.
 
 ## 위험: Governance Decay
 
@@ -109,3 +120,4 @@ Agentic Context Management는 RAG·Memory·Compression 같은 **개별 컴포넌
 4. Anthropic (2025) "Effective context engineering for AI agents" — [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 5. "Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents" (2026) — [arXiv:2606.22528](https://arxiv.org/abs/2606.22528)
 6. "Context Engineering 2.0: The Context of Context Engineering" (2025) — [arXiv:2510.26493](https://arxiv.org/abs/2510.26493)
+7. Zhang, Kraska & Khattab (MIT CSAIL, 2025) "Recursive Language Models" — [arXiv:2512.24601](https://arxiv.org/abs/2512.24601)

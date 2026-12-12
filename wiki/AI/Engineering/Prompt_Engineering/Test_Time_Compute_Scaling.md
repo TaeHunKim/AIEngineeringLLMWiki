@@ -52,6 +52,15 @@ flowchart LR
 - **난이도별 최적 전략**: 매우 쉬운 문제에 긴 추론이나 대규모 Beam Search를 쓰면 비용만 폭증하고 오히려 정답을 뒤집어 오답을 내는 **Overthinking** 현상이 발생한다. 반대로 매우 어려운 문제는 단일 긴 추론보다 검증기 기반 탐색이나 병렬 샘플링이 유리하다.
 - **실무 패턴**: 입력 질의의 난이도를 사전 분류해 `reasoning_effort` / `thinking_budget`과 Best-of-N의 $N$ 값을 동적으로 조절하는 **Compute-Optimal 라우팅**을 적용한다.
 
+## Latent Reasoning: 언어 공간을 넘는 연속 추론
+
+전통적 CoT는 모든 중간 사고를 자연어 토큰으로 직렬화하므로 문법 유지용 토큰 낭비가 크고, 한 번 내뱉은 단어 경로에 조기 고정되는 한계가 있다. **Latent Reasoning**은 중간 사고를 이산 텍스트 토큰이 아니라 **연속 은닉 벡터 공간(continuous latent space)**에서 수행하는 연구 계보다.
+
+- **Coconut (Chain of Continuous Thought)**(Hao et al., Meta FAIR & UCSD, 2024) [4]: 모델의 마지막 은닉 상태(last hidden state)를 텍스트로 디코딩하지 않고 다음 스텝의 입력 임베딩으로 직접 되먹임한다. 연속 벡터는 여러 후보 추론 경로를 동시에 중첩 표현할 수 있어, 단일 경로에 갇히지 않고 **너비 우선 탐색(BFS)형 계획과 소프트 백트래킹**을 더 적은 사고 스텝으로 수행할 수 있다.
+- **트레이드오프**: 토큰 스트림 비대화와 지연은 줄어들지만, 자연어 사고 과정이 사라져 CoT 감사·모니터링(→ [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]]의 CoT Monitorability)이 어려워진다는 안전성 과제가 동반된다.
+
+한편 추론 시점에 REPL 환경을 통해 모델이 스스로 하위 인스턴스를 재귀 호출하며 초대형 컨텍스트를 분해하는 **Recursive Language Models(RLMs)**는 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]에서 다룬다.
+
 ## 경계 정리
 
 | 문서 | 다루는 것 |
@@ -66,9 +75,10 @@ flowchart LR
 Test-Time Compute Scaling은 "모든 요청에 최고가 대형 모델을 1회 호출한다"는 기존 설계를 넘어, **질의 난이도에 비례해 추론 토큰과 검증 연산을 동적으로 투자**하는 아키텍처를 가능하게 한다. 특히 코드 생성(단위 테스트 검증기 결합)과 수학·논리 추론, 복잡한 계획 수립에서 비용 대비 성능을 극대화하는 핵심 레버다.
 
 ## 관련 개념
-[[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]
+[[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]
 
 ## 출처
 - [1] Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
 - [2] Muennighoff et al. (2025) "s1: Simple test-time scaling" — [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
 - [3] Lightman et al. (2023) "Let's Verify Step by Step" — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- [4] Hao et al. (Meta FAIR & UCSD, 2024) "Training Large Language Models to Reason in a Continuous Latent Space (Coconut)" — [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)

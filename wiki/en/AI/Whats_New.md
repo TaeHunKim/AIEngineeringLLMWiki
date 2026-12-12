@@ -10,6 +10,34 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ---
 
+## 2026-12-12
+
+### New Pages
+
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable Execution]]** (`Agent Engineering / Agent Infrastructure`): Execution journaling, deterministic replay, LLM/tool memoization, zero-resource suspension, comparison of Temporal, Restate (Virtual Objects), DBOS, and Inngest, and layering under agent frameworks.
+- **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]** (`Context Engineering / Retrieval Strategies`): Index-free active exploration over live filesystems and codebases via `ripgrep`, `glob`, and AST/LSP as the 5th retrieval strategy, trust in empty results, and a 3-paradigm comparison across Vector RAG, Agentic Search, and Compiled Knowledge (LLM Wiki/OKF).
+- **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural Memory & Test-Time Training]]** (`Model Engineering / Architecture & Efficiency`): Fast-weight inference-time updates via Test-Time Training (TTT, In-Place TTT), surprise-driven neural long-term memory in Google Titans/MIRAS, and $O(1)$ hash-indexed conditional memory in DeepSeek Engram.
+- **[[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|World Models & VLA]]** (`Model Engineering / Model Types`): Evolution from reactive VLAs to World Action Models (Cascaded/Joint WAM), Diffusion/Flow Matching continuous action heads, System 1/2 dual-process architectures, and the OpenVLA-OFT, $\pi_0$/$\pi_{0.5}$, NVIDIA Cosmos, and Gemini Robotics landscape.
+
+### Restructuring & Cleanup
+
+- **Split [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] & [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]**: Separated GUI/browser manipulation (Vision vs. DOM/AXTree hybrid, SOP bypass defenses) and real-time voice agents (WebRTC, Pipecat/LiveKit, semantic endpointing, Cascaded vs. Native S2S) into dedicated pages.
+- **Flattened single-file directories & merged `HyDE`**: Flattened `Retrieval_Strategies/NL2SQL/` and `SQL_RAG/` directly to [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] and [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]], and merged `RAG/HyDE` into the Query Transformation section of [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]].
+- **Sidebar order fixes & cleanup**: Resolved `quartz.ts` `FOLDER_ORDER` collisions in `Context_Engineering/` and `Loop_Engineering/`, stripped inconsistent temporal badges from `Engineering/index.md` and hub pages, and trimmed [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] (314 → ~230 lines).
+
+### Major Content Updates
+
+- **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: Added DeepSeek-V4 **CSA (Compressed Sparse Attention)** and multi-stream residual stabilization via **mHC (Manifold-Constrained Hyper-Connections)**.
+- **[[en/AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]]**: Added **Latent Reasoning (Coconut)** for continuous hidden-space search beyond discrete text CoT.
+- **[[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]**: Added **Recursive Language Models (RLMs)** for REPL-externalized recursive context handling beyond 10M tokens.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]]**: Promoted **Microsoft Agent Framework 1.0** to its own section, added **Pydantic AI**, **Vercel AI SDK**, **Spring AI**, and **Dapr Agents**, and linked the Durable Execution layer.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]**: Reflected North-South (MCP) / East-West (A2A) convergence under **AAIF**, IBM ACP merger, and major cloud GA status.
+- **[[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]] & [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]**: Removed legacy hardcoded model scores and added modern long-context benchmarks (**RULER**, **NoLiMa**).
+- **[[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]**: Expanded hierarchical KV cache offloading (GPU HBM → CPU RAM → NVMe → S3/Mooncake Store) and SGLang `HiCache`.
+- **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: Integrated the 5th retrieval strategy, modernized deterministic-workflow vs. stateful-graph framing, and linked Durable Execution and Agentic Search.
+
+---
+
 ## 2026-11-29
 
 ### New Pages
@@ -71,12 +99,12 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 - **[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: Added **Hybrid SSM / Linear Attention architectures** (Mamba-2 SSD, Jamba, Nemotron-H, Qwen3-Next) that interleave linear/SSM layers with Full Attention layers to reduce KV Cache bottlenecks in long agent sessions.
 - **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]]**: Added **Late Chunking** (encoding the full document with a long-context embedding model before chunk-level pooling) and a trade-off comparison against Contextual Retrieval.
 - **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]]**: Added **DiskANN / Vamana** SSD-backed graph indexing, **Vector Quantization (SQ8, PQ, Binary Quantization + Rescoring)**, and object-storage-native vector databases.
-- **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]]** & **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]]**: Added enterprise **Semantic Layer / Text-to-Metric integration** (dbt Semantic Layer, MetricFlow, Cube, LookML), clarified architectural boundaries between the two pages, and updated official documentation references.
+- **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]** & **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]**: Added enterprise **Semantic Layer / Text-to-Metric integration** (dbt Semantic Layer, MetricFlow, Cube, LookML), clarified architectural boundaries between the two pages, and updated official documentation references.
 - **[[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]]**: Added vendor-neutral **OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`)** and **OpenInference** standards.
-- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]]**: Added an architectural trade-off comparison between **Cascaded pipelines (ASR → LLM → TTS)** and **Native Speech-to-Speech (S2S)** voice agents across latency, prosody, tool calling, and auditability.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]**: Added an architectural trade-off comparison between **Cascaded pipelines (ASR → LLM → TTS)** and **Native Speech-to-Speech (S2S)** voice agents across latency, prosody, tool calling, and auditability.
 
 ### Modernization & Cleanup
 
 - **[[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]]**: Added practical precautions for false positives, cross-tenant cache isolation, TTL invalidation, and time-sensitive query bypass, along with a complete Redis cosine-similarity implementation and OpenAI SDK v1 usage.
-- **[[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]**, **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE|HyDE]]**, **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]**: Replaced legacy LangChain chain/memory snippets (`LLMChainExtractor`, `ConversationSummaryMemory`, `HypotheticalDocumentEmbedder`, `llm.generate()`) with modern `langchain_core` and `langchain_openai` (`trim_messages`, `llm.invoke()`) patterns.
+- **[[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]**, HyDE (now merged into Advanced Retrieval), **[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]**: Replaced legacy LangChain chain/memory snippets (`LLMChainExtractor`, `ConversationSummaryMemory`, `HypotheticalDocumentEmbedder`, `llm.generate()`) with modern `langchain_core` and `langchain_openai` (`trim_messages`, `llm.invoke()`) patterns.
 - **Index & Hub Synchronization**: Updated cross-references and index entries across [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]], [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training & Tuning]], [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion|Document Ingestion]], [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]], [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]], [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]], [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]], and [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]].

@@ -14,24 +14,26 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
 ### 1. [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] — Techniques for Handling the Model Itself
 
 - Model Types — [[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model Types]]
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] — decoder-only Transformer, base/instruct/reasoning, open-weight vs closed API *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] — VLM Adapter Fusion vs Native, Image Tokenization, Audio/Video, MMMU/DocVQA *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] — Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka, InfoNCE, LLM-based Embedder, MTEB/BEIR, Reranker Model *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] — CLIP/SigLIP Alignment, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] — System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs trainable, calibration(ECE) *(2026)*
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] — decoder-only Transformer, base/instruct/reasoning, open-weight vs closed API
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] — VLM Adapter Fusion vs Native, Image Tokenization, Audio/Video, MMMU/DocVQA
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] — Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka, InfoNCE, LLM-based Embedder, MTEB/BEIR, Reranker Model
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] — CLIP/SigLIP Alignment, modality gap, EmbeddingGemma 2 · Gemini Embedding 2
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] — System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs trainable, calibration(ECE)
+    - [[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|World Models & VLA]] — VLA → World Action Models (WAM), Diffusion/Flow Matching action heads, System 1/2, Cosmos·$\pi_0$·OpenVLA
 - Training & Tuning — [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training and Tuning]]
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] — Initial Training + Continuous Adaptation
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] — Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR)
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT / LoRA / QLoRA]] — Parameter-Efficient Fine-tuning
     - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Knowledge Distillation]] — Teacher→Student Knowledge Distillation
-    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]] — Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]] — Task Arithmetic, TIES, DARE, SLERP, zero-training merging with MergeKit *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]] — ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 *(New)*
+    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]] — Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse
+    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]] — Task Arithmetic, TIES, DARE, SLERP, zero-training merging with MergeKit
+    - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]] — ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2
 - Architecture & Efficiency — [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture and Efficiency]]
-    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, vocabulary size trade-off, multilingual/Korean token efficiency *(2026)*
-    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents *(2026)*
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]] — BPE/WordPiece/SentencePiece, vocabulary size trade-off, multilingual/Korean token efficiency
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] — Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents
     - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] — INT8/INT4, GPTQ, AWQ, GGUF
-    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] — Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff of parallel denoising *(New)*
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] — Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff of parallel denoising
+    - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural Memory & Test-Time Training]] — Test-Time Training (TTT, In-Place TTT), Google Titans/MIRAS, DeepSeek Engram conditional memory
 
 ---
 
@@ -44,9 +46,9 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
 - Output Control
     - [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]] — Temperature, Top-K, Top-P, Min-P
     - [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] — JSON, schema, and semantic validation; provider contracts and failure handling
-- [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] — Static prefix design, cache breakpoints/TTL, how it differs from Semantic Cache *(2026)*
+- [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] — Static prefix design, cache breakpoints/TTL, how it differs from Semantic Cache
 - [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic Prompt Optimization]] — APE/OPRO/TextGrad and GEPA; DSPy selection, compilation, and independent evaluation
-- [[en/AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]] — Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation *(2026)*
+- [[en/AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]] — Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation
 
 ---
 
@@ -59,7 +61,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]] — LLM Lingua, Map-Reduce, cost reduction
     - [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]] — Long context middle degradation and avoidance strategies (Liu et al., 2023)
     - [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format (OKF)]] — Open standard for packaging organizational knowledge for AI agents, markdown+YAML frontmatter bundle (Google Cloud, 2026)
-- [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] — Context Rot, Write/Select/Compress/Isolate, Compaction, Sub-agent Context Isolation *(2026)*
+- [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] — Context Rot, Write/Select/Compress/Isolate, Compaction, Sub-agent Context Isolation
 
 ---
 
@@ -67,12 +69,11 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
 
 - RAG (Vector-based Unstructured Document Retrieval)
     - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG (Retrieval-Augmented Generation)]] — Retrieval-Augmented Generation Fundamentals
-    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion|Document Ingestion]] — Document Parsing/OCR, OCR-mediated vs OCR-free (ColPali) *(2026)*
+    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion|Document Ingestion]] — Document Parsing/OCR, OCR-mediated vs OCR-free (ColPali)
     - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] — Fixed-size, Semantic, Hierarchical
     - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] — Vector DB, ANN Search (HNSW, FAISS)
     - Advanced Retrieval
         - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] — Reranking, Multi-Query, RAG Fusion
-        - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE|HyDE]] — Hypothetical Document Embeddings
         - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]] — Self-RAG, CRAG, Multi-Agent RAG, Query Routing
         - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]] — ① Dense+Sparse (BM25), ② Vector+Graph, ③ Vector+Graph+Key-Value (StructRAG/RAGU)
         - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal RAG]] — CLIP/ColPali Shared Embedding, Text+Image Integrated Search
@@ -83,9 +84,11 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology|Ontology]] — OWL, Domain Ontology, Inference
     - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Agentic_KG_Construction|Agentic KG Construction]] — Multi-Agent KG Automatic Construction, Google ADK + Neo4j (DeepLearning.AI, 2026)
 - NL2SQL (Natural Language Query for Structured DB)
-    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]] — Text-to-SQL Pipeline, Spider·BIRD Benchmarks, DIN-SQL·DAIL-SQL
+    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] — Text-to-SQL Pipeline, Spider·BIRD Benchmarks, DIN-SQL·DAIL-SQL
 - SQL RAG (Structured+Unstructured Hybrid)
-    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]] — SQL-based RAG Patterns, Hybrid Architecture
+    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]] — SQL-based RAG Patterns, Hybrid Architecture
+- Agentic Search (Live Filesystem & Code Exploration)
+    - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]] — Index-free `ripgrep`/`glob`/AST/LSP active search, Vector RAG & Compiled Knowledge comparison
 
 ---
 
@@ -116,21 +119,23 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP (Model Context Protocol)]] — Open standard for LLM↔tool integration, 2026-07-28 stateless spec & extensions, Transports/OAuth 2.1/Gateway (Anthropic, 2024)
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A (Agent-to-Agent Protocol)]] — Open standard for inter-agent communication (Google, 2025)
         - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI (Agent-User Interaction Protocol)]] — Real-time bidirectional streaming standard for agent↔user UI (CopilotKit, 2025)
-        - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — Catalog-based declarative generative UI, boundaries with AG-UI and MCP Apps *(New)*
+        - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — Catalog-based declarative generative UI, boundaries with AG-UI and MCP Apps
 - Infrastructure — [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
     - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]] — AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] — Agent Runtime, Memory Bank, Gateway, Registry, Identity, **Agent Optimizer** *(May 2026)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] — Agent Runtime, Memory Bank, Gateway, Registry, Identity, **Agent Optimizer**
     - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] — Safe Rollout 4 strategies, multi-agent observability, cost & latency optimization
     - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval-Driven Development & Agent Workbench]] — 3-stage evaluation layers, Agent Workbench 7 surfaces
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] — container/gVisor/microVM isolation, E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy *(2026-10)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] — container/gVisor/microVM isolation, E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable Execution]] — Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest
 - Applications — [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agent_Applications|Agent Applications]]
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] — AGENTS.md, spec-driven development, Plan→Edit→Verify loop, worktree parallelism, ACI *(2026)*
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]] — Planner/Researcher/Synthesizer, bounded sub-agents, citation verification, BrowseComp *(2026)*
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]] — Claude/OpenAI CUA/Gemini computer use, Pipecat/LiveKit voice agents
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL, stop/interrupt compliance *(2026)*
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] — Delegated, parallel, and proactive agents; triggers, approval gates, notifications; GPT-6 Pro parallel agents, Claude Duet *(2026-10)*
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]] — UCP·ACP·AP2·x402·MPP layers, AgentCore Payments, infrastructure-enforced spending limits *(New)*
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]] — Autonomous vulnerability discovery and patching (AIxCC, Big Sleep, Codex Security), GTIG 2026-11 automated attacks, dual-use governance *(New)*
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] — AGENTS.md, spec-driven development, Plan→Edit→Verify loop, worktree parallelism, ACI
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]] — Planner/Researcher/Synthesizer, bounded sub-agents, citation verification, BrowseComp
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] — Claude/OpenAI CUA/Gemini GUI & browser control, Vision vs. DOM hybrid, sandbox safety
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]] — Pipecat/LiveKit WebRTC, VAD & turn-taking, Cascaded vs. Native S2S voice agents
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] — METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL, stop/interrupt compliance
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] — Delegated, parallel, and proactive agents; triggers, approval gates, notifications; GPT-6 Pro parallel agents, Claude Duet
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]] — UCP·ACP·AP2·x402·MPP layers, AgentCore Payments, infrastructure-enforced spending limits
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]] — Autonomous vulnerability discovery and patching (AIxCC, Big Sleep, Codex Security), GTIG 2026-11 automated attacks, dual-use governance
 
 ---
 
@@ -138,44 +143,44 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
 
 - Safety — [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Harness_Safety|Harness Safety]]
     - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] — NeMo, LlamaGuard, 3-Layer security, ADK SafetyPlugin, Agent Sandbox
-    - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]] — Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting *(2026)*
+    - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]] — Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting
     - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]] — HarmBench, PAIR, Many-shot Jailbreaking, ASCII Jailbreaks, OWASP LLM Top 10, Garak/PyRIT
-    - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination & Grounding]] — Semantic Entropy, claim-level groundedness, mandatory citation, production stack *(2026)*
+    - [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination & Grounding]] — Semantic Entropy, claim-level groundedness, mandatory citation, production stack
 - Evaluation & Observability — [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Harness_Evaluation|Harness Evaluation]]
     - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] — MT-Bench, RAGAS, bias mitigation
     - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] — Trajectory evaluation, Critic Agent, Multi-Agent-as-Judge (Zhuge et al., ICML 2025)
     - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] — MMLU, HumanEval, SWE-bench(Verified), BFCL
     - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Human_Evaluation|Human Evaluation]] — Preference Annotation, IAA, Chatbot Arena
-    - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]] — LangSmith, Langfuse, Arize Phoenix, Agent Observability suite *(May 2026)*
+    - [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]] — LangSmith, Langfuse, Arize Phoenix, Agent Observability suite
 - Alignment & Governance — [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_and_Governance|Alignment and Governance]]
     - [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] — Reward Hacking, Sleeper Agents, Agentic Misalignment, In-Context Scheming, Alignment Faking, AI Control, Multi-Agent Collusion
-    - [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic Interpretability]] — Sparse Autoencoders, Circuit Tracing, internal circuit analysis *(2026)*
-    - [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] — RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act (Digital Omnibus timeline), model cards *(2026)*
+    - [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic Interpretability]] — Sparse Autoencoders, Circuit Tracing, internal circuit analysis
+    - [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] — RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act (Digital Omnibus timeline), model cards
 
 ---
 
 ### 7. [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] — Continuous improvement loops
 
-- [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] — Agent-in-the-Loop, self-reinforcing data cycle, Self-Evolving Flywheel *(2025)*
+- [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] — Agent-in-the-Loop, self-reinforcing data cycle, Self-Evolving Flywheel
 - [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] — Operational loop of failure collection, held-out evaluation, A/B testing, deployment, and rollback
 - [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] — API-calling-side optimization — Semantic Cache, model routing, batching, streaming
-- [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]] — AI gateway, deployment strategies, A/B testing, SRE/chaos engineering, FinOps *(2026)*
-- [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL Environments]] — Verifiable-reward environments for RLVR training, Gymnasium lineage, SWE-Gym/GEM/AgentGym, verifier design, Modeling→Synthesis→Evaluation→Application lifecycle *(2026)*
-- [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]] — Harness evolution loops with frozen weights, AHE/HarnessEvolve/RRSI/MOSS, overfitting and held-out validation *(2026-10)*
-- [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] — Agentic FinOps, autonomous watcher for model routing/scriptification/context auditing (a specialization of Loop Engineering) *(2026)*
+- [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]] — AI gateway, deployment strategies, A/B testing, SRE/chaos engineering, FinOps
+- [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL Environments]] — Verifiable-reward environments for RLVR training, Gymnasium lineage, SWE-Gym/GEM/AgentGym, verifier design, Modeling→Synthesis→Evaluation→Application lifecycle
+- [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]] — Harness evolution loops with frozen weights, AHE/HarnessEvolve/RRSI/MOSS, overfitting and held-out validation
+- [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] — Agentic FinOps, autonomous watcher for model routing/scriptification/context auditing (a specialization of Loop Engineering)
     - [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] — FrugalGPT, RouteLLM, UCCI, Budget-Aware Agentic Routing
     - [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic Task Scriptification]] — Agentic Compilation, Tool-Making, LOOP Skill Engine
     - [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Context_Usage_Auditing|Context Usage Auditing]] — RAG chunk usage auditing, automatic retrieval-K tuning
-- [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] — Serving-engine-internal optimization (Runtime Optimization's infrastructure layer, a specialization of Loop Engineering) *(2026)*
+- [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] — Serving-engine-internal optimization (Runtime Optimization's infrastructure layer, a specialization of Loop Engineering)
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] — KV Cache, PagedAttention, Continuous/Chunked Batching, RadixAttention, FlashAttention
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] — Draft-model-based acceleration, EAGLE-3, Medusa, n-gram/Prompt Lookup
     - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, cold start
-    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA logit masking, Jump-Forward, XGrammar/Outlines/llguidance *(2026)*
-    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, local + cloud hybrid *(New)*
+    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA logit masking, Jump-Forward, XGrammar/Outlines/llguidance
+    - [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, local + cloud hybrid
 
 ---
 
-### 8. [[en/AI/Engineering/Graph_Engineering/Graph_Engineering|Graph Engineering]] — Multi-agent/multi-loop organizational design *(July 2026)*
+### 8. [[en/AI/Engineering/Graph_Engineering/Graph_Engineering|Graph Engineering]] — Multi-agent/multi-loop organizational design
 
 - [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]] — Node/edge types, dynamic routing (LangGraph `Send()`), governance (identity/budget/guardrail hooks), Graph-of-Agents
 - [[en/AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]] — Work Graph vs Improvement Graph, 4 structural failure modes, Anchors

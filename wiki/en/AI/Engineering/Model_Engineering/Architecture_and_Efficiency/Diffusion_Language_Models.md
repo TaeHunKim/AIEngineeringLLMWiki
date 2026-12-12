@@ -66,7 +66,7 @@ The key point is that **a dLLM's gain is "finishing a single request fast."** It
 
 - **Inner agent loops**: Loops that repeatedly generate tool-call arguments, route, and make short judgments have total latency of calls × per-call latency, so reducing per-call latency dominates perceived performance.
 - **Code editing and infilling**: Bidirectional context makes mid-sequence insertion and partial edits natural.
-- **Real-time voice**: Time to first response determines user experience (→ [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]).
+- **Real-time voice**: Time to first response determines user experience (→ [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]).
 - **Local / on-device**: Low concurrency is where dLLM advantages show most clearly (→ [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]).
 
 Complex reasoning and planning where quality comes first still default to AR reasoning models; a realistic combination is to send only simple, latency-sensitive calls to a dLLM via [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]].
@@ -76,7 +76,7 @@ Complex reasoning and planning where quality comes first still default to AR rea
 A dLLM is not a "smarter model" but **a different point on the latency-quality curve**. Agent system designers no longer choose a model on quality alone; they set a latency budget per call type and decide where to place AR, dLLM, and speculative decoding.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]
+[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## Sources
 - [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)

@@ -423,3 +423,21 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - **예제 검증**: scratch venv(Python 3.14, langchain 1.5.2, langgraph 1.2.24, mcp 2.3.0, ag-ui-protocol, langfuse 5.2.0, cohere 7.3.2)에서 Plan-and-Execute 그래프, sub-agent-as-tool `create_agent`, LangGraph interrupt/resume HITL, AG-UI 이벤트 인코딩, `MCPServer` tool/resource 등록, Langfuse `@observe`를 stub 모델로 실행 확인. 유료 API 호출 없음. 전체 KO/EN `python` 코드 블록 `ast.parse` 통과(수식 의사코드 3곳은 `text` 펜스로 변경).
 - **보류/미확인**: Mercury 3(2026-10, 2차 출처만), Black Hat 2026 브라우저 에이전트 발표, WWDC 2026 온디바이스 모델 사양, DeepSeek V4, Rubric-ARM·QUBRIC·COPC·ADIndex·SAO·VCPO 등 abstract 미확인 arXiv ID, World models(Genie 3), TRM은 기재하지 않음. DiffusionGemma 처리량 수치(~1,500 tok/s)는 1차 출처에서 확인하지 못해 제외.
 - **검증**: `npm run lint:wiki` 위반 0건, 저장소 테스트·Quartz build는 커밋 전 실행(아래 커밋 참조).
+
+
+## [2026-12-12] update | AI Engineering 구조 정비 및 2026년 하반기 트렌드 반영 — 신규 4건, 분리 1건, 통합·삭제 1건, 보강 12건
+
+- **방법**: 전체 127개 Engineering 문서 구조·링크·순서·노후도 전수 감사 + 2026년 하반기 트렌드 1차 출처(arXiv 논문·공식 문서) 교차 검증. 로컬 번역 LLM(`WIKI_LLM_MODEL`) 미로드 상태(`translate:wiki --check` 종료 코드 3)이므로 KO·EN 문서를 전수 동시 작성.
+- **신규(KO+EN)**:
+  - `Agent_Engineering/Agent_Infrastructure/Durable_Execution`(order 6) — 저널링·리플레이·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest 비교.
+  - `Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval`(order 5) — `ripgrep`·`glob`·AST/LSP 기반 라이브 파일시스템 능동 탐색, 빈 결과 신뢰 원칙, Vector RAG·Agentic Search·Compiled Knowledge(LLM Wiki/OKF) 비교.
+  - `Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training`(order 5) — TTT(arXiv:2407.04620)·In-Place TTT(arXiv:2604.06169), Google Titans(arXiv:2501.00663)·MIRAS(arXiv:2504.13173), DeepSeek Engram(arXiv:2601.07372).
+  - `Model_Engineering/Model_Types/World_Models_and_VLA`(order 6) — VLA → World Action Models(Cascaded/Joint WAM), OpenVLA(arXiv:2406.09246)·OpenVLA-OFT(arXiv:2502.19645)·$\pi_0$/$\pi_{0.5}$·NVIDIA Cosmos(arXiv:2501.03575, 2503.15558, 2606.02800)·Gemini Robotics.
+- **구조 정비·통합·분리(KO+EN)**:
+  - `quartz.ts` `FOLDER_ORDER` 충돌 해소(`retrieval_strategies: 7`, `cost_engineering: 7`, `serving_engineering: 8`, 단일 파일 폴더 키 `nl2sql`/`sql_rag` 제거) 및 `Context_Engineering/` 파일 `order: 1..6` 재번호.
+  - `Retrieval_Strategies/NL2SQL/NL2SQL.md`·`SQL_RAG/SQL_RAG.md` 단일 파일 폴더를 `Retrieval_Strategies/` 직속(`order: 3, 4`)으로 평탄화하고 18개 파일의 링크 치환.
+  - `RAG/HyDE.md` 삭제 후 `RAG/Advanced_Retrieval.md`의 Query Transformation 절로 통합(인바운드 링크 14건 정리, `RAG/` `order:` 재번호).
+  - `Agent_Applications/Computer_Use_and_Voice_Agents.md` 삭제 후 `Computer_Use_Agents.md`(order 3)·`Voice_Agents.md`(order 4)로 분리(인바운드 링크 26건 문맥별 치환, `Agent_Applications/` `order:` 재번호).
+  - `Engineering/index.md` 및 카테고리 허브 8곳의 잔여 시점 배지(`*(신규)*`, `*(2026년 5월)*` 등) 일괄 정리.
+- **보강·다이어트(KO+EN)**: `Model_Architectures_and_MoE`(CSA/mHC arXiv:2512.24880), `Test_Time_Compute_Scaling`(Latent Reasoning / Coconut arXiv:2412.06769), `Agentic_Context_Management`(RLMs arXiv:2512.24601), `Agent_Frameworks`(Microsoft Agent Framework 1.0 승격, Pydantic AI·Vercel AI SDK·Spring AI·Dapr Agents), `A2A`(AAIF 2계층·IBM ACP 통합·클라우드 GA), `Lost_in_the_Middle`·`Benchmarking`(구형 모델 점수 정리 + RULER arXiv:2404.06654·NoLiMa arXiv:2502.05167), `Distributed_Serving`(계층형 KV 오프로딩·SGLang `HiCache`), `Retrieval_Strategies`(5번째 검색 전략 편입), `Flow_Engineering`·`Linear_Flow`(Workflow vs Graph 프레임 현대화), `Coding_Agents`(Durable Execution·Agentic Search 연결), `Tool_Use_and_Function_Calling`(314→235줄 다이어트 및 미검증 ADK 스니펫 제거).
+- **검증**: `npm run lint:wiki`, `npm run check`, `npm test`, `npm run build`, 전체 Python 코드 블록 `ast.parse` 통과 확인.

@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 ---
 
 # Background Agents (백그라운드·선제적 에이전트)
@@ -67,7 +67,7 @@ background 실행이라도 사용자가 도중에 방향을 바꿀 수 있어야
 |------|------|------|
 | 클라우드 코딩 에이전트 | 코드 도메인의 위임형 실행, worktree 병렬 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
 | 장기 실행 자율 시스템 | 단일 장기 실행의 신뢰성·안전장치·자기개선 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Computer Use | 화면·브라우저 조작 능력 자체 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents\|Computer_Use_and_Voice_Agents]] |
+| Computer Use | 화면·브라우저 조작 능력 자체 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
 | HITL 패턴 | 승인·중단 그래프 설계 | [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] |
 | **Background Agents** | 세션과 분리된 실행의 트리거·알림·승인·검토 | 이 문서 |
 

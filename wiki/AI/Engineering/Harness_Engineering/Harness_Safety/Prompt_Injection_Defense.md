@@ -106,7 +106,7 @@ Quarantined LLM (격리 모델)
 - **Same-Origin Policy 우회**: 웹 보안의 근간인 SOP는 한 사이트의 스크립트가 다른 사이트의 데이터를 읽지 못하게 막는다. 그러나 악성 페이지가 에이전트에게 인젝션을 성공시키면, 에이전트가 사용자 권한으로 다른 사이트의 데이터를 읽고 행동하므로 SOP가 무력화된다. UW의 Roesner·Kohlbrenner(ICLR 2026 workshop)는 7개 에이전트 브라우저를 조사해 ChatGPT Atlas에서 전체 PoC 공격을 시연했고, 다른 3개 제품에서도 같은 공격 조건을 확인했다 — 즉 **SOP의 강도가 에이전트의 인젝션 방어 강도로 떨어진다**.
 - **자동화된 공격자로 방어 강화**: OpenAI는 Atlas 방어를 위해 강화학습으로 훈련한 LLM 공격자를 시뮬레이터에서 돌려, 에이전트의 추론·행동 궤적을 보며 공격을 반복 개선하게 하고 새로 발견된 공격 유형을 방어에 반영한다(2025-12). 동시에 프롬프트 인젝션이 완전히 해결되기는 어렵다고 밝혔다.
 
-설계 시사점: 에이전트 브라우저 작업은 **사이트(origin) 단위로 권한을 좁히고**, 다른 origin으로 데이터를 옮기거나 결제·전송 같은 되돌리기 어려운 행동 직전에는 사용자 확인을 요구하며, 로그인된 민감 사이트와 임의 웹 탐색을 같은 에이전트 세션에서 섞지 않는다. 브라우저 에이전트의 구현 측면은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]] 참고.
+설계 시사점: 에이전트 브라우저 작업은 **사이트(origin) 단위로 권한을 좁히고**, 다른 origin으로 데이터를 옮기거나 결제·전송 같은 되돌리기 어려운 행동 직전에는 사용자 확인을 요구하며, 로그인된 민감 사이트와 임의 웹 탐색을 같은 에이전트 세션에서 섞지 않는다. 브라우저 에이전트의 구현 측면은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] 참고.
 
 ## 경계 정리
 
@@ -121,7 +121,7 @@ Quarantined LLM (격리 모델)
 프롬프트 인젝션은 "모델을 더 안전하게 학습시키면 해결된다"는 접근이 반복적으로 실패해 온 영역이다 — 공격이 자연어 자체를 매개로 하기 때문에, 모델이 지시와 데이터를 완벽히 구분하는 능력에 상한이 있는 한 순수 모델 수준 해결은 어렵다. 그래서 실무의 무게중심은 "모델을 더 안전하게" 가 아니라 "모델이 뚫려도 피해가 나지 않도록 시스템을 설계"하는 쪽으로 이동했다. Lethal Trifecta와 Rule of Two는 이 설계 원칙을 배포 가능한 정책으로 만든 것이고, CaMeL·Dual-LLM은 그 정책을 코드 수준에서 강제하는 구현 패턴이다.
 
 ## 관련 개념
-[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]]
+[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]]
 
 ## 출처
 - Willison, S. (2025) "The lethal trifecta for AI agents" — [simonwillison.net](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)

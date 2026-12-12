@@ -31,13 +31,11 @@ componentRegistry.setOptionOverrides("explorer", {
       // Flow_Engineering 하위 (flow_engineering.md order:0 이후에 등장)
       linear_flow: 1,
       graph_flow: 2,
-      // Context_Engineering 하위 (파일 order:0~5 이후에 등장)
-      retrieval_strategies: 6,
-      // Retrieval_Strategies 하위 (document_ingestion을 rag의 order:1로 신설하며 재번호)
+      // Context_Engineering 하위 (파일 order:0~6 이후에 등장)
+      retrieval_strategies: 7,
+      // Retrieval_Strategies 하위 (RAG, GraphRAG 폴더 이후 NL2SQL/SQL_RAG/Agentic_Search 파일 등장)
       rag: 1,
       graphrag: 2,
-      nl2sql: 3,
-      sql_rag: 4,
       // GraphRAG 하위
       knowledge_graph: 1,
       // Agent_Engineering 하위 (agent_architectures order:2 이후)
@@ -50,9 +48,9 @@ componentRegistry.setOptionOverrides("explorer", {
       harness_safety: 1,
       harness_evaluation: 2,
       alignment_and_governance: 3,
-      // Loop_Engineering 하위 (rl_environments order:5 이후에 등장)
-      cost_engineering: 6,
-      serving_engineering: 7,
+      // Loop_Engineering 하위 (Self_Evolving_Harnesses order:6 이후에 등장)
+      cost_engineering: 7,
+      serving_engineering: 8,
     }
 
     // 내부 named 함수를 쓰면 esbuild가 __name() 헬퍼를 주입해 브라우저 eval에서 오류 발생

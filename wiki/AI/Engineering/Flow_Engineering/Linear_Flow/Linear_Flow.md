@@ -49,7 +49,7 @@ flowchart TD
 
 ## AI Engineering에서의 역할
 
-Linear Flow는 **가장 단순하고 신뢰할 수 있는 LLM 파이프라인 패턴**이다. 예측 가능한 동작, 쉬운 디버깅, 낮은 레이턴시가 장점이며, 많은 프로덕션 RAG 시스템의 기반이 된다.
+Linear Flow는 **가장 단순하고 신뢰할 수 있는 결정론적 워크플로 패턴**이다. 예측 가능한 동작, 쉬운 디버깅, 낮은 레이턴시가 장점이며, 많은 프로덕션 RAG·추출·변환 파이프라인의 기반이 된다. 참고로 하위 문서의 LangChain v1(`create_agent`)과 LlamaIndex(`Workflows 1.0`)는 역사적으로 선형 체인에서 출발해 현재는 이벤트·상태 기반 에이전트 오케스트레이션까지 포괄하므로, 그래프형 실행 패턴은 [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]]와 함께 살펴본다.
 
 ## 관련 개념
 [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]

@@ -69,7 +69,7 @@ Goodput
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup, 수락률(acceptance rate) |
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | 다중 GPU·다중 리전 — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP 병렬화, Goodput 스케줄링, 콜드 스타트 |
 | [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 *(2026-11)* |
+| [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 |
 
 ## 경계 정리
 

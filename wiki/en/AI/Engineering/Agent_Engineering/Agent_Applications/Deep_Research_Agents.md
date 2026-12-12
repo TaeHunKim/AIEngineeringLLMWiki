@@ -40,7 +40,7 @@ Key design choices:
 | **Browser exploration** | Reaches dynamic pages and content behind logins | Slow, expensive, exposed to **indirect prompt injection** |
 | **Internal sources (MCP)** | Includes private documents and DBs | Needs permission and identity management |
 
-Browser and web content are all untrusted input, so defense follows [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]. For the tool-connection standard see [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], and for browser control see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]].
+Browser and web content are all untrusted input, so defense follows [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]. For the tool-connection standard see [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], and for browser control see [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]].
 
 ## Reliability: Sources and Citation Verification
 
@@ -65,7 +65,7 @@ A report's value lies in its **verifiability**. Common failures are (1) citing n
 Deep research is the canonical case of the "hand off a long task and receive only the result" form of agent use. The engineering challenges come down to three — managing context over hundreds of steps ([[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]), widening exploration with parallel sub-agents while controlling token cost, and mechanically verifying the citations in the final report. Because the output has no single correct answer, both evaluation and training rely on rubric-based scoring ([[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]), and when the exploration scope extends to internal documents and databases, permission boundaries and injection defenses must be designed alongside.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination & Grounding]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Hallucination & Grounding]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
 - [1] Huang et al. (2025) "Deep Research Agents: A Systematic Examination and Roadmap" — [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)

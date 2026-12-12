@@ -149,103 +149,24 @@ tool_calls = [
 }
 ```
 
-## 도구 유형 분류
+## 도구 유형 분류와 기능별 Use Case
 
-Tool Use에서 사용하는 도구는 **정의 주체와 실행 방식**에 따라 세 가지 유형으로 나뉜다 [1].
+도구는 **정의 주체와 실행 방식**에 따라 세 가지로 나뉜다 [1].
 
-### 1. Built-in Tools (내장 도구)
+| 유형 | 실행 주체 | 예시 | 특징 |
+|---|---|---|---|
+| **Built-in Tools** | 모델 공급사 플랫폼 | Gemini(Google Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses(Web/File Search, Code Interpreter, Remote MCP) · Claude(Web Search/Fetch, Code Execution, Bash, Text Editor) | 별도 구현 불필요, 플랫폼 종속적 |
+| **Function Tools** | 애플리케이션 코드 | JSON Schema로 정의한 커스텀 함수 (위 Responses API 예제) | 완전한 커스터마이징, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]로 표준화 가능 |
+| **Agent Tools / Sub-Agent** | 하위 전문 에이전트 | Orchestrator가 Sub-Agent를 함수처럼 호출 ([[AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent_Architectures]], [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | 책임 분리·재귀 위임 가능 |
 
-모델 서비스 제공자가 플랫폼 수준에서 제공하는 도구. 개발자가 별도 구현 없이 API 파라미터 하나로 활성화하며, 모델 학습과 긴밀히 통합되어 있다.
+기능 관점에서는 네 가지 범주로 쓰인다 [1][2]:
 
-| 플랫폼 | 내장 도구 예시 (2026-11 기준, 제공 범위는 모델·플랜별로 다름) |
-|---|---|
-| Gemini (Google) | Google Search Grounding, Code Execution, URL Context, Google Maps, File Search, Computer Use |
-| OpenAI (Responses API) | Web Search, File Search, Code Interpreter, Computer Use, Image Generation, Remote MCP |
-| Claude (Anthropic) | Web Search, Web Fetch, Code Execution, Computer Use, Text Editor, Bash, Memory |
-
-**특징**: 구현 불필요, 플랫폼 종속적, 모델과 통합되어 고성능.
-
-### 2. Function Tools (함수 도구)
-
-개발자가 JSON Schema로 정의하고 LLM이 호출 여부·인자를 판단하며, 실제 실행은 애플리케이션 코드가 담당하는 커스텀 도구 [1]. 이 문서의 "작동 원리"와 "API 구현 예시"에서 설명하는 핵심 패턴이다.
-
-```python
-# Google ADK 예시: docstring이 description으로 자동 변환
-def set_light_values(brightness: int, color_temp: str):
-    """거실 조명 밝기와 색온도를 설정합니다.
-
-    Args:
-        brightness: 밝기 (0-100%)
-        color_temp: 색온도 ("warm" | "cool")
-    """
-    ...
-```
-
-**특징**: 완전한 커스터마이징 가능, 플랫폼 독립적, MCP로 표준화 가능.
-
-### 3. Agent Tools / Sub-Agent (에이전트 도구)
-
-다른 에이전트 전체를 하나의 도구로 추상화하는 방식 [1]. Orchestrator가 전문화된 Sub-Agent를 마치 함수처럼 호출하며, A2A(Agent-to-Agent) 프로토콜로 원격 에이전트도 도구화할 수 있다.
-
-```python
-# Google ADK: AgentTool로 Sub-Agent를 도구로 wrap
-from google.adk.tools import AgentTool
-
-research_agent = LlmAgent(name="researcher", tools=[search_tool])
-writer_agent = LlmAgent(
-    name="writer",
-    tools=[AgentTool(agent=research_agent)]  # Sub-Agent를 도구로
-)
-```
-
-**특징**: 복잡한 태스크를 전문 에이전트에게 위임, 재귀적 구성 가능, 에이전트 간 책임 분리.
-
-→ 자세한 내용: [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] (Orchestrator & Sub-Agents 패턴), [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Agent_Skills_and_Protocols/A2A]]
-
----
-
-## 도구의 기능별 Use Case
-
-도구가 수행하는 역할에 따라 네 가지 범주로 분류된다 [1][2].
-
-### 1. 정보 검색 (Information Retrieval)
-
-외부 지식 소스에서 데이터를 가져오는 도구. LLM의 학습 시점 이후 최신 정보나 내부 데이터에 접근한다.
-
-- **예시**: [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Toolbox, [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]](자연어 → SQL 변환), [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]](벡터 DB 검색), [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] 조회
-- **특징**: 일반적으로 읽기 중심이지만 조회 로그·비용·데이터 유출 가능성은 남음; 권한과 freshness를 고려해 캐싱
-
-### 2. API 연결 (API Integration)
-
-외부 서비스 API를 호출하여 실시간 데이터를 가져오거나 단순 액션을 실행하는 도구.
-
-- **예시**: 날씨 API, 주식 시세 API, 결제 API, GitHub REST API
-- **특징**: 실시간 데이터 접근, 인증(API Key/OAuth) 필요, 멱등성 고려
-
-### 3. 시스템 통합 (System Integration)
-
-기업 내부 시스템이나 SaaS 서비스와 연결하여 실질적인 액션을 수행하는 도구.
-
-- **예시**: Gmail, Google Drive, Calendar, Slack, Jira, Salesforce (Google Connectors 등)
-- **특징**: 영구적 사이드 이펙트(이메일 전송·파일 수정 등), 세밀한 권한 관리 필수, HITL 검토 권장
-
-### 4. Human-in-the-Loop (HITL) ([[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]])
-
-에이전트가 자율 판단하기 어려운 단계에서 인간의 승인·입력을 요청하는 도구 [1][2].
-
-```python
-def ask_for_confirmation(action: str, details: dict) -> bool:
-    """비가역적 액션 전 인간 승인을 요청합니다"""
-    # UI에 승인 다이얼로그 → 사용자 응답 대기
-    return user_approved
-
-def ask_for_input(prompt: str) -> str:
-    """에이전트가 결정할 수 없는 정보를 사용자에게 요청합니다"""
-    ...
-```
-
-- **사용 시점**: 비가역적 작업(대량 이메일 발송, 파일 삭제), 민감 데이터 접근, 모델 확신도 낮을 때
-- **특징**: 자율성과 안전성의 균형, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Elicitation으로 Server 쪽에서도 표준화
+| 범주 | 대표 예시 | 설계 주의사항 |
+|---|---|---|
+| **정보 검색** | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 읽기 중심이나 권한·freshness·데이터 유출 통제 필요 |
+| **API 연결** | 날씨·시세·결제·GitHub REST API | OAuth/API Key 격리, timeout·idempotency 설계 |
+| **시스템 통합** | Gmail, Drive, Slack, Jira, Salesforce | 영구적 부작용(발송·수정·삭제) → 최소 권한·승인 게이트 필수 |
+| **Human-in-the-Loop** | 비가역 액션 전 확인·입력 요청 ([[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]]) | 자율성과 안전의 균형, MCP Elicitation으로 서버 측도 표준화 |
 
 ---
 

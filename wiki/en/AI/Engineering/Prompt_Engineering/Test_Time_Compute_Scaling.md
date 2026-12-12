@@ -52,6 +52,15 @@ Increasing inference budget unconditionally does not yield proportional gains.
 - **Difficulty-Aware Strategy**: Applying long reasoning or heavy beam search to trivial problems inflates cost and can induce **Overthinking**, where the model flips an already-correct answer into an error. Conversely, very hard problems benefit more from verifier-guided search or parallel sampling than from a single long reasoning trace.
 - **Production Pattern**: Apply **Compute-Optimal routing** that classifies incoming query difficulty upfront to dynamically tune `reasoning_effort` / `thinking_budget` and the $N$ in Best-of-N.
 
+## Latent Reasoning: Thinking Beyond Discrete Token Space
+
+Standard CoT serializes every intermediate thought into natural-language tokens, spending compute on grammatical glue and prematurely committing to a single deterministic word path. **Latent Reasoning** shifts intermediate deliberation from discrete text tokens into a **continuous hidden-state space**.
+
+- **Coconut (Chain of Continuous Thought)** (Hao et al., Meta FAIR & UCSD, 2024) [4]: Instead of decoding intermediate steps into words, Coconut feeds the LLM's last hidden state directly back as the next input embedding. Because continuous vectors can represent multiple candidate branches simultaneously, the model exhibits **breadth-first search (BFS)-style planning and soft backtracking** with fewer explicit thinking steps.
+- **Trade-off**: Removing verbalized tokens cuts sequence bloat and latency, but eliminates human-readable traces—creating tension with safety auditing and CoT monitoring (→ CoT Monitorability in [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]]).
+
+For programmatic inference-time decomposition where a model recursively invokes sub-instances over externalized prompts inside a REPL (**Recursive Language Models, RLMs**), see [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]].
+
 ## Boundary Clarification
 
 | Document | Scope |
@@ -66,9 +75,10 @@ Increasing inference budget unconditionally does not yield proportional gains.
 Test-Time Compute Scaling moves architectures beyond "calling the most expensive frontier model once per request," enabling **dynamic investment of reasoning tokens and verification compute proportional to query difficulty**. It is a primary lever for maximizing performance per dollar in code generation (paired with unit-test verifiers), mathematical/logical reasoning, and complex planning.
 
 ## Related Concepts
-[[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
+[[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
 
 ## Sources
 - [1] Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
 - [2] Muennighoff et al. (2025) "s1: Simple test-time scaling" — [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
 - [3] Lightman et al. (2023) "Let's Verify Step by Step" — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- [4] Hao et al. (Meta FAIR & UCSD, 2024) "Training Large Language Models to Reason in a Continuous Latent Space (Coconut)" — [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)

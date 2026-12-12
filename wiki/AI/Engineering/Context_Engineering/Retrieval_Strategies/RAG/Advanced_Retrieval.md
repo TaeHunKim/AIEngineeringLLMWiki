@@ -214,6 +214,30 @@ def generate_multi_queries(question: str) -> list[str]:
   5. 각 답변으로 성장률 계산
 ```
 
+### HyDE (Hypothetical Document Embeddings)
+Gao et al.(2022)이 제안한 Zero-shot 쿼리 확장 기법 [10]. 짧은 질문과 긴 설명문 사이의 **표현 불일치(Query-Document Gap)**를 해소하기 위해, LLM으로 가상의 답변 문서를 먼저 생성한 뒤 **가상 문서의 임베딩**으로 실제 벡터 DB를 검색한다. Dense 인코더의 bottleneck 특성 덕분에 가상 문서에 사실 오류가 섞여도 의미적 방향만 추출되어 전문 도메인(의료·법률·기술 문서)에서 recall이 개선된다. 여러 가상 문서를 생성해 임베딩을 평균 내는 **Multi-HyDE** 변형도 쓰인다.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI()
+
+def hyde_embed(query: str) -> list[float]:
+    hypothetical_doc = client.responses.create(
+        model=os.environ["OPENAI_MODEL"],
+        instructions="질문에 대한 백과사전식 설명 단락을 작성하라.",
+        input=query,
+    ).output_text
+    return (
+        client.embeddings.create(input=hypothetical_doc, model="text-embedding-3-small")
+        .data[0]
+        .embedding
+    )
+```
+
+**주의사항**: 매 질의마다 LLM 생성 지연·비용이 추가되며, 사실 확인형(날짜·수치)이나 쿼리가 이미 문서 어휘와 유사한 경우에는 오히려 환각으로 검색 방향이 틀어질 수 있다. 지연 예산이 여유롭고 전문 개념 질의 비중이 높을 때 Reranking과 함께 선택적으로 적용한다.
+
 ## RAG Fusion
 
 Multi-query + RRF를 결합한 패턴:
@@ -246,7 +270,7 @@ flowchart TD
 Advanced Retrieval은 RAG 파이프라인의 **정밀도 레이어**다. 기본 검색이 "관련 문서를 찾는" 것이라면, 고급 검색은 "가장 유용한 컨텍스트를 최적 형태로 제공하는" 것이다. Reranking만으로도 RAG 응답 품질을 15~30% 향상시킬 수 있다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE|HyDE]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]]
 
 ## 출처
 1. Reranking for RAG: +40% Accuracy with Cross-Encoders (2025 Guide) — [ailog.fr](https://app.ailog.fr/en/blog/guides/reranking)
@@ -258,4 +282,5 @@ Advanced Retrieval은 RAG 파이프라인의 **정밀도 레이어**다. 기본 
 7. Top 7 Rerankers for RAG — [analyticsvidhya.com](https://www.analyticsvidhya.com/blog/2025/06/top-rerankers-for-rag/)
 8. Houir Alami (2025) "Should You Use LLMs for Reranking? Pointwise, Listwise, and Cross-Encoders" — [zeroentropy.dev](https://zeroentropy.dev/articles/should-you-use-llms-for-reranking-a-deep-dive-into-pointwise-listwise-and-cross-encoders/)
 9. "A Thorough Comparison of Cross-Encoders and LLMs for Reranking SPLADE" — [arXiv:2403.10407](https://arxiv.org/html/2403.10407v1)
+10. Gao et al. (2022) "Precise Zero-Shot Dense Retrieval without Relevance Labels" (HyDE) — [arXiv:2212.10496](https://arxiv.org/abs/2212.10496)
 - LangChain Advanced RAG 문서 — [python.langchain.com](https://python.langchain.com/docs/how_to/multi_query/)

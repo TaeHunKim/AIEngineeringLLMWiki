@@ -45,14 +45,14 @@ LLM이 HTML/JS를 직접 생성해 iframe에 넣는 방식과 비교하면 표�
 | A2UI | 화면에 무엇을 그릴지의 **선언적 UI 페이로드** | 상황별 맞춤 인터랙티브 인터페이스 생성 |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP Apps]] | MCP 서버가 제공하는 UI 리소스를 호스트가 렌더링 | 도구 제공자가 자신의 UI를 함께 배포 |
 
-AG-UI와 A2UI는 층위가 달라 함께 쓰인다 — AG-UI 이벤트 스트림 위에 A2UI 페이로드를 실어 보내는 구성이 가능하다. 반대로 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use]]는 에이전트가 기존 UI를 **조작**하는 것이고, A2UI는 에이전트가 UI를 **생성**하는 것이다.
+AG-UI와 A2UI는 층위가 달라 함께 쓰인다 — AG-UI 이벤트 스트림 위에 A2UI 페이로드를 실어 보내는 구성이 가능하다. 반대로 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use]]는 에이전트가 기존 UI를 **조작**하는 것이고, A2UI는 에이전트가 UI를 **생성**하는 것이다.
 
 ## AI Engineering에서의 역할
 
 생성형 UI는 에이전트 응답의 "출력 형식" 문제를 텍스트 밖으로 확장한다. [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]이 JSON Schema로 출력 구조를 강제하듯, A2UI는 카탈로그로 UI 구조를 강제한다. 따라서 구현 시 핵심 엔지니어링 과제도 동일하다 — 스키마(카탈로그) 설계, 유효성 검증, 렌더링 실패 시 텍스트 fallback.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG_UI]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer_Use_and_Voice_Agents]]
+[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG_UI]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
 - Google Developers Blog "Introducing A2UI: An open project for agent-driven interfaces" — [developers.googleblog.com](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)

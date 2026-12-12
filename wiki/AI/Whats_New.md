@@ -10,6 +10,34 @@ noGraph: true
 
 ---
 
+## 2026-12-12
+
+### 신규 추가 문서 (New Pages)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable Execution]]** (`Agent Engineering / Agent Infrastructure`): 실행 저널링·결정론적 리플레이·LLM/도구 메모이제이션·zero-resource 대기 원리와 Temporal·Restate(Virtual Objects)·DBOS·Inngest 비교, 에이전트 프레임워크와의 계층 분리.
+- **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]** (`Context Engineering / Retrieval Strategies`): 사전 벡터 인덱싱 대신 `ripgrep`·`glob`·AST/LSP로 라이브 파일시스템·코드베이스를 능동 탐색하는 5번째 검색 전략, 빈 결과 신뢰 원칙, Vector RAG·Compiled Knowledge(LLM Wiki/OKF) 3패러다임 비교.
+- **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural Memory & Test-Time Training]]** (`Model Engineering / Architecture & Efficiency`): 추론 중 고속 가중치를 갱신하는 Test-Time Training(TTT·In-Place TTT), Google Titans/MIRAS의 surprise 기반 장기 신경 메모리, DeepSeek Engram의 $O(1)$ 해시 조건부 메모리 비교.
+- **[[AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|World Models & VLA]]** (`Model Engineering / Model Types`): 반응형 VLA에서 World Action Models(Cascaded/Joint WAM)로의 진화, Diffusion/Flow Matching 연속 액션 헤드, System 1/2 이중 구조, OpenVLA-OFT·$\pi_0$/$\pi_{0.5}$·NVIDIA Cosmos·Gemini Robotics 지형.
+
+### 구조 재편·통합·분리 (Restructuring & Cleanup)
+
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] & [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]] 분리**: 기존 통합 문서를 GUI/브라우저 조작(Vision vs DOM/AXTree 하이브리드·SOP 방어)과 실시간 음성 에이전트(WebRTC·Pipecat/LiveKit·Semantic Endpointing·Cascaded vs Native S2S) 두 독립 문서로 분리.
+- **단일 파일 폴더 정리 및 `HyDE` 통합**: `Retrieval_Strategies/NL2SQL/`·`SQL_RAG/` 단일 파일 폴더를 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]·[[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]로 평탄화하고, `RAG/HyDE`는 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]의 Query Transformation 절로 통합·삭제.
+- **사이드바 순서 충돌 해소 및 배지 정리**: `quartz.ts`의 `FOLDER_ORDER`와 `Context_Engineering/`·`Loop_Engineering/` 프론트매터 `order:` 충돌 해소, `Engineering/index.md` 및 허브 문서의 잔여 시점 배지 정리, [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] 다이어트(314→약 230줄).
+
+### 주요 보강 문서 (Major Content Updates)
+
+- **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: DeepSeek-V4 계열의 **CSA (Compressed Sparse Attention)**와 다중 스트림 잔차 연결 안정화 기법 **mHC (Manifold-Constrained Hyper-Connections)** 추가.
+- **[[AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Test-Time Compute Scaling]]**: 언어 토큰 공간을 넘어 연속 은닉 상태에서 병렬 탐색하는 **Latent Reasoning (Coconut)** 절 추가.
+- **[[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]**: 초대형 입력을 REPL 외부 변수로 두고 자기 재귀 호출로 Context Rot을 우회하는 **Recursive Language Models (RLMs)** 절 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent Frameworks]]**: **Microsoft Agent Framework 1.0** 독립 절 승격, **Pydantic AI**·**Vercel AI SDK**·**Spring AI**·**Dapr Agents** 반영 및 Durable Execution 계층 연결.
+- **[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]**: **AAIF** 산하 North-South(MCP) / East-West(A2A) 2계층 수렴, IBM ACP 통합, 주요 클라우드 GA 현황 반영.
+- **[[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]] & [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]**: 구형 모델 하드코딩 점수를 정리하고 현대 장문 평가 벤치마크(**RULER**, **NoLiMa**) 반영.
+- **[[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]**: GPU HBM → CPU RAM → NVMe → S3/Mooncake Store 계층형 KV Cache 오프로딩과 SGLang `HiCache` 보강.
+- **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]**: 5번째 검색 전략 편입, 결정론적 워크플로 vs 상태 그래프 프레임 현대화, Durable Execution 및 Agentic Search 연결.
+
+---
+
 ## 2026-11-29
 
 ### 신규 추가 문서 (New Pages)
@@ -71,12 +99,12 @@ noGraph: true
 - **[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]**: 긴 에이전트 세션의 KV Cache 병목을 줄이기 위해 Mamba-2(SSD)·Linear Attention과 Full Attention을 교차 배치하는 **Hybrid SSM / Linear Attention 아키텍처**(Jamba, Nemotron-H, Qwen3-Next)를 추가.
 - **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]]**: 장문 임베딩 모델로 문서 전체를 먼저 인코딩한 뒤 청크별 풀링을 수행하는 **Late Chunking** 아키텍처와 Contextual Retrieval 대비 트레이드오프 비교표를 추가.
 - **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]]**: NVMe SSD 기반 대규모 그래프 인덱스인 **DiskANN / Vamana**와 프로덕션 메모리 절감을 위한 **벡터 양자화(SQ8, PQ, Binary Quantization + Rescoring)** 및 오브젝트 스토리지 네이티브 벡터 DB 지형을 추가.
-- **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]]** & **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG/SQL_RAG|SQL RAG]]**: 엔터프라이즈 환경에서 조인 오류와 지표 불일치를 방지하는 **Semantic Layer / Text-to-Metric 연동**(dbt Semantic Layer, MetricFlow, Cube, LookML)을 추가하고 두 문서 간 역할 경계 및 공식 레퍼런스를 정비.
+- **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]** & **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]**: 엔터프라이즈 환경에서 조인 오류와 지표 불일치를 방지하는 **Semantic Layer / Text-to-Metric 연동**(dbt Semantic Layer, MetricFlow, Cube, LookML)을 추가하고 두 문서 간 역할 경계 및 공식 레퍼런스를 정비.
 - **[[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]]**: 벤더 중립 계측을 위한 **OpenTelemetry GenAI Semantic Conventions(`gen_ai.*`)** 및 **OpenInference** 표준 스펙을 추가.
-- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_and_Voice_Agents|Computer Use & Voice Agents]]**: 음성 에이전트의 **Cascaded 파이프라인(ASR → LLM → TTS)** 과 **Native Speech-to-Speech(S2S)** 아키텍처 간 지연시간·운율·도구 호출·감사(Audit) 트레이드오프 비교를 추가.
+- **[[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]**: 음성 에이전트의 **Cascaded 파이프라인(ASR → LLM → TTS)** 과 **Native Speech-to-Speech(S2S)** 아키텍처 간 지연시간·운율·도구 호출·감사(Audit) 트레이드오프 비교를 추가.
 
 ### 코드·구조 현대화 (Modernization & Cleanup)
 
 - **[[AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]]**: 오탐(False Positive)·교차 테넌트 캐시 격리·TTL 무효화 등 실무 주의사항 표를 추가하고 Redis 코사인 유사도 캐시 구현 및 최신 OpenAI SDK v1 호출로 예제를 정비.
-- **[[AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]**, **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/HyDE|HyDE]]**, **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]**: 구형 LangChain 체인/메모리(`LLMChainExtractor`, `ConversationSummaryMemory`, `HypotheticalDocumentEmbedder`, `llm.generate()`) 코드를 `langchain_core`·`langchain_openai`(`trim_messages`, `llm.invoke()`) 기반 최신 패턴으로 교체.
+- **[[AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]**, HyDE(현재 Advanced Retrieval 통합), **[[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]**: 구형 LangChain 체인/메모리(`LLMChainExtractor`, `ConversationSummaryMemory`, `HypotheticalDocumentEmbedder`, `llm.generate()`) 코드를 `langchain_core`·`langchain_openai`(`trim_messages`, `llm.invoke()`) 기반 최신 패턴으로 교체.
 - **인덱스 및 허브 정비**: [[AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]], [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training & Tuning]], [[AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion|Document Ingestion]], [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]], [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]], [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]], [[AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]], [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|AgentOps]] 문서의 색인·역링크를 동기화.

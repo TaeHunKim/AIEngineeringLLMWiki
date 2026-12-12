@@ -45,30 +45,12 @@ result = await agent.run("src/ 디렉터리 전체를 async/await 패턴으로 �
 - **Virtual filesystem**: 세션 간 지식 영속화 — AGENTS.md로 skill을 정적 로딩, 대형 tool 결과는 파일에 오프로드
 - **Context offloading**: 대화 히스토리 자동 압축 + 정적 시스템 프롬프트 prompt caching으로 토큰 비용 절감
 
-## AutoGen v0.4 — Actor Model
+## Microsoft Agent Framework (구 AutoGen · Semantic Kernel 통합)
 
-Microsoft Research가 개발. v0.4에서 **액터 모델(Actor Model)** 기반으로 전면 재설계됐다 — 각 에이전트가 독립된 액터로서 비동기 메시지를 주고받는다.
+**Microsoft Agent Framework 1.0**(2026-04-03 GA)은 Microsoft의 **AutoGen**(액터 모델 기반 비동기 멀티 에이전트 오케스트레이션)과 **Semantic Kernel**(엔터프라이즈 상태 관리·타입 안전성·필터·커넥터 생태계)을 하나의 **.NET + Python 통합 SDK**로 합친 프로덕션 프레임워크다.
 
-```python
-from autogen_core import SingleThreadedAgentRuntime, AgentId
-from autogen_core.models import UserMessage
-
-runtime = SingleThreadedAgentRuntime()
-
-# 각 에이전트는 독립 액터 — 메시지 큐를 통해서만 통신
-await runtime.send_message(
-    UserMessage(content="시장 조사 보고서를 작성해줘", source="user"),
-    AgentId("researcher", "default"),
-)
-runtime.start()
-```
-
-**특징**:
-- 액터 간 통신이 완전 비동기 — 대규모 멀티 에이전트 확장에 유리
-- 이벤트 기반 아키텍처로 분산 배포(distributed runtime)까지 확장 가능
-- v0.2 대비 코드 안정성·타입 안전성 대폭 강화
-
-**2026년 현황**: AutoGen은 Semantic Kernel과 함께 **Microsoft Agent Framework 1.0**(2026-04-03 GA)으로 통합됐다. AutoGen의 멀티 에이전트 오케스트레이션 패턴과 Semantic Kernel의 엔터프라이즈 상태 관리·타입 안전성·필터·커넥터 생태계가 하나의 .NET+Python SDK로 합쳐졌으며, 두 프레임워크는 유지보수 모드(버그·보안 패치만)로 전환됐다. 신규 프로젝트는 AutoGen 대신 Microsoft Agent Framework를 검토해야 한다. → [[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow_Engineering]]
+- **핵심 특징**: 선언적 YAML 에이전트 정의, MCP·A2A 네이티브 지원, Azure AI Foundry 거버넌스·OpenTelemetry 추적 통합.
+- **기존 계보**: AutoGen v0.4(액터 런타임)와 Semantic Kernel은 유지보수 모드(버그·보안 패치)로 전환됐으며, 신규 .NET/Azure 및 멀티 에이전트 프로젝트는 Microsoft Agent Framework를 표준으로 검토한다 → [[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow_Engineering]].
 
 ## CrewAI — Role-Based Crews and Flows
 
@@ -139,24 +121,29 @@ agent = ClaudeAgent(
 - **Session Store**: 파일 기반 세션 저장 — 프로세스가 죽어도 정확한 지점에서 재개 (→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 durable execution과 같은 문제의식)
 - Claude Code가 실전에서 검증한 "하네스" 설계를 그대로 재사용 가능
 
-## Agno와 Mastra — 프로덕션 런타임
+## 경량·타입 안전·분산 런타임 생태계
 
-**Agno**(구 Phidata)는 Python 기반, 매우 낮은 인스턴스화 오버헤드(~마이크로초 단위)와 내장 메모리·지식 베이스·멀티모달 지원이 강점. 경량 프로덕션 배포에 특화.
+- **Pydantic AI**: Pydantic 팀이 만든 Python 타입 안전 에이전트 프레임워크. 의존성 주입(dependency injection), 엄격한 출력 스키마 검증, OpenTelemetry(Logfire) 계측과 Temporal/DBOS 기반 내구성 실행 연동을 깔끔하게 제공한다.
+- **Agno**(구 Phidata): Python 기반의 초경량 인스턴스화 오버헤드와 내장 메모리·지식 베이스·멀티모달 지원이 강점이다.
+- **Vercel AI SDK & Mastra**: TypeScript/Node.js 풀스택 팀의 표준 축. Vercel AI SDK가 모델 추상화·스트리밍·도구 루프를 담당하고, **Mastra**가 그 위에서 워크플로 그래프·에이전트·RAG를 통합한다.
+- **Spring AI & Dapr Agents**: JVM/마이크로서비스 기업 환경에서 기존 분산 시스템(상태 저장소, pub/sub, 워크로드 신원, 재시도) 안에 에이전트를 직접 내장할 때 선택된다.
 
-**Mastra**는 TypeScript/Node.js 생태계를 위한 프레임워크로, Vercel AI SDK와 통합이 깊고 워크플로 그래프 + 에이전트 + RAG를 하나의 TS 코드베이스에서 다룬다. 풀스택 JS 팀에게 자연스러운 선택지.
+프로덕션에서 장애 복구와 다일(multi-day) 대기가 필요할 때는 위 프레임워크의 추론 로직 하단에 Temporal·Restate·DBOS 같은 전용 엔진을 결합한다 → [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]].
 
 ## 프레임워크 선택 가이드
 
 | 프레임워크 | 핵심 은유 | 강점 | 적합 상황 |
 |-----------|---------|------|----------|
-| LangGraph | 상태 그래프 | Durable execution, cyclical flow | 복잡한 조건부 분기, 체크포인트 필요 |
+| LangGraph | 상태 그래프 | 체크포인터, cyclical flow, 세밀한 상태 제어 | 복잡한 조건부 분기·HITL 그래프 |
 | Deep Agents | Agent harness | 장기 태스크 플래닝, subagent spawning, 컨텍스트 오프로딩 | LangGraph 위에서 프로덕션 에이전트를 빠르게 구축 |
-| AutoGen v0.4 | 액터 모델 | 비동기 확장성, 분산 배포 | 대규모 멀티 에이전트, 이벤트 기반 시스템 |
-| CrewAI | 역할 크루 | 빠른 프로토타이핑, 직관적 역할 분담 | 명확히 분업 가능한 태스크 (조사→작성→검토) |
+| Microsoft Agent Framework | 통합 엔터프라이즈 SDK | .NET+Python, MCP/A2A 네이티브, Azure 거버넌스 | 엔터프라이즈 .NET/Azure 및 대규모 멀티 에이전트 |
+| CrewAI | 역할 크루 + Flows | 빠른 프로토타이핑, 직관적 역할 분담 | 명확히 분업 가능한 태스크 (조사→작성→검토) |
 | OpenAI Agents SDK | Handoff | 내장 Guardrails/Tracing | OpenAI 생태계, 고객지원형 분기 |
 | Claude Agent SDK | Subagent + Session | Claude Code 하네스 재사용 | 코딩 에이전트, 장기 세션 재개 |
-| Agno | 경량 런타임 | 낮은 오버헤드, 멀티모달 | 지연시간에 민감한 프로덕션 배포 |
-| Mastra | TS 워크플로 | JS/TS 생태계 통합 | 풀스택 Node.js 팀 |
+| Pydantic AI | 타입 안전 DI | 엄격한 Pydantic 검증, 낮은 추상화 오버헤드 | Python 백엔드·강타입 프로덕션 서비스 |
+| Agno | 경량 런타임 | 낮은 오버헤드, 멀티모달 | 지연시간에 민감한 Python 프로덕션 배포 |
+| Vercel AI SDK / Mastra | TS 스트리밍·워크플로 | JS/TS 웹 생태계 통합 | 풀스택 Node.js / Next.js 팀 |
+| Spring AI / Dapr Agents | 분산 마이크로서비스 | JVM·사이드카 상태/pub-sub/신원 통합 | 기존 Java/Kubernetes 분산 백엔드 |
 
 ## Agent Framework Tradeoffs
 
@@ -181,7 +168,7 @@ agent = ClaudeAgent(
 Agent Frameworks는 에이전트 설계의 "언어"에서 "제품"으로의 전환을 대표한다. 프레임워크 선택은 아키텍처([[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]])와 워크플로 패턴([[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]]) 결정 이후에 이뤄져야 하는 구현 세부사항이며, 잘못된 순서로 접근하면(프레임워크부터 고르고 아키텍처를 끼워 맞추면) 불필요한 복잡도로 이어진다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]]
+[[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]]
 
 ## 출처
 - Microsoft Research "AutoGen v0.4: A New Foundation" — [microsoft.com/research](https://www.microsoft.com/en-us/research/blog/autogen-v0-4-reimagining-the-foundation-agentic-ai-frameworks/)
@@ -190,6 +177,9 @@ Agent Frameworks는 에이전트 설계의 "언어"에서 "제품"으로의 전�
 - OpenAI "New tools for building agents" — [openai.com](https://openai.com/index/new-tools-for-building-agents/)
 - OpenAI Agents SDK 문서 — [openai.github.io/openai-agents-python](https://openai.github.io/openai-agents-python/)
 - Anthropic "Claude Agent SDK" — [docs.claude.com](https://docs.claude.com/en/api/agent-sdk/overview)
+- Pydantic AI 공식 문서 — [ai.pydantic.dev](https://ai.pydantic.dev)
 - Agno 공식 문서 — [docs.agno.com](https://docs.agno.com)
 - Mastra 공식 문서 — [mastra.ai/docs](https://mastra.ai/docs)
+- Spring AI 공식 문서 — [docs.spring.io/spring-ai/reference](https://docs.spring.io/spring-ai/reference/)
+- Dapr Agents 공식 문서 — [docs.dapr.io](https://docs.dapr.io)
 - AI Engineering from Scratch, Phase 14 · Lessons 14-18 (AutoGen, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

@@ -23,9 +23,9 @@ flowchart LR
 ## History and Status
 
 - **April 2025**: Announced at Google Cloud Next. Google-led; Anthropic, AWS, Microsoft, SAP, and others support it
-- **June 2025**: Donated to Linux Foundation, achieving neutral governance. Apache 2.0 license open source
-- **Late 2025**: v1.0 stable spec release — multi-protocol support, enterprise multi-tenancy, enhanced security
-- **April 2026**: 150+ organizations supporting, integrated into Google/Microsoft/AWS platforms, multiple production deployments
+- **June 2025**: Donated to Linux Foundation, achieving neutral governance under the Apache 2.0 license
+- **Late 2025**: IBM's Agent Communication Protocol (ACP) merged into A2A, and v1.0 stable spec (signed Agent Cards, multi-protocol support, enterprise multi-tenancy) released
+- **2026**: Accepted into the Linux Foundation's **Agentic AI Foundation (AAIF)** as a Growth Stage project alongside MCP. Reached GA support across Vertex AI Agent Builder, AWS Bedrock AgentCore, and Azure AI Foundry / Copilot Studio, with transactional extensions such as AP2
 
 ## Core Concepts
 
@@ -125,7 +125,8 @@ flowchart TD
 | **State** | Stateless | Stateful (supports long-running tasks) |
 | **Message nature** | "Execute this function" | "Achieve this complex goal" |
 | **Announced by** | Anthropic (November 2024) | Google (April 2025) |
-| **Governance** | Linux Foundation (December 2025~) | Linux Foundation (June 2025~) |
+| **Role (AAIF 2-Tier)** | **North-South** (agent ↔ vertical tools/data) | **East-West** (agent ↔ horizontal peer delegation) |
+| **Governance** | Linux Foundation AAIF (December 2025~) | Linux Foundation AAIF (June 2025 donation → AAIF) |
 
 **Auto shop analogy**:
 - Shop Manager (A2A) delegates diagnosis task to Mechanic (A2A)

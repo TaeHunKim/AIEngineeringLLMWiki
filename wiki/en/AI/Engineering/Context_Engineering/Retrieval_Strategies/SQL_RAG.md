@@ -1,6 +1,5 @@
 ---
-order: 0
-nav_order: 40
+order: 4
 ---
 
 # SQL RAG (SQL-based Retrieval-Augmented Generation)
@@ -219,11 +218,11 @@ Business data analysis + DB queries
 
 ## Role in AI Engineering
 
-SQL RAG is the **key bridge connecting enterprise data layers with LLMs**. It is establishing itself as an essential pattern in interactive BI dashboard analysis, ERP data query chatbots, and real-time inventory/revenue query agents. [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]] handles the conversion quality while SQL RAG integrates it at the system architecture level. As of 2026, adoption is accelerating with major platforms including Databricks and Microsoft SQL Server 2025 adding native SQL RAG support.
+SQL RAG is the **key bridge connecting enterprise data layers with LLMs**. It is establishing itself as an essential pattern in interactive BI dashboard analysis, ERP data query chatbots, and real-time inventory/revenue query agents. [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] handles the conversion quality while SQL RAG integrates it at the system architecture level. As of 2026, adoption is accelerating with major platforms including Databricks and Microsoft SQL Server 2025 adding native SQL RAG support.
 
 ## Related Concepts
 
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL/NL2SQL|NL2SQL]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
 
 ## Sources
 

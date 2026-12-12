@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 6
 ---
 
 # Agentic Context Management
@@ -89,7 +89,18 @@ Anthropic reports that this pattern, used in its multi-agent research system, ou
 
 ## Filesystem Offloading and Note-Taking
 
-A concrete implementation of the Write strategy that became a 2025–2026 practitioner standard: the agent writes **directly to the filesystem** instead of the context, and reads back only when needed. Heavy tool-call outputs (a full webpage, a full log) get stored on disk or in agent state, only a summary or file path stays in context, and a `read_file` call pulls the content back in on demand. A long-running coding agent's `scratchpad.md` or `TODO.md` for progress tracking follows the same principle — state survives even if the context is reset or compacted.
+A concrete implementation of the Write strategy that became a practitioner standard: the agent writes **directly to the filesystem** instead of the context, and reads back only when needed. Heavy tool-call outputs (a full webpage, a full log) get stored on disk or in agent state, only a summary or file path stays in context, and a `read_file` or `grep` call pulls the content back in on demand (→ [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]). A long-running coding agent's `scratchpad.md` or `TODO.md` for progress tracking follows the same principle — state survives even if the context is reset or compacted.
+
+## Recursive Language Models (RLMs): Programmatic Recursive Context Processing
+
+Generalizing filesystem offloading into an inference paradigm, **Recursive Language Models (RLMs)** (Zhang, Kraska & Khattab, MIT CSAIL, 2025) [7] treat massive prompts (millions to 10M+ tokens) not as direct Transformer input, but as **an external variable inside a Python REPL sandbox**. The model programmatically inspects, searches, and slices the prompt via code, then **recursively invokes sub-instances of itself (`sub_llm`)** over focused snippets.
+
+```
+Traditional long prompt: [10M tokens raw] → direct attention → Context Rot & cost blowup
+RLM paradigm:            [REPL var: prompt] → code search/slice → recursive sub_llm(snippet) → synthesize
+```
+
+RLMs process inputs up to two orders of magnitude (100×) beyond native context windows while avoiding Context Rot; post-training small open-weight models (such as RLM-Qwen3-8B) on RLM trajectories brings them close to much larger frontier models on long-horizon benchmarks [7]. Production deployments require strict REPL sandboxing ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]]) and recursion depth/cost caps.
 
 ## Risk: Governance Decay
 
@@ -109,3 +120,4 @@ Agentic Context Management is the higher-level design discipline for **how to co
 4. Anthropic (2025) "Effective context engineering for AI agents" — [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 5. "Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents" (2026) — [arXiv:2606.22528](https://arxiv.org/abs/2606.22528)
 6. "Context Engineering 2.0: The Context of Context Engineering" (2025) — [arXiv:2510.26493](https://arxiv.org/abs/2510.26493)
+7. Zhang, Kraska & Khattab (MIT CSAIL, 2025) "Recursive Language Models" — [arXiv:2512.24601](https://arxiv.org/abs/2512.24601)

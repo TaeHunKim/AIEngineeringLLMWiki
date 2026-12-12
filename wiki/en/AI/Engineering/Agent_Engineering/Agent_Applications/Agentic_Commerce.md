@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 ---
 
 # Agentic Commerce (Agent Commerce & Payments)

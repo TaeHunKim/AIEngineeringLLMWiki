@@ -27,7 +27,7 @@ flowchart TD
 | [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization\|Runtime_Optimization]] | API Call Side Optimization — Semantic Cache, Model Routing, Batching, Streaming, Cost Control Loop |
 | [[en/AI/Engineering/Loop_Engineering/Production_Operations\|Production_Operations]] | AI Gateway, Deployment Strategy, A/B Testing, SRE/Chaos Engineering, FinOps |
 | [[en/AI/Engineering/Loop_Engineering/RL_Environments\|RL_Environments]] | Verifiable Reward Environment for RLVR Training — Gymnasium Lineage, SWE-Gym/GEM/AgentGym, Verifier, Reward Design |
-| [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]] | Weight-Fixed Harness Evolution Loop — AHE, HarnessEvolve, RRSI, MOSS, Overfitting · Held-out Validation *(2026-10)* |
+| [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]] | Weight-Fixed Harness Evolution Loop — AHE, HarnessEvolve, RRSI, MOSS, Overfitting · Held-out Validation |
 | [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | Watcher Agent (Agentic FinOps) that Autonomously Decides and Executes Cost Reduction — Model Routing, Task Scripting, Context Usage Auditing (Specialization of Loop Engineering) |
 | &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
 | &nbsp;&nbsp;└ [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] | Agentic Compilation, Tool-Making, LOOP Skill Engine |
