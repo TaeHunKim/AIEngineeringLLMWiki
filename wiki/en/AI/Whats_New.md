@@ -26,6 +26,7 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 - **Deduplication**: conversation history trimming is consolidated in [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]], while [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] and [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] link to the relevant canonical pages.
 - **[[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]]**: reduced duplicate operations and memory-product explanations and linked to the canonical pages.
 - **[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]]**: corrected the false equivalence of permission modes and linked to the coding agent and durable execution canonical pages.
+- **[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]**: reduced duplicate orchestrator implementation detail and focused on architecture selection.
 - **[[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]**: focuses on quality and provenance of synthetic data and execution traces, with links to RL environments and verifiers.
 
 ## 2026-12-12

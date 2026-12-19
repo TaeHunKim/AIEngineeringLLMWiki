@@ -46,42 +46,7 @@ flowchart LR
 
 ## 2. Orchestrator & Sub-Agents
 
-A top-level **Orchestrator** plans and delegates work to specialized **Sub-Agents**. Each Sub-Agent starts from a clean context and returns only a summarized result, so the Orchestrator's context stays uncluttered.
-
-```mermaid
-flowchart TD
-    U[User] --> ORC["Orchestrator<br/>Planning + Distribution"]
-    ORC --> RS[Research Sub-Agent]
-    ORC --> CD[Coding Sub-Agent]
-    ORC --> WR[Writing Sub-Agent]
-    RS & CD & WR --> RES[Aggregate results → Final response]
-```
-
-The simplest implementation **wraps each Sub-Agent as a tool** and gives it to the Orchestrator.
-
-```python
-import os
-from langchain.agents import create_agent
-from langchain.tools import tool
-
-model = os.environ["LANGCHAIN_MODEL"]  # "provider:model"
-research_agent = create_agent(model, tools=[web_search])
-
-@tool
-def research(question: str) -> str:
-    """Delegate a research question to the research sub-agent."""
-    result = research_agent.invoke({"messages": [{"role": "user", "content": question}]})
-    return result["messages"][-1].content  # return only the final summary
-
-orchestrator = create_agent(
-    model,
-    tools=[research, run_code, write_file],
-    system_prompt="Delegate the work needed to reach the goal to the appropriate tools (sub-agents).",
-)
-```
-
-**Pros**: Specialization, context isolation, parallelization of independent work.
-**Cons**: The Orchestrator is a bottleneck, and vague delegation instructions lead Sub-Agents to duplicate or miss work. According to Anthropic's report on its multi-agent research system, this structure uses several times more tokens than a single agent, so reserve it for high-value, broad exploration tasks.
+Choose this approach for independently decomposable work or tasks needing separate tools, permissions or context isolation. Ambiguous delegation scopes and result contracts cause duplication or omissions, while coordination costs may outweigh the benefit. Compare parallelism, quality and token costs against a single-agent baseline. See [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] for patterns and implementation, and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] for collaboration failure modes.
 
 ## 3. Router
 

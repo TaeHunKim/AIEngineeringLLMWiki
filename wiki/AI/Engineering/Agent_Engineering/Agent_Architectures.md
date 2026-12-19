@@ -46,42 +46,7 @@ flowchart LR
 
 ## 2. Orchestrator & Sub-Agents
 
-상위의 **Orchestrator**가 계획을 세우고, 전문화된 **Sub-Agents**에게 작업을 위임한다. 각 Sub-Agent는 깨끗한 컨텍스트에서 시작해 요약된 결과만 돌려주므로, Orchestrator의 컨텍스트가 오염되지 않는다.
-
-```mermaid
-flowchart TD
-    U[사용자] --> ORC["Orchestrator<br/>계획 수립 + 분배"]
-    ORC --> RS[리서치 Sub-Agent]
-    ORC --> CD[코딩 Sub-Agent]
-    ORC --> WR[글쓰기 Sub-Agent]
-    RS & CD & WR --> RES[결과 취합 → 최종 응답]
-```
-
-가장 단순한 구현은 **Sub-Agent를 도구로 감싸** Orchestrator에게 주는 것이다.
-
-```python
-import os
-from langchain.agents import create_agent
-from langchain.tools import tool
-
-model = os.environ["LANGCHAIN_MODEL"]  # "provider:model"
-research_agent = create_agent(model, tools=[web_search])
-
-@tool
-def research(question: str) -> str:
-    """Delegate a research question to the research sub-agent."""
-    result = research_agent.invoke({"messages": [{"role": "user", "content": question}]})
-    return result["messages"][-1].content  # 최종 요약만 반환
-
-orchestrator = create_agent(
-    model,
-    tools=[research, run_code, write_file],
-    system_prompt="목표를 달성하기 위해 필요한 작업을 적절한 도구(하위 에이전트)에 위임하세요.",
-)
-```
-
-**장점**: 전문화, 컨텍스트 격리, 독립 작업의 병렬화.
-**단점**: Orchestrator가 병목, 위임 지시가 모호하면 Sub-Agent가 중복·누락 작업을 한다. Anthropic의 multi-agent 리서치 시스템 보고에 따르면 이 구조는 단일 에이전트보다 토큰을 수 배 더 쓰므로 가치가 높은 넓은 탐색 작업에 한정한다.
+독립적으로 분해할 수 있는 작업, 별도 도구·권한 또는 context 격리가 필요한 작업에 적합하다. 위임 범위와 결과 계약이 불명확하면 중복·누락이 생기고 조정 비용이 이득을 넘을 수 있다. 병렬성·품질·token 비용을 단일 agent 기준선과 비교한다. 패턴과 구현은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]], 협업 실패 모드는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]을 참고한다.
 
 ## 3. Router (라우터)
 

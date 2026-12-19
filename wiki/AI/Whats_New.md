@@ -26,6 +26,7 @@ noGraph: true
 - **중복 정리**: 대화 히스토리 trimming은 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]에 모으고, [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]]와 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]은 관련 정본으로 연결했다.
 - **[[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]]**: 에이전트 운영과 메모리 제품 설명의 중복을 줄이고 각 정본에 연결했다.
 - **[[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]]**: 권한 모드의 잘못된 동치를 고치고 coding agent·durable execution 정본에 연결했다.
+- **[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]**: orchestrator의 중복 구현을 줄이고 아키텍처 선택 기준에 집중했다.
 - **[[AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]**: 합성 데이터와 실행 trace의 품질·출처 관리에 집중하고 RL 환경과 verifier는 해당 문서에 연결했다.
 
 ## 2026-12-12
