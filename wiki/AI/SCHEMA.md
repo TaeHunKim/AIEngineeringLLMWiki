@@ -115,4 +115,4 @@ L8/L9/L10을 문서 쌍 단위로 끄려면 KO 또는 EN frontmatter에 `lint-ig
 
 ### 규칙을 어디에 적을 것인가
 
-저작 시점에 필요한 규칙은 **매 세션 자동 로드되는 `AGENTS.md`**(Claude Code·Codex·OpenCode 공통)에, 상세 배경과 워크플로우는 이 문서에 적는다. 이 문서에만 적어둔 규칙은 에이전트가 직접 찾아 읽지 않으면 컨텍스트에 들어오지 않아 지켜지지 않는다. `CLAUDE.md`나 `CLAUDE.local.md`를 만들면 Claude Code가 `AGENTS.md`를 읽지 않으므로 만들지 않는다. 턴 종료 게이트(`scripts/hooks/agent-stop-lint.sh`)는 Claude Code·Codex의 Stop hook과 OpenCode의 `.opencode/plugins/wiki-lint`가 실행한다(2026-09 세션에서 L1 규칙을 여기 추가해놓고 같은 세션에 54건 위반한 사례가 있다).
+저작 시점에 필요한 규칙은 **매 세션 자동 로드되는 `AGENTS.md`**(Claude Code·Codex·OpenCode 공통)에, 상세 배경과 워크플로우는 이 문서에 적는다. 이 문서에만 적어둔 규칙은 에이전트가 직접 찾아 읽지 않으면 컨텍스트에 들어오지 않아 지켜지지 않는다(2026-09 세션에서 L1 규칙을 여기 추가해놓고 같은 세션에 54건 위반한 사례가 있다). `CLAUDE.md`나 `CLAUDE.local.md`를 만들면 Claude Code가 `AGENTS.md`를 읽지 않으므로 만들지 않는다. 턴 종료 게이트(`scripts/hooks/agent-stop-lint.sh`)는 Claude Code·Codex의 Stop hook과 OpenCode의 `.opencode/plugins/wiki-lint`가 실행한다
