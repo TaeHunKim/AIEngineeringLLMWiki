@@ -55,41 +55,7 @@ if result.needs_replan:
 
 ## Pillar 2: Memory (기억)
 
-에이전트가 정보를 저장하고 필요할 때 검색하는 메커니즘.
-
-### Short-term Memory (단기 기억)
-현재 실행 컨텍스트. LLM의 컨텍스트 창에 저장:
-```
-[시스템 프롬프트] + [대화 히스토리] + [도구 결과들]
-        ↑ 모두 현재 컨텍스트 창 내에 존재
-```
-- 세션 종료 시 사라짐
-- 컨텍스트 창 한계(128K~1M 토큰)
-
-### Long-term Memory (장기 기억)
-세션 간 지속. 외부 저장소(Vector DB, DB):
-```python
-# 사용자 선호도 기억
-memory_store.save({
-    "user_id": "user_123",
-    "preference": "항상 한국어로 응답",
-    "context": "2024-01-15 설정"
-})
-
-# 다음 세션에서 검색
-memories = memory_store.search(
-    user_id="user_123",
-    query="언어 설정"
-)
-```
-
-### Memory 유형 분류 (자세한 내용 → [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]])
-
-| 유형 | 예시 | 저장 위치 |
-|------|------|---------|
-| Episodic | 이전 대화 기록 | Vector DB |
-| Semantic | 사용자 프로필, 선호도 | DB + Vector |
-| Procedural | 성공한 작업 패턴 | 파인튜닝 또는 프롬프트 |
+에이전트가 실행 중인 context와 외부의 지속 저장소에서 필요한 정보를 선택하고 검색한다. 기억의 분류와 제품·구현은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]], context 선택은 [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]]를 참고한다.
 
 ## Pillar 3: Tools (도구)
 

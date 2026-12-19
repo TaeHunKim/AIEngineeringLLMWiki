@@ -65,7 +65,7 @@ for chunk in llm.stream("Write a long analysis report"):
 
 ## Cost Control Loop
 
-A loop that records per-request cost and adjusts routing by budget burn rate — for example, alert at 80% of the monthly budget and force the cheap model at 90%. Read prices from configuration rather than hard-coding them. An autonomous version, in which a watcher agent analyzes logs and changes the policy instead of human-set thresholds, is covered in [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]].
+Measure per-request cost and budget burn, then adjust policies against quality and cost constraints. See [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] for organizational budgets and FinOps, and [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] for routing policies.
 
 ## Optimization Strategy Summary (Application Layer)
 

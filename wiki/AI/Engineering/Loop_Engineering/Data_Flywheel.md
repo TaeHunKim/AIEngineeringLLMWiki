@@ -206,42 +206,11 @@ Agent Quality Flywheel:
 
 ## Self-Evolving Data Flywheel *(2025-2026)*
 
-모델 자신이 훈련 데이터를 생성하는 **자기 진화(Self-Evolving)** 플라이휠. 외부 인간 데이터 없이도 모델이 스스로 개선된다.
-
-```mermaid
-flowchart TD
-    M[현재 모델] -->|합성 데이터 생성| N["후보 응답 N개 생성"]
-    N -->|자동 검증| F["RLVR 검증기 / Critic 모델로 필터링"]
-    F -->|고품질만 선택| T[훈련 데이터 축적]
-    T -->|재훈련| IM[개선된 모델]
-    IM --> M
-```
-
-**RLVR + Self-Play 결합**: 수학·코드처럼 정답 검증이 가능한 도메인에서 모델이 스스로 문제를 풀고, 검증기가 즉시 보상 신호를 제공한다. DeepSeek-R1이 이 방식으로 훈련됐다.
-
-```
-Self-Distilled RLVR (2025):
-  1. 기존 모델로 Chain-of-Thought 응답 대량 생성
-  2. 검증기로 정답 확인 → 정답 응답만 선별
-  3. 선별된 응답으로 동일 모델 재훈련 (self-distillation)
-  4. 반복 → 추론 능력 점진적 향상
-  
-  장점: 외부 stronger 모델 불필요
-  적용 도메인: 수학, 코드, 논리 퍼즐
-```
-
-**AgenticQwen Dual Flywheel (2025)**: 도구 사용 에이전트를 위한 이중 플라이휠. 실제 실행 궤적(execution trace)과 합성 생성 궤적을 동시에 활용해 소형 에이전트 모델을 산업 규모로 훈련한다.
-
-```
-Dual Data Flywheel:
-  Flywheel 1 (Real): 프로덕션 에이전트 실행 → trace 수집 → 품질 필터 → 훈련
-  Flywheel 2 (Synthetic): 시뮬레이터에서 합성 trace 생성 → 검증 → 훈련
-  → 두 플라이휠 결합으로 데이터 다양성 + 스케일 확보
-```
+합성 후보와 실행 궤적을 검증해 학습 데이터로 재사용할 수 있다. 실제 운영 trace와 시뮬레이터의 합성 trace를 함께 활용하는 dual flywheel에서는 각각의 출처·품질·분포를 별도로 추적해야 한다. 자동 검증이 항상 정답을 보장하거나 개선을 보장하지는 않는다. RL 환경과 검증 가능한 보상은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] 및 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]를 참고한다.
 
 ## AI Engineering에서의 역할
 
-Data Flywheel은 AI 시스템이 **정적인 제품에서 살아있는 시스템**으로 진화하게 하는 핵심 메커니즘이다. 2025년 이후로는 외부 인간 레이블 없이 모델 스스로가 훈련 데이터를 생성·검증하는 Self-Evolving 패턴이 확산되고 있다. 에이전트 시스템에서는 Agent Quality Flywheel과 Dual Flywheel로 실행 궤적 수준의 개선 루프를 구축해야 한다.
+Data Flywheel은 운영 신호를 평가와 개선에 연결한다. 에이전트 시스템에서는 실행 궤적의 수집·검증·개인정보 보호와 독립적인 회귀 평가가 필요하다.
 
 ## 관련 개념
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human_Evaluation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop_Engineering/Loop_Networks_and_Anchors]]

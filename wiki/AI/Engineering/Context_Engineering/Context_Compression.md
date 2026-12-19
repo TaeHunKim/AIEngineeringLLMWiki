@@ -81,24 +81,7 @@ flowchart TD
 
 ### 4. 대화 히스토리 트리밍 및 요약
 
-멀티턴 대화에서 토큰 예산에 맞춰 최근 메시지를 자르거나(`trim_messages`), 오래된 턴을 요약 노드로 압축한다:
-
-```python
-import os
-from langchain_core.messages import trim_messages
-from langchain_openai import ChatOpenAI
-
-# 최근 500 토큰 이내의 대화만 유지 (시스템 메시지는 보존)
-trimmed = trim_messages(
-    messages,
-    max_tokens=500,
-    strategy="last",
-    token_counter=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
-    include_system=True,
-)
-```
-
-에이전트 루프에서는 단순 트리밍을 넘어 컨텍스트 한도 근처에서 핵심 상태·결정 사항을 구조화해 요약하는 **Compaction**으로 일반화된다 → [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]].
+대화 히스토리의 trimming과 compaction은 세션 전체 상태를 다룬다. 구현과 주의점은 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]를 참고한다.
 
 ### 5. Selective Context (선택적 컨텍스트)
 

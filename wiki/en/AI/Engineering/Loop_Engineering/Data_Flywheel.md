@@ -206,42 +206,11 @@ Infrastructure for the agent flywheel to work: Agent Observability Suite (instru
 
 ## Self-Evolving Data Flywheel *(2025-2026)*
 
-A **self-evolving** flywheel where the model itself generates training data. The model improves on its own without external human data.
-
-```mermaid
-flowchart TD
-    M[Current model] -->|Generate synthetic data| N["Generate N candidate responses"]
-    N -->|Auto-validate| F["Filter with RLVR verifier / Critic model"]
-    F -->|Select only high-quality| T[Accumulate training data]
-    T -->|Retrain| IM[Improved model]
-    IM --> M
-```
-
-**RLVR + Self-Play combination**: In domains where answer verification is possible — math and code — the model solves problems autonomously, and the verifier immediately provides reward signals. DeepSeek-R1 was trained this way.
-
-```
-Self-Distilled RLVR (2025):
-  1. Generate large volume of Chain-of-Thought responses with existing model
-  2. Verify answers with verifier → select only correct responses
-  3. Retrain same model on selected responses (self-distillation)
-  4. Repeat → gradually improve reasoning capability
-  
-  Advantage: No external stronger model needed
-  Applicable domains: math, code, logic puzzles
-```
-
-**AgenticQwen Dual Flywheel (2025)**: Dual flywheel for tool-using agents. Trains small agent models at industrial scale by simultaneously leveraging both real execution traces and synthetically generated traces.
-
-```
-Dual Data Flywheel:
-  Flywheel 1 (Real): Production agent execution → trace collection → quality filter → training
-  Flywheel 2 (Synthetic): Simulator generates synthetic traces → validation → training
-  → Combining both flywheels secures data diversity + scale
-```
+Synthetic candidates and execution traces can be verified and reused as training data. In a dual flywheel combining production traces with simulated traces, track their provenance, quality and distribution separately. Automatic verification does not guarantee correctness or improvement. See [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] and [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models and Verifiers]] for RL environments and verifiable rewards.
 
 ## Role in AI Engineering
 
-The Data Flywheel is the core mechanism that allows AI systems to evolve **from static products into living systems**. Since 2025, the Self-Evolving pattern has been spreading — where models themselves generate and validate training data without external human labels. In agent systems, the Agent Quality Flywheel and Dual Flywheel must be built to create improvement loops at the execution trace level.
+The Data Flywheel connects production signals to evaluation and improvement. Agent systems require collection, validation and privacy protection for execution traces as well as independent regression evaluation.
 
 ## Related Concepts
 [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human Evaluation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]]

@@ -75,6 +75,24 @@ Compaction 루프:
 
 Anthropic의 실무 가이드 [4]는 Compaction 설계의 핵심을 이렇게 정리한다: 먼저 **recall(회수율)을 최대화**해 트레이스의 모든 관련 정보를 요약 프롬프트가 놓치지 않게 하고, 그다음 **precision(정밀도)을 개선**해 불필요한 내용을 걷어낸다. 너무 공격적으로 압축하면 당장은 안 중요해 보이지만 나중에 결정적인 정보(예: 사용자가 초반에 명시한 제약 조건)를 잃을 수 있다.
 
+### 대화 히스토리 트리밍
+
+요약 없이 최근 메시지만 남기는 방식도 가능하다. 예를 들어 `trim_messages`로 system message를 보존하면서 토큰 예산에 맞출 수 있다. 이때 tool 호출과 결과의 짝, provider별 메시지 형식, 오래된 제약의 손실 여부를 검증해야 한다.
+
+```python
+import os
+from langchain_core.messages import trim_messages
+from langchain_openai import ChatOpenAI
+
+trimmed = trim_messages(
+    messages,
+    max_tokens=500,
+    strategy="last",
+    token_counter=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
+    include_system=True,
+)
+```
+
 ## Sub-agent Context Isolation
 
 **Isolate** 전략의 대표 구현이다. 하위 작업을 별도 서브에이전트에 위임하고, 그 서브에이전트는 자신만의 독립된 컨텍스트 창에서 상세 작업(예: 웹 검색, 코드 탐색)을 수행한 뒤, 리드 에이전트에는 **압축된 요약(보통 1,000~2,000 토큰)만** 반환한다 [4].

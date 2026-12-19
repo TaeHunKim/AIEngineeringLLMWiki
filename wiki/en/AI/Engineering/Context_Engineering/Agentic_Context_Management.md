@@ -75,6 +75,24 @@ Compaction loop:
 
 Anthropic's practitioner guide [4] frames the core of Compaction design this way: first **maximize recall** so the compaction prompt captures every relevant piece of information from the trace, then **improve precision** by trimming superfluous content. Compress too aggressively and you risk losing information that seems unimportant now but turns out critical later — e.g., a constraint the user stated early on.
 
+### Conversation History Trimming
+
+Another option is to retain recent messages without summarizing. For example, `trim_messages` can fit a token budget while preserving the system message. Validate tool-call/result pairs, provider-specific message formats and whether older constraints are lost.
+
+```python
+import os
+from langchain_core.messages import trim_messages
+from langchain_openai import ChatOpenAI
+
+trimmed = trim_messages(
+    messages,
+    max_tokens=500,
+    strategy="last",
+    token_counter=ChatOpenAI(model=os.environ["OPENAI_MODEL"]),
+    include_system=True,
+)
+```
+
 ## Sub-agent Context Isolation
 
 This is the flagship implementation of the **Isolate** strategy. A subtask is delegated to a separate sub-agent, which does detailed work (e.g., web search, code exploration) in its own isolated context window, then returns only a **condensed summary (typically 1,000–2,000 tokens)** to the lead agent [4].

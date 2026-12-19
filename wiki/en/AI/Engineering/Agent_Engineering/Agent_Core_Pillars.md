@@ -55,41 +55,7 @@ if result.needs_replan:
 
 ## Pillar 2: Memory
 
-The mechanism by which agents store information and retrieve it when needed.
-
-### Short-term Memory
-Current execution context stored in the LLM's context window:
-```
-[System prompt] + [Conversation history] + [Tool results]
-        ↑ All exist within the current context window
-```
-- Lost when session ends
-- Limited by context window (128K~1M tokens)
-
-### Long-term Memory
-Persists across sessions. External storage (Vector DB, DB):
-```python
-# Store user preferences
-memory_store.save({
-    "user_id": "user_123",
-    "preference": "always respond in English",
-    "context": "set on 2024-01-15"
-})
-
-# Retrieve in next session
-memories = memory_store.search(
-    user_id="user_123",
-    query="language settings"
-)
-```
-
-### Memory Type Classification (details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]])
-
-| Type | Example | Storage |
-|------|---------|---------|
-| Episodic | Previous conversation history | Vector DB |
-| Semantic | User profile, preferences | DB + Vector |
-| Procedural | Successful task patterns | Fine-tuning or prompt |
+Agents select and retrieve information from the active context and external persistent stores. See [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] for categories, products and implementations, and [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] for context selection.
 
 ## Pillar 3: Tools
 

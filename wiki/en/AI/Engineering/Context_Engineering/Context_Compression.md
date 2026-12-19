@@ -79,24 +79,7 @@ flowchart TD
 
 ### 4. Conversation History Trimming & Summarization
 
-Save tokens in multi-turn conversations by trimming old turns with `trim_messages` or summarizing previous dialogue:
-
-```python
-import os
-from langchain_core.messages import trim_messages
-from langchain_openai import ChatOpenAI
-
-llm = ChatOpenAI(model=os.environ["OPENAI_MODEL"])
-trimmed_messages = trim_messages(
-    messages,
-    max_tokens=500,
-    strategy="last",
-    token_counter=llm,
-    include_system=True,
-)
-```
-
-In agent loops this generalizes to **Compaction**, which summarizes automatically near the context limit → [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]].
+Conversation history trimming and compaction operate on session-wide state. See [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] for implementation and caveats.
 
 ### 5. Selective Context
 

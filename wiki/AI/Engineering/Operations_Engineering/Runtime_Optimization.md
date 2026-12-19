@@ -65,7 +65,7 @@ for chunk in llm.stream("긴 분석 리포트 작성해줘"):
 
 ## 비용 제어 루프 (Cost Control Loop)
 
-요청별 비용을 기록하고, 예산 소진율에 따라 라우팅을 조정하는 루프다 — 예를 들어 월 예산의 80%에서 알림, 90%에서 저가 모델 강제. 단가는 코드에 박지 말고 설정에서 읽는다. 사람이 정한 임계값 대신 워처 에이전트가 로그를 분석해 정책을 바꾸는 자율 버전은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]]에서 다룬다.
+요청별 비용과 예산 소진율을 측정하고 품질·비용 제약에 따라 정책을 조정한다. 조직 차원의 예산·FinOps는 [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]], 라우팅 정책은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]에서 다룬다.
 
 ## 최적화 전략 요약 (애플리케이션 레이어)
 
