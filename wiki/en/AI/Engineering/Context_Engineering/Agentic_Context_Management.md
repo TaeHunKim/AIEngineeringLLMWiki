@@ -93,6 +93,12 @@ trimmed = trim_messages(
 )
 ```
 
+## Provider-native Context Management
+
+Anthropic's beta context editing uses `clear_tool_uses_20250919` to clear older tool results and `clear_thinking_20251015` to selectively clear earlier thinking blocks. Server-side compaction summarizes older conversation turns; a separate client-side memory tool leaves storage under application control. Preserved-thinking prefix validity can differ between server-side edits and client-side changes to historical messages.
+
+The OpenAI Responses API supports server-side compaction using `compact_threshold` in `context_management` or explicit compaction with `/responses/compact`. Carry forward the returned opaque compaction item and other output items as documented for the chosen flow. A custom harness offers finer storage and summarization control but makes the application responsible for state reconstruction, sensitive data and provider-specific message contracts. Evaluate information loss, cache invalidation and cost on real tasks whichever approach is chosen.
+
 ## Sub-agent Context Isolation
 
 This is the flagship implementation of the **Isolate** strategy. A subtask is delegated to a separate sub-agent, which does detailed work (e.g., web search, code exploration) in its own isolated context window, then returns only a **condensed summary (typically 1,000–2,000 tokens)** to the lead agent [4].
@@ -132,6 +138,9 @@ Agentic Context Management is the higher-level design discipline for **how to co
 [[en/AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## Sources
+- Anthropic, "Context editing" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+- Anthropic, "Compaction overview" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/compaction)
+- OpenAI, "Compaction" — [developers.openai.com](https://developers.openai.com/api/docs/guides/compaction)
 1. Hong, Troynikov & Huber (Chroma, 2025) "Context Rot: How Increasing Input Tokens Impacts LLM Performance" — [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
 2. "Diagnosing and Mitigating Context Rot in Long-horizon Search" (2026) — [arXiv:2606.29718](https://arxiv.org/abs/2606.29718)
 3. Martin, L. (LangChain, 2025) "Context Engineering for Agents" — [rlancemartin.github.io/2025/06/23/context_engineering](https://rlancemartin.github.io/2025/06/23/context_engineering/)

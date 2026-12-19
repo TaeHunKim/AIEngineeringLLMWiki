@@ -93,6 +93,12 @@ trimmed = trim_messages(
 )
 ```
 
+## Provider-native Context Management
+
+Anthropic의 beta context editing은 `clear_tool_uses_20250919`로 오래된 tool 결과를, `clear_thinking_20251015`로 이전 thinking block을 선택적으로 정리한다. 서버 측 compaction은 이전 대화를 요약하며, 별도의 client-side memory tool은 애플리케이션이 저장소를 관리한다. Provider가 편집을 적용할 때와 client가 과거 메시지를 직접 수정할 때 preserved thinking의 prefix 유효성은 다를 수 있다.
+
+OpenAI Responses API는 `context_management`의 `compact_threshold`로 서버 측 compaction을 실행하거나 `/responses/compact`로 명시적으로 압축할 수 있다. 반환된 opaque compaction item 및 기타 출력 항목을 해당 방식의 문서에 맞게 이어 전달해야 한다. 자체 harness 구현은 저장·요약 정책을 세밀하게 제어하지만 상태 재현, 민감정보 처리와 provider별 메시지 계약을 직접 책임진다. 어느 방식을 쓰든 정보 손실과 cache 무효화, 비용을 실제 작업으로 평가한다.
+
 ## Sub-agent Context Isolation
 
 **Isolate** 전략의 대표 구현이다. 하위 작업을 별도 서브에이전트에 위임하고, 그 서브에이전트는 자신만의 독립된 컨텍스트 창에서 상세 작업(예: 웹 검색, 코드 탐색)을 수행한 뒤, 리드 에이전트에는 **압축된 요약(보통 1,000~2,000 토큰)만** 반환한다 [4].
@@ -132,6 +138,9 @@ Agentic Context Management는 RAG·Memory·Compression 같은 **개별 컴포넌
 [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## 출처
+- Anthropic, "Context editing" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+- Anthropic, "Compaction overview" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/compaction)
+- OpenAI, "Compaction" — [developers.openai.com](https://developers.openai.com/api/docs/guides/compaction)
 1. Hong, Troynikov & Huber (Chroma, 2025) "Context Rot: How Increasing Input Tokens Impacts LLM Performance" — [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
 2. "Diagnosing and Mitigating Context Rot in Long-horizon Search" (2026) — [arXiv:2606.29718](https://arxiv.org/abs/2606.29718)
 3. Martin, L. (LangChain, 2025) "Context Engineering for Agents" — [rlancemartin.github.io/2025/06/23/context_engineering](https://rlancemartin.github.io/2025/06/23/context_engineering/)
