@@ -57,6 +57,12 @@ class ProfileMemory:
 ### Episodic Memory (에피소딕 메모리)
 과거 태스크 실행 기록(태스크 유형, 문제, 해결 단계, 성공 여부, 소요 시간)을 저장해 두고, 유사한 태스크에서 검색해 이전 성공 패턴을 적용한다. 실패한 시도도 "피해야 할 접근"으로 저장할 수 있지만, 성공 사례와 구분해 태깅하지 않으면 잘못된 절차를 모방하게 된다.
 
+## Provider Memory 기능
+
+Anthropic의 API memory tool은 모델이 파일 작업을 요청하고 애플리케이션이 client-side 저장소에서 이를 실행한다. 사용자는 저장소의 위치·보존·접근 통제를 직접 구현해야 한다. 반면 ChatGPT 제품의 memory는 사용자 설정과 대화 기록에 따라 개인화에 활용되는 제품 기능으로, API의 client-side tool과 동일하지 않다.
+
+저장된 기억을 끄는 것과 삭제는 다를 수 있다. 예를 들어 ChatGPT에서는 별도 저장된 memory와 원본 대화를 각각 삭제해야 정보의 여러 사본을 제거할 수 있다. 서비스별 설정·보존 기간·학습 사용 여부를 확인하고, tenant 격리·동의·정정·삭제·감사와 민감정보 보호를 설계한다.
+
 ## Memory as a Tool 패턴
 
 메모리를 에이전트의 도구 중 하나로 등록:
@@ -248,6 +254,8 @@ Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 �
 [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## 출처
+- Anthropic, "Memory tool" — [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+- OpenAI, "Memory in ChatGPT" — [help.openai.com](https://help.openai.com/en/articles/8590148-memory-faq)
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
 - Packer et al. (2023) "MemGPT: Towards LLMs as Operating Systems" — [arXiv:2310.08560](https://arxiv.org/abs/2310.08560)
 - Letta (구 MemGPT) "Sleep-time Compute" — [letta.com/blog](https://www.letta.com/blog/sleep-time-compute)

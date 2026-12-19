@@ -142,6 +142,16 @@ flowchart TD
 
 벡터·그래프 검색 전략의 품질은 임베딩 모델의 표현력에 상한이 걸린다. 임베딩·리랭커 모델 자체의 아키텍처와 선택 기준은 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]·[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]]에서 다룬다.
 
+## Long-context vs RAG
+
+Long-context는 자료를 직접 입력해 index 구축 없이 문서 전체를 다룰 수 있지만, 창이 크다는 사실이 모든 위치의 근거를 안정적으로 활용한다는 보장은 아니다. RAG는 관련 근거만 선택해 입력 비용을 줄일 수 있으나 검색 누락·오래된 index·권한 관리가 추가 과제다. Agentic search는 도구로 최신 자료를 탐색하는 또 다른 선택지다.
+
+UNREAL 연구는 동일 모델의 내부 표현을 검색과 긴 문맥의 근거 선택에 활용하고, 실험한 조건에서 약 32K 토큰 이후 전체 문맥 처리보다 FLOPs와 TTFT가 줄었다고 보고했다. 이는 특정 모델·데이터·설정의 결과이지 모든 RAG가 항상 더 저렴하다는 보장은 아니다. 실제 질문과 corpus로 recall, multi-hop 정답률, 지연·비용을 비교한다.
+
+## 출처
+
+- Kinderman et al. (2026), "UNREAL: Unifying Retrieval and Long-Context with a Single Model" — [arXiv:2610.08463](https://arxiv.org/abs/2610.08463)
+
 ## 관련 개념
 
 [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]] · [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]]

@@ -57,6 +57,12 @@ class ProfileMemory:
 ### Episodic Memory
 Store records of past task executions (task type, problem, solution steps, success, time taken) and retrieve them for similar tasks to apply previously successful patterns. Failed attempts can also be stored as "approaches to avoid," but unless they are tagged separately from successes, the agent will imitate the wrong procedure.
 
+## Provider Memory Features
+
+Anthropic's API memory tool has the model request file operations, which the application executes against client-side storage. The application must implement storage location, retention and access controls. ChatGPT's product memory, by contrast, is a personalization feature governed by user settings and chat history; it is not the same as an API client-side tool.
+
+Turning memory off may not delete it. For example, in ChatGPT, separately saved memories and original chats may both need deletion to remove multiple copies. Check each service's controls, retention and model-training policies, and design tenant isolation, consent, correction, deletion, audit and sensitive-data protection.
+
 ## Memory as a Tool Pattern
 
 Registering memory as one of the agent's tools:
@@ -224,6 +230,8 @@ Agent Memory is the core element that transforms an agent from a "one-time tool"
 [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
 
 ## Sources
+- Anthropic, "Memory tool" — [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+- OpenAI, "Memory in ChatGPT" — [help.openai.com](https://help.openai.com/en/articles/8590148-memory-faq)
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
 - Packer et al. (2023) "MemGPT: Towards LLMs as Operating Systems" — [arXiv:2310.08560](https://arxiv.org/abs/2310.08560)
 - Letta (formerly MemGPT) "Sleep-time Compute" — [letta.com/blog](https://www.letta.com/blog/sleep-time-compute)

@@ -142,6 +142,16 @@ flowchart TD
 
 For vector and graph retrieval strategies, retrieval quality is capped by the expressiveness of the embedding model. The architecture and selection criteria of embedding and reranker models themselves are covered in [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] and [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]].
 
+## Long-context vs RAG
+
+Long-context processing can handle entire documents directly without building an index, but a large window does not guarantee reliable use of evidence at every position. RAG can reduce input cost by selecting relevant evidence, but adds challenges including missed retrievals, stale indexes and access control. Agentic search is another option that uses tools to explore current sources.
+
+The UNREAL study uses representations from the same model for retrieval and long-context evidence selection. Under its experimental conditions it reports lower FLOPs and TTFT than full-context inference from roughly 32K tokens. This result is specific to its models, data and settings, not a guarantee that all RAG is cheaper. Compare recall, multi-hop accuracy, latency and cost on actual questions and corpora.
+
+## Sources
+
+- Kinderman et al. (2026), "UNREAL: Unifying Retrieval and Long-Context with a Single Model" — [arXiv:2610.08463](https://arxiv.org/abs/2610.08463)
+
 ## Related Concepts
 
 [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]]
