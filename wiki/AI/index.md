@@ -26,6 +26,7 @@ order: 0
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Engineering/Model_Engineering/Synthetic_Data_and_Curation]]: Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Engineering/Model_Engineering/Model_Merging]]: Task Arithmetic/TIES/DARE/SLERP, MergeKit 기반 Zero-Training 모델 병합
 - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL|Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL]]: RL 학습, 보상·verifier, 환경, test-time compute의 관계
+- [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Training|RL Training]]: GRPO·DAPO·GSPO, 비동기 rollout, distillation
 - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Engineering/Model_Engineering/Reward_Models_and_Verifiers]]: ORM/PRM/GenRM, Rubrics as Rewards, reward hacking, RewardBench 2
 - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments]]: RLVR 훈련용 검증 가능 보상 환경, Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier·보상 설계
 - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling]]: Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분

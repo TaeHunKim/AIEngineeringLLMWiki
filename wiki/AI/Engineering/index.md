@@ -28,6 +28,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]] — Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse
     - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]] — Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합
 - 추론·강화학습 — [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL|Reasoning and RL]]
+    - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Training|RL Training]] — GRPO·DAPO·GSPO, 비동기 rollout, distillation
     - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models & Verifiers]] — ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2
     - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] — RLVR 훈련용 검증 가능 보상 환경, Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier 설계, Modeling→Synthesis→Evaluation→Application 라이프사이클
     - [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test-Time Compute Scaling]] — Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분

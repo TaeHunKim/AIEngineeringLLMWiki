@@ -34,6 +34,7 @@ flowchart LR
 
 | Document | Contents |
 |------|------|
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Training\|RL Training]] | GRPO, DAPO, GSPO, asynchronous rollouts and on-policy distillation |
 | [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward Models & Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
 | [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Verifiable reward environments, Gymnasium lineage, SWE-Gym/GEM/AgentGym, verifier design |
 | [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]] | Parallel/Sequential/Search scaling, Budget Forcing, compute-optimal allocation |

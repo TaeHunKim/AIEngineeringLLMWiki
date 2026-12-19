@@ -48,11 +48,7 @@ flowchart TD
 
 ### 계보의 다음 단계: GRPO / RLVR
 
-**GRPO(Group Relative Policy Optimization)**는 DeepSeekMath(2024)에서 제안된 PPO 계열 알고리즘이다. 같은 prompt에서 생성한 응답 그룹의 reward 평균과 표준편차를 이용해 advantage를 추정하므로 별도의 value model을 두지 않는다. 단순한 순위 기반 업데이트가 아니며, critic을 없앴다고 학습 안정성이 항상 보장되는 것도 아니다.
-
-**RLVR(Reinforcement Learning with Verifiable Rewards)**은 정답 검증기·실행 테스트 등으로 reward를 계산하는 학습 설정이다. GRPO와 RLVR은 각각 알고리즘과 reward 구성 방식으로 서로 다른 축이다. DeepSeek-R1(2025)은 이러한 접근을 reasoning 학습에 활용한 사례다. Verifier의 누락·편법과 reward hacking을 평가해야 한다.
-
-**GRPO 변형과 비동기 RL**: GRPO를 대규모 reasoning 학습에 쓰면서 안정성 문제를 고친 변형이 이어졌다. DAPO(2025)는 clip 범위를 상·하한 분리(Clip-Higher)해 entropy 붕괴를 막고, 그룹 내 응답이 전부 맞거나 전부 틀려 advantage가 0이 되는 프롬프트를 동적으로 걸러내며, 토큰 단위 loss와 과도한 길이에 대한 보상 조정을 더했다. GSPO(Qwen, 2025)는 importance ratio를 토큰이 아닌 **시퀀스 단위**로 계산해 MoE 모델 RL 학습을 안정화했다. 또 수십 턴짜리 에이전트 rollout은 길이 편차가 커서 생성과 학습을 동기식으로 묶으면 GPU가 놀기 때문에, rollout 생성과 정책 업데이트를 분리한 **비동기(off-policy) RL 시스템**(AReaL 등)이 확산됐다. 대신 오래된 정책으로 만든 rollout이 섞이므로 importance sampling 보정·staleness 상한 관리가 필요하다. 보상의 출처(규칙 verifier, reward model, rubric)는 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]에서 다룬다.
+GRPO는 policy optimization 알고리즘이고 RLVR은 검증 가능한 reward를 쓰는 학습 설정이다. GRPO·DAPO·GSPO와 비동기 rollout은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Training|RL Training]], reward의 출처는 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]를 참고한다.
 
 운영 데이터로 후보를 만들고 검증·배포하는 과정은 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]], verifier와 환경 설계는 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]에서 다룬다.
 

@@ -34,6 +34,7 @@ flowchart LR
 
 | 문서 | 내용 |
 |------|------|
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Training\|RL Training]] | GRPO·DAPO·GSPO, 비동기 rollout과 on-policy distillation |
 | [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
 | [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 검증 가능 보상 환경, Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier 설계 |
 | [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | Parallel/Sequential/Search 스케일링, Budget Forcing, Compute-Optimal 배분 |
