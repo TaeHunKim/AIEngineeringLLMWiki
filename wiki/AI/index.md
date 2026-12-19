@@ -112,6 +112,7 @@ order: 0
 - [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge]]: MT-Bench (Zheng 2023), RAGAS, 4가지 편향
 - [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge]]: Trajectory 평가, DevAI 벤치마크, Critic Agent, Multi-Agent-as-Judge (Zhuge et al. ICML 2025)
 - [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Engineering/Assurance_Engineering/Evaluation/Benchmarking]]: MMLU/HumanEval/SWE-bench/BFCL/GAIA/AgentBench, pass@k
+- [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing|Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing]]: 평가 타당성·오염·태스크 감사
 - [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Engineering/Assurance_Engineering/Evaluation/Human_Evaluation]]: Preference Annotation, IAA(Cohen's Kappa), Chatbot Arena
 - [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing]]: LangSmith/Langfuse/Arize Phoenix
 - [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development]]: 개발 루프 안의 eval, 3단계 평가 레이어, 머지 게이트

@@ -17,6 +17,7 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/harness_evaluat
 | [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]] | 에이전트 실행 궤적 평가, Critic Agent, Agent Simulation |
 | [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | MMLU/HumanEval/SWE-bench, pass@k |
 | [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 개발 루프 안의 eval 작성, 3단계 평가 레이어, 머지 게이트 |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing\|Eval Validity and Benchmark Auditing]] | 타당성, 오염, 포화와 태스크 감사 |
 | [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]] | Preference Annotation, IAA, Chatbot Arena |
 | [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix |
 
