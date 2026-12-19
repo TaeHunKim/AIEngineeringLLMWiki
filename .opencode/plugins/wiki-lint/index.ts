@@ -61,8 +61,8 @@ export default {
         state.set(sessionID, 2)
         await ctx.session.synthetic({
           sessionID,
-          text: `[wiki-lint] lint:wiki 위반이 남아 있습니다.\n${report}`,
-          description: "wiki lint 위반 남음",
+          text: `[wiki-lint] lint:wiki / check 위반이 남아 있습니다.\n${report}`,
+          description: "wiki lint / check 위반 남음",
           metadata: { source: SOURCE },
           resume: false,
         })

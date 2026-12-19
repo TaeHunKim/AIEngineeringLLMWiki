@@ -65,12 +65,13 @@ Whenever you make wiki updates that go beyond minor typo or broken-link/formatti
 3. If there are multiple updates on the **same day**, merge them under the existing `## YYYY-MM-DD` section rather than creating duplicate date headings.
 4. Keep `noGraph: true` in the frontmatter so `What's New` stays excluded from Quartz's Graph View and Backlinks.
 
-### Before committing wiki changes
+### Before committing changes
 
-Run `npm run lint:wiki`. It enforces all of the above (table pipes, dead links, KO/EN file-set,
+Run `npm run lint:wiki` (for `wiki/` changes) and `npm run check` (`tsc --noEmit` + `prettier . --check`; run `npm run format` on formatting mismatches).
+`lint:wiki` enforces all of the above (table pipes, dead links, KO/EN file-set,
 `order:`, heading-structure and link-target parity, `en/` prefix, prose style) and exits non-zero on violations.
 An agent turn-end gate (`scripts/hooks/agent-stop-lint.sh`, run by the Claude Code Stop hook in `.claude/settings.json`,
 the Codex Stop hook in `.codex/hooks.json` and the OpenCode plugin in `.opencode/plugins/wiki-lint`), a git pre-commit
-hook and CI run it automatically, but run it yourself after wiki edits too.
+hook (`scripts/hooks/pre-commit`) and CI (`.github/workflows/deploy.yml`) run these checks automatically, but run them yourself after edits too.
 Do not hand-roll a link checker — normalizing `\|` to `|` before splitting makes escaped and
 unescaped links look identical and silently reports broken links as fine.

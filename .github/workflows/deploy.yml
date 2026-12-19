@@ -50,6 +50,9 @@ jobs:
       - name: Lint wiki (KO/EN parity, links, prose)
         run: npm run lint:wiki
 
+      - name: Typecheck and format check
+        run: npm run check
+
       - name: Install Quartz plugins
         run: npx quartz plugin install
 
