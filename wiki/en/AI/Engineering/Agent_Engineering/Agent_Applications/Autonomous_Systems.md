@@ -97,18 +97,11 @@ The concrete loop for bounded self-improvement that keeps weights fixed and evol
 
 ### The Autonomous Coding Agent Landscape
 
-In the race among autonomous coding agents (Claude Code, Codex, Devin, Cursor Agent, OpenHands, etc.) triggered by SWE-bench and CodeAct-style benchmarks, the key differentiator has shifted from model capability to **harness/workbench design** — see [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Eval-Driven Development & Agent Workbench]].
+Coding agent autonomy depends on the combination of model and harness. See [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] for the product landscape and [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent Workbench]] for execution environment design.
 
 ### Claude Code Permission Modes
 
-```
-Permission mode spectrum:
-  Read-only:        file reads only; human approval required for every write or execution
-  Accept Edits:     file edits auto-approved; shell command execution requires approval
-  Auto (Bypass):    fully autonomous execution within a defined safety envelope
-```
-
-Permission modes are the concrete implementation of the "Propose-then-Commit" pattern below — they act as a dial that tunes the autonomy level to the risk of the task.
+Permission modes and approval rules constrain autonomy according to task risk. Auto and bypass are not the same mode; exact behavior and exceptions depend on product configuration. See [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]] for comparison and policy design.
 
 ## Browser Agents and Indirect Prompt Injection
 
@@ -116,7 +109,7 @@ Autonomous agents that operate a browser (see [[en/AI/Engineering/Agent_Engineer
 
 ## Reliability Infrastructure: Durable Execution
 
-A run lasting hours may be interrupted by a process crash, a redeploy, or a network drop. **Durable Execution** is an infrastructure pattern that persists state so execution can resume at the exact point of interruption (the same concern as Agent Runtime auto-resume in [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]). It is implemented with workflow engines such as Temporal and Restate, or with a custom checkpoint schema.
+Long-running execution must recover state and manage side effects across failures and redeployments. See [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] for execution journals and retry design, and [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] for deployment runtimes.
 
 ## Safety Controls
 

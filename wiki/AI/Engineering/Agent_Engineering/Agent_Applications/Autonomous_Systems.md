@@ -101,18 +101,11 @@ Bounded Self-Improvement (제한된 자기개선):
 
 ### 자율 코딩 에이전트 지형
 
-SWE-bench·CodeAct 계열 벤치마크가 촉발한 자율 코딩 에이전트 경쟁(Claude Code, Codex, Devin, Cursor Agent, OpenHands 등)에서 핵심 차별점은 모델 능력보다 **하네스/워크벤치 설계**로 이동했다 — 자세한 내용 → [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]].
+코딩 agent의 자율성은 모델과 harness의 조합에 따라 달라진다. 제품 지형은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]], 실행 환경 설계는 [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent Workbench]]를 참고한다.
 
 ### Claude Code 권한 모드
 
-```
-권한 모드 스펙트럼:
-  Read-only:        파일 읽기만 허용, 모든 쓰기·실행에 사람 승인 필요
-  Accept Edits:      파일 수정은 자동 승인, 셸 명령 실행은 승인 필요
-  Auto (Bypass):     정의된 안전 범위 내에서 완전 자율 실행
-```
-
-권한 모드는 아래 "Propose-then-Commit" 패턴의 실제 구현체다 — 자율성 수준을 태스크의 위험도에 맞춰 조정하는 다이얼(dial) 역할을 한다.
+권한 모드와 승인 규칙은 task 위험도에 따라 자율성을 제한한다. Auto와 bypass는 동일한 모드가 아니며, 구체적인 동작과 예외는 제품별 설정에 의존한다. 비교와 정책 설계는 [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]를 참고한다.
 
 ## 브라우저 에이전트와 간접 프롬프트 인젝션
 
@@ -120,7 +113,7 @@ SWE-bench·CodeAct 계열 벤치마크가 촉발한 자율 코딩 에이전트 �
 
 ## 신뢰성 인프라: Durable Execution
 
-몇 시간짜리 실행은 중간에 프로세스가 죽거나, 재배포가 일어나거나, 네트워크가 끊길 수 있다. **Durable Execution**은 이런 중단에도 정확한 지점에서 재개할 수 있도록 상태를 지속화하는 인프라 패턴이다 (→ [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]의 Agent Runtime auto-resume과 같은 문제의식). Temporal, Restate 같은 워크플로 엔진이나 자체 체크포인트 스키마로 구현한다.
+장기 실행은 장애와 재배포를 견디도록 상태와 부작용을 복구할 수 있어야 한다. 실행 저널과 재시도 설계는 [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]], 배포 runtime은 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]를 참고한다.
 
 ## 안전 제어 장치
 
