@@ -1,6 +1,9 @@
 ---
 order: 3
-aliases: ["en/ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/agentic_kg_construction"]
+aliases:
+  [
+    "en/ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/agentic_kg_construction",
+  ]
 ---
 
 # Agentic Knowledge Graph Construction
@@ -54,19 +57,21 @@ Unlike conventional RAG, which only splits documents into chunks for a vector st
 
 ## Comparison with Manual Construction
 
-| | Manual KG Construction | Agentic KG Construction |
-|---|---|---|
-| Schema design | Pre-designed by domain experts | Schema Proposal Agent iteratively proposes/refines based on the data |
-| Target file selection | Manually specified by a person | File-Suggestion Agent explores based on the goal |
-| Structured/unstructured handling | Separate pipelines, manual integration | Both tracks processed in parallel, then auto-merged |
-| Iterative improvement | Redesign from scratch | Approved goals/files/schema accumulate in shared state, refinement continues on re-request |
+|                                  | Manual KG Construction                 | Agentic KG Construction                                                                    |
+| -------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Schema design                    | Pre-designed by domain experts         | Schema Proposal Agent iteratively proposes/refines based on the data                       |
+| Target file selection            | Manually specified by a person         | File-Suggestion Agent explores based on the goal                                           |
+| Structured/unstructured handling | Separate pipelines, manual integration | Both tracks processed in parallel, then auto-merged                                        |
+| Iterative improvement            | Redesign from scratch                  | Approved goals/files/schema accumulate in shared state, refinement continues on re-request |
 
 ## Role in AI Engineering
 
 Agentic KG Construction applies the coordination patterns covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] (role specialization, shared memory/Blackboard patterns) to the concrete domain of building a [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]]/[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]]. If Context Engineering answers "what structural knowledge should we give the LLM," this approach answers "how do we organize agents to build that structural knowledge themselves" — it's also a concrete case where the node-type distinctions (conversational agent, sequential workflow, iterative loop) covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]] apply directly.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF|LPG & RDF]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]]
 
 ## Sources
+
 - DeepLearning.AI, ["Agentic Knowledge Graph Construction"](https://www.deeplearning.ai/courses/agentic-knowledge-graph-construction) — Andreas Kollegger (Neo4j), 2026

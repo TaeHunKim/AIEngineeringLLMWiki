@@ -13,6 +13,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/index|AI Engineering Wiki]]: Complete AI Engineering architecture — 8 layers: Model/Prompt/Context/Agent/Harness/Assurance/Operations/Loop
 
 #### Model Engineering
+
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]]: Decoder-only Transformer overview, base/instruct/reasoning stages, open-weight vs closed API
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]]: Pre-training basics, Chinchilla scaling laws, catastrophic forgetting strategies
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]]: Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR)
@@ -37,6 +38,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|World Models & VLA]]: VLA → World Action Models (WAM), Diffusion/Flow Matching action heads, System 1/2, Cosmos·$\pi_0$·OpenVLA
 
 #### Prompt Engineering
+
 - [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]]: System Prompt structure, role types, Constitutional AI
 - [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]]: GPT-3 (Brown 2020) Zero/One/Few-shot origins
 - [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]]: Wei 2022 CoT, Yao 2023 ToT, Self-Consistency
@@ -45,6 +47,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic Prompt Optimization]]: APE/OPRO/TextGrad and GEPA; DSPy selection, compilation, and independent evaluation
 
 #### Context Engineering
+
 - [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]]: Storage location, scope, persistence, context selection, and the relationship between memory and RAG
 - [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]: Static prefix design, cache breakpoints/TTL, how it differs from Semantic Cache
 - [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]: LLM Lingua, Map-Reduce, Lost in the Middle
@@ -68,6 +71,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]: Index-free live filesystem, `grep`, and AST/LSP search; Vector RAG & Compiled Knowledge comparison
 
 #### Agent Engineering
+
 - [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]]: Lilian Weng 2023 — Planning/Memory/Tools 3 pillars
 - [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]: Single/Orchestrator/Router/Multi-Agent
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic's Workflow Patterns]]: Prompt Chaining/Routing/Parallelization/Orchestrator-Workers/Evaluator-Optimizer (Anthropic 2024)
@@ -95,6 +99,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]: Autonomous vulnerability discovery and patching, responding to agent-driven attacks, dual-use governance
 
 #### Harness Engineering
+
 - [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]: Definition and components of a harness, managed harnesses
 - [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]]: Tool-call and result contracts, authorization checks, retry, and idempotency
 - [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]: execution permissions, approval policies, and tool and turn hooks
@@ -104,6 +109,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent Workbench]]: Seven surfaces from instructions to handoff, Workbench Pack
 
 #### Assurance Engineering
+
 - [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]]: Safety + Evaluation + Alignment & Governance, adjacent terms
 - [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]: NeMo Guardrails, Guardrails AI, LlamaGuard, PVE indirect injection defense, watermarking
 - [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM pattern, Spotlighting
@@ -121,6 +127,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]]: RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, model cards
 
 #### Operations Engineering
+
 - [[en/AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]: LLMOps and AgentOps lineage, layers from serving to cost
 - [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]]: AI gateway, deployment strategies, A/B testing, SRE/chaos, FinOps
 - [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]: API-calling-side optimization — Semantic Cache, Model Routing, batching, streaming
@@ -140,6 +147,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]: GPUs, accelerators, memory and placement
 
 #### Loop Engineering
+
 - [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]: Agent-in-the-Loop, self-reinforcing data collection cycle
 - [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]: Operational loop of failure collection, held-out evaluation, A/B testing, deployment, and rollback
 - [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]: Harness evolution loops with frozen weights, AHE/HarnessEvolve/RRSI/MOSS, held-out validation
@@ -150,24 +158,29 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 ## Sources
 
 ### AI Engineering from Scratch (course series, 2026)
+
 - [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch): An open-source curriculum of 20 phases and 435 lessons by Rohit Ghumare et al. This wiki reflects the phases that correspond to language-model and agent engineering: Phase 11 (LLM Engineering), 13 (Tools & Protocols), 14 (Agent Engineering), 15 (Autonomous Systems), 16 (Multi-Agent & Swarms), 17 (Infrastructure & Production), and 18 (Ethics/Safety/Alignment). The low-level phases on building and training models from scratch (0-10, 12) — math foundations, ML basics, computer vision, speech signal processing — are more fundamental than this wiki's Model Engineering and are excluded.
 
 ### Agents (Google/Kaggle series)
+
 - [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]]: 5-level Agent taxonomy, 5-step Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
 - [[en/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]]: Extensions/Functions/Data Stores comparison, ReAct/CoT/ToT, LangChain quickstart, multi-agent
 - [[en/AI/sources/Agent_Quality|Agent_Quality]]: Outside-In framework, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
 - [[en/AI/sources/Agents_Companion_v2|Agents_Companion_v2]]: AgentOps layers, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor paradigm
 
 ### Tool Integration and Context
+
 - [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]: Host/Client/Server architecture, JSON-RPC 2.0, primitives, 5 security threats
 - [[en/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]]: 3 Buckets, Session vs Memory distinction, ETL pipeline, Provenance, Memory-as-a-Tool
 - [[en/AI/sources/Agentic_RAG|Agentic_RAG]]: Summaries of key papers including the Agentic RAG Survey (2025), Self-RAG (NeurIPS 2023), and CRAG
 
 ### Embeddings and Foundation Models
+
 - [[en/AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]]: Precision@k/nDCG, Word2Vec~ColPali evolution, LSH/HNSW/ScaNN, Vertex Vector Search
 - [[en/AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]]: Transformer equations, GPT~DeepSeek-R1 evolution, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
 
 ### Domain-Specific and Operations
+
 - [[en/AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]]: SecLM 3-layer + PET adapters, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 3-stage clinical validation
 - [[en/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]]: LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, 8 Vertex AI feature groups, Tool Registry
 - [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]]: 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 3-layer security, Agent Cards

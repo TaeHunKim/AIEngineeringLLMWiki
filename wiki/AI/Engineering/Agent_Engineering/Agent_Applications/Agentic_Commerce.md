@@ -12,11 +12,11 @@ order: 7
 
 ## 프로토콜 계층 지도
 
-| 계층 | 질문 | 대표 프로토콜 | 주도 |
-|------|------|---------------|------|
-| **Commerce / Checkout** | 상품 탐색, 장바구니, 할인, 주문·배송을 어떤 형식으로 주고받는가 | UCP, ACP | Google+리테일러 / OpenAI+Stripe |
-| **Authorization / Evidence** | 사용자가 이 구매를 승인했다는 증거는 무엇인가 | AP2 (Mandate) | Google → FIDO 작업 그룹 |
-| **Settlement (machine-to-machine)** | API·데이터·콘텐츠를 요청 단위로 어떻게 결제하는가 | x402, MPP | Coinbase → x402 Foundation / Stripe+Tempo |
+| 계층                                | 질문                                                            | 대표 프로토콜 | 주도                                      |
+| ----------------------------------- | --------------------------------------------------------------- | ------------- | ----------------------------------------- |
+| **Commerce / Checkout**             | 상품 탐색, 장바구니, 할인, 주문·배송을 어떤 형식으로 주고받는가 | UCP, ACP      | Google+리테일러 / OpenAI+Stripe           |
+| **Authorization / Evidence**        | 사용자가 이 구매를 승인했다는 증거는 무엇인가                   | AP2 (Mandate) | Google → FIDO 작업 그룹                   |
+| **Settlement (machine-to-machine)** | API·데이터·콘텐츠를 요청 단위로 어떻게 결제하는가               | x402, MPP     | Coinbase → x402 Foundation / Stripe+Tempo |
 
 이 계층들은 경쟁이라기보다 **조합**된다. UCP는 AP2와의 호환을 명시하고 A2A·MCP를 전송 수단으로 지원한다 [1]. 사람이 고르는 쇼핑은 위 두 계층, 에이전트가 유료 API를 호출하는 경우는 맨 아래 계층이 중심이다.
 
@@ -73,11 +73,11 @@ Stripe와 Tempo가 공동 작성한 프로토콜로, 역시 HTTP 402 이후 chal
 
 AWS는 이 계층들을 관리형 기능으로 묶었다.
 
-| 시점 | 내용 |
-|------|------|
+| 시점               | 내용                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-05-07 preview | Coinbase·Stripe와 협력. Coinbase CDP 또는 Stripe Privy 지갑 연결, **세션 단위 지출 한도**를 인프라 계층에서 결정론적으로 강제. 402 수신 시 x402 협상·지갑 인증·결제·증명 전달을 대행 [7] |
-| 2026-08-18 GA | x402 + **MPP 지원 추가**, 요청량에 따라 가격이 정해지는 x402 `upto` scheme, Coinbase x402 Bazaar MCP 서버를 AgentCore Gateway로 연결 [8] |
-| 2026-11 | AWS Marketplace의 x402 판매자에게 **AWS 청구서로 결제**하는 옵션 추가 [9] |
+| 2026-08-18 GA      | x402 + **MPP 지원 추가**, 요청량에 따라 가격이 정해지는 x402 `upto` scheme, Coinbase x402 Bazaar MCP 서버를 AgentCore Gateway로 연결 [8]                                                 |
+| 2026-11            | AWS Marketplace의 x402 판매자에게 **AWS 청구서로 결제**하는 옵션 추가 [9]                                                                                                                |
 
 설계상 핵심은 **지출 한도를 모델의 판단이 아니라 인프라가 강제한다**는 점이다. 프롬프트로 "100달러를 넘지 마라"고 지시하는 것은 우회될 수 있지만, 결제 계층이 한도를 넘는 요청을 거부하면 모델이 어떤 지시를 받아도 넘을 수 없다.
 
@@ -85,12 +85,12 @@ AWS는 이 계층들을 관리형 기능으로 묶었다.
 
 ### 1. 한도와 승인은 결정론적 계층에
 
-| 통제 | 위치 | 예 |
-|------|------|-----|
-| 세션·일·거래 단위 한도 | 결제 인프라 | AgentCore 세션 한도, 일회용 가상 카드 |
-| 판매자·카테고리 allow-list | 결제 인프라 / Gateway | 승인된 판매자만 결제 |
-| 사람 승인 | 오케스트레이션 | 금액 임계치 초과 시 HITL |
-| 사용자 의도 증거 | 프로토콜 | AP2 Mandate 서명 |
+| 통제                       | 위치                  | 예                                    |
+| -------------------------- | --------------------- | ------------------------------------- |
+| 세션·일·거래 단위 한도     | 결제 인프라           | AgentCore 세션 한도, 일회용 가상 카드 |
+| 판매자·카테고리 allow-list | 결제 인프라 / Gateway | 승인된 판매자만 결제                  |
+| 사람 승인                  | 오케스트레이션        | 금액 임계치 초과 시 HITL              |
+| 사용자 의도 증거           | 프로토콜              | AP2 Mandate 서명                      |
 
 [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]의 승인 게이트는 비가역 행동 전에 **정확한 금액·수취인**을 보여줘야 한다.
 
@@ -115,9 +115,11 @@ AWS는 이 계층들을 관리형 기능으로 묶었다.
 - 따라서 실무 도입은 "에이전트가 유료 API·데이터를 한도 내에서 구매"하는 좁은 범위에서 시작하고, 소비자 대상 자율 구매는 사람 승인 게이트를 유지하는 것이 현실적이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## 출처
+
 - [1] Google Developers Blog (2026-01-11) "Under the Hood: Universal Commerce Protocol (UCP)" — [developers.googleblog.com](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/)
 - [2] Agentic Commerce Protocol repository — [github.com/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol)
 - [3] AP2 project site & repository — [ap2-protocol.org](https://ap2-protocol.org/), [github.com/google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2)

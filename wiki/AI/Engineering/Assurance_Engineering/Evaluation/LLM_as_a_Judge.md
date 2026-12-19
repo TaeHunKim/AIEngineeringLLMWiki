@@ -18,6 +18,7 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/llm_as_a_judge"
 ## MT-Bench
 
 Zheng et al.이 도입한 멀티턴 QA 벤치마크:
+
 - 8개 카테고리 × 10개 질문 = 80개 고품질 멀티턴 질문
 - 수학, 추론, 코딩, 글쓰기, 롤플레이 등 포함
 - GPT-4 판사 모델로 1~10점 평가
@@ -25,7 +26,9 @@ Zheng et al.이 도입한 멀티턴 QA 벤치마크:
 ## 평가 방식
 
 ### 1. Single Output Grading (단일 평가)
+
 한 응답을 절대 척도로 평가:
+
 ```python
 grading_prompt = """
 다음 응답을 1~10점으로 평가하세요. 각 항목을 고려하세요:
@@ -45,7 +48,9 @@ score = judge_llm.invoke(grading_prompt)
 ```
 
 ### 2. Pairwise Comparison (쌍 비교)
+
 두 응답을 비교하여 더 나은 것 선택:
+
 ```python
 pairwise_prompt = """
 다음 두 응답 중 어느 것이 더 좋은지 평가하세요.
@@ -62,7 +67,9 @@ pairwise_prompt = """
 ```
 
 ### 3. Reference-based Grading
+
 정답(골든 레퍼런스)과 비교:
+
 ```python
 reference_prompt = """
 다음 응답이 정답과 얼마나 일치하는지 평가하세요.
@@ -144,7 +151,9 @@ result = evaluate(
 ## LLM-as-a-Judge의 편향 (Biases)
 
 ### 1. Position Bias (위치 편향)
+
 같은 응답도 순서에 따라 다른 평가. 응답 A→B 순서를 B→A로 바꾸면 결과가 달라질 수 있음.
+
 ```python
 # 해결: 순서 바꿔서 두 번 평가 후 평균
 score_ab = judge(response_a, response_b)
@@ -153,20 +162,26 @@ final_score = average(score_ab, 1 - score_ba)  # 방향 보정
 ```
 
 ### 2. Verbosity Bias (장황함 편향)
+
 긴 응답을 선호하는 경향. 실제 품질과 무관하게 길수록 높은 점수.
+
 ```python
 # 해결: 길이 정규화 또는 명시적 지시
 "길이가 아닌 내용의 품질만 평가하세요. 간결한 답변도 동등하게 취급합니다."
 ```
 
 ### 3. Self-Enhancement Bias (자기 향상 편향)
+
 같은 모델이 생성한 응답을 선호. GPT-4가 GPT-4 응답에 높은 점수.
+
 ```python
 # 해결: 서로 다른 모델 사용 (Anthropic이 OpenAI 평가 등)
 ```
 
 ### 4. Sycophancy (아첨)
+
 판사 모델에게 특정 선택을 암시하면 그에 맞게 평가.
+
 ```python
 # ❌ "응답 A가 더 좋아 보이는데, 맞나요?"
 # ✅ 중립적 프롬프트 유지
@@ -219,9 +234,11 @@ LLM-as-a-Judge는 **Evaluation Engineering의 핵심 도구**다. 수천 개의 
 모든 트레이스를 저비용으로 전수 판정해야 한다면 근거 없이 확률만 반환하는 [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]]을 1차 필터로 두고, 일부만 LLM judge로 정밀 평가하는 하이브리드가 가능하다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human_Evaluation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]] · [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]]
 
 ## 출처
+
 - Zheng et al. (2023) "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena" — [arXiv:2306.05685](https://arxiv.org/pdf/2306.05685)
 - Liu et al. (2023) "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment" — [arXiv:2303.16634](https://arxiv.org/abs/2303.16634)
 - Kim et al. (2023/2024) "Prometheus" / "Prometheus 2" — [arXiv:2310.08491](https://arxiv.org/abs/2310.08491), [arXiv:2405.01535](https://arxiv.org/abs/2405.01535)

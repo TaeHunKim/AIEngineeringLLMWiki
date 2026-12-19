@@ -49,13 +49,13 @@ Prompt Caching의 효과는 전적으로 **얼마나 긴 프리픽스가, 얼마
 
 Anthropic과 OpenAI는 구현 방식이 다르다.
 
-| 항목 | Anthropic (Claude) | OpenAI |
-|------|---------------------|--------|
-| **캐시 지정 방식** | 명시적 `cache_control` breakpoint (요청당 최대 4개) | 자동 — 1,024 토큰 이상 프리픽스에 대해 가장 긴 일치 구간 자동 탐지 |
-| **TTL** | 기본 5분, 1시간 옵션(더 비싼 write 비용) — 캐시를 읽을 때마다 TTL 갱신 | 약 5~10분, 비피크 시간대는 최대 1시간까지 유지 |
-| **Write 비용** | 기본 입력 단가의 1.25배(5분) | 추가 비용 없음 |
-| **Read(히트) 비용** | 기본 입력 단가의 10% (90% 할인) | 기본 입력 단가의 50%(모델에 따라 최대 90%까지) |
-| **개발자 제어** | 어디를 캐시할지 명시적으로 지정 가능 | 코드 변경 없이 자동 적용 |
+| 항목                | Anthropic (Claude)                                                     | OpenAI                                                             |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **캐시 지정 방식**  | 명시적 `cache_control` breakpoint (요청당 최대 4개)                    | 자동 — 1,024 토큰 이상 프리픽스에 대해 가장 긴 일치 구간 자동 탐지 |
+| **TTL**             | 기본 5분, 1시간 옵션(더 비싼 write 비용) — 캐시를 읽을 때마다 TTL 갱신 | 약 5~10분, 비피크 시간대는 최대 1시간까지 유지                     |
+| **Write 비용**      | 기본 입력 단가의 1.25배(5분)                                           | 추가 비용 없음                                                     |
+| **Read(히트) 비용** | 기본 입력 단가의 10% (90% 할인)                                        | 기본 입력 단가의 50%(모델에 따라 최대 90%까지)                     |
+| **개발자 제어**     | 어디를 캐시할지 명시적으로 지정 가능                                   | 코드 변경 없이 자동 적용                                           |
 
 **Write/Read 비용 배수가 갖는 의미**: 캐시 쓰기는 일반 입력보다 비싸고(Anthropic 기준 1.25배), 캐시 히트는 훨씬 싸다(10~50% 수준). 즉 **한 번 쓰고 여러 번 읽는 패턴**(같은 시스템 프롬프트로 수백 번 호출되는 프로덕션 API, 같은 문서를 두고 여러 질문을 던지는 세션)에서만 이득이며, 프리픽스를 딱 한 번만 쓰고 마는 경우 오히려 손해다.
 
@@ -70,13 +70,13 @@ Anthropic과 OpenAI는 구현 방식이 다르다.
 
 이 위키의 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]]와 자주 혼동되지만 완전히 다른 계층의 기법이다.
 
-| 구분 | Prompt Caching | Semantic Cache |
-|------|----------------|----------------|
-| **재사용 대상** | 모델 내부 연산 상태(KV Cache) | 과거에 생성된 **응답 자체** |
-| **일치 기준** | 프리픽스의 정확한 일치(exact prefix match) | 임베딩 기준 의미적 유사도 |
-| **출력** | 캐시 히트여도 **매번 새로 생성**(같은 프리픽스+다른 질문 → 다른 답) | 캐시 히트 시 **저장된 응답 그대로 반환** — 새 생성 없음 |
-| **적용 위치** | 모델 제공자 인프라(Anthropic/OpenAI 서버) | 애플리케이션 레이어(자체 구축, GPTCache 등) |
-| **비용 절감 메커니즘** | 입력 토큰 처리 비용 절감 | 입력·출력 토큰 처리 자체를 생략(LLM 미호출) |
+| 구분                   | Prompt Caching                                                      | Semantic Cache                                          |
+| ---------------------- | ------------------------------------------------------------------- | ------------------------------------------------------- |
+| **재사용 대상**        | 모델 내부 연산 상태(KV Cache)                                       | 과거에 생성된 **응답 자체**                             |
+| **일치 기준**          | 프리픽스의 정확한 일치(exact prefix match)                          | 임베딩 기준 의미적 유사도                               |
+| **출력**               | 캐시 히트여도 **매번 새로 생성**(같은 프리픽스+다른 질문 → 다른 답) | 캐시 히트 시 **저장된 응답 그대로 반환** — 새 생성 없음 |
+| **적용 위치**          | 모델 제공자 인프라(Anthropic/OpenAI 서버)                           | 애플리케이션 레이어(자체 구축, GPTCache 등)             |
+| **비용 절감 메커니즘** | 입력 토큰 처리 비용 절감                                            | 입력·출력 토큰 처리 자체를 생략(LLM 미호출)             |
 
 즉 Prompt Caching은 "같은 앞부분을 다시 계산하지 않는" 최적화이고, Semantic Cache는 "아예 모델을 다시 부르지 않는" 최적화다. 두 기법은 상호 배타적이지 않고 함께 쓰인다 — Semantic Cache 미스가 나면 그다음이 Prompt Caching이 적용된 LLM 호출이다.
 
@@ -89,9 +89,11 @@ Anthropic과 OpenAI는 구현 방식이 다르다.
 Prompt Caching은 프롬프트를 "이번 한 번의 요청"이 아니라 **반복 호출되는 구조물**로 설계하게 만드는 관점 전환이다. 시스템 프롬프트·도구 정의·참고 문서처럼 변하지 않는 부분을 의도적으로 앞에 고정 배치하는 것 자체가 프롬프트 엔지니어링의 일부가 된다. 비용 관점의 상세 최적화 루프는 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] 챕터를 참고.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Operations_Engineering/Inference_Internals]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]]
 
 ## 출처
+
 1. "An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks" (2026) — [arXiv:2601.06007](https://arxiv.org/abs/2601.06007)
 2. Anthropic "Prompt caching" — [platform.claude.com/docs/en/build-with-claude/prompt-caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 3. OpenAI "Prompt Caching in the API" — [openai.com/index/api-prompt-caching](https://openai.com/index/api-prompt-caching/)

@@ -24,12 +24,12 @@ order: 5
 
 Context Rot은 [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]]과 자주 혼동되지만 다른 현상이다.
 
-| 구분 | Lost in the Middle | Context Rot |
-|------|--------------------|--------------|
-| **원인** | 정보의 **위치** (컨텍스트 중간) | 정보의 **총량** (입력 토큰 수 자체) |
-| **완화** | 핵심 정보를 앞/뒤로 재배치 | 애초에 불필요한 토큰을 창에 넣지 않음 |
-| **컨텍스트 창 여유** | 여유가 있어도 발생 | 여유가 있어도 발생 — 창을 "덜 채우는 것" 자체가 해법 |
-| **주로 문제되는 곳** | 다중 문서 RAG (문서 순서) | 장기 실행 에이전트 루프 (누적 도구 결과) |
+| 구분                 | Lost in the Middle              | Context Rot                                          |
+| -------------------- | ------------------------------- | ---------------------------------------------------- |
+| **원인**             | 정보의 **위치** (컨텍스트 중간) | 정보의 **총량** (입력 토큰 수 자체)                  |
+| **완화**             | 핵심 정보를 앞/뒤로 재배치      | 애초에 불필요한 토큰을 창에 넣지 않음                |
+| **컨텍스트 창 여유** | 여유가 있어도 발생              | 여유가 있어도 발생 — 창을 "덜 채우는 것" 자체가 해법 |
+| **주로 문제되는 곳** | 다중 문서 RAG (문서 순서)       | 장기 실행 에이전트 루프 (누적 도구 결과)             |
 
 즉 Lost in the Middle은 "어디에 놓을까"의 문제이고, Context Rot은 "애초에 얼마나 넣을까"의 문제다. 실무에서는 둘 다 동시에 발생하므로, 문서 순서 최적화(Lost in the Middle 대응)와 아래의 4대 전략(Context Rot 대응)을 함께 적용해야 한다.
 
@@ -135,12 +135,15 @@ Compaction과 컨텍스트 관리 전략에는 알려진 위험이 있다. **Gov
 Agentic Context Management는 RAG·Memory·Compression 같은 **개별 컴포넌트 기법을 에이전트의 시간축 위에서 어떻게 조합할 것인가**를 다루는 상위 설계 규율이다. 단발성 질의응답에서는 필요 없던 문제 — 창이 안 찼는데도 성능이 떨어지고(Context Rot), 압축이 안전장치를 갉아먹고(Governance Decay), 서브에이전트 간 정보 경계를 어디에 그을지(Isolation) — 가 모두 여기서 다뤄진다. Loop Engineering 관점에서 컨텍스트를 다루는 비용 절감 기법은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Context_Usage_Auditing]]을 참고.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## 출처
+
 - Anthropic, "Context editing" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - Anthropic, "Compaction overview" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - OpenAI, "Compaction" — [developers.openai.com](https://developers.openai.com/api/docs/guides/compaction)
+
 1. Hong, Troynikov & Huber (Chroma, 2025) "Context Rot: How Increasing Input Tokens Impacts LLM Performance" — [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
 2. "Diagnosing and Mitigating Context Rot in Long-horizon Search" (2026) — [arXiv:2606.29718](https://arxiv.org/abs/2606.29718)
 3. Martin, L. (LangChain, 2025) "Context Engineering for Agents" — [rlancemartin.github.io/2025/06/23/context_engineering](https://rlancemartin.github.io/2025/06/23/context_engineering/)

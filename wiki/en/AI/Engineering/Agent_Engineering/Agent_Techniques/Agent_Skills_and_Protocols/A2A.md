@@ -39,15 +39,19 @@ JSON document where an agent declares its capabilities — acts as a "business c
   "name": "Sentiment Analysis Specialist Agent",
   "description": "Analyzes the sentiment of customer reviews",
   "supportedInterfaces": [
-    {"url": "https://api.example.com/a2a/v1", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+    {
+      "url": "https://api.example.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
   ],
-  "provider": {"organization": "Example Inc.", "url": "https://www.example.com"},
+  "provider": { "organization": "Example Inc.", "url": "https://www.example.com" },
   "version": "2.1.0",
-  "capabilities": {"streaming": true, "pushNotifications": false},
+  "capabilities": { "streaming": true, "pushNotifications": false },
   "securitySchemes": {
-    "bearer": {"httpAuthSecurityScheme": {"scheme": "Bearer"}}
+    "bearer": { "httpAuthSecurityScheme": { "scheme": "Bearer" } }
   },
-  "securityRequirements": [{"schemes": {"bearer": {"list": []}}}],
+  "securityRequirements": [{ "schemes": { "bearer": { "list": [] } } }],
   "defaultInputModes": ["text/plain", "application/json"],
   "defaultOutputModes": ["application/json"],
   "skills": [
@@ -127,17 +131,18 @@ flowchart TD
 
 ## Relationship and Differences with MCP
 
-| | MCP | A2A |
-|--|-----|-----|
-| **Target** | LLM ↔ tools/services (stateless) | Agent ↔ Agent (autonomous) |
-| **Communication direction** | Unidirectional calls | Bidirectional collaboration |
-| **State** | Stateless | Stateful (supports long-running tasks) |
-| **Message nature** | "Execute this function" | "Achieve this complex goal" |
-| **Announced by** | Anthropic (November 2024) | Google (April 2025) |
-| **Role (AAIF 2-Tier)** | **North-South** (agent ↔ vertical tools/data) | **East-West** (agent ↔ horizontal peer delegation) |
-| **Governance** | Linux Foundation AAIF (December 2025~) | Linux Foundation AAIF (June 2025 donation → AAIF August 2026) |
+|                             | MCP                                           | A2A                                                           |
+| --------------------------- | --------------------------------------------- | ------------------------------------------------------------- |
+| **Target**                  | LLM ↔ tools/services (stateless)              | Agent ↔ Agent (autonomous)                                    |
+| **Communication direction** | Unidirectional calls                          | Bidirectional collaboration                                   |
+| **State**                   | Stateless                                     | Stateful (supports long-running tasks)                        |
+| **Message nature**          | "Execute this function"                       | "Achieve this complex goal"                                   |
+| **Announced by**            | Anthropic (November 2024)                     | Google (April 2025)                                           |
+| **Role (AAIF 2-Tier)**      | **North-South** (agent ↔ vertical tools/data) | **East-West** (agent ↔ horizontal peer delegation)            |
+| **Governance**              | Linux Foundation AAIF (December 2025~)        | Linux Foundation AAIF (June 2025 donation → AAIF August 2026) |
 
 **Auto shop analogy**:
+
 - Shop Manager (A2A) delegates diagnosis task to Mechanic (A2A)
 - Mechanic calls diagnostic tools via MCP (scanner, DB queries, etc.)
 - → MCP and A2A are **complementary, not competing**
@@ -149,9 +154,11 @@ Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_
 A2A is the **interoperability layer for the agent ecosystem**. As multi-agent architectures where multiple specialized agents collaborate become more common beyond single-agent systems, agents remain isolated silos without A2A. If MCP connects agents to tools, A2A connects agents to agents — enabling **true agent networks**.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]
 
 ## Sources
+
 - Google Developers Blog (2025) "Announcing the Agent2Agent Protocol (A2A)" — [developers.googleblog.com](https://developers.googleblog.com/en/a2a-a2a-new-era-of-agent-interoperability/)
 - A2A Protocol official spec — [a2a-protocol.org](https://a2a-protocol.org/latest/specification/)
 - A2A GitHub — [github.com/a2aproject/A2A](https://github.com/a2aproject/A2A)

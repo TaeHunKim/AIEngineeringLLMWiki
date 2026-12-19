@@ -25,12 +25,12 @@ LLM Observability 필요 이유:
 
 ## 핵심 추적 지표
 
-| 범주 | 지표 | 수집 방법 |
-|---|---|---|
-| 비용 | 입력·출력·캐시 토큰, 요청당·사용자당 비용 | API 응답의 `usage` 필드 × 모델별 단가표 |
-| 지연 | TTFT(Time to First Token), TPOT(토큰당 시간), 전체 latency P50/P95/P99 | 스트리밍 첫 chunk 시각, span duration |
-| 품질 | 충실도·관련성·환각 점수, 사용자 피드백 | 샘플링한 trace에 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] 온라인 평가 |
-| 에이전트 | 도구 호출 성공률, 단계 수, 재시도 횟수, 태스크 완료율 | 도구 span 속성, 궤적 평가 |
+| 범주     | 지표                                                                   | 수집 방법                                                                                                       |
+| -------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 비용     | 입력·출력·캐시 토큰, 요청당·사용자당 비용                              | API 응답의 `usage` 필드 × 모델별 단가표                                                                         |
+| 지연     | TTFT(Time to First Token), TPOT(토큰당 시간), 전체 latency P50/P95/P99 | 스트리밍 첫 chunk 시각, span duration                                                                           |
+| 품질     | 충실도·관련성·환각 점수, 사용자 피드백                                 | 샘플링한 trace에 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] 온라인 평가 |
+| 에이전트 | 도구 호출 성공률, 단계 수, 재시도 횟수, 태스크 완료율                  | 도구 span 속성, 궤적 평가                                                                                       |
 
 ```python
 # 비용 계산 — 단가는 코드에 박지 말고 설정에서 읽는다 (모델·가격이 자주 바뀜)
@@ -118,12 +118,12 @@ register(project_name="my-llm-app", auto_instrument=True)
 
 ## 플랫폼 선택 가이드
 
-| 기준 | 추천 |
-|------|------|
-| LangChain 생태계 | LangSmith |
-| 자체 호스팅 필요 | Langfuse |
-| RAG 평가 중심 | Arize Phoenix |
-| 실험·프롬프트 연구 | W&B Weave |
+| 기준                   | 추천                                             |
+| ---------------------- | ------------------------------------------------ |
+| LangChain 생태계       | LangSmith                                        |
+| 자체 호스팅 필요       | Langfuse                                         |
+| RAG 평가 중심          | Arize Phoenix                                    |
+| 실험·프롬프트 연구     | W&B Weave                                        |
 | 이미 쓰는 APM으로 통합 | OTel GenAI 계측 + Datadog/Grafana 등 기존 백엔드 |
 
 ## 에이전트 Observability
@@ -171,12 +171,12 @@ flowchart LR
 
 ### 알람 기준
 
-| 알람 | 조건 예시 | 대응 채널 |
-|---|---|---|
-| 지연 급증 | P99 latency > 10초 | Slack |
-| 에러율 | error rate > 5% | PagerDuty |
+| 알람      | 조건 예시                               | 대응 채널 |
+| --------- | --------------------------------------- | --------- |
+| 지연 급증 | P99 latency > 10초                      | Slack     |
+| 에러율    | error rate > 5%                         | PagerDuty |
 | 품질 저하 | 온라인 평가 평균 점수 < 기준선 − 허용폭 | 팀 이메일 |
-| 비용 급증 | 시간당 비용 > 예산 상한 | Slack |
+| 비용 급증 | 시간당 비용 > 예산 상한                 | Slack     |
 
 품질 알람의 기준선은 배포 직후 1~2주 데이터로 잡고, 모델·프롬프트 버전이 바뀔 때마다 다시 잡는다.
 
@@ -185,9 +185,11 @@ flowchart LR
 Observability는 **프로덕션 AI 시스템의 신경계**다. "왜 사용자 불만이 늘었나", "어떤 쿼리가 비용을 많이 쓰나", "파인튜닝 후 성능이 개선됐나" 같은 질문에 데이터 기반으로 답할 수 있게 한다. 에이전트 시스템에서는 표준 계측 + Dynamic Sampling + 이중 대시보드로 단순 LLM 추적을 넘어 에이전트 품질까지 관찰해야 한다. 없으면 블랙박스 운영이 되어 개선이 불가능하다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]
 
 ## 출처
+
 - MLflow "Top 5 LLM and Agent Observability Tools in 2026" — [mlflow.org](https://mlflow.org/top-5-agent-observability-tools/)
 - LangSmith 문서 — [docs.langchain.com](https://docs.langchain.com/langsmith/home)
 - Langfuse 공식 문서 — [langfuse.com](https://langfuse.com)

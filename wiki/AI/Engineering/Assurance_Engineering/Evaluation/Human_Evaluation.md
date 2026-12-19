@@ -40,12 +40,12 @@ RLHF의 핵심. 두 응답 중 더 나은 것 선택:
 평가자 가이드라인 예시:
 
 [응답 A]: "파이썬은 들여쓰기로 코드 블록을 구분합니다."
-[응답 B]: "파이썬에서는 중괄호 대신 들여쓰기를 사용합니다. 
+[응답 B]: "파이썬에서는 중괄호 대신 들여쓰기를 사용합니다.
            이는 코드 가독성을 높이는 파이썬의 핵심 특징입니다."
 
 다음 기준으로 평가하세요:
 ☐ A가 훨씬 낫다
-☐ A가 약간 낫다  
+☐ A가 약간 낫다
 ☐ 동등하다
 ☐ B가 약간 낫다
 ☐ B가 훨씬 낫다
@@ -60,7 +60,7 @@ RLHF의 핵심. 두 응답 중 더 나은 것 선택:
 ```
 평가 항목:
   정확성:     1 - 2 - 3 - 4 - 5
-  완전성:     1 - 2 - 3 - 4 - 5  
+  완전성:     1 - 2 - 3 - 4 - 5
   명확성:     1 - 2 - 3 - 4 - 5
   도움 정도:  1 - 2 - 3 - 4 - 5
 
@@ -83,13 +83,13 @@ RLHF의 핵심. 두 응답 중 더 나은 것 선택:
 
 ## 어노테이션 플랫폼
 
-| 플랫폼 | 특징 | 적합 케이스 |
-|--------|------|-----------|
-| **Scale AI** | 전문 주석 팀, 높은 품질 | 대규모 엔터프라이즈 |
-| **Labelbox** | 다용도 ML 데이터 플랫폼 | 이미지+텍스트 혼합 |
-| **Argilla** | 오픈소스, LLM 특화 | 자체 호스팅 선호 |
-| **Label Studio** | 오픈소스, 유연한 설정 | 내부 팀 어노테이션 |
-| **Prolific / MTurk** | 크라우드소싱 | 빠른 대규모 수집 |
+| 플랫폼               | 특징                    | 적합 케이스         |
+| -------------------- | ----------------------- | ------------------- |
+| **Scale AI**         | 전문 주석 팀, 높은 품질 | 대규모 엔터프라이즈 |
+| **Labelbox**         | 다용도 ML 데이터 플랫폼 | 이미지+텍스트 혼합  |
+| **Argilla**          | 오픈소스, LLM 특화      | 자체 호스팅 선호    |
+| **Label Studio**     | 오픈소스, 유연한 설정   | 내부 팀 어노테이션  |
+| **Prolific / MTurk** | 크라우드소싱            | 빠른 대규모 수집    |
 
 ## 어노테이터 품질 관리
 
@@ -99,6 +99,7 @@ RLHF의 핵심. 두 응답 중 더 나은 것 선택:
 # 어노테이터 가이드라인 예시
 
 ## 정확성 평가 기준
+
 5점 (완벽): 모든 사실이 정확하고 검증 가능
 4점 (좋음): 대부분 정확, 사소한 누락
 3점 (보통): 핵심은 맞지만 일부 오류 포함
@@ -106,6 +107,7 @@ RLHF의 핵심. 두 응답 중 더 나은 것 선택:
 1점 (매우 나쁨): 대부분 틀리거나 완전히 무관
 
 ## 애매한 경우 처리 원칙
+
 - 의심스러우면 낮은 점수
 - 문화적 맥락 고려 (한국어 평가 시 한국 문화 기준 적용)
 - 평가하기 어려우면 "스킵" 옵션 사용
@@ -138,6 +140,7 @@ if kappa < 0.4:
 ### Gold Standard Items
 
 평가 중간에 정답이 알려진 "함정 문제" 삽입:
+
 ```python
 def create_evaluation_batch(real_samples: list, gold_items: list) -> list:
     """실제 샘플 90% + 정답 알려진 골드 아이템 10% 혼합"""
@@ -159,6 +162,7 @@ def check_annotator_quality(results: list, gold_positions: list) -> float:
 ## Chatbot Arena
 
 LMSYS가 운영하는 대규모 인간 선호도 수집 플랫폼:
+
 - 두 모델 응답 비교 → 사용자가 선택
 - 수백만 명이 자발적 참여 (크라우드소싱)
 - ELO 점수로 모델 랭킹
@@ -191,9 +195,11 @@ LMSYS가 운영하는 대규모 인간 선호도 수집 플랫폼:
 Human Evaluation은 **AI 시스템의 최종 품질 게이트**다. 자동 평가로 빠른 이터레이션을 하고, 정기적으로 인간 평가로 검증하는 사이클이 권장된다. RLHF를 통해 수집된 인간 선호도 데이터는 모델 개선의 가장 직접적인 입력이며, 이 데이터의 품질이 최종 모델 품질을 결정한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]]
 
 ## 출처
+
 - Ouyang et al. (2022) "InstructGPT (RLHF)" — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
 - LMSYS Chatbot Arena — [chat.lmsys.org](https://chat.lmsys.org)
 - Argilla 문서 — [docs.argilla.io](https://docs.argilla.io)

@@ -14,14 +14,14 @@ Simply averaging weights of two models pre-trained independently from different 
 
 ## Major Merging Algorithms
 
-| Algorithm | Core Formula / Principle | Problem Solved | Source |
-|---|---|---|---|
-| **Model Soups (Linear)** | $\theta = \sum w_i \theta_i$ | Reduces variance and improves accuracy across checkpoints of the same task | Wortsman et al. (ICML 2022) [1] |
-| **SLERP** | Spherical linear interpolation in high dimensions | Prevents weight-norm shrinkage caused by naive linear averaging | Shoemake (1985) / MergeKit |
-| **Task Arithmetic** | $\tau_t = \theta_t - \theta_{\text{pre}}$, $\theta = \theta_{\text{pre}} + \sum \lambda_t \tau_t$ | Combines capabilities via task-vector addition; removes unwanted behaviors (unlearning) via subtraction ($-\lambda \tau$) | Ilharco et al. (ICLR 2023) [2] |
-| **TIES-Merging** | **T**rim (low-magnitude) → **E**lect Sign (majority) → Di**s**joint Merge | Resolves sign conflicts and redundant parameter interference across task vectors | Yadav et al. (NeurIPS 2023) [3] |
-| **DARE** | Randomly drop 90–99% of delta parameters ($\tau_t$) and rescale by $1/(1-p)$ | Preserves capability under extreme sparsification; minimizes interference before TIES/Linear merge | Yu et al. (ICML 2024) [4] |
-| **Evolutionary Merge** | Searches weight combinations and layer-wise splicing (passthrough) recipes via evolutionary algorithms | Overcomes manual tuning limits; optimizes cross-domain combinations | Akiba et al. / Sakana AI (2024) [5] |
+| Algorithm                | Core Formula / Principle                                                                               | Problem Solved                                                                                                            | Source                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| **Model Soups (Linear)** | $\theta = \sum w_i \theta_i$                                                                           | Reduces variance and improves accuracy across checkpoints of the same task                                                | Wortsman et al. (ICML 2022) [1]     |
+| **SLERP**                | Spherical linear interpolation in high dimensions                                                      | Prevents weight-norm shrinkage caused by naive linear averaging                                                           | Shoemake (1985) / MergeKit          |
+| **Task Arithmetic**      | $\tau_t = \theta_t - \theta_{\text{pre}}$, $\theta = \theta_{\text{pre}} + \sum \lambda_t \tau_t$      | Combines capabilities via task-vector addition; removes unwanted behaviors (unlearning) via subtraction ($-\lambda \tau$) | Ilharco et al. (ICLR 2023) [2]      |
+| **TIES-Merging**         | **T**rim (low-magnitude) → **E**lect Sign (majority) → Di**s**joint Merge                              | Resolves sign conflicts and redundant parameter interference across task vectors                                          | Yadav et al. (NeurIPS 2023) [3]     |
+| **DARE**                 | Randomly drop 90–99% of delta parameters ($\tau_t$) and rescale by $1/(1-p)$                           | Preserves capability under extreme sparsification; minimizes interference before TIES/Linear merge                        | Yu et al. (ICML 2024) [4]           |
+| **Evolutionary Merge**   | Searches weight combinations and layer-wise splicing (passthrough) recipes via evolutionary algorithms | Overcomes manual tuning limits; optimizes cross-domain combinations                                                       | Akiba et al. / Sakana AI (2024) [5] |
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ models:
     # base_model anchor
   - model: org/qwen2.5-7b-korean-ft
     parameters:
-      density: 0.55   # DARE: drop 45% of delta parameters
+      density: 0.55 # DARE: drop 45% of delta parameters
       weight: 0.5
   - model: org/qwen2.5-7b-code-ft
     parameters:
@@ -57,12 +57,12 @@ dtype: bfloat16
 
 ## Boundary Clarification: Ensemble, Distillation, and Multi-LoRA
 
-| Approach | Inference Cost (Serving) | Extra Training | Best Suited For |
-|---|---|---|---|
-| **Model Merging** | **1× (single model)** | None (minutes on CPU) | Permanently unifying derivatives of the same base model into one weight set |
-| **Multi-LoRA Serving** | ~1× (dynamic per-batch switching) | Per-adapter training | Runtime selection of tenant/task-isolated adapters |
-| **Model Distillation** | 1× (smaller Student) | Required (high cost) | Compressing knowledge across different architectures or model sizes |
-| **Ensemble / Routing** | $K\times$ or router overhead | None | Combining outputs from heterogeneous models with different bases |
+| Approach               | Inference Cost (Serving)          | Extra Training        | Best Suited For                                                             |
+| ---------------------- | --------------------------------- | --------------------- | --------------------------------------------------------------------------- |
+| **Model Merging**      | **1× (single model)**             | None (minutes on CPU) | Permanently unifying derivatives of the same base model into one weight set |
+| **Multi-LoRA Serving** | ~1× (dynamic per-batch switching) | Per-adapter training  | Runtime selection of tenant/task-isolated adapters                          |
+| **Model Distillation** | 1× (smaller Student)              | Required (high cost)  | Compressing knowledge across different architectures or model sizes         |
+| **Ensemble / Routing** | $K\times$ or router overhead      | None                  | Combining outputs from heterogeneous models with different bases            |
 
 ## Limitations & Precautions
 
@@ -74,9 +74,11 @@ dtype: bfloat16
 Model Merging provides **Zero-Training model customization**. When combining an in-house domain model (via SFT/DPO) with open-source reasoning or coding specialists, teams can synthesize and validate candidate models in minutes without re-training on combined datasets.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]
 
 ## Sources
+
 - [1] Wortsman et al. (2022) "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time" — [arXiv:2203.05482](https://arxiv.org/abs/2203.05482)
 - [2] Ilharco et al. (2023) "Editing Models with Task Arithmetic" — [arXiv:2212.04089](https://arxiv.org/abs/2212.04089)
 - [3] Yadav et al. (2023) "TIES-Merging: Resolving Interference When Merging Models" — [arXiv:2306.01708](https://arxiv.org/abs/2306.01708)

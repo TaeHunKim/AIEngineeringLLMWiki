@@ -85,15 +85,15 @@ Search method: Deterministic lexical/symbol search (grep/glob/LSP) + optional se
 
 ## Decision Criteria: "Which Strategy for Which Data?"
 
-| Data type | Question type | Recommended strategy | Alternative |
-|------------|----------|----------|------|
-| Unstructured documents (PDF, text) | Fact retrieval, explanation | **RAG** | GraphRAG |
-| Unstructured documents | Global summary, entity relationships | **GraphRAG** | RAG |
-| Structured DB (numbers, transactions) | Aggregation, filters, ranking | **NL2SQL** | — |
-| Structured DB | Simple lookup | **NL2SQL** | — |
-| Mixed structured + unstructured | Complex analysis | **Hybrid (SQL + Vector)** | — |
-| Knowledge graph / ontology | Relationship inference | **GraphRAG** | RAG |
-| Codebases & live file trees | Symbol tracing, exact reference lookup | **Agentic Search** | Hybrid (LSP + Vector) |
+| Data type                             | Question type                          | Recommended strategy      | Alternative           |
+| ------------------------------------- | -------------------------------------- | ------------------------- | --------------------- |
+| Unstructured documents (PDF, text)    | Fact retrieval, explanation            | **RAG**                   | GraphRAG              |
+| Unstructured documents                | Global summary, entity relationships   | **GraphRAG**              | RAG                   |
+| Structured DB (numbers, transactions) | Aggregation, filters, ranking          | **NL2SQL**                | —                     |
+| Structured DB                         | Simple lookup                          | **NL2SQL**                | —                     |
+| Mixed structured + unstructured       | Complex analysis                       | **Hybrid (SQL + Vector)** | —                     |
+| Knowledge graph / ontology            | Relationship inference                 | **GraphRAG**              | RAG                   |
+| Codebases & live file trees           | Symbol tracing, exact reference lookup | **Agentic Search**        | Hybrid (LSP + Vector) |
 
 ### Cost-Complexity Trade-off
 
@@ -103,6 +103,7 @@ flowchart LR
     NL --> GR["GraphRAG<br/>costly indexing<br/>strong analysis"]
     GR --> HY["Hybrid<br/>highest ops complexity<br/>widest coverage"]
 ```
+
 Low cost/complexity → High cost/complexity
 
 ## Combination Patterns
@@ -122,22 +123,22 @@ flowchart TD
 
 ## Sub-documents
 
-| Chapter | Document | Content |
-|------|------|------|
-| **RAG** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]] | Basics of Vector-based RAG |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion\|Document Ingestion]] | Document Parsing/OCR, OCR-mediated vs OCR-free |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]] | 5 Document Splitting Strategies |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector Storage]] | Vector DB, HNSW, FAISS |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced Retrieval]] | Reranking, Multi-Query, RAG Fusion |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic RAG]] | Self-RAG, CRAG, Multi-Agent RAG |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG\|Hybrid RAG]] | Dense+Sparse, Vector+Graph, Multi-Store Hybrid |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]] | Search and Generation Including Images and Tables |
-| **GraphRAG** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] | Microsoft GraphRAG, Community Clustering, LazyGraphRAG/LightRAG |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Knowledge Graph Overview |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | Neo4j Cypher vs SPARQL |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | OWL, Domain Ontology |
-| | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | Agent-based Knowledge Graph Automatic Construction Pipeline |
-| **NL2SQL** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]] | Text-to-SQL Pipeline, Benchmarks, State-of-the-Art Techniques |
+| Chapter            | Document                                                                                                                          | Content                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **RAG**            | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]]                                                       | Basics of Vector-based RAG                                                                         |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion\|Document Ingestion]]                         | Document Parsing/OCR, OCR-mediated vs OCR-free                                                     |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]]                       | 5 Document Splitting Strategies                                                                    |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector Storage]]                                 | Vector DB, HNSW, FAISS                                                                             |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced Retrieval]]                         | Reranking, Multi-Query, RAG Fusion                                                                 |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic RAG]]                                       | Self-RAG, CRAG, Multi-Agent RAG                                                                    |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG\|Hybrid RAG]]                                         | Dense+Sparse, Vector+Graph, Multi-Store Hybrid                                                     |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]]                                 | Search and Generation Including Images and Tables                                                  |
+| **GraphRAG**       | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]]                                                 | Microsoft GraphRAG, Community Clustering, LazyGraphRAG/LightRAG                                    |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]]                   | Knowledge Graph Overview                                                                           |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]]                             | Neo4j Cypher vs SPARQL                                                                             |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]]                                 | OWL, Domain Ontology                                                                               |
+|                    | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]]   | Agent-based Knowledge Graph Automatic Construction Pipeline                                        |
+| **NL2SQL**         | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]]                                                     | Text-to-SQL Pipeline, Benchmarks, State-of-the-Art Techniques                                      |
 | **Agentic Search** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval\|Agentic Search & Code Retrieval]] | Index-free live filesystem, `grep`, and AST/LSP search; Vector RAG & Compiled Knowledge comparison |
 
 For vector and graph retrieval strategies, retrieval quality is capped by the expressiveness of the embedding model. The architecture and selection criteria of embedding and reranker models themselves are covered in [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] and [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]].

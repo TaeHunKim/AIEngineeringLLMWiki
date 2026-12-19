@@ -12,11 +12,11 @@ order: 1
 
 모든 주요 LLM API는 사용자 메시지와 구분되는 상위 지시 채널을 제공한다. 이름은 공급사마다 다르다.
 
-| 공급사 | 상위 지시 채널 |
-|---|---|
+| 공급사                 | 상위 지시 채널                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
 | OpenAI (Responses API) | `instructions` 파라미터 또는 `developer` role 메시지 (reasoning 모델 이후 `system` 대신 권장) |
-| Anthropic | `system` 파라미터 |
-| Google Gemini | `system_instruction` |
+| Anthropic              | `system` 파라미터                                                                             |
+| Google Gemini          | `system_instruction`                                                                          |
 
 ```python
 import os
@@ -46,19 +46,20 @@ print(response.output_text)
 ```
 
 실무 원칙:
+
 - 역할·정책은 System/Developer 채널에 둔다. User Turn에서 역할을 재지정하면 기존 System Prompt와 충돌하고, 긴 대화에서는 희석된다.
 - 도구 결과·웹 페이지·문서 안의 문장은 지시가 아니다. 이 경계가 무너지는 것이 간접 프롬프트 인젝션이다 → [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 - 우선순위는 확률적으로 학습된 경향이지 보안 경계가 아니다. 반드시 지켜야 하는 제약은 프롬프트가 아니라 권한·가드레일로 강제한다.
 
 ### System Prompt의 구성 요소
 
-| 구성 요소 | 예시 | 역할 |
-|---------|------|------|
-| **페르소나** | "당신은 10년 경력의 데이터 과학자입니다" | 전문성·톤 설정 |
-| **태스크 정의** | "사용자 코드의 버그를 찾고 수정하세요" | 행동 범위 |
-| **제약 조건** | "의료 진단은 하지 마세요" | 안전 가드레일 |
-| **출력 형식** | "JSON으로만 응답하세요" | 형식 제어 |
-| **컨텍스트** | "회사명: Acme Corp. 제품: CRM 소프트웨어" | 배경 정보 |
+| 구성 요소       | 예시                                      | 역할           |
+| --------------- | ----------------------------------------- | -------------- |
+| **페르소나**    | "당신은 10년 경력의 데이터 과학자입니다"  | 전문성·톤 설정 |
+| **태스크 정의** | "사용자 코드의 버그를 찾고 수정하세요"    | 행동 범위      |
+| **제약 조건**   | "의료 진단은 하지 마세요"                 | 안전 가드레일  |
+| **출력 형식**   | "JSON으로만 응답하세요"                   | 형식 제어      |
+| **컨텍스트**    | "회사명: Acme Corp. 제품: CRM 소프트웨어" | 배경 정보      |
 
 ### 작성 원칙
 
@@ -90,12 +91,12 @@ flowchart LR
 
 ### 역할 유형
 
-| 유형 | 예시 | 주된 효과 |
-|---|---|---|
-| 전문가 | "대규모 분산 시스템 장애 대응 경험이 많은 시니어 SRE" | 전문 분야의 어휘·관점·형식 (정확도 향상은 보장되지 않음) |
-| 페르소나 | "직접 답을 주지 않고 질문으로 사고를 유도하는 소크라테스식 교육자" | 커뮤니케이션 스타일 |
-| 시뮬레이션 | "사용자 아이디어의 약점을 찾는 반론자(Devil's Advocate)" | 관점 전환, 비판적 검토 |
-| 청중 특정 | "비전공자에게 AI를 설명하는 과학 커뮤니케이터" | 설명 수준·비유 선택 |
+| 유형       | 예시                                                               | 주된 효과                                                |
+| ---------- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| 전문가     | "대규모 분산 시스템 장애 대응 경험이 많은 시니어 SRE"              | 전문 분야의 어휘·관점·형식 (정확도 향상은 보장되지 않음) |
+| 페르소나   | "직접 답을 주지 않고 질문으로 사고를 유도하는 소크라테스식 교육자" | 커뮤니케이션 스타일                                      |
+| 시뮬레이션 | "사용자 아이디어의 약점을 찾는 반론자(Devil's Advocate)"           | 관점 전환, 비판적 검토                                   |
+| 청중 특정  | "비전공자에게 AI를 설명하는 과학 커뮤니케이터"                     | 설명 수준·비유 선택                                      |
 
 ## 페르소나 설계 기법
 
@@ -124,12 +125,12 @@ Xu et al.(2023)이 제안한 방식으로, 먼저 LLM에게 태스크에 최적�
 
 ## 효과성에 대한 연구 결과
 
-| 태스크 유형 | 효과 |
-|---|---|
-| 스타일·톤·문체 제어 | 명확하고 일관된 효과 |
-| 창의적 글쓰기, 청중 맞춤 설명 | 효과적 |
-| 수리·논리 추론 | 상세한 역할 + 역할 고정 시 향상 사례 있음 (주로 2023년 모델 기준) [4] |
-| 사실 기반 정확도 | 단순 역할 지정은 효과 미미 — system prompt에 페르소나를 넣어도 성능이 개선되지 않는다는 대규모 실험 결과 [2] |
+| 태스크 유형                   | 효과                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 스타일·톤·문체 제어           | 명확하고 일관된 효과                                                                                         |
+| 창의적 글쓰기, 청중 맞춤 설명 | 효과적                                                                                                       |
+| 수리·논리 추론                | 상세한 역할 + 역할 고정 시 향상 사례 있음 (주로 2023년 모델 기준) [4]                                        |
+| 사실 기반 정확도              | 단순 역할 지정은 효과 미미 — system prompt에 페르소나를 넣어도 성능이 개선되지 않는다는 대규모 실험 결과 [2] |
 
 **정리**: 역할 지정은 "어떻게 말할지"를 바꾸는 도구로 쓰고, "무엇이 맞는지"는 [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few_shot_Prompting]]의 예시, [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]의 근거, 도구 검증으로 보강한다.
 
@@ -156,6 +157,7 @@ Xu et al.(2023)이 제안한 방식으로, 먼저 LLM에게 태스크에 최적�
 System Prompt는 LLM 애플리케이션의 **설계 계약서**다. 잘 설계된 System Prompt는 Fine-Tuning 없이도 모델 행동을 원하는 대로 제어할 수 있게 한다. 실무에서는 지시 우선순위를 전제로 채널을 나누고(정책은 System, 데이터는 Tool), 역할 지정은 스타일 제어에, 정확도는 예시·검색·검증에 맡기며, System Prompt를 코드처럼 버전 관리하고 평가한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few_shot_Prompting]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]
 
 ## 출처

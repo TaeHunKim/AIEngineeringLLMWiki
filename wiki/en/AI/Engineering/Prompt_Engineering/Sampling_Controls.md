@@ -25,6 +25,7 @@ LLM-computed probability distribution for the next token:
 ## Temperature
 
 ### Concept
+
 A parameter that adjusts the **"sharpness"** of the probability distribution. Divides logits by Temperature before applying softmax:
 
 ```
@@ -48,18 +49,19 @@ T=2.0 (high — dispersed):
 
 ### Practical Settings
 
-| Task | Temperature | Reason |
-|------|------------|------|
-| Code generation, math | 0.0~0.3 | Accuracy priority |
-| Q&A, summarization | 0.3~0.7 | Balance |
-| Creative writing | 0.7~1.2 | Diversity |
-| Brainstorming | 1.0~1.5 | Maximize creativity |
+| Task                  | Temperature | Reason              |
+| --------------------- | ----------- | ------------------- |
+| Code generation, math | 0.0~0.3     | Accuracy priority   |
+| Q&A, summarization    | 0.3~0.7     | Balance             |
+| Creative writing      | 0.7~1.2     | Diversity           |
+| Brainstorming         | 1.0~1.5     | Maximize creativity |
 
 **T=0** (Greedy Decoding): Always selects the highest probability token. Deterministic.
 
 ## Top-K Sampling
 
 ### Concept
+
 Keeps only the **top K tokens** by probability and removes the rest before renormalization:
 
 ```
@@ -73,12 +75,14 @@ K=5 setting:
 ```
 
 ### Pros and Cons
+
 - Blocks low-probability obscure tokens
 - Fixing K means effectiveness varies by distribution shape (flat distribution means even K=5 allows too many)
 
 ## Top-P (Nucleus Sampling)
 
 ### Concept
+
 Keep only the top tokens **until cumulative probability reaches P**:
 
 ```
@@ -91,7 +95,9 @@ P=0.9 setting:
 ```
 
 ### Top-P Advantage
+
 **Dynamically adapts** to distribution shape:
+
 - When distribution is concentrated (model more confident): automatically selects fewer tokens
 - When distribution is flat (model more uncertain): automatically selects more tokens
 
@@ -100,6 +106,7 @@ Top-P tends to be more stable than Top-K → **Top-P is used more in practice**
 ## Min-P Sampling (2024)
 
 Compensates for Top-P's weakness (possibility of including low-probability tokens):
+
 - Remove all tokens below: highest probability token's probability × min_p
 - Stronger filtering when highest probability is high
 - Recommended: Min-P=0.05~0.1
@@ -124,6 +131,7 @@ response = client.messages.create(
 ## Beam Search (Deterministic Approach)
 
 A different approach from sampling: maintain top B sequences simultaneously:
+
 ```
 B=3, explore 3 paths simultaneously:
   Path1: "Today the weather is great" (cumulative prob: 0.45×0.6 = 0.27)
@@ -131,6 +139,7 @@ B=3, explore 3 paths simultaneously:
   Path3: "Today the weather is clear" (cumulative prob: 0.15×0.8 = 0.12)
 → Select path with highest cumulative probability
 ```
+
 Mainly used for translation, summarization, etc. Low creativity.
 
 ## Role in AI Engineering
@@ -187,12 +196,12 @@ complex mathematical or reasoning tasks"
 
 ### Why This Restriction
 
-| Reason | Explanation |
-|------|------|
-| **Pre-optimized sampling** | Latest models are already internally optimized via RLHF, Constitutional AI, etc., making additional adjustment unnecessary or counterproductive |
-| **Reasoning stability** | Reasoning models perform Chain-of-Thought internally; low temperature eliminates exploration diversity, high temperature breaks logical consistency |
-| **Safety degradation risk** | Setting temperature to extreme values can disrupt safety filter balance |
-| **Illusion of deterministic output** | `temperature=0` doesn't guarantee fully deterministic output, and the trend is to remove it entirely to prevent this misconception |
+| Reason                               | Explanation                                                                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pre-optimized sampling**           | Latest models are already internally optimized via RLHF, Constitutional AI, etc., making additional adjustment unnecessary or counterproductive     |
+| **Reasoning stability**              | Reasoning models perform Chain-of-Thought internally; low temperature eliminates exploration diversity, high temperature breaks logical consistency |
+| **Safety degradation risk**          | Setting temperature to extreme values can disrupt safety filter balance                                                                             |
+| **Illusion of deterministic output** | `temperature=0` doesn't guarantee fully deterministic output, and the trend is to remove it entirely to prevent this misconception                  |
 
 ### Practical Recommendation
 
@@ -215,12 +224,15 @@ response = client.messages.create(
 ```
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 
 ## Sources
+
 - Holtzman et al. (2020) "The Curious Case of Neural Text Degeneration (Top-P)" — [arXiv:1904.09751](https://arxiv.org/abs/1904.09751)
 - Anthropic API documentation — [docs.anthropic.com](https://docs.anthropic.com/en/api/getting-started)
 - "Give Me BF16 or Give Me Death: Accuracy-Performance Trade-Offs" (2024) — [arXiv:2411.02355](https://arxiv.org/pdf/2411.02355)
+
 1. OpenAI Community: "temperature is not supported with this model (o3)" — [github.com/openai/openai-python/issues/2104](https://github.com/openai/openai-python/issues/2104)
 2. OpenAI Community: "Temperature in GPT-5 models" — [community.openai.com](https://community.openai.com/t/temperature-in-gpt-5-models/1337133)
 3. OpenAI Developer Blog: "Developer notes on the Realtime API" — [developers.openai.com](https://developers.openai.com/blog/realtime-api)

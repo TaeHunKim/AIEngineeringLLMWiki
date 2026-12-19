@@ -81,24 +81,24 @@ result = agent.invoke({
 ```python
 def react_agent(question: str, tools: dict, max_steps: int = 10) -> str:
     history = []
-    
+
     for step in range(max_steps):
         # 1. 생각 + 행동 결정
         prompt = build_react_prompt(question, history)
         thought_action = llm.generate(prompt)
-        
+
         # 2. 파싱: 행동인가 최종 답변인가?
         if "Final Answer:" in thought_action:
             return extract_final_answer(thought_action)
-        
+
         action, action_input = parse_action(thought_action)
-        
+
         # 3. 도구 실행
         if action in tools:
             observation = tools[action](action_input)
         else:
             observation = f"Error: Unknown tool '{action}'"
-        
+
         # 4. 히스토리 업데이트
         history.append({
             "thought": extract_thought(thought_action),
@@ -106,7 +106,7 @@ def react_agent(question: str, tools: dict, max_steps: int = 10) -> str:
             "action_input": action_input,
             "observation": observation
         })
-    
+
     return "Max steps reached without final answer"
 ```
 
@@ -139,16 +139,17 @@ Question: {question}
 
 ## ReAct의 한계와 개선
 
-| 한계 | 해결책 |
-|------|-------|
-| 긴 루프에서 컨텍스트 손실 | Context Compression |
-| 잘못된 행동 선택 | 계획 단계 추가 (Plan-and-Solve) |
-| 루프 비용 | 캐싱, 조기 종료 조건 |
-| 단일 경로만 탐색 | Tree of Thoughts 결합 |
+| 한계                      | 해결책                          |
+| ------------------------- | ------------------------------- |
+| 긴 루프에서 컨텍스트 손실 | Context Compression             |
+| 잘못된 행동 선택          | 계획 단계 추가 (Plan-and-Solve) |
+| 루프 비용                 | 캐싱, 조기 종료 조건            |
+| 단일 경로만 탐색          | Tree of Thoughts 결합           |
 
 ## Reflexion과의 관계
 
 Reflexion(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]])은 ReAct를 확장하여 **실패 후 언어적 자기 반성**을 추가:
+
 ```
 ReAct:    생각 → 행동 → 관찰 → 반복
 Reflexion: 실패 → 반성 생성 → 반성을 메모리에 저장 → 다음 시도에 활용
@@ -159,9 +160,11 @@ Reflexion: 실패 → 반성 생성 → 반성을 메모리에 저장 → 다음
 ReAct는 현대 LLM 에이전트 아키텍처의 **기본 설계 원칙**이다. LangGraph의 기본 에이전트 패턴, OpenAI Assistants, Anthropic Claude의 에이전트 모드 모두 ReAct의 아이디어를 기반으로 한다. "생각하고 행동하는" 에이전트를 구현할 때 가장 먼저 적용하는 패턴이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]]
 
 ## 출처
+
 - Yao et al. (2022) "ReAct: Synergizing Reasoning and Acting in Language Models" — [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
 - LangGraph ReAct 예시 — [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/tutorials/introduction/)
 - Google AI for Developers "ReAct agent with LangGraph" — [ai.google.dev](https://ai.google.dev/gemini-api/docs/langgraph-example)

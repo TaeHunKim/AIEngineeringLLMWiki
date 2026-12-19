@@ -139,13 +139,13 @@ Cemri et al. (2025, arXiv:2503.13657, NeurIPS 2025) collected and analyzed **1,6
 
 5 related failures that occur when agents **homogenize**:
 
-| Failure type | Description |
-|-------------|-------------|
-| **Monoculture Collapse** | Same base model used → errors become correlated (three agents share the same hallucination) |
-| **Conformity Bias** | Other agents conform to the most confident (loudest) agent — even if that answer is wrong |
-| **Deficient Theory of Mind** | Cannot read other agents' belief states → coordination failure |
-| **Mixed-Motive Dynamics** | Agents with only partially aligned interests converge on a compromise satisfying no one |
-| **Cascading Reliability Failures** | Error patterns from one component propagate to dependent components |
+| Failure type                       | Description                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Monoculture Collapse**           | Same base model used → errors become correlated (three agents share the same hallucination) |
+| **Conformity Bias**                | Other agents conform to the most confident (loudest) agent — even if that answer is wrong   |
+| **Deficient Theory of Mind**       | Cannot read other agents' belief states → coordination failure                              |
+| **Mixed-Motive Dynamics**          | Agents with only partially aligned interests converge on a compromise satisfying no one     |
+| **Cascading Reliability Failures** | Error patterns from one component propagate to dependent components                         |
 
 ### Cascading Failure Example — Retry Storm
 
@@ -168,11 +168,13 @@ When one agent's hallucination is recorded as "fact" in shared memory, downstrea
 ### STRATUS — Detection·Diagnosis·Validation Trio
 
 STRATUS (NeurIPS 2025) deploys three specialized agents to improve failure response success rate by 1.5x:
+
 ```
 Detection Agent:  Monitor symptom patterns (high disagreement rate, retry spikes, accuracy drift)
 Diagnosis Agent:  Infer root cause from symptoms based on MAST categories
 Validation Agent: Confirm that symptoms actually resolved after mitigation is applied
 ```
+
 SRE (Site Reliability Engineering) incident response applied directly to multi-agent systems.
 
 ### Failure Mode Audit Routine
@@ -193,9 +195,11 @@ The most dangerous failure is the **silent correctness failure** — returning a
 Multi-agent systems are more powerful than single agents, but bring new attack surfaces for coordination failure. As Cemri et al.'s numbers (41~86.7% failure rates) show, the intuition "more agents = better" is dangerous without verification. In practice, when choosing coordination patterns, always design the corresponding failure modes and mitigation strategies (explicit role contracts, independent Verifier, Circuit Breaker, regular MAST audits) together.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research (Multi-Agent Collusion)]]
 
 ## Sources
+
 - Cemri et al. (2025) "Why Do Multi-Agent LLM Systems Fail? (MAST)" — [arXiv:2503.13657](https://arxiv.org/abs/2503.13657), NeurIPS 2025
 - "Groupthink failures in multi-agent LLMs" (2025) — [arXiv:2508.05687](https://arxiv.org/abs/2508.05687)
 - Park et al. (2023) "Generative Agents: Interactive Simulacra of Human Behavior" — [arXiv:2304.03442](https://arxiv.org/abs/2304.03442)

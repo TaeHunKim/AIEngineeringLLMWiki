@@ -1,6 +1,10 @@
 ---
 order: 1
-aliases: ["ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns", "ai/engineering/flow_engineering/graph_flow/cyclic_flows"]
+aliases:
+  [
+    "ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns",
+    "ai/engineering/flow_engineering/graph_flow/cyclic_flows",
+  ]
 ---
 
 # Anthropic's Workflow Patterns (워크플로 패턴)
@@ -53,6 +57,7 @@ pipeline = [draft_outline, fact_check, adjust_tone, final_format]
 ### 3. Parallelization (병렬화)
 
 N개의 LLM 호출을 동시에 실행하고 결과를 취합한다. 두 형태:
+
 - **Sectioning**: 서로 다른 조각을 병렬 처리 후 합침
 - **Voting**: 동일 프롬프트를 N번 실행 후 다수결/합성
 
@@ -100,13 +105,13 @@ def should_continue(state) -> str:
 
 ## 5가지 패턴 요약
 
-| 패턴 | 언제 쓰는가 | LLM 호출 형태 |
-|------|-----------|-------------|
-| Prompt Chaining | 명확한 선형 단계 | 순차 |
-| Routing | 범주가 다른 입력 | 분류 → 분기 |
-| Parallelization | 독립적 하위 작업 | 병렬 N회 |
-| Orchestrator-Workers | 동적 작업 분배 | 오케스트레이터 + 워커 |
-| Evaluator-Optimizer | 반복 개선이 필요한 산출물 | 제안 ↔ 평가 루프 |
+| 패턴                 | 언제 쓰는가               | LLM 호출 형태         |
+| -------------------- | ------------------------- | --------------------- |
+| Prompt Chaining      | 명확한 선형 단계          | 순차                  |
+| Routing              | 범주가 다른 입력          | 분류 → 분기           |
+| Parallelization      | 독립적 하위 작업          | 병렬 N회              |
+| Orchestrator-Workers | 동적 작업 분배            | 오케스트레이터 + 워커 |
+| Evaluator-Optimizer  | 반복 개선이 필요한 산출물 | 제안 ↔ 평가 루프      |
 
 ## Workflow가 Agent보다 나은 경우
 
@@ -123,6 +128,7 @@ def should_continue(state) -> str:
 ## 프레임워크는 언제 필요한가
 
 Anthropic의 결론은 명확하다: **대부분의 작업에는 직접 API 호출이면 충분하다.** 프레임워크는 패턴이 진짜로 다음을 필요로 할 때만 도입한다:
+
 - 지속적 상태(durable state)가 필요할 때 → LangGraph ([[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]])
 - 액터 모델 기반 동시성이 필요할 때 → AutoGen v0.4
 - 역할 템플릿화가 필요할 때 → CrewAI
@@ -139,9 +145,11 @@ Anthropic의 결론은 명확하다: **대부분의 작업에는 직접 API 호�
 Anthropic의 5가지 워크플로 패턴은 에이전트 설계에서 가장 자주 인용되는 "어휘"다. 복잡한 멀티 에이전트 프레임워크를 도입하기 전에, 이 5가지 패턴만으로 문제가 풀리는지 먼저 검토하는 것이 실무 표준이 되고 있다. Agent Architectures([[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]])가 "누가 실행하는가"를 다룬다면, Workflow Patterns는 "어떤 순서로 LLM 호출을 조합하는가"를 다룬다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]]
 
 ## 출처
+
 - Schluntz, E. & Zhang, B. (Anthropic, 2024) "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - Anthropic "Effective context engineering for AI agents" (2025) — [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - AI Engineering from Scratch, Phase 14 · Lesson 12 "Anthropic's Workflow Patterns" — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/12-anthropic-workflow-patterns)

@@ -1,6 +1,7 @@
 # Whitepaper: Foundational Large Language Models & Text Generation
 
 ## Metadata
+
 - **File Name**: `whitepaper_Foundational Large Language models & text generation_v2.pdf`
 - **Authors**: Mohammadamin Barektain, Anant Nawalgaria, Daniel J. Mankowitz, Majd Al Merey, Yaniv Leviathan, Massimo Mascaro, Matan Kalman, Elena Buchatskaya, Aliaksei Severyn, Irina Sigler, Antonio Gulli (Google)
 - **Publication Date**: February 2025
@@ -8,37 +9,46 @@
 - **Source (URL)**: https://www.kaggle.com/whitepaper-foundational-llm-and-text-generation
 
 ## Summary
+
 Foundational LLMs are models that score the probability of the next token given a prefix. Previously, RNN (LSTM/GRU) was the standard, but it had limitations due to sequential execution and vanishing gradient problems, which **Transformer (Vaswani 2017)** broke through using self-attention and parallelization. This whitepaper covers how Foundational LLMs perform text generation, and encompasses [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] techniques such as SFT, RLHF, PEFT, and LoRA, as well as inference acceleration technologies.
 
 ## Transformer Architecture
+
 - Encoder + Decoder. Parallelized with self-attention. Output size is linear to the input.
 - **Input Pipeline**: Normalization → Tokenization (subword) → Embedding (lookup) → Positional Encoding (addition)
 
 ### Self-Attention Formula
+
 For each token: Q = X·W_q, K = X·W_k, V = X·W_v. **Attention = softmax(QKᵀ / √d_k) · V**. Scaling by √d_k stabilizes the gradient. Example: In "The tiger jumped out of a tree to get a drink because it was thirsty", self-attention connects "the tiger" and "it".
 
 ### Multi-Head Attention
+
 Multiple heads with independent Q/K/V projections run in parallel → concat → linear projection. Improves handling of long-range dependencies.
 
 ### Add & Norm + Feedforward
+
 Residual + layer norm for each block, attention sublayer + position-wise FFN (two linear layers + ReLU/GELU).
 
 ### Variants
+
 - **Encoder**: Input → contextual embedding (BERT)
 - **Decoder**: Masked self-attention (autoregressive) + encoder-decoder cross-attention
 - **Decoder-only**: Dominant form of modern LLMs (GPT/LLaMA/Gemini)
 - **Encoder-only** (BERT): Incapable of generation
 
 ### Mixture of Experts (MoE)
+
 Multiple experts + gating network. **Sparse activation** — only some experts are active per token. GLaM, Mixtral, Gemini 1.5/2.0.
 
 ## Reasoning Techniques
+
 - **Chain-of-Thought (CoT)**: Generating intermediate steps
 - **Tree-of-Thoughts (ToT)**: Multi-path exploration via searching
 - **Least-to-Most prompting**: Progressive progression from sub-problems
 - Instruction tuning, RLHF, knowledge distillation, beam search, temperature scaling, RAG ([[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]])
 
 ## Training
+
 - Tokenizer: **BPE** or **Unigram** (HF, SentencePiece — Kudo & Richardson 2018)
 - Loss: cross-entropy
 - Objectives:
@@ -48,6 +58,7 @@ Multiple experts + gating network. **Sparse activation** — only some experts a
 - Context length trade-off: Longer contexts are richer, but compute/memory costs increase
 
 ## Model Evolution (Specific Models)
+
 - **GPT-1** (OpenAI 2018, 117M, 1.25B tokens) — Decoder-only. BooksCorpus (5GB, 7000+ books) pre-training + supervised FT. Uses delimiter `$`.
 - **BERT** (Google 2018) — Encoder-only. MLM + NSP. Strong at understanding tasks, incapable of generation.
 - **GPT-2** (2019, 1.5B, 10B tokens) — WebText (40GB, 45M Reddit pages, karma≥3). Demonstrated **Zero-shot task transfer**. Performance scales log-linearly.
@@ -69,17 +80,19 @@ Multiple experts + gating network. **Sparse activation** — only some experts a
 - Others: Qwen 1.5 (Alibaba 0.5B–72B), Yi (01.AI 6B/34B), Grok 3 (xAI, 1M context), GPT-NeoX, GPT-J, Alpaca, Vicuna, Falcon, PHI, NVLM, DBRX.
 
 ### Comparison Table (Selected)
-| Model | Params | Vocab | Embed | Heads | Layers | Context | Pretrain |
-|---|---|---|---|---|---|---|---|
-| Attention (2017) | 213M | 37K | 1024 | 16 | 6 | — | 160M |
-| GPT (2018) | 117M | 40K | 768 | 12 | 12 | 512 | 1.25B |
-| GPT-2 (2019) | 1.5B | 50K | 1600 | 25 | 48 | 1024 | 10B |
-| GPT-3 (2020) | 175B | 50K | 12288 | 96 | 96 | 2048 | 300B |
-| LaMDA (2021) | 137B | 32K | 8192 | 128 | 64 | — | 168B |
-| Gopher (2021) | 280B | 32K | 16384 | 128 | 80 | 2048 | 300B |
-| Chinchilla (2022) | 70B | 32K | 8192 | 64 | 80 | 2048 | 1.4T |
+
+| Model             | Params | Vocab | Embed | Heads | Layers | Context | Pretrain |
+| ----------------- | ------ | ----- | ----- | ----- | ------ | ------- | -------- |
+| Attention (2017)  | 213M   | 37K   | 1024  | 16    | 6      | —       | 160M     |
+| GPT (2018)        | 117M   | 40K   | 768   | 12    | 12     | 512     | 1.25B    |
+| GPT-2 (2019)      | 1.5B   | 50K   | 1600  | 25    | 48     | 1024    | 10B      |
+| GPT-3 (2020)      | 175B   | 50K   | 12288 | 96    | 96     | 2048    | 300B     |
+| LaMDA (2021)      | 137B   | 32K   | 8192  | 128   | 64     | —       | 168B     |
+| Gopher (2021)     | 280B   | 32K   | 16384 | 128   | 80     | 2048    | 300B     |
+| Chinchilla (2022) | 70B    | 32K   | 8192  | 64    | 80     | 2048    | 1.4T     |
 
 ## Fine-Tuning
+
 - **Pretraining**: No labels, weeks to months, GPU/TPU intensive → **Fine-tuning**: Much cheaper, labeled data.
 - **SFT Variants**: instruction/dialogue/safety tuning.
 - **RLHF**: Train a reward model (initialized from SFT model) on human preference pairs → fine-tune SFT model using policy gradients. Captures safety, helpfulness, fairness, and truthfulness.
@@ -87,6 +100,7 @@ Multiple experts + gating network. **Sparse activation** — only some experts a
 - **DPO** (Rafailov 2023): Optimizes preferences directly without an explicit RM.
 
 ### PEFT
+
 - **Adapter** (Houlsby 2019): Insert small modules and train only them
 - **LoRA** (Hu 2021): Approximates weight updates with two low-rank matrices. Original weights frozen. Modules can be swapped
 - **QLoRA** (Dettmers 2023): LoRA on top of quantized weights
@@ -94,10 +108,13 @@ Multiple experts + gating network. **Sparse activation** — only some experts a
 - Cost: full FT > LoRA > soft prompting (good) / Performance: full FT ≥ LoRA ≥ soft prompting
 
 ## Usage
+
 ### Prompt Engineering
+
 Zero-shot, Few-shot (3–5 examples), CoT.
 
 ### Sampling / Decoding
+
 - **Greedy** — argmax, repetitive
 - **Random** — sampling proportional to probability, creative but risk of nonsense
 - **Temperature** — logits / T. T>1 increases diversity, T<1 sharpening
@@ -107,13 +124,17 @@ Zero-shot, Few-shot (3–5 examples), CoT.
 - Task-specific tuning: low T for factual QA, high T for creative tasks
 
 ### Evaluation
+
 3 pillars: (1) evaluation set mirroring production traffic, (2) E2E evaluation (including RAG and agent workflows), (3) rubrics based on business outcomes. 3 methods: quantitative metrics / human evaluation / **LLM autorater** (calibrated with human judgment, watch out for position bias — Shi 2024).
 
 ## Inference Acceleration
+
 ### Trade-off
+
 Quality vs Latency/Cost; Latency vs Cost (throughput).
 
 ### Output Approximation (Potential Accuracy Degradation)
+
 - **Quantization** — FP32 → INT8/INT4. Memory, communication, and hardware fast-path. **QAT** > post-hoc. Example: MobileNet SSD achieved 2× speedup with a 2% accuracy loss (Jacob 2017). per-channel/group granularity (Zhang 2023).
 - **Distillation**:
   - Data distillation (Bucila 2006) — teacher generates synthetic data
@@ -121,23 +142,28 @@ Quality vs Latency/Cost; Latency vs Cost (throughput).
   - On-policy distillation (Agarwal 2024) — teacher feedback on student RL sequences
 
 ### Output Preservation (Identical Accuracy)
+
 - **FlashAttention** (Tri Dao 2022) — IO-aware attention, minimizing data movement between HBM and SRAM/VMEM. 2–4× acceleration
 - **Prefix Caching** — Reuses the KV cache from the prefill phase for requests sharing the same prefix. Provided as **Context Caching** in Google AI Studio and Vertex AI. Do not change prefixes (timestamps, etc.)
 - **Speculative Decoding** (Leviathan 2022) — A small drafter generates candidate tokens first, and the target model verifies them in parallel. With a 10ms target model step + 1ms drafter step, 3 tokens take 13ms instead of 30ms. Quality-neutral
 
 ### Batching/Parallelism
+
 Decode = memory-bound (suitable for batching), Prefill = compute-bound. Sequence/Pipeline/Tensor parallelism. Communication cost is the primary constraint.
 
 ## Applications
+
 - **Code/Math**: AlphaCode 2 (Gemini + search/tools, top 15% on Codeforces), FunSearch (cap-set problem, bin-packing), AlphaGeometry (neuro-symbolic, 25/30 on IMO geometry)
 - Translation, summarization, QA, chatbots, content generation, NLI, text classification, text analysis
 - **Multimodal**: Image/video storytelling, personalized education, assistive technology, medical images + reports, drug discovery
 
 ## Key Takeaways
+
 - Transformer is the foundation; both parameters and data configuration are important (Chinchilla scaling).
 - Fine-tuning sequence: SFT → RLHF/RLAIF/DPO → PEFT (LoRA/soft prompting).
 - Inference acceleration is divided into output approximation (quantization/distillation) and output preservation (FlashAttention/prefix caching/speculative decoding).
 - Sampling parameters (T, top-K, top-P) are tuned depending on the task.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT / LoRA / QLoRA]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/sources/whitepaper_emebddings_vectorstores_v2|Embeddings & Vector Stores]]

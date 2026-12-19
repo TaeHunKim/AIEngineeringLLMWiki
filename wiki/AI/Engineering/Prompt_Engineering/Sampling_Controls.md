@@ -25,6 +25,7 @@ LLM이 계산한 다음 토큰 확률 분포:
 ## Temperature
 
 ### 개념
+
 확률 분포의 **"날카로움"** 을 조절하는 파라미터. 로짓(logit)을 Temperature로 나누어 softmax 적용:
 
 ```
@@ -48,18 +49,19 @@ T=2.0 (높음 — 분산):
 
 ### 실무 설정값
 
-| 태스크 | Temperature | 이유 |
-|------|------------|------|
-| 코드 생성, 수학 | 0.0~0.3 | 정확성 우선 |
-| Q&A, 요약 | 0.3~0.7 | 균형 |
-| 창작 글쓰기 | 0.7~1.2 | 다양성 |
-| 브레인스토밍 | 1.0~1.5 | 창의성 극대화 |
+| 태스크          | Temperature | 이유          |
+| --------------- | ----------- | ------------- |
+| 코드 생성, 수학 | 0.0~0.3     | 정확성 우선   |
+| Q&A, 요약       | 0.3~0.7     | 균형          |
+| 창작 글쓰기     | 0.7~1.2     | 다양성        |
+| 브레인스토밍    | 1.0~1.5     | 창의성 극대화 |
 
 **T=0** (Greedy Decoding): 항상 가장 확률 높은 토큰 선택. 결정론적.
 
 ## Top-K Sampling
 
 ### 개념
+
 확률 상위 **K개 토큰만** 후보로 유지하고 나머지 제거 후 재정규화:
 
 ```
@@ -73,12 +75,14 @@ K=5로 설정:
 ```
 
 ### 장단점
+
 - 확률이 낮은 이상한 토큰(obscure tokens) 차단
 - K를 고정하면 분포 형태에 따라 효과가 달라짐 (분포가 평탄하면 K=5도 많음)
 
 ## Top-P (Nucleus Sampling)
 
 ### 개념
+
 누적 확률이 **P에 도달할 때까지** 상위 토큰만 후보로 유지:
 
 ```
@@ -91,7 +95,9 @@ P=0.9 설정:
 ```
 
 ### Top-P의 장점
+
 분포 형태에 **동적으로 적응**:
+
 - 분포가 집중적일 때 (모델 확신↑): 자동으로 적은 토큰 선택
 - 분포가 평탄할 때 (모델 불확실↑): 자동으로 많은 토큰 선택
 
@@ -100,6 +106,7 @@ Top-K보다 Top-P가 더 안정적인 경향 → **Top-P가 실무에서 더 많
 ## Min-P Sampling (2024)
 
 Top-P의 약점(낮은 확률 토큰 포함 가능성)을 보완:
+
 - 최고 확률 토큰의 확률 × min_p 미만인 토큰 모두 제거
 - 최고 확률이 높을 때 더 강하게 필터링
 - Min-P=0.05~0.1 권장
@@ -124,6 +131,7 @@ response = client.messages.create(
 ## Beam Search (결정론적 방식)
 
 샘플링과 다른 접근: 상위 B개 시퀀스를 동시에 유지하며 탐색:
+
 ```
 B=3으로 설정, 3개 경로 동시 탐색:
   경로1: "오늘 날씨가 좋다" (누적 확률: 0.45×0.6 = 0.27)
@@ -131,6 +139,7 @@ B=3으로 설정, 3개 경로 동시 탐색:
   경로3: "오늘 날씨가 맑다" (누적 확률: 0.15×0.8 = 0.12)
 → 가장 높은 누적 확률 경로 선택
 ```
+
 주로 번역, 요약 등에서 사용. 창의성 낮음.
 
 ## AI Engineering에서의 역할
@@ -187,12 +196,12 @@ complex mathematical or reasoning tasks"
 
 ### 제한하는 이유
 
-| 이유 | 설명 |
-|------|------|
-| **사전 최적화된 샘플링** | 최신 모델은 RLHF, Constitutional AI 등으로 이미 내부 분포가 최적화되어 있어 추가 조정이 불필요하거나 역효과를 낼 수 있음 |
-| **추론 안정성** | 추론(Reasoning) 모델은 Chain-of-Thought를 내부적으로 수행하며, temperature가 낮으면 탐색 다양성이 사라지고 높으면 논리 일관성이 깨짐 |
-| **Safety 훼손 위험** | temperature를 극단값으로 설정하면 안전 필터의 균형이 무너질 수 있음 |
-| **결정론적 출력의 환상** | `temperature=0`도 완전한 결정론적 출력을 보장하지 않으며, 이 오해를 방지하기 위해 아예 제거하는 추세 |
+| 이유                     | 설명                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **사전 최적화된 샘플링** | 최신 모델은 RLHF, Constitutional AI 등으로 이미 내부 분포가 최적화되어 있어 추가 조정이 불필요하거나 역효과를 낼 수 있음             |
+| **추론 안정성**          | 추론(Reasoning) 모델은 Chain-of-Thought를 내부적으로 수행하며, temperature가 낮으면 탐색 다양성이 사라지고 높으면 논리 일관성이 깨짐 |
+| **Safety 훼손 위험**     | temperature를 극단값으로 설정하면 안전 필터의 균형이 무너질 수 있음                                                                  |
+| **결정론적 출력의 환상** | `temperature=0`도 완전한 결정론적 출력을 보장하지 않으며, 이 오해를 방지하기 위해 아예 제거하는 추세                                 |
 
 ### 실무 권고
 
@@ -215,12 +224,15 @@ response = client.messages.create(
 ```
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]
 
 ## 출처
+
 - Holtzman et al. (2020) "The Curious Case of Neural Text Degeneration (Top-P)" — [arXiv:1904.09751](https://arxiv.org/abs/1904.09751)
 - Anthropic API 문서 — [docs.anthropic.com](https://docs.anthropic.com/en/api/getting-started)
 - "Give Me BF16 or Give Me Death: Accuracy-Performance Trade-Offs" (2024) — [arXiv:2411.02355](https://arxiv.org/pdf/2411.02355)
+
 1. OpenAI Community: "temperature is not supported with this model (o3)" — [github.com/openai/openai-python/issues/2104](https://github.com/openai/openai-python/issues/2104)
 2. OpenAI Community: "Temperature in GPT-5 models" — [community.openai.com](https://community.openai.com/t/temperature-in-gpt-5-models/1337133)
 3. OpenAI Developer Blog: "Developer notes on the Realtime API" — [developers.openai.com](https://developers.openai.com/blog/realtime-api)

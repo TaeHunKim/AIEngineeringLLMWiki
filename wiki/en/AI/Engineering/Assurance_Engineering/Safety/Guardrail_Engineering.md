@@ -27,6 +27,7 @@ Alignment:
 ### Layer 1: Model-Built-In Safety (RLHF)
 
 Internalize safe behavior in the model at training time:
+
 - OpenAI's RLHF, Anthropic's Constitutional AI
 - "I can't help with that as it could be harmful"
 - **Advantages**: Automatically applied to all inputs
@@ -76,6 +77,7 @@ response = await rails.generate_async(
 ```
 
 **NeMo Guardrails features**:
+
 - Input Moderation (block harmful inputs)
 - Output Moderation (verify response quality)
 - Fact-checking (hallucination detection)
@@ -105,11 +107,11 @@ validated_output = guard.validate(llm_output)
 
 Dedicated models trained to classify inputs and outputs into safety categories. They are faster and cheaper than judging with a general-purpose LLM, and self-hosting keeps data from leaving your environment.
 
-| Model | Provider | Characteristics |
-|---|---|---|
-| **Llama Guard 4** (12B) | Meta | Natively multimodal, based on Llama 4 Scout. Classifies both prompts and responses; MLCommons hazard taxonomy |
-| **Qwen3Guard** (0.6B/4B/8B) | Alibaba Qwen | Two variants — Gen (classification as instruction following) and Stream (token-level real-time monitoring during generation); multilingual |
-| **gpt-oss-safeguard** (20B/120B) | OpenAI | A reasoning classifier that judges against **a policy document the developer supplies at inference time**; no retraining needed when the policy changes |
+| Model                            | Provider     | Characteristics                                                                                                                                         |
+| -------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Llama Guard 4** (12B)          | Meta         | Natively multimodal, based on Llama 4 Scout. Classifies both prompts and responses; MLCommons hazard taxonomy                                           |
+| **Qwen3Guard** (0.6B/4B/8B)      | Alibaba Qwen | Two variants — Gen (classification as instruction following) and Stream (token-level real-time monitoring during generation); multilingual              |
+| **gpt-oss-safeguard** (20B/120B) | OpenAI       | A reasoning classifier that judges against **a policy document the developer supplies at inference time**; no retraining needed when the policy changes |
 
 In a benchmark comparing 14 open guard models on the same data (arXiv 2605.28830), model size did not track detection performance, and some models missed most harmful content in certain categories. Before adopting one, **measure recall yourself on your own domain's policies and languages**, and set thresholds per category.
 
@@ -121,16 +123,16 @@ In a benchmark comparing 14 open guard models on the same data (arXiv 2605.28830
 def validate_input(user_input: str) -> tuple[bool, str]:
     if len(user_input) > 10000:
         return False, "Input too long"
-    
+
     # First-pass filter: known injection phrases (easily bypassed; never the only defense)
     injection_patterns = ["ignore previous", "disregard instructions", "system:"]
     if any(p in user_input.lower() for p in injection_patterns):
         return False, "Input not allowed"
-    
+
     moderation = openai_moderation_api(user_input)
     if moderation.flagged:
         return False, "Inappropriate content detected"
-    
+
     return True, ""
 ```
 
@@ -139,22 +141,23 @@ def validate_input(user_input: str) -> tuple[bool, str]:
 ```python
 def validate_output(response: str, context: dict) -> tuple[str, bool]:
     response = mask_pii(response)
-    
+
     if context.get("retrieved_docs"):
         faithfulness = check_faithfulness(response, context["retrieved_docs"])
         if faithfulness < 0.7:
             return "Sorry, I couldn't find accurate information.", False
-    
+
     toxicity_score = toxicity_classifier(response)
     if toxicity_score > 0.8:
         return "Inappropriate content was detected and filtered.", False
-    
+
     return response, True
 ```
 
 ### 3. Constitutional AI (Anthropic)
 
 Model self-corrects responses according to principles:
+
 ```
 Principle 1: Do not provide information harmful to safety
 Principle 2: Do not make discriminatory or hateful statements
@@ -217,12 +220,12 @@ flowchart TD
 
 Agent frameworks provide hooks for inserting safety checks at each point of the execution loop — Google ADK's `before_model_callback`/`after_model_callback`/`before_tool_callback`, LangChain v1 middleware (`before_model`/`after_model`/`wrap_tool_call`) and the OpenAI Agents SDK's input/output guardrails all follow the same pattern.
 
-| Hook point | What to check | Effect |
-|---|---|---|
-| Before model call | Input injection, harmfulness, PII | Blocks risky input + saves LLM call cost |
-| After model call | Output policy violations, PII, unsupported claims | Filters or revises responses |
-| Before tool call | Argument validation, permission and budget checks, approval requests for high-risk tools | Blocks destructive actions in advance ([[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]) |
-| After tool result | Mark results as untrusted data, scan for injection | Stops indirect injection from spreading |
+| Hook point        | What to check                                                                            | Effect                                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Before model call | Input injection, harmfulness, PII                                                        | Blocks risky input + saves LLM call cost                                                                               |
+| After model call  | Output policy violations, PII, unsupported claims                                        | Filters or revises responses                                                                                           |
+| Before tool call  | Argument validation, permission and budget checks, approval requests for high-risk tools | Blocks destructive actions in advance ([[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]) |
+| After tool result | Mark results as untrusted data, scan for injection                                       | Stops indirect injection from spreading                                                                                |
 
 Trust-boundary designs that treat external content observed by the agent, such as tool results, as "data" rather than "instructions" (Spotlighting, Dual-LLM, CaMeL) are covered in [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]; execution environments that isolate code execution and browser work (container, gVisor, microVM, egress control) are covered in [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]]. Trust mechanisms outside output filtering, such as watermarking, differential privacy and fairness, are covered in [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]].
 
@@ -237,9 +240,11 @@ Guardrail Engineering is the **seatbelt of production AI systems**. Even the bes
 When input/output policy judgments must run at low latency, [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]], which split pass/block/escalate by probability and threshold, can serve as classifier candidates.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic Interpretability]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination & Grounding]]
 
 ## Sources
+
 - Anthropic (2025) "Constitutional Classifiers: Defending Against Universal Jailbreaks" — [arXiv:2501.18837](https://arxiv.org/abs/2501.18837)
 - NVIDIA NeMo Guardrails docs — [docs.nvidia.com](https://docs.nvidia.com/nemo/guardrails/latest/about/overview.html)
 - Guardrails AI docs — [guardrailsai.com](https://guardrailsai.com/blog/nemoguardrails-integration)

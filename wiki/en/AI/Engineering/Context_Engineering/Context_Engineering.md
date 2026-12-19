@@ -18,14 +18,14 @@ Context Engineering = the art of filling this space most usefully
 
 ## Sub-documents
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt Caching]] | Static prefix design, Cache Breakpoint/TTL |
-| [[en/AI/Engineering/Context_Engineering/LLM_Memory\|LLM_Memory]] | Storage location, scope, persistence, context selection, relationship between Memory and RAG |
-| [[en/AI/Engineering/Context_Engineering/Context_Compression\|Context_Compression]] | LLM Lingua, Map-Reduce, cost reduction |
-| [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]] | Degradation of utilization of long context in LLMs and avoidance strategies |
-| [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format\|Open Knowledge Format (OKF)]] | Open standard for knowledge packaging for AI agents, Markdown+YAML frontmatter bundle (Google Cloud, 2026) |
-| [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management\|Agentic_Context_Management]] | Context Rot, Write/Select/Compress/Isolate, Compaction, Sub-agent Context Isolation |
+| Document                                                                                         | Content                                                                                                    |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt Caching]]                         | Static prefix design, Cache Breakpoint/TTL                                                                 |
+| [[en/AI/Engineering/Context_Engineering/LLM_Memory\|LLM_Memory]]                                 | Storage location, scope, persistence, context selection, relationship between Memory and RAG               |
+| [[en/AI/Engineering/Context_Engineering/Context_Compression\|Context_Compression]]               | LLM Lingua, Map-Reduce, cost reduction                                                                     |
+| [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]]                 | Degradation of utilization of long context in LLMs and avoidance strategies                                |
+| [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format\|Open Knowledge Format (OKF)]]     | Open standard for knowledge packaging for AI agents, Markdown+YAML frontmatter bundle (Google Cloud, 2026) |
+| [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management\|Agentic_Context_Management]] | Context Rot, Write/Select/Compress/Isolate, Compaction, Sub-agent Context Isolation                        |
 
 > Retrieval strategies such as **RAG, GraphRAG, and NL2SQL** are covered in their own chapter.
 > → See [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]]
@@ -47,4 +47,5 @@ Context Engineering = the art of filling this space most usefully
 Context Engineering is the **layer that determines LLM's immediate performance**. Correct context composition alone can improve performance without fine-tuning. RAG architecture design is the core practice of this layer.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]

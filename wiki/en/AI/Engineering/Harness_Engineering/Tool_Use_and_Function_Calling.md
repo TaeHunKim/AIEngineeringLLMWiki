@@ -101,13 +101,13 @@ Anthropic Messages tool definitions use `name`, `description`, and `input_schema
 
 ## Execution Contracts and Failure Handling
 
-| Stage | Contract to verify | Failure handling |
-|---|---|---|
-| Tool selection | allow-list, supported tool version | Do not execute unknown tools |
-| Argument validation | schema + business invariants | Distinguish format errors from business rejection |
-| Authorization and approval | authenticated principal, resource ACL, required approval | Do not trust model-generated user IDs or approval text |
-| Execution | timeout, retry budget, idempotency | Do not immediately repeat writes with uncertain outcomes |
-| Result delivery | match every call ID to a result, size limits | Return structured errors; strip sensitive internal exceptions |
+| Stage                      | Contract to verify                                       | Failure handling                                              |
+| -------------------------- | -------------------------------------------------------- | ------------------------------------------------------------- |
+| Tool selection             | allow-list, supported tool version                       | Do not execute unknown tools                                  |
+| Argument validation        | schema + business invariants                             | Distinguish format errors from business rejection             |
+| Authorization and approval | authenticated principal, resource ACL, required approval | Do not trust model-generated user IDs or approval text        |
+| Execution                  | timeout, retry budget, idempotency                       | Do not immediately repeat writes with uncertain outcomes      |
+| Result delivery            | match every call ID to a result, size limits             | Return structured errors; strip sensitive internal exceptions |
 
 For writes, persist an application-generated operation ID, argument hash, processing status, and result. Reject reuse of an operation ID with different arguments. If the external service supports idempotency keys, reuse the same key when retrying the same business operation. Otherwise, verify the result through queries and reconciliation after a timeout; do not promise exactly-once execution without deduplication.
 
@@ -116,6 +116,7 @@ A model's tool call ID connects a request to its result within a conversation. A
 ## Parallel Tool Calling
 
 Some models can request multiple tool calls in one turn. The application decides whether to execute them concurrently. Execute dependent operations or conflicting writes sequentially, and apply concurrency and timeout limits even to independent reads:
+
 ```python
 # LLM decides to call multiple tools simultaneously
 tool_calls = [
@@ -154,20 +155,20 @@ tool_calls = [
 
 Tools divide into three types by **who defines and executes them** [1]:
 
-| Type | Executor | Examples | Characteristics |
-|---|---|---|---|
-| **Built-in Tools** | Model provider platform | Gemini (Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses (Web/File Search, Code Interpreter, Remote MCP) · Claude (Web Search/Fetch, Code Execution, Bash, Text Editor) | Zero implementation, provider-specific |
-| **Function Tools** | Application code | Developer-defined JSON Schema functions (see Responses API example above) | Full customization, standardizable via [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
-| **Agent Tools / Sub-Agent** | Specialized sub-agent | Orchestrator invokes a sub-agent as a tool ([[en/AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent Architectures]], [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | Separation of concerns and recursive delegation |
+| Type                        | Executor                | Examples                                                                                                                                                                                                                    | Characteristics                                                                                                                     |
+| --------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Built-in Tools**          | Model provider platform | Gemini (Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses (Web/File Search, Code Interpreter, Remote MCP) · Claude (Web Search/Fetch, Code Execution, Bash, Text Editor)                      | Zero implementation, provider-specific                                                                                              |
+| **Function Tools**          | Application code        | Developer-defined JSON Schema functions (see Responses API example above)                                                                                                                                                   | Full customization, standardizable via [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
+| **Agent Tools / Sub-Agent** | Specialized sub-agent   | Orchestrator invokes a sub-agent as a tool ([[en/AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent Architectures]], [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | Separation of concerns and recursive delegation                                                                                     |
 
 By functional role, tools fall into four categories [1][2]:
 
-| Category | Representative Examples | Design Considerations |
-|---|---|---|
-| **Information Retrieval** | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Read-oriented, yet requires authorization, freshness, and exfiltration controls |
-| **API Integration** | Weather, market quote, payment, GitHub REST APIs | Isolate OAuth/API keys; enforce timeouts and idempotency |
-| **System Integration** | Gmail, Drive, Slack, Jira, Salesforce | Permanent side effects (sends, edits, deletes) → least privilege & approval gates |
-| **Human-in-the-Loop** | Confirmation or input requests before irreversible actions ([[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]) | Balances autonomy and safety; standardized server-side via MCP Elicitation |
+| Category                  | Representative Examples                                                                                                                                                                                                                                                                                                                                                           | Design Considerations                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **Information Retrieval** | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Read-oriented, yet requires authorization, freshness, and exfiltration controls   |
+| **API Integration**       | Weather, market quote, payment, GitHub REST APIs                                                                                                                                                                                                                                                                                                                                  | Isolate OAuth/API keys; enforce timeouts and idempotency                          |
+| **System Integration**    | Gmail, Drive, Slack, Jira, Salesforce                                                                                                                                                                                                                                                                                                                                             | Permanent side effects (sends, edits, deletes) → least privilege & approval gates |
+| **Human-in-the-Loop**     | Confirmation or input requests before irreversible actions ([[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]])                                                                                                                                                                                                                                       | Balances autonomy and safety; standardized server-side via MCP Elicitation        |
 
 ---
 
@@ -222,10 +223,12 @@ These three approaches solve the same tool-schema-bloat problem with different t
 Function Calling is a key technology for turning LLMs from text generators into systems that perform real-world actions. It connects many external interactions, including search, DB queries, API calls, and code execution, through structured requests and results. It shares schema constraints with Structured Output ([[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]), while execution permissions and side effects require separate contracts. MCP standardizes tool discovery and communication; it does not replace provider-specific API adapters.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]
 [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## Sources
+
 - OpenAI Function Calling docs — [platform.openai.com](https://platform.openai.com/docs/guides/function-calling)
 - Anthropic Tool Use docs — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)

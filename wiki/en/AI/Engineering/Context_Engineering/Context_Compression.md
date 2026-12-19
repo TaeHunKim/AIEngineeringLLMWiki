@@ -68,6 +68,7 @@ compressed_docs = [
 ### 3. Map-Reduce Summarization (Long Documents)
 
 When it's difficult to process the entire document at once:
+
 ```mermaid
 flowchart TD
     D[Long document] -->|split into chunks| C1[Chunk1] & C2[Chunk2] & C3[Chunk3]
@@ -84,6 +85,7 @@ Conversation history trimming and compaction operate on session-wide state. See 
 ### 5. Selective Context
 
 Don't always include all tool descriptions and few-shot examples; dynamically select only what's needed:
+
 ```python
 # Include only query-relevant tools
 def select_relevant_tools(query: str, all_tools: list) -> list:
@@ -95,12 +97,12 @@ def select_relevant_tools(query: str, all_tools: list) -> list:
 
 ## Compression Technique Comparison
 
-| Technique | Compression rate | Quality loss | Speed | Suitable case |
-|------|-------|---------|------|-----------|
-| LLM Lingua | 50~80% | Low | Fast | RAG context |
-| LLM Summarization | 70~90% | Medium | Slow | Long document processing |
-| Contextual Compression | 40~60% | Low | Medium | RAG chunks |
-| Conv. Summary Memory | 60~80% | Low | Slow | Long conversation sessions |
+| Technique              | Compression rate | Quality loss | Speed  | Suitable case              |
+| ---------------------- | ---------------- | ------------ | ------ | -------------------------- |
+| LLM Lingua             | 50~80%           | Low          | Fast   | RAG context                |
+| LLM Summarization      | 70~90%           | Medium       | Slow   | Long document processing   |
+| Contextual Compression | 40~60%           | Low          | Medium | RAG chunks                 |
+| Conv. Summary Memory   | 60~80%           | Low          | Slow   | Long conversation sessions |
 
 ## Lost in the Middle Problem
 
@@ -111,9 +113,11 @@ Information in the middle of the context window is used less than information at
 Context Compression simultaneously achieves both **cost optimization** and **performance improvement**. Removing unnecessary tokens reduces API costs, and concentrating on core information improves model response quality. It is especially the key technique for managing accumulated context in Agent systems with long context windows.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]
 
 ## Sources
+
 - Jiang et al. (2023) "LLMLingua: Compressing Prompts for Accelerated Inference" — [arXiv:2310.05736](https://arxiv.org/abs/2310.05736)
 - Liu et al. (2023) "Lost in the Middle: How Language Models Use Long Contexts" — [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)
 - LangChain "Contextual Compression" — [python.langchain.com](https://python.langchain.com/docs/how_to/contextual_compression/)

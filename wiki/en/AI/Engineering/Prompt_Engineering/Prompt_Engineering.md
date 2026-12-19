@@ -11,14 +11,14 @@ nav_order: 20
 
 ## Sub-documents
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting\|System_and_Role_Prompting]] | System Prompt structure design, role assignment, Constitutional AI |
-| [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting\|Few_shot_Prompting]] | Learning by example — Zero/One/Few-shot (Brown 2020) |
-| [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought\|Chain_of_Thought]] | Inducing step-by-step reasoning — CoT/ToT/Self-Consistency |
-| [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls\|Sampling_Controls]] | Controlling output diversity with Temperature/Top-K/Top-P/Min-P |
-| [[en/AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]] | Distinguishing JSON·Schema·semantic validation, provider contracts and failure handling |
-| [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] | APE/OPRO/TextGrad·GEPA, DSPy selection·compilation·independent evaluation |
+| Document                                                                                              | Content                                                                                 |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting\|System_and_Role_Prompting]]         | System Prompt structure design, role assignment, Constitutional AI                      |
+| [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting\|Few_shot_Prompting]]                       | Learning by example — Zero/One/Few-shot (Brown 2020)                                    |
+| [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought\|Chain_of_Thought]]                           | Inducing step-by-step reasoning — CoT/ToT/Self-Consistency                              |
+| [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls\|Sampling_Controls]]                         | Controlling output diversity with Temperature/Top-K/Top-P/Min-P                         |
+| [[en/AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]]                         | Distinguishing JSON·Schema·semantic validation, provider contracts and failure handling |
+| [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] | APE/OPRO/TextGrad·GEPA, DSPy selection·compilation·independent evaluation               |
 
 Reusing a static prefix is covered in [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]], and increasing inference-time compute in [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test-Time Compute Scaling]].
 
@@ -53,8 +53,10 @@ Reasoning models like o1/o3, Claude Extended Thinking, and Gemini Deep Think per
 Prompt Engineering is a means to adjust behavior without changing weights. The improvement effect varies depending on the task and the cause of failure, and it is evaluated separately from retrieval, tool, and training data issues.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]
 
 ## Sources
+
 - Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
 - OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

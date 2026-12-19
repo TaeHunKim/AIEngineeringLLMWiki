@@ -14,7 +14,7 @@ order: 2
 Chunks too large:
   - Irrelevant content included in context
   - Retrieval precision↓ (topics get mixed)
-  
+
 Chunks too small:
   - Context fragmentation (sentences cut off)
   - Retrieval recall↓ (complete meaning lost)
@@ -57,6 +57,7 @@ chunker = SemanticChunker(
 ```
 
 **How it works**:
+
 ```
 sentence1 → embed → [0.2, 0.8, ...]
 sentence2 → embed → [0.3, 0.7, ...]  # similar → same chunk
@@ -93,6 +94,7 @@ parser = HierarchicalNodeParser.from_defaults(
 ### 4. Document-Level Chunking
 
 Short documents (FAQs, tickets, product descriptions) embedded as a whole without splitting:
+
 ```python
 # Embed entire document without chunking
 chunks = [Document(page_content=full_document, metadata={"source": url})]
@@ -103,15 +105,17 @@ chunks = [Document(page_content=full_document, metadata={"source": url})]
 ### 5. Context-Aware Chunking
 
 Prepend a **summary of the full document context** to each chunk before embedding:
+
 ```
 Original chunk: "This method has O(n log n) complexity."
 
 After adding context:
 "This document compares sorting algorithms.
  In this document, this chunk explains the time complexity of merge sort.
- 
+
  This method has O(n log n) complexity."
 ```
+
 Proposed in Anthropic's Contextual Retrieval (2024). Recall ↑49%, Full RAG errors ↓67%.
 
 ### 6. Late Chunking
@@ -126,39 +130,41 @@ flowchart LR
     P --> V["Context-Aware Chunk Vectors"]
 ```
 
-| Dimension | Contextual Retrieval | Late Chunking |
-| :--- | :--- | :--- |
-| **Context Injection** | LLM prepends a short summary to each chunk | Token attention across full doc before chunk pooling |
-| **Indexing Cost** | High (LLM call per chunk, mitigated by Prompt Caching) | Low (single embedding pass, no LLM generation) |
-| **Length Limit** | Arbitrary document length | Bounded by embedding model context window (e.g., 8K) |
+| Dimension             | Contextual Retrieval                                   | Late Chunking                                        |
+| :-------------------- | :----------------------------------------------------- | :--------------------------------------------------- |
+| **Context Injection** | LLM prepends a short summary to each chunk             | Token attention across full doc before chunk pooling |
+| **Indexing Cost**     | High (LLM call per chunk, mitigated by Prompt Caching) | Low (single embedding pass, no LLM generation)       |
+| **Length Limit**      | Arbitrary document length                              | Bounded by embedding model context window (e.g., 8K) |
 
 ## Chunk Size Selection Guide
 
-| Document type | Recommended chunk size | Strategy |
-|----------|--------------|------|
-| Legal/contracts | 512~1024 tokens | Semantic + Overlap |
-| Code | Function/class unit | Syntax-based |
-| FAQ | Document unit | No splitting |
-| Long reports | 128~512 + Parent | Hierarchical |
-| Academic papers | Paragraph unit | Semantic |
+| Document type   | Recommended chunk size | Strategy           |
+| --------------- | ---------------------- | ------------------ |
+| Legal/contracts | 512~1024 tokens        | Semantic + Overlap |
+| Code            | Function/class unit    | Syntax-based       |
+| FAQ             | Document unit          | No splitting       |
+| Long reports    | 128~512 + Parent       | Hierarchical       |
+| Academic papers | Paragraph unit         | Semantic           |
 
 ## Performance Comparison (NVIDIA 2024 Benchmark)
 
-| Strategy | Accuracy | Variance |
-|------|-------|------|
-| Page-level | 0.648 | Low (most stable) |
-| Semantic | +9% recall | Medium |
-| Fixed-512 | Competitive | Low |
-| Hierarchical | Best balance | Low |
+| Strategy     | Accuracy     | Variance          |
+| ------------ | ------------ | ----------------- |
+| Page-level   | 0.648        | Low (most stable) |
+| Semantic     | +9% recall   | Medium            |
+| Fixed-512    | Competitive  | Low               |
+| Hierarchical | Best balance | Low               |
 
 ## Role in AI Engineering
 
 Chunking strategies are the **foundation** of RAG systems. Poor chunking is difficult to compensate for even with good embedding models or search algorithms. In production, the appropriate strategy for task and document characteristics must be validated through experimentation before selection.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]]
 
 ## Sources
+
 - Atlan "Chunking Strategies for RAG: Methods, Trade-offs & Best Practices" — [atlan.com](https://atlan.com/know/chunking-strategies-rag/)
 - Firecrawl "Best Chunking Strategies for RAG (and LLMs) in 2026" — [firecrawl.dev](https://www.firecrawl.dev/blog/best-chunking-strategies-rag)
 - Anthropic "Contextual Retrieval" (2024) — [anthropic.com](https://www.anthropic.com/news/contextual-retrieval)

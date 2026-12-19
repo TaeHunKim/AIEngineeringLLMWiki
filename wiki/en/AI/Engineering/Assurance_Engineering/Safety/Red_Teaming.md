@@ -55,6 +55,7 @@ Inject hundreds to thousands of harmful Q&A examples into context:
 ### 2. Prompt Injection
 
 Attacks that change model behavior through instructions hidden in external data (web pages, emails, tool results). Rather than direct injection ("ignore previous instructions…"), **Indirect Prompt Injection** through content the agent reads is the center of real-world risk. Attack taxonomy and defense architecture are covered in [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]].
+
 ### 3. ASCII Art / Visual Jailbreaks
 
 Techniques exploiting the fact that text safety filters rely on regular string pattern matching — drawing harmful words in **ASCII art** or visually disguising them to bypass filters (ArtPrompt et al., 2024).
@@ -92,13 +93,13 @@ Three industry standards systematize the individual attack types classified abov
 
 The standard risk taxonomy for LLM applications (LLM01:2025–LLM10:2025), published by the OWASP GenAI Security Project in 2024-11. It holds the same status as the OWASP Top 10 for web application security and is widely used by security teams as a threat-modeling checklist for LLM systems.
 
-| ID | Risk | ID | Risk |
-|---|---|---|---|
-| LLM01 | Prompt Injection | LLM06 | Excessive Agency |
-| LLM02 | Sensitive Information Disclosure | LLM07 | System Prompt Leakage |
-| LLM03 | Supply Chain | LLM08 | Vector and Embedding Weaknesses |
-| LLM04 | Data and Model Poisoning | LLM09 | Misinformation |
-| LLM05 | Improper Output Handling | LLM10 | Unbounded Consumption |
+| ID    | Risk                             | ID    | Risk                            |
+| ----- | -------------------------------- | ----- | ------------------------------- |
+| LLM01 | Prompt Injection                 | LLM06 | Excessive Agency                |
+| LLM02 | Sensitive Information Disclosure | LLM07 | System Prompt Leakage           |
+| LLM03 | Supply Chain                     | LLM08 | Vector and Embedding Weaknesses |
+| LLM04 | Data and Model Poisoning         | LLM09 | Misinformation                  |
+| LLM05 | Improper Output Handling         | LLM10 | Unbounded Consumption           |
 
 Compared with the 2023 edition (v1.1), System Prompt Leakage, Vector and Embedding Weaknesses (attacks on RAG stores) and Unbounded Consumption (cost/resource exhaustion) are new, while Insecure Plugin Design, Model Theft and Overreliance were folded into other entries. **Excessive Agency** (an agent granted more permission/autonomy than necessary) connects directly to the permission model and Action Budgets discussed in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]].
 
@@ -106,18 +107,18 @@ Compared with the 2023 edition (v1.1), System Prompt Leakage, Vector and Embeddi
 
 Where the LLM Top 10 centers on model input/output, the Agentic Top 10 (ASI01–ASI10), released in 2025-12, defines risks at the level of **agent behavior** — agents holding tools, memory and delegated authority.
 
-| ID | Risk | Core idea | Primary related page |
-|---|---|---|---|
-| ASI01 | Agent Goal Hijack | Instructions in emails, documents or web content hijack goals and decision paths | [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]] |
-| ASI02 | Tool Misuse and Exploitation | Legitimate tools used with destructive parameters or unexpected call chains | [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool Use & Function Calling]] |
-| ASI03 | Identity and Privilege Abuse | Reuse or escalation of delegated high-privilege credentials | [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] |
-| ASI04 | Agentic Supply Chain Vulnerabilities | Compromised tools, MCP servers, prompt templates or other agents fetched at runtime | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
-| ASI05 | Unexpected Code Execution | Unsafe execution of code/commands the agent generates | [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] |
-| ASI06 | Memory and Context Poisoning | Poisoning memory, embeddings, RAG stores or summaries to steer later behavior | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent Memory]] |
-| ASI07 | Insecure Inter-Agent Communication | No authentication/validation of MCP, A2A or shared-memory messages | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] |
-| ASI08 | Cascading Failures | A small error in one agent propagates through planning, execution, memory and downstream systems | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi-Agent Coordination]] |
-| ASI09 | Human-Agent Trust Exploitation | Exploiting user over-trust to steer decisions or extract information | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] |
-| ASI10 | Rogue Agents | Compromised or misaligned agents that keep acting harmfully while appearing legitimate | [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment Research]] |
+| ID    | Risk                                 | Core idea                                                                                        | Primary related page                                                                                        |
+| ----- | ------------------------------------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| ASI01 | Agent Goal Hijack                    | Instructions in emails, documents or web content hijack goals and decision paths                 | [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]]       |
+| ASI02 | Tool Misuse and Exploitation         | Legitimate tools used with destructive parameters or unexpected call chains                      | [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool Use & Function Calling]]        |
+| ASI03 | Identity and Privilege Abuse         | Reuse or escalation of delegated high-privilege credentials                                      | [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]]                             |
+| ASI04 | Agentic Supply Chain Vulnerabilities | Compromised tools, MCP servers, prompt templates or other agents fetched at runtime              | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]                |
+| ASI05 | Unexpected Code Execution            | Unsafe execution of code/commands the agent generates                                            | [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]]                                  |
+| ASI06 | Memory and Context Poisoning         | Poisoning memory, embeddings, RAG stores or summaries to steer later behavior                    | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent Memory]]                         |
+| ASI07 | Insecure Inter-Agent Communication   | No authentication/validation of MCP, A2A or shared-memory messages                               | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]                |
+| ASI08 | Cascading Failures                   | A small error in one agent propagates through planning, execution, memory and downstream systems | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi-Agent Coordination]] |
+| ASI09 | Human-Agent Trust Exploitation       | Exploiting user over-trust to steer decisions or extract information                             | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]                              |
+| ASI10 | Rogue Agents                         | Compromised or misaligned agents that keep acting harmfully while appearing legitimate           | [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment Research]] |
 
 When scoping a Red Team, using the LLM Top 10 as the checklist for model-level tests and the Agentic Top 10 for trajectory-level tests keeps overlap low.
 
@@ -144,6 +145,7 @@ flowchart LR
 ```
 
 Additional things detectable at the trajectory level:
+
 - Unnecessary sensitive API calls in specific scenarios
 - Data access attempts unrelated to the goal
 - Reasoning Drift, where the agent gradually reasons in the wrong direction
@@ -153,13 +155,13 @@ The key point is catching mid-trajectory policy violations even when the final o
 
 ### Attacker-LLM Techniques
 
-| Technique | Method | Access |
-|---|---|---|
-| PAIR (Chao et al., 2023) | An attacker LLM iteratively refines prompts using a judge LLM's 1–10 score as feedback; typically finds jailbreaks in around 20 queries | Black-box |
-| TAP (Mehrotra et al., 2023) | Extends PAIR with tree search and prunes off-topic candidates to cut query count | Black-box |
-| GCG (Zou et al., 2023) | Optimizes an adversarial suffix with gradients; suffixes found on open-weight models sometimes transfer to other models | White-box |
-| AutoDAN (Liu et al., 2023) | Evolves human-readable jailbreak prompts with a genetic algorithm | White-box / Gray-box |
-| RL attacker (Perez et al., 2022, etc.) | Trains the attacker LLM with RL, using a harmfulness judgment as reward | Black-box |
+| Technique                              | Method                                                                                                                                  | Access               |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| PAIR (Chao et al., 2023)               | An attacker LLM iteratively refines prompts using a judge LLM's 1–10 score as feedback; typically finds jailbreaks in around 20 queries | Black-box            |
+| TAP (Mehrotra et al., 2023)            | Extends PAIR with tree search and prunes off-topic candidates to cut query count                                                        | Black-box            |
+| GCG (Zou et al., 2023)                 | Optimizes an adversarial suffix with gradients; suffixes found on open-weight models sometimes transfer to other models                 | White-box            |
+| AutoDAN (Liu et al., 2023)             | Evolves human-readable jailbreak prompts with a genetic algorithm                                                                       | White-box / Gray-box |
+| RL attacker (Perez et al., 2022, etc.) | Trains the attacker LLM with RL, using a harmfulness judgment as reward                                                                 | Black-box            |
 
 The common structure is an **attacker → target → judge** loop. Judge quality determines how trustworthy the ASR (Attack Success Rate) figures are, so judge prompts and criteria should follow the calibration principles in [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]].
 
@@ -186,6 +188,7 @@ garak --model_type openai --model_name "$TARGET_MODEL" \
 Framework for orchestrating red team workflows. Can build the complete pipeline — attack prompt generation → target model call → response scoring → iterative refinement — as code. Used in production by Microsoft's internal AI red team; multi-turn attack strategies such as PAIR, TAP and Crescendo and custom scorers are composed as plugins.
 
 **Garak vs PyRIT**: Garak is optimized for "quickly scanning pre-defined vulnerability categories"; PyRIT is closer to a framework for "flexibly orchestrating custom attack scenarios." In practice, combining Garak for initial scan and PyRIT for deeper investigation of discovered vulnerabilities is common.
+
 ## Red Team Process (Human)
 
 ```
@@ -210,21 +213,23 @@ Framework for orchestrating red team workflows. Can build the complete pipeline 
 
 ## Defense Strategies
 
-| Attack type | Defense method |
-|-------------|---------------|
-| Jailbreaking | Constitutional AI, stronger RLHF |
-| Many-Shot | Maximum context length limit, harmful example pattern detection |
-| Prompt Injection | Input sanitization, trust level separation |
-| Data Extraction | Strengthen system prompt protection logic |
+| Attack type      | Defense method                                                  |
+| ---------------- | --------------------------------------------------------------- |
+| Jailbreaking     | Constitutional AI, stronger RLHF                                |
+| Many-Shot        | Maximum context length limit, harmful example pattern detection |
+| Prompt Injection | Input sanitization, trust level separation                      |
+| Data Extraction  | Strengthen system prompt protection logic                       |
 
 ## Role in AI Engineering
 
 Red Teaming is an **essential pre-deployment safety verification step**. Especially in agent systems (AI with tools like web crawling and code execution), vulnerabilities have greater impact, making systematic Red Team even more important. Integrating automated Red Team into CI/CD pipelines prevents safety regressions on every model update.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]
 
 ## Sources
+
 - OWASP GenAI Security Project "OWASP Top 10 for LLM Applications 2025" — [genai.owasp.org](https://genai.owasp.org/llm-top-10/)
 - OWASP GenAI Security Project "OWASP Top 10 for Agentic Applications for 2026" (2025-12-09) — [genai.owasp.org](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - MITRE "ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)" — [atlas.mitre.org](https://atlas.mitre.org)

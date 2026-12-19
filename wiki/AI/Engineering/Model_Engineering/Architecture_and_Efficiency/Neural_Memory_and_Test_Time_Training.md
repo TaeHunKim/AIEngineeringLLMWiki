@@ -66,30 +66,32 @@ TTT·Titans가 "긴 입력 문맥을 추론 중 파라미터에 압축"하는 �
 
 ## 4대 시퀀스 메모리 패러다임 비교
 
-| 패러다임 | 메모리 위치·형태 | 메모리 복잡도 | 추론 중 가중치 갱신 | 강점 | 한계 |
-|---|---|---|---|---|---|
-| **Full Attention (KV Cache)** | 토큰별 K/V 텐서 | $O(N)$ | 없음 | 임의 위치 정밀 문자열 회상 | 초장문에서 HBM·대역폭 병목 |
-| **Hybrid SSM / Linear Attention** | 고정 크기 상태 + 소수 Full Attention | $O(1)$ + 축소 KV | 없음 | 장문 처리량·효율 우수 | 순수 SSM은 정밀 회상 저하 |
-| **TTT / Titans (Neural Memory)** | Fast Weights (MLP 가중치) | $O(1)$ | **예 (경사 스텝)** | 초장문 압축, 스트리밍 적응 | 서빙 엔진 커널·배칭 생태계 초기 단계 |
-| **Engram (Conditional Memory)** | 해시 기반 정적 룩업 테이블 | $O(1)$ 조회 | 없음 (학습 시 구축) | 정적 지식 오프로딩, HBM 절감·프리페치 | 장기 대화 문맥 자체가 아닌 정적 지식 담당 |
+| 패러다임                          | 메모리 위치·형태                     | 메모리 복잡도    | 추론 중 가중치 갱신 | 강점                                  | 한계                                      |
+| --------------------------------- | ------------------------------------ | ---------------- | ------------------- | ------------------------------------- | ----------------------------------------- |
+| **Full Attention (KV Cache)**     | 토큰별 K/V 텐서                      | $O(N)$           | 없음                | 임의 위치 정밀 문자열 회상            | 초장문에서 HBM·대역폭 병목                |
+| **Hybrid SSM / Linear Attention** | 고정 크기 상태 + 소수 Full Attention | $O(1)$ + 축소 KV | 없음                | 장문 처리량·효율 우수                 | 순수 SSM은 정밀 회상 저하                 |
+| **TTT / Titans (Neural Memory)**  | Fast Weights (MLP 가중치)            | $O(1)$           | **예 (경사 스텝)**  | 초장문 압축, 스트리밍 적응            | 서빙 엔진 커널·배칭 생태계 초기 단계      |
+| **Engram (Conditional Memory)**   | 해시 기반 정적 룩업 테이블           | $O(1)$ 조회      | 없음 (학습 시 구축) | 정적 지식 오프로딩, HBM 절감·프리페치 | 장기 대화 문맥 자체가 아닌 정적 지식 담당 |
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|---|---|
-| **본 문서 (Neural_Memory_and_Test_Time_Training)** | 모델 아키텍처 내부의 추론 시점 가중치 갱신(TTT·Titans/MIRAS) 및 $O(1)$ 조건부 메모리(Engram) |
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN, Hybrid SSM, MLA/NSA/DSA/mHC 등 코어 아키텍처 설계 |
-| [[AI/Engineering/Context_Engineering/LLM_Memory\|LLM_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] | 애플리케이션·외부 DB 계층의 세션/사용자 기억 관리 |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | 서빙 인프라 계층의 KV Cache 오프로딩(LMCache·Mooncake)과 분산 실행 |
+| 문서                                                                                                                                             | 다루는 것                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| **본 문서 (Neural_Memory_and_Test_Time_Training)**                                                                                               | 모델 아키텍처 내부의 추론 시점 가중치 갱신(TTT·Titans/MIRAS) 및 $O(1)$ 조건부 메모리(Engram) |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]]                        | Dense vs MoE, RoPE/YaRN, Hybrid SSM, MLA/NSA/DSA/mHC 등 코어 아키텍처 설계                   |
+| [[AI/Engineering/Context_Engineering/LLM_Memory\|LLM_Memory]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] | 애플리케이션·외부 DB 계층의 세션/사용자 기억 관리                                            |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]]                                           | 서빙 인프라 계층의 KV Cache 오프로딩(LMCache·Mooncake)과 분산 실행                           |
 
 ## AI Engineering에서의 역할
 
 신경 메모리와 조건부 메모리는 "컨텍스트 창을 무한정 키우고 HBM에 KV Cache를 쌓는" 기존 스케일링의 물리적 한계에 대한 아키텍처 해답이다. 프로덕션 서빙 커널과 오픈웨이트 채택이 성숙할수록, 애플리케이션 팀이 외부 RAG·Compaction만으로 감당하던 장기 문맥 유지와 정적 지식 비용 중 상당 부분이 모델 내부 계층으로 흡수될 수 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training_and_Continual_Learning]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed_Serving]]
 
 ## 출처
+
 - [1] Sun et al. (2024) "Learning to (Learn at Test Time): RNNs with Expressive Hidden States" — [arXiv:2407.04620](https://arxiv.org/abs/2407.04620)
 - [2] Feng et al. (2026) "In-Place Test-Time Training" — [arXiv:2604.06169](https://arxiv.org/abs/2604.06169)
 - [3] Behrouz, Zhong & Mirrokni (Google Research, 2025) "Titans: Learning to Memorize at Test Time" — [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)

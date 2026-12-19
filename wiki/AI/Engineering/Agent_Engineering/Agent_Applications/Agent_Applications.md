@@ -10,16 +10,17 @@ order: 0
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] | 컨텍스트 파일(AGENTS.md), spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬, ACI |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents\|Deep_Research_Agents]] | Planner/Researcher/Synthesizer 구조, bounded sub-agent, 인용 검증, BrowseComp |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] | Claude/OpenAI CUA/Gemini 화면·브라우저 조작, Vision vs DOM 하이브리드, 샌드박스 안전 설계 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice Agents]] | Pipecat/LiveKit WebRTC, 턴 테이킹·VAD, Cascaded vs Native S2S 초저지연 음성 에이전트 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, kill switch/HITL, 정지·인터럽트 준수 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic_Commerce]] | UCP·ACP(checkout), AP2(Mandate), x402·MPP(정산) 계층, AgentCore Payments, 인프라 강제 지출 한도 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]] | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 |
+| 문서                                                                                               | 내용                                                                                                   |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]]               | 컨텍스트 파일(AGENTS.md), spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬, ACI                  |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents\|Deep_Research_Agents]] | Planner/Researcher/Synthesizer 구조, bounded sub-agent, 인용 검증, BrowseComp                          |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]]   | Claude/OpenAI CUA/Gemini 화면·브라우저 조작, Vision vs DOM 하이브리드, 샌드박스 안전 설계              |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice Agents]]                 | Pipecat/LiveKit WebRTC, 턴 테이킹·VAD, Cascaded vs Native S2S 초저지연 음성 에이전트                   |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]     | METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, kill switch/HITL, 정지·인터럽트 준수         |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]]       | 위임형·병렬형·선제형, 트리거·승인 게이트·알림, GPT-6 Pro parallel agents·Claude Duet                   |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce\|Agentic_Commerce]]         | UCP·ACP(checkout), AP2(Mandate), x402·MPP(정산) 계층, AgentCore Payments, 인프라 강제 지출 한도        |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]]           | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 |
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]

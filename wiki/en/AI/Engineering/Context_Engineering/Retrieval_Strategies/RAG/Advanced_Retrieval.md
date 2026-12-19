@@ -64,15 +64,15 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 
 ### Key Reranker Model Comparison
 
-| Model | Type | Characteristics |
-|------|------|------|
-| **BAAI/bge-reranker-v2-m3** | Cross-encoder (open) | Multilingual, 568M params, the default self-hosted choice |
-| **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (open) | LLM-based, multilingual and long documents; choose size for latency/accuracy |
-| **Cohere Rerank 4 (Pro / Fast)** | API | Managed, multilingual, semi-structured JSON, 32K context |
-| **Voyage rerank-3** | API | Up to 32K context, natural-language instruction following |
-| **Jina Reranker v3 / v3.5** | Open weights / API | 0.6B listwise (LBNL architecture), multilingual, 131K context in v3.5 |
-| **ColBERT v2** | Late Interaction | Token-level MaxSim; fast reranking via pre-indexing |
-| **FlashRank** | Cross-encoder (lightweight) | MiniLM-based, runs on CPU |
+| Model                            | Type                        | Characteristics                                                              |
+| -------------------------------- | --------------------------- | ---------------------------------------------------------------------------- |
+| **BAAI/bge-reranker-v2-m3**      | Cross-encoder (open)        | Multilingual, 568M params, the default self-hosted choice                    |
+| **Qwen3-Reranker** (0.6B/4B/8B)  | Cross-encoder (open)        | LLM-based, multilingual and long documents; choose size for latency/accuracy |
+| **Cohere Rerank 4 (Pro / Fast)** | API                         | Managed, multilingual, semi-structured JSON, 32K context                     |
+| **Voyage rerank-3**              | API                         | Up to 32K context, natural-language instruction following                    |
+| **Jina Reranker v3 / v3.5**      | Open weights / API          | 0.6B listwise (LBNL architecture), multilingual, 131K context in v3.5        |
+| **ColBERT v2**                   | Late Interaction            | Token-level MaxSim; fast reranking via pre-indexing                          |
+| **FlashRank**                    | Cross-encoder (lightweight) | MiniLM-based, runs on CPU                                                    |
 
 Rankings differ by benchmark, domain and language, so pick by comparing 2–3 candidates directly on query–answer pairs from your own data [1].
 
@@ -124,6 +124,7 @@ Lower latency    ← FlashRank / RRF / Bi-encoder alone
 ```
 
 **Practical tips:**
+
 - Typically retrieve 50–100 in Stage 1 and narrow to 3–5 in Stage 2
 - Truncating documents to around 512 tokens balances reranking speed and quality
 - For static corpora, caching query–document scores avoids duplicate cost
@@ -140,6 +141,7 @@ General LLMs can also be used as rerankers. Two approaches [8][9]:
 #### Trade-offs vs. Dedicated Cross-Encoder Models
 
 Using a general-purpose LLM as a listwise reranker is several to more than ten times slower and more expensive than a dedicated cross-encoder, and often doesn't beat dedicated models on benchmark accuracy either (from a dedicated-reranker vendor's own measurements [8], so treat it as a trend rather than exact figures). Main drawbacks:
+
 - **Score inconsistency**: LLMs aren't trained to output stable absolute scores (0–1), so calibration is poor
 - **Pointwise fragility**: evaluating candidates individually loses relative comparison signals between documents
 - **Unsuitable for real time**: hard to process dozens of candidates within an interactive latency budget
@@ -153,7 +155,9 @@ Using a general-purpose LLM as a listwise reranker is several to more than ten t
 ## Query Transformation
 
 ### Query Rewriting
+
 Transform original query into a more effective form for retrieval:
+
 ```python
 rewrite_prompt = """
 Transform the following user question into a keyword-focused query
@@ -165,7 +169,9 @@ optimized_query = llm.invoke(rewrite_prompt.format(query=user_query)).content
 ```
 
 ### Step-Back Prompting
+
 Transform specific questions into more abstract questions to retrieve background knowledge:
+
 ```
 Original: "How does GPT-4's RLHF work?"
 Step-back: "How are LLMs trained with reinforcement learning?"
@@ -173,7 +179,9 @@ Step-back: "How are LLMs trained with reinforcement learning?"
 ```
 
 ### Multi-Query Retrieval
+
 Expand a single query into multiple queries from different perspectives:
+
 ```python
 multi_query_prompt = """
 Rewrite the following question in 5 different versions from various perspectives:
@@ -190,7 +198,9 @@ queries = llm.invoke(multi_query_prompt).content.splitlines()
 ```
 
 ### Decomposition
+
 Break complex questions into sub-questions then retrieve step by step:
+
 ```
 Complex question: "Compare Company A and Company B's 2024 revenue and operating profit, then calculate growth rate"
 
@@ -203,6 +213,7 @@ Sub-questions:
 ```
 
 ### HyDE (Hypothetical Document Embeddings)
+
 A zero-shot query expansion technique proposed by Gao et al. (2022) [10]. To bridge the **Query-Document Gap** between short questions and long explanatory documents, the LLM first generates a hypothetical answer document, and the system searches the vector DB using the **embedding of that hypothetical document**. Thanks to the dense encoder bottleneck, semantic direction is preserved even when the hypothetical passage contains factual errors, improving recall in specialized domains (medical, legal, technical docs). A **Multi-HyDE** variant generates multiple hypothetical passages and averages their embeddings.
 
 ```python
@@ -229,6 +240,7 @@ def hyde_embed(query: str) -> list[float]:
 ## RAG Fusion
 
 Pattern combining Multi-query + RRF:
+
 ```mermaid
 flowchart TD
     Q[User query] -->|Generate 4 queries with LLM| Q1[Query1] & Q2[Query2] & Q3[Query3] & Q4[Query4]
@@ -243,6 +255,7 @@ flowchart TD
 ## Contextual Compression
 
 Extract only actually relevant parts from retrieved chunks:
+
 ```python
 import os
 from langchain_openai import ChatOpenAI
@@ -258,21 +271,23 @@ compressed_docs = [
 
 ## Evaluation Metrics
 
-| Metric | Meaning | Calculation |
-|------|------|------|
-| **Precision@K** | Ratio of relevant documents in top K | TP / K |
-| **Recall@K** | Ratio of all relevant documents included in top K | TP / Total relevant |
-| **MRR** | Mean reciprocal rank of first relevant document | Σ(1/rank_i) / N |
-| **NDCG** | Ranking quality (considers relevance + order) | Complex calculation |
+| Metric          | Meaning                                           | Calculation         |
+| --------------- | ------------------------------------------------- | ------------------- |
+| **Precision@K** | Ratio of relevant documents in top K              | TP / K              |
+| **Recall@K**    | Ratio of all relevant documents included in top K | TP / Total relevant |
+| **MRR**         | Mean reciprocal rank of first relevant document   | Σ(1/rank_i) / N     |
+| **NDCG**        | Ranking quality (considers relevance + order)     | Complex calculation |
 
 ## Role in AI Engineering
 
 Advanced Retrieval is the **precision layer** of the RAG pipeline. If basic retrieval "finds relevant documents," advanced retrieval "provides the most useful context in optimal form." Reranking alone can improve RAG response quality by 15~30%.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]
 
 ## Sources
+
 1. Reranking for RAG: +40% Accuracy with Cross-Encoders (2025 Guide) — [ailog.fr](https://app.ailog.fr/en/blog/guides/reranking)
 2. Build BGE Reranker: Cross-Encoder Reranking for Better RAG — [markaicode.com](https://markaicode.com/bge-reranker-cross-encoder-reranking-rag/)
 3. Cohere Rerank Best Practices — [docs.cohere.com](https://docs.cohere.com/docs/reranking-best-practices)
@@ -283,4 +298,5 @@ Advanced Retrieval is the **precision layer** of the RAG pipeline. If basic retr
 8. Houir Alami (2025) "Should You Use LLMs for Reranking?" — [zeroentropy.dev](https://zeroentropy.dev/articles/should-you-use-llms-for-reranking-a-deep-dive-into-pointwise-listwise-and-cross-encoders/)
 9. "A Thorough Comparison of Cross-Encoders and LLMs for Reranking SPLADE" — [arXiv:2403.10407](https://arxiv.org/html/2403.10407v1)
 10. Gao et al. (2022) "Precise Zero-Shot Dense Retrieval without Relevance Labels" (HyDE) — [arXiv:2212.10496](https://arxiv.org/abs/2212.10496)
+
 - LangChain Advanced RAG docs — [python.langchain.com](https://python.langchain.com/docs/how_to/multi_query/)

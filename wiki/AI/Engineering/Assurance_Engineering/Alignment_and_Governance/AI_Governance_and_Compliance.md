@@ -1,6 +1,7 @@
 ---
 order: 3
-aliases: ["ai/engineering/harness_engineering/alignment_and_governance/ai_governance_and_compliance"]
+aliases:
+  ["ai/engineering/harness_engineering/alignment_and_governance/ai_governance_and_compliance"]
 ---
 
 # AI Governance and Compliance (AI 거버넌스와 규제 대응)
@@ -91,15 +92,15 @@ General-Purpose AI (GPAI) 모델 별도 규제:
 
 AI Act는 2024년 8월 발효 후 단계적으로 적용된다. 2026년에는 **Digital Omnibus on AI**(Regulation (EU) 2026/1744)가 고위험 의무 적용일을 늦췄다. 2026-05 잠정 합의 후 유럽의회(06-16)와 이사회(06-29) 승인을 거쳐 07-24 관보에 게재됐고, 07-27 발효됐다.
 
-| 의무 | 적용일 | 비고 |
-|------|--------|------|
-| 금지 관행(Art. 5), AI literacy(Art. 4) | 2025-02-02 | Omnibus가 literacy를 "특정 수준 보장"에서 "지원" 의무로 완화 |
-| GPAI 모델 의무 | 2025-08-02 | 변동 없음. AI Office의 집행 권한 명확화 |
-| 투명성 의무(Art. 50, AI와 상호작용 중임을 고지 등) | 2026-08-02 | 연기되지 않음. 2026-08-02 이전 출시 시스템의 기계 판독 가능 표시(watermarking, Art. 50(2))만 2026-12-02까지 유예 |
-| 신규 금지: 비동의 성적 이미지·CSAM 생성 AI | 2026-12-02 | Omnibus로 Art. 5에 추가. 기술적 안전장치 유예 기한 |
-| 고위험 — 단독 시스템(Annex III: 채용, 신용평가, 교육 등) | **2027-12-02** | 2026-08-02에서 연기 |
-| 회원국 regulatory sandbox 설치 | 2027-08-02 | 2026-08-02에서 연기 |
-| 고위험 — 규제 제품 내장(Annex I: 의료기기, 기계, 차량 등) | **2028-08-02** | 2027-08-02에서 연기 |
+| 의무                                                      | 적용일         | 비고                                                                                                             |
+| --------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 금지 관행(Art. 5), AI literacy(Art. 4)                    | 2025-02-02     | Omnibus가 literacy를 "특정 수준 보장"에서 "지원" 의무로 완화                                                     |
+| GPAI 모델 의무                                            | 2025-08-02     | 변동 없음. AI Office의 집행 권한 명확화                                                                          |
+| 투명성 의무(Art. 50, AI와 상호작용 중임을 고지 등)        | 2026-08-02     | 연기되지 않음. 2026-08-02 이전 출시 시스템의 기계 판독 가능 표시(watermarking, Art. 50(2))만 2026-12-02까지 유예 |
+| 신규 금지: 비동의 성적 이미지·CSAM 생성 AI                | 2026-12-02     | Omnibus로 Art. 5에 추가. 기술적 안전장치 유예 기한                                                               |
+| 고위험 — 단독 시스템(Annex III: 채용, 신용평가, 교육 등)  | **2027-12-02** | 2026-08-02에서 연기                                                                                              |
+| 회원국 regulatory sandbox 설치                            | 2027-08-02     | 2026-08-02에서 연기                                                                                              |
+| 고위험 — 규제 제품 내장(Annex I: 의료기기, 기계, 차량 등) | **2028-08-02** | 2027-08-02에서 연기                                                                                              |
 
 실무 함의: 고위험 의무는 미뤄졌지만 **취소된 것이 아니다**. 챗봇·생성형 기능을 EU에 제공한다면 Art. 50 투명성 의무는 이미 적용 중이다.
 
@@ -191,11 +192,11 @@ RSP·Preparedness Framework의 CBRN 리스크 평가가 실무적으로 이 벤�
 
 규제 요구사항 중 일부는 출력 필터가 아니라 별도의 기술 장치로 충족한다.
 
-| 장치 | 다루는 질문 | 대표 기법 |
-|---|---|---|
-| **워터마킹·출처 표시** | 이 콘텐츠를 AI가 만들었는가 | SynthID(Google DeepMind, 토큰 선택 확률에 통계적 패턴 삽입), Stable Signature(Meta, 이미지 모델 가중치에 삽입), C2PA(암호학적으로 서명된 출처 메타데이터) |
-| **차등 프라이버시** | 모델이 특정 개인의 학습 데이터를 유출하는가 | 학습 중 통제된 노이즈 추가(DP-SGD) — 한 개인의 데이터 포함 여부와 무관하게 출력 분포가 거의 같도록 ε로 보장 |
-| **공정성 평가** | 집단·개인을 체계적으로 차등 대우하는가 | Group / Individual / Counterfactual Fairness 지표 |
+| 장치                   | 다루는 질문                                 | 대표 기법                                                                                                                                                 |
+| ---------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **워터마킹·출처 표시** | 이 콘텐츠를 AI가 만들었는가                 | SynthID(Google DeepMind, 토큰 선택 확률에 통계적 패턴 삽입), Stable Signature(Meta, 이미지 모델 가중치에 삽입), C2PA(암호학적으로 서명된 출처 메타데이터) |
+| **차등 프라이버시**    | 모델이 특정 개인의 학습 데이터를 유출하는가 | 학습 중 통제된 노이즈 추가(DP-SGD) — 한 개인의 데이터 포함 여부와 무관하게 출력 분포가 거의 같도록 ε로 보장                                               |
+| **공정성 평가**        | 집단·개인을 체계적으로 차등 대우하는가      | Group / Individual / Counterfactual Fairness 지표                                                                                                         |
 
 EU AI Act의 투명성 의무(Art. 50)는 생성 콘텐츠의 기계 판독 가능한 표시를 요구하므로 워터마킹·C2PA는 규제 대응 수단이기도 하다. 공정성 기준은 서로 동시에 만족시킬 수 없는 경우가 많으므로(Kleinberg et al., 2016의 불가능성 정리), 도메인·법적 요구에 따라 어떤 기준을 우선할지 문서화해 선택한다. 차등 프라이버시는 출력 필터링과 달리 **학습 단계**에서 유출 가능성 자체를 줄이므로, 의료·금융 데이터로 파인튜닝할 때 특히 중요하다.
 
@@ -216,9 +217,11 @@ EU AI Act의 투명성 의무(Art. 50)는 생성 콘텐츠의 기계 판독 가�
 AI Governance and Compliance는 기술적 안전 조치([[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]], [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]])를 조직·법적 책임으로 연결하는 다리다. 프론티어 연구소의 자율 서약(RSP/Preparedness/FSF)이 "능력에 비례한 안전조치"라는 원칙을 확립했다면, EU AI Act 같은 법적 규제는 이를 산업 전반에 강제한다. 실무자에게는 두 계층 모두 실질적 제약이다 — 하나는 사용하는 프론티어 모델의 정책을 통해, 다른 하나는 자사 애플리케이션에 대한 직접 규제를 통해 적용된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology (노드 단위 거버넌스)]]
 
 ## 출처
+
 - WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)

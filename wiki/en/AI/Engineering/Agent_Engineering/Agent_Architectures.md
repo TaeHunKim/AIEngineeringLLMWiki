@@ -1,6 +1,11 @@
 ---
 order: 2
-aliases: ["en/ai/engineering/flow_engineering/flow_engineering", "en/ai/engineering/flow_engineering/linear_flow/linear_flow", "en/ai/engineering/flow_engineering/graph_flow/graph_flow"]
+aliases:
+  [
+    "en/ai/engineering/flow_engineering/flow_engineering",
+    "en/ai/engineering/flow_engineering/linear_flow/linear_flow",
+    "en/ai/engineering/flow_engineering/graph_flow/graph_flow",
+  ]
 ---
 
 # Agent Architectures
@@ -24,11 +29,11 @@ flowchart TD
     R -->|"Irreversible actions"| HITL["Human-in-the-Loop approval"]
 ```
 
-| Aspect | Deterministic workflow | Graph / agent |
-|------|------|------|
-| Flow | Fixed order | Branches and cycles |
-| Debugging and cost prediction | Easy | Hard |
-| Typical cases | RAG QA, summarization, extraction and transformation | Verify-then-retry, approval steps, dynamic tool choice |
+| Aspect                        | Deterministic workflow                               | Graph / agent                                          |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------ |
+| Flow                          | Fixed order                                          | Branches and cycles                                    |
+| Debugging and cost prediction | Easy                                                 | Hard                                                   |
+| Typical cases                 | RAG QA, summarization, extraction and transformation | Verify-then-retry, approval steps, dynamic tool choice |
 
 The vocabulary of patterns is in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]], expressing state transitions in code in [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]], and failure recovery and long waits in [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]].
 
@@ -109,22 +114,24 @@ flowchart TD
     T -->|External events / long tasks| LRA[Long-running Agent]
 ```
 
-| Architecture | LLM call count | Cost | Speed | Execution time |
-|-------------|---------------|------|-------|----------------|
-| Single | Low | Low | Fast | Seconds–minutes |
-| Router | Low | Low | Fast | Seconds–minutes |
-| Orchestrator+Sub | Medium–High | Medium–High | Medium | Minutes |
-| Multi-Agent Parallel | High | High | Fast (parallel) | Minutes |
-| Long-running | Variable | Variable | Async | Hours–days |
+| Architecture         | LLM call count | Cost        | Speed           | Execution time  |
+| -------------------- | -------------- | ----------- | --------------- | --------------- |
+| Single               | Low            | Low         | Fast            | Seconds–minutes |
+| Router               | Low            | Low         | Fast            | Seconds–minutes |
+| Orchestrator+Sub     | Medium–High    | Medium–High | Medium          | Minutes         |
+| Multi-Agent Parallel | High           | High        | Fast (parallel) | Minutes         |
+| Long-running         | Variable       | Variable    | Async           | Hours–days      |
 
 ## Role in AI Engineering
 
 Choosing an agent architecture is a **core architectural decision** in AI system design. Best practice is to start simple (Single Agent) and expand to Orchestrator or Multi-Agent only when evaluation confirms the limits. Complex architectures can raise performance, but debugging, cost and failure modes grow along with them.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
+
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
 - Anthropic "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)
 - LangChain Multi-agent docs — [docs.langchain.com](https://docs.langchain.com/oss/python/langchain/multi-agent)

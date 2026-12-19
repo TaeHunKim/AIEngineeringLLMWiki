@@ -16,13 +16,13 @@ order: 4
 
 ## 학습 방식: 정렬(Alignment)
 
-| 방식 | 핵심 | 비고 |
-|------|------|------|
-| **CLIP** (Radford, 2021) | 이미지-캡션 쌍 배치에서 InfoNCE(softmax contrastive) — 맞는 쌍은 가깝게, 배치 내 나머지는 멀게 | 배치 전체의 softmax 정규화가 필요해 대배치 통신 비용이 크다 |
-| **SigLIP / SigLIP 2** (Google) | 쌍마다 독립적인 **sigmoid loss** — 전역 정규화 불필요 | 작은 배치에서도 안정적, 현재 vision encoder의 표준 선택지 |
-| **ImageBind** (Meta, 2023) | 이미지를 "접착제"로 삼아 오디오·깊이·IMU 등을 이미지 공간에 각각 정렬 | 쌍 데이터가 없는 모달리티 조합도 간접적으로 정렬됨 |
-| **CLAP** | 오디오-텍스트 contrastive | 오디오 검색·분류 |
-| **VLM 기반 임베더** | 사전학습된 Vision-Language Model을 backbone으로 contrastive 미세조정 | 아래 구조 분류 참고 — 2025년 이후 주류 |
+| 방식                           | 핵심                                                                                           | 비고                                                        |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **CLIP** (Radford, 2021)       | 이미지-캡션 쌍 배치에서 InfoNCE(softmax contrastive) — 맞는 쌍은 가깝게, 배치 내 나머지는 멀게 | 배치 전체의 softmax 정규화가 필요해 대배치 통신 비용이 크다 |
+| **SigLIP / SigLIP 2** (Google) | 쌍마다 독립적인 **sigmoid loss** — 전역 정규화 불필요                                          | 작은 배치에서도 안정적, 현재 vision encoder의 표준 선택지   |
+| **ImageBind** (Meta, 2023)     | 이미지를 "접착제"로 삼아 오디오·깊이·IMU 등을 이미지 공간에 각각 정렬                          | 쌍 데이터가 없는 모달리티 조합도 간접적으로 정렬됨          |
+| **CLAP**                       | 오디오-텍스트 contrastive                                                                      | 오디오 검색·분류                                            |
+| **VLM 기반 임베더**            | 사전학습된 Vision-Language Model을 backbone으로 contrastive 미세조정                           | 아래 구조 분류 참고 — 2025년 이후 주류                      |
 
 ## 구조 분류
 
@@ -53,16 +53,16 @@ CLIP류 dual-encoder에서는 이미지 벡터와 텍스트 벡터가 같은 공
 
 ## 대표 모델 (2026년 10월 기준)
 
-| 모델 | 공개 | 모달리티 | 특징 |
-|------|------|----------|------|
-| **EmbeddingGemma 2** (Google DeepMind) | 2026-10 | text·code·image·video·audio | Apache 2.0 오픈 웨이트, 740M(text 270M + vision 170M + audio 300M, 선택 로딩), Gemma 4 기반. 768차원, MRL로 512/256/128 절단, 8K 컨텍스트(이미지 29장 또는 오디오 5.5분 또는 비디오 58프레임). 양자화 시 온디바이스 RAM text-only 약 191MB, 전체 약 567MB |
-| **Gemini Embedding 2** (Google) | 2026-03 preview, 2026-04 GA | text·image·video·audio·PDF | API 제공. MRL 128~3072차원. 호출당 8192 tokens, 이미지 6장, 비디오 120초, 오디오 180초(전사 없이 직접 임베딩), PDF 6페이지 |
-| **Qwen3-VL-Embedding / Reranker** (Alibaba) | 2026-01 | text·image·문서 이미지·video | 2B/8B 오픈 모델, 32k 컨텍스트, MRL 지원. 임베딩 모델과 cross-encoder 리랭커를 한 쌍으로 제공. 8B가 MMEB-V2 77.8 (논문 보고, 당시 1위) |
-| **Voyage Multimodal 3.5** | 2026-01 | text·image·video | 단일 transformer로 interleaved 입력 처리. modality gap 완화를 내세움 |
-| **Cohere Embed v4** | 2025 | text·image(문서) | 128K 컨텍스트, 표·차트·필기 포함 문서 이미지를 전처리 없이 임베딩 |
-| **jina-embeddings-v5-omni** | 2026-05 | text·image·audio·video(·PDF) | 웨이트 공개되나 라이선스 CC BY-NC 4.0 — 상업 사용은 별도 계약 |
-| **TwelveLabs Marengo 3.0** | 2026 | video 중심 | 시간 구조를 반영하는 video-native 임베딩 |
-| **ColPali / ColQwen** | 2024~ | 문서 페이지 이미지 | Multi-vector, OCR-free 문서 검색 |
+| 모델                                        | 공개                        | 모달리티                     | 특징                                                                                                                                                                                                                                                      |
+| ------------------------------------------- | --------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **EmbeddingGemma 2** (Google DeepMind)      | 2026-10                     | text·code·image·video·audio  | Apache 2.0 오픈 웨이트, 740M(text 270M + vision 170M + audio 300M, 선택 로딩), Gemma 4 기반. 768차원, MRL로 512/256/128 절단, 8K 컨텍스트(이미지 29장 또는 오디오 5.5분 또는 비디오 58프레임). 양자화 시 온디바이스 RAM text-only 약 191MB, 전체 약 567MB |
+| **Gemini Embedding 2** (Google)             | 2026-03 preview, 2026-04 GA | text·image·video·audio·PDF   | API 제공. MRL 128~3072차원. 호출당 8192 tokens, 이미지 6장, 비디오 120초, 오디오 180초(전사 없이 직접 임베딩), PDF 6페이지                                                                                                                                |
+| **Qwen3-VL-Embedding / Reranker** (Alibaba) | 2026-01                     | text·image·문서 이미지·video | 2B/8B 오픈 모델, 32k 컨텍스트, MRL 지원. 임베딩 모델과 cross-encoder 리랭커를 한 쌍으로 제공. 8B가 MMEB-V2 77.8 (논문 보고, 당시 1위)                                                                                                                     |
+| **Voyage Multimodal 3.5**                   | 2026-01                     | text·image·video             | 단일 transformer로 interleaved 입력 처리. modality gap 완화를 내세움                                                                                                                                                                                      |
+| **Cohere Embed v4**                         | 2025                        | text·image(문서)             | 128K 컨텍스트, 표·차트·필기 포함 문서 이미지를 전처리 없이 임베딩                                                                                                                                                                                         |
+| **jina-embeddings-v5-omni**                 | 2026-05                     | text·image·audio·video(·PDF) | 웨이트 공개되나 라이선스 CC BY-NC 4.0 — 상업 사용은 별도 계약                                                                                                                                                                                             |
+| **TwelveLabs Marengo 3.0**                  | 2026                        | video 중심                   | 시간 구조를 반영하는 video-native 임베딩                                                                                                                                                                                                                  |
+| **ColPali / ColQwen**                       | 2024~                       | 문서 페이지 이미지           | Multi-vector, OCR-free 문서 검색                                                                                                                                                                                                                          |
 
 연구 흐름으로는 dense와 sparse를 한 체크포인트에서 함께 내는 **UEmbed**(arXiv:2608.02583), 긴 컨텍스트 평가용 **MMLongEmbed**(arXiv:2606.14747), 임베딩 전에 reasoning을 수행하는 **MMEmb-R1**(arXiv:2604.06156)이 있다. 개별 수치는 벤더 보고값이므로, 자체 골든셋으로 재검증하는 것이 전제다.
 
@@ -70,13 +70,13 @@ CLIP류 dual-encoder에서는 이미지 벡터와 텍스트 벡터가 같은 공
 
 EmbeddingGemma(2025)는 텍스트 전용 308M 온디바이스 임베더였고, EmbeddingGemma 2는 같은 "작고 로컬에서 돈다"는 노선을 text·code·image·video·audio로 확장했다. Google 보고 기준 MTEB Code는 68.76에서 78.68로 올랐고, sub-1B 멀티모달 임베더 중 MTEB Code와 MAEB(Massive Audio Embedding Benchmark)에서 선두다. 텍스트 다국어 성능은 1세대와 동급이다.
 
-| 상황 | 선택 |
-|------|------|
+| 상황                                         | 선택                                               |
+| -------------------------------------------- | -------------------------------------------------- |
 | 프라이버시·오프라인·엣지 디바이스, 상업 이용 | EmbeddingGemma 2 (Apache 2.0, text-only 로딩 가능) |
-| 관리형 API, 비디오·오디오·PDF를 한 번에 | Gemini Embedding 2 |
-| 문서 이미지 + 리랭커까지 자체 호스팅 | Qwen3-VL-Embedding/Reranker |
-| 스캔 PDF 페이지의 레이아웃 보존 검색 | ColPali/ColQwen (저장량 증가 감수) |
-| 연구·비상업 | jina-embeddings-v5-omni |
+| 관리형 API, 비디오·오디오·PDF를 한 번에      | Gemini Embedding 2                                 |
+| 문서 이미지 + 리랭커까지 자체 호스팅         | Qwen3-VL-Embedding/Reranker                        |
+| 스캔 PDF 페이지의 레이아웃 보존 검색         | ColPali/ColQwen (저장량 증가 감수)                 |
+| 연구·비상업                                  | jina-embeddings-v5-omni                            |
 
 모달리티를 늘릴수록 같은 정확도에 필요한 저장량과 인코딩 비용이 커지므로, **필요한 모달리티만 로딩**할 수 있는 modular 구조(EmbeddingGemma 2)와 MRL 절단([[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]의 Matryoshka 절)이 비용 통제 수단이 된다.
 
@@ -89,21 +89,23 @@ EmbeddingGemma(2025)는 텍스트 전용 308M 온디바이스 임베더였고, E
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Multimodal_Embeddings)** | 멀티모달 **임베딩 모델 자체** — 정렬 학습, 구조, modality gap, 모델 비교 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | 텍스트 임베딩·리랭커 모델 — 아키텍처 분류, MRL, 벤치마크, 파인튜닝 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]] | 멀티모달 임베딩을 쓰는 **검색·생성 파이프라인** |
-| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]] | 멀티모달 **생성** 모델(VLM)의 아키텍처 — vision encoder, projector |
+| 문서                                                                                           | 다루는 것                                                                |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **본 문서 (Multimodal_Embeddings)**                                                            | 멀티모달 **임베딩 모델 자체** — 정렬 학습, 구조, modality gap, 모델 비교 |
+| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]]            | 텍스트 임베딩·리랭커 모델 — 아키텍처 분류, MRL, 벤치마크, 파인튜닝       |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]] | 멀티모달 임베딩을 쓰는 **검색·생성 파이프라인**                          |
+| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]]          | 멀티모달 **생성** 모델(VLM)의 아키텍처 — vision encoder, projector       |
 
 ## AI Engineering에서의 역할
 
 멀티모달 RAG의 검색 품질 상한은 임베딩 모델이 모달리티를 얼마나 잘 정렬했는지로 정해진다. 모델 선택은 모달리티 범위, 라이선스, 배포 위치(클라우드 vs 온디바이스), 저장 비용을 함께 놓고 하며, 임베딩이 모델별로 호환되지 않으므로 교체 시 전체 코퍼스를 재임베딩해야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal_RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion|Document_Ingestion]]
 
 ## 출처
+
 - Google, "EmbeddingGemma 2 is a best-in-class open model for natively multimodal embeddings" (2026-10-06) — [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/)
 - Google, "Gemini Embedding 2: Our first natively multimodal embedding model" (2026-03) — [blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/)
 - Google Developers Blog, "Building with Gemini Embedding 2: Agentic multimodal RAG and beyond" (2026-04) — [developers.googleblog.com](https://developers.googleblog.com/building-with-gemini-embedding-2/)

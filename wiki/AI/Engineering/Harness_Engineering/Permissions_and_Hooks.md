@@ -12,12 +12,12 @@ order: 3
 
 읽기 전용 탐색, 제한된 쓰기, 명시적 승인 후 실행은 위험과 작업 범위에 따라 선택할 수 있는 정책이다. 경로·명령·도구별 allow, ask, deny 규칙을 정하고, 최소 권한과 sandbox를 함께 적용한다. 자동 승인 모드는 모든 위험을 제거하지 않으며, 승인된 도구가 외부 입력을 해석할 때에도 경계가 필요하다.
 
-| 정책 요소 | 질문 |
-|---|---|
-| 주체와 리소스 | 어떤 agent가 어떤 파일·네트워크·자격 증명에 접근하는가? |
-| 작업과 범위 | 읽기·쓰기·명령 실행 중 무엇을 어디까지 허용하는가? |
-| 승인 | 비용이나 영향이 큰 작업을 누가 승인하는가? |
-| 감사 | 요청·결정·실행 결과를 민감정보 노출 없이 어떻게 기록하는가? |
+| 정책 요소     | 질문                                                        |
+| ------------- | ----------------------------------------------------------- |
+| 주체와 리소스 | 어떤 agent가 어떤 파일·네트워크·자격 증명에 접근하는가?     |
+| 작업과 범위   | 읽기·쓰기·명령 실행 중 무엇을 어디까지 허용하는가?          |
+| 승인          | 비용이나 영향이 큰 작업을 누가 승인하는가?                  |
+| 감사          | 요청·결정·실행 결과를 민감정보 노출 없이 어떻게 기록하는가? |
 
 ## Hook과 정책 엔진
 
@@ -27,20 +27,20 @@ Pre-tool hook은 실행 전에 요청을 검사해 허용·거부하거나 추�
 
 ## 구현 비교
 
-| 환경 | 권한·hook 특징 |
-|---|---|
-| Claude Code | permission mode와 allow·ask·deny 규칙을 제공하며 PreToolUse·PostToolUse·Stop hook을 설정할 수 있다. |
-| Codex | sandbox와 승인 정책을 사용하며 신뢰된 hook을 PreToolUse·PostToolUse·Stop 등에 등록할 수 있다. 비관리형 hook은 검토와 신뢰가 필요하다. |
-| OpenCode | permission 설정과 plugin event를 이용할 수 있다. 구현과 이벤트 지원 범위는 설치된 버전의 문서와 API를 확인한다. |
+| 환경        | 권한·hook 특징                                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | permission mode와 allow·ask·deny 규칙을 제공하며 PreToolUse·PostToolUse·Stop hook을 설정할 수 있다.                                   |
+| Codex       | sandbox와 승인 정책을 사용하며 신뢰된 hook을 PreToolUse·PostToolUse·Stop 등에 등록할 수 있다. 비관리형 hook은 검토와 신뢰가 필요하다. |
+| OpenCode    | permission 설정과 plugin event를 이용할 수 있다. 구현과 이벤트 지원 범위는 설치된 버전의 문서와 API를 확인한다.                       |
 
 ## 경계 정리
 
-| 인접 영역 | 구분 |
-|---|---|
-| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]] | 입력·출력 등의 안전 검사는 실행 권한과 보완 관계다. |
+| 인접 영역                                                                                          | 구분                                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]]       | 입력·출력 등의 안전 검사는 실행 권한과 보완 관계다.           |
 | [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]] | 신뢰할 수 없는 입력이 권한이나 지시를 바꾸지 못하게 방어한다. |
-| [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] | 사람이 언제 어떤 정보로 판단하는지의 승인 UX를 다룬다. |
-| [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] | 운영체제나 격리 환경에서 실행 권한의 범위를 제한한다. |
+| [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]                        | 사람이 언제 어떤 정보로 판단하는지의 승인 UX를 다룬다.        |
+| [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]]                            | 운영체제나 격리 환경에서 실행 권한의 범위를 제한한다.         |
 
 ## 관련 개념
 

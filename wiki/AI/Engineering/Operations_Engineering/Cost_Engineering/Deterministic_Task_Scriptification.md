@@ -64,9 +64,11 @@ Tool-Making 연구가 강조하듯 tool-maker는 "live environment"에서 백엔
 Deterministic Task Scriptification은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]이 "더 저렴한 모델로 대체"하는 것과 달리, 가능한 경우 **LLM 호출 자체를 제거**한다는 점에서 잠재적 절감 폭이 가장 크다. 동시에 "결정론적이라는 판단이 틀렸을 때"의 실패 모드가 가장 위험하므로, 폴백·재검토·샌드박싱이라는 세 안전장치를 모두 갖춰야 실무에 적용할 수 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]
 
 ## 출처
+
 - "Agentic Compilation: Mitigating the LLM Rerun Crisis for Minimized-Inference-Cost Web Automation" (2026) — [arXiv:2604.09718](https://arxiv.org/html/2604.09718v1)
 - "Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems" (2026) — [arXiv:2607.08010](https://arxiv.org/html/2607.08010v1)
 - "Good to Go: The LOOP Skill Engine That Hits 99% Success and Slashes Token Usage by 99% via One-Shot Recording and Deterministic Replay" (2026) — [arXiv:2605.14237](https://arxiv.org/pdf/2605.14237)

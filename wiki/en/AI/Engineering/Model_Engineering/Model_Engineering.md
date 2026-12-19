@@ -39,47 +39,47 @@ The documents fall into four subcategories. **Model Types** classifies models by
 
 ### Model Types
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types\|Model_Types]] | Category Overview |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | Decoder-only Transformer-based general generation models — base/instruct/reasoning, open/closed weight |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]] | VLM Architectures (Adapter-based vs Native), Image Tokenization, Audio/Video, MMMU/DocVQA |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | The embedding/reranker models themselves — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | Multimodal Embedding Models — Alignment Learning, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs Learned, calibration(ECE) |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA\|World_Models_and_VLA]] | VLA → World Action Models (WAM), Diffusion/Flow Matching action heads, System 1/2 dual-process, Cosmos·$\pi_0$·OpenVLA |
+| Document                                                                                         | Content                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types\|Model_Types]]                     | Category Overview                                                                                                                                   |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | Decoder-only Transformer-based general generation models — base/instruct/reasoning, open/closed weight                                              |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]]         | VLM Architectures (Adapter-based vs Native), Image Tokenization, Audio/Video, MMMU/DocVQA                                                           |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]]           | The embedding/reranker models themselves — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB                                                      |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | Multimodal Embedding Models — Alignment Learning, modality gap, EmbeddingGemma 2 · Gemini Embedding 2                                               |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]]             | System One Models such as Jev · OpenAI Decisions · Microsoft-Decision-1, Choice/Score/Noul Primitives, logprob wrapper vs Learned, calibration(ECE) |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA\|World_Models_and_VLA]]   | VLA → World Action Models (WAM), Diffusion/Flow Matching action heads, System 1/2 dual-process, Cosmos·$\pi_0$·OpenVLA                              |
 
 ### Training and Fine-tuning
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning\|Training_and_Tuning]] | Category Overview |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning\|Pre-training_and_Continual_Learning]] | Large-scale pre-training, Chinchilla scaling law, catastrophic forgetting |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] | Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR) |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA\|PEFT_LoRA_QLoRA]] | Parameter-efficient fine-tuning, LoRA/QLoRA mathematics |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi series |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Zero-training model merging with Task Arithmetic, TIES, DARE, SLERP, MergeKit |
+| Document                                                                                                                             | Content                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning\|Training_and_Tuning]]                                 | Category Overview                                                                                       |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning\|Pre-training_and_Continual_Learning]] | Large-scale pre-training, Chinchilla scaling law, catastrophic forgetting                               |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]                                       | Full parameter updates versus training objectives, algorithms, and reward design (SFT, DPO, GRPO, RLVR) |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA\|PEFT_LoRA_QLoRA]]                                         | Parameter-efficient fine-tuning, LoRA/QLoRA mathematics                                                 |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]]                                   | Teacher-Student, DistilBERT/Phi series                                                                  |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]]                 | Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse                     |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]]                                             | Zero-training model merging with Task Arithmetic, TIES, DARE, SLERP, MergeKit                           |
 
 ### Reasoning and RL
 
-| Document | Contents |
-|------|------|
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning and RL]] | Category overview |
+| Document                                                                                                          | Contents                                                                |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning and RL]]                       | Category overview                                                       |
 | [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Verifiable reward environments, Gymnasium lineage, verifier design |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]] | Parallel/Sequential/Search scaling, compute-optimal allocation |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]]                         | Verifiable reward environments, Gymnasium lineage, verifier design      |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]]     | Parallel/Sequential/Search scaling, compute-optimal allocation          |
 
 ### Architecture and Efficiency
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency\|Architecture_and_Efficiency]] | Category Overview |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]] | BPE/WordPiece/SentencePiece, Vocabulary Size Trade-off, Multilingual/Korean Token Efficiency |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 Quantization, GPTQ/AWQ/GGUF |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion Language Models]] | Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff |
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training\|Neural Memory & Test-Time Training]] | Test-Time Training (TTT, In-Place TTT), Titans/MIRAS, DeepSeek Engram conditional memory |
+| Document                                                                                                                                     | Content                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency\|Architecture_and_Efficiency]]                 | Category Overview                                                                            |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]]                                               | BPE/WordPiece/SentencePiece, Vocabulary Size Trade-off, Multilingual/Korean Token Efficiency |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]]                 | Dense vs MoE, RoPE/YaRN Long Context, SLM-for-Agents                                         |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]]                                               | INT8/INT4 Quantization, GPTQ/AWQ/GGUF                                                        |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion Language Models]]                     | Masked/Block Diffusion, DiffusionGemma·Mercury, latency-quality tradeoff                     |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training\|Neural Memory & Test-Time Training]] | Test-Time Training (TTT, In-Place TTT), Titans/MIRAS, DeepSeek Engram conditional memory     |
 
 ## When to Choose Which Technique
 
@@ -109,4 +109,5 @@ flowchart TD
 Model Engineering is the **layer that builds the brain of an AI system**. Most teams use foundation models (GPT-4, Claude, Llama) as-is or apply lightweight LoRA tuning, but specialized domains or strict cost/latency requirements demand working through this entire layer.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]

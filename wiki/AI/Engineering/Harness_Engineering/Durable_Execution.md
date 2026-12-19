@@ -36,12 +36,12 @@ flowchart LR
 
 ## 주요 엔진 비교
 
-| 엔진 | 아키텍처 모델 | 상태 저장소 | 강점 | 트레이드오프 |
-|---|---|---|---|---|
-| **Temporal** | 중앙 서버 + 워커 풀 (Event History Replay) | 전용 클러스터 (PostgreSQL / Cassandra 등) | 대규모 검증, 다언어 SDK, LangGraph·OpenAI Agents SDK·Pydantic AI 연동 생태계 | 별도 클러스터 운영 부담, 엄격한 결정론 규칙 준수 필요 |
-| **Restate** | Rust 단일 바이너리 + **Virtual Objects** | 내장 분산 로그 | 키 단위 직렬화된 세션 상태(에이전트 스레드 매핑 자연스러움), 서버리스 suspension | BSL 1.1 소스 공개 라이선스, Temporal 대비 생태계 규모 작음 |
-| **DBOS** | 라이브러리 내장형 (Zero-Server) | 기존 **PostgreSQL / SQLite** | 별도 오케스트레이션 서버 없이 기존 DB 트랜잭션으로 체크포인트 구현 | 대규모 분산 큐잉·장기 슬립 확장성은 전용 엔진 대비 제한 |
-| **Inngest / Hatchet** | 이벤트·큐 기반 스텝 함수 | 관리형 클라우드 / 자체 호스팅 | TypeScript·Python 웹 백엔드 통합 간편, 동시성·rate limit 제어 내장 | 복잡한 분산 상태 머신보다 이벤트 드리븐 파이프라인에 최적화 |
+| 엔진                  | 아키텍처 모델                              | 상태 저장소                               | 강점                                                                             | 트레이드오프                                                |
+| --------------------- | ------------------------------------------ | ----------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **Temporal**          | 중앙 서버 + 워커 풀 (Event History Replay) | 전용 클러스터 (PostgreSQL / Cassandra 등) | 대규모 검증, 다언어 SDK, LangGraph·OpenAI Agents SDK·Pydantic AI 연동 생태계     | 별도 클러스터 운영 부담, 엄격한 결정론 규칙 준수 필요       |
+| **Restate**           | Rust 단일 바이너리 + **Virtual Objects**   | 내장 분산 로그                            | 키 단위 직렬화된 세션 상태(에이전트 스레드 매핑 자연스러움), 서버리스 suspension | BSL 1.1 소스 공개 라이선스, Temporal 대비 생태계 규모 작음  |
+| **DBOS**              | 라이브러리 내장형 (Zero-Server)            | 기존 **PostgreSQL / SQLite**              | 별도 오케스트레이션 서버 없이 기존 DB 트랜잭션으로 체크포인트 구현               | 대규모 분산 큐잉·장기 슬립 확장성은 전용 엔진 대비 제한     |
+| **Inngest / Hatchet** | 이벤트·큐 기반 스텝 함수                   | 관리형 클라우드 / 자체 호스팅             | TypeScript·Python 웹 백엔드 통합 간편, 동시성·rate limit 제어 내장               | 복잡한 분산 상태 머신보다 이벤트 드리븐 파이프라인에 최적화 |
 
 ## 아키텍처 계층 분리: 오케스트레이션 프레임워크와 조합
 
@@ -98,22 +98,24 @@ class ApprovalAgentWorkflow:
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|---|---|
-| **본 문서 (Durable_Execution)** | 저널링·리플레이·메모이제이션 기반 내구성 실행 원리와 Temporal·Restate·DBOS 엔진 선택 |
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | 애플리케이션 수준의 상태 그래프 정의, 체크포인터, `interrupt()` 흐름 제어 |
-| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] | Runtime·Gateway·Registry·Identity를 포함한 엔터프라이즈 배포 플랫폼 전반 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 비동기·병렬·선제형 에이전트의 트리거·승인·알림 UX 설계 |
-| [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] | 인간 개입 패턴(Breakpoints, Edit & Continue, Time Travel) |
+| 문서                                                                                         | 다루는 것                                                                            |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **본 문서 (Durable_Execution)**                                                              | 저널링·리플레이·메모이제이션 기반 내구성 실행 원리와 Temporal·Restate·DBOS 엔진 선택 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]]                   | 애플리케이션 수준의 상태 그래프 정의, 체크포인터, `interrupt()` 흐름 제어            |
+| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]]                 | Runtime·Gateway·Registry·Identity를 포함한 엔터프라이즈 배포 플랫폼 전반             |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background_Agents]] | 비동기·병렬·선제형 에이전트의 트리거·승인·알림 UX 설계                               |
+| [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]                  | 인간 개입 패턴(Breakpoints, Edit & Continue, Time Travel)                            |
 
 ## AI Engineering에서의 역할
 
 Durable Execution은 에이전트를 "실패하면 처음부터 다시 돌리는 스크립트"에서 **장애를 전제로 설계된 분산 시스템**으로 끌어올린다. 토큰 비용 보호, 부작용 안전성, 장시간 HITL 대기를 애플리케이션 코드가 아닌 인프라 계약으로 해결하므로, 장기 실행 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]]와 [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]의 실질적 기반이 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
 
 ## 출처
+
 - Temporal 공식 문서 "Durable Execution & AI Agents" — [docs.temporal.io](https://docs.temporal.io)
 - Restate 공식 문서 "Virtual Objects & Durable AI Workflows" — [docs.restate.dev](https://docs.restate.dev)
 - DBOS 공식 문서 "Lightweight Durable Execution on Postgres" — [docs.dbos.dev](https://docs.dbos.dev)

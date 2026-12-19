@@ -69,14 +69,14 @@ for chunk in llm.stream("긴 분석 리포트 작성해줘"):
 
 ## 최적화 전략 요약 (애플리케이션 레이어)
 
-| 전략 | 줄이는 것 | 효과가 큰 조건 | 주의점 |
-|------|----------|-------------|-----------|
-| Prompt Caching | 입력 단가·TTFT | 긴 고정 접두부(시스템 프롬프트, 도구, 문서) | 접두부가 바뀌면 캐시 무효 |
-| Semantic Cache | 호출 수 | 반복 질문이 많은 FAQ형 트래픽 | 오탐, 개인화 응답 재사용 금지 |
-| Model Routing | 단가 | 난이도 분포가 넓은 트래픽 | 라우팅 오류 시 품질 저하 |
-| Batch API | 단가 | 지연 허용 대량 작업 | 실시간 경로에는 부적합 |
-| Context Compression | 입력 토큰 | 긴 검색 결과·대화 이력 | 핵심 정보 손실 |
-| Streaming | 체감 지연 | 긴 응답 | 비용은 그대로 |
+| 전략                | 줄이는 것      | 효과가 큰 조건                              | 주의점                        |
+| ------------------- | -------------- | ------------------------------------------- | ----------------------------- |
+| Prompt Caching      | 입력 단가·TTFT | 긴 고정 접두부(시스템 프롬프트, 도구, 문서) | 접두부가 바뀌면 캐시 무효     |
+| Semantic Cache      | 호출 수        | 반복 질문이 많은 FAQ형 트래픽               | 오탐, 개인화 응답 재사용 금지 |
+| Model Routing       | 단가           | 난이도 분포가 넓은 트래픽                   | 라우팅 오류 시 품질 저하      |
+| Batch API           | 단가           | 지연 허용 대량 작업                         | 실시간 경로에는 부적합        |
+| Context Compression | 입력 토큰      | 긴 검색 결과·대화 이력                      | 핵심 정보 손실                |
+| Streaming           | 체감 지연      | 긴 응답                                     | 비용은 그대로                 |
 
 효과 수치는 트래픽 특성에 따라 크게 달라지므로, 도입 전후로 요청당 비용·p95 지연·품질 지표를 함께 측정한다. 서빙 엔진 내부 최적화(PagedAttention, RadixAttention, Speculative Decoding, Disaggregated Serving)는 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]]에서 다룬다.
 
@@ -85,9 +85,11 @@ for chunk in llm.stream("긴 분석 리포트 작성해줘"):
 Runtime Optimization은 AI 서비스가 **경제적으로 지속 가능하도록 하는 엔지니어링**이다. API 호출 측 최적화(캐싱·라우팅·배칭)와 자체 호스팅 서빙 엔진 내부 최적화([[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]])는 서로 다른 레이어이며, 두 레이어를 함께 고려해야 총소유비용(TCO)을 최소화할 수 있다. 게이트웨이·배포 전략 등 조직 차원의 프로덕션 운영은 [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] 참고.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]]
 
 ## 출처
+
 - Ong et al. (ICLR 2025) "RouteLLM: Learning to Route LLMs with Preference Data" — [arxiv.org/abs/2406.18665](https://arxiv.org/abs/2406.18665)
 - LangChain Caching 문서 — [python.langchain.com](https://python.langchain.com/docs/how_to/llm_caching/)
 - Anthropic "Reducing LLM API Costs" — [anthropic.com/docs](https://docs.anthropic.com/en/docs/build-with-claude/caching)

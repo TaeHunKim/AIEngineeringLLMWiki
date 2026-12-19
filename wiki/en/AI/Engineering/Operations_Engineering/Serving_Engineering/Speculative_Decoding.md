@@ -39,15 +39,15 @@ Low acceptance rate: Draft predictions are frequently wrong → verified then di
 
 ## Major Variants
 
-| Technique | Core idea | Notes |
-|------|--------------|------|
-| **SpecInfer** | Presents multiple speculative paths at once as a tree structure | Increases the acceptance opportunity itself compared to a single linear sequence |
-| **Medusa** | No separate small Draft model — attaches several extra prediction heads to the Target model itself | Multiple heads predict tokens at several future positions in parallel simultaneously |
-| **EAGLE** | A specialized draft head that reuses the Target model's last hidden state | Preserves context better than simple token reuse, improving acceptance rate |
-| **EAGLE-3** | Combines hidden states from multiple layers and improves the tree-based speculation/training approach | Larger gains in acceptance rate and speed vs. earlier generations (EAGLE/EAGLE-2) |
-| **DFlash** | Lightweight block-diffusion adapter injected with target context features to draft token blocks in parallel | Lossless speculative decoding acceleration via parallel drafting ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
-| **DSpark** | Semi-autoregressive drafter + dynamic verification length scheduled by token confidence and load | Reduces suffix acceptance decay and verification waste ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147)) |
-| **n-gram / Prompt Lookup Decoding** | No separate model — directly uses repeating n-gram patterns within the input prompt as the guess | Very cheap and effective for tasks with heavy input-output overlap, like code editing or document summarization |
+| Technique                           | Core idea                                                                                                   | Notes                                                                                                                   |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **SpecInfer**                       | Presents multiple speculative paths at once as a tree structure                                             | Increases the acceptance opportunity itself compared to a single linear sequence                                        |
+| **Medusa**                          | No separate small Draft model — attaches several extra prediction heads to the Target model itself          | Multiple heads predict tokens at several future positions in parallel simultaneously                                    |
+| **EAGLE**                           | A specialized draft head that reuses the Target model's last hidden state                                   | Preserves context better than simple token reuse, improving acceptance rate                                             |
+| **EAGLE-3**                         | Combines hidden states from multiple layers and improves the tree-based speculation/training approach       | Larger gains in acceptance rate and speed vs. earlier generations (EAGLE/EAGLE-2)                                       |
+| **DFlash**                          | Lightweight block-diffusion adapter injected with target context features to draft token blocks in parallel | Lossless speculative decoding acceleration via parallel drafting ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
+| **DSpark**                          | Semi-autoregressive drafter + dynamic verification length scheduled by token confidence and load            | Reduces suffix acceptance decay and verification waste ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147))           |
+| **n-gram / Prompt Lookup Decoding** | No separate model — directly uses repeating n-gram patterns within the input prompt as the guess            | Very cheap and effective for tasks with heavy input-output overlap, like code editing or document summarization         |
 
 ## Production Status
 
@@ -70,6 +70,7 @@ Less effective:
 ```
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]
 
 ## Role in AI Engineering
@@ -77,6 +78,7 @@ Less effective:
 Exact speculative sampling can preserve the Target's output distribution, but the additional cost of drafting and verification does not always pay off. Measure latency and throughput under the actual request distribution and load.
 
 ## Sources
+
 - Leviathan et al. (2023) "Fast Inference from Transformers via Speculative Decoding" — [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)
 - Miao et al. (2023) "SpecInfer: Accelerating Generative LLM Serving with Speculative Inference and Token Tree Verification" — [arXiv:2305.09781](https://arxiv.org/abs/2305.09781)
 - Cai et al. (2024) "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads" — [arXiv:2401.10774](https://arxiv.org/abs/2401.10774)

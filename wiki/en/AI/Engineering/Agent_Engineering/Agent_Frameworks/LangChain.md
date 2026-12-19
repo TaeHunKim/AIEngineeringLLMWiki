@@ -13,13 +13,13 @@ aliases: ["en/ai/engineering/flow_engineering/linear_flow/langchain"]
 
 The API standards for this document are `langchain==1.4.7`, `langgraph==1.2.19`, and Python 3.12 (confirmed as of 2026-11-01). The service connection examples are for illustration and require model access permissions, API keys, and the provider package. Specific model names should be configured after verifying support in the deployment environment.
 
-| Purpose | Current Configuration | To Check in Legacy Code |
-|---|---|---|
-| Agent Creation | `langchain.agents.create_agent` | Migration from `langgraph.prebuilt.create_react_agent` |
-| Prompt · Message · Runnable | `langchain_core` | Old `LLMChain`, etc., are in the `langchain-classic` area |
-| Conversation State | Agent state + checkpointer | Do not use the `ConversationBufferMemory` series as the default for the new design |
-| Document Loader · Splitter | `langchain_community.document_loaders`, `langchain_text_splitters` | Old `langchain.document_loaders`·`langchain.text_splitter` imports |
-| Provider Integration | `langchain_openai` and other separate packages | Fix model and package versions together |
+| Purpose                     | Current Configuration                                              | To Check in Legacy Code                                                            |
+| --------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Agent Creation              | `langchain.agents.create_agent`                                    | Migration from `langgraph.prebuilt.create_react_agent`                             |
+| Prompt · Message · Runnable | `langchain_core`                                                   | Old `LLMChain`, etc., are in the `langchain-classic` area                          |
+| Conversation State          | Agent state + checkpointer                                         | Do not use the `ConversationBufferMemory` series as the default for the new design |
+| Document Loader · Splitter  | `langchain_community.document_loaders`, `langchain_text_splitters` | Old `langchain.document_loaders`·`langchain.text_splitter` imports                 |
+| Provider Integration        | `langchain_openai` and other separate packages                     | Fix model and package versions together                                            |
 
 ## LCEL: Sequential Pipelines
 
@@ -94,10 +94,10 @@ result = agent.invoke(
 
 ## Choosing between LangChain and LangGraph
 
-| Scenario | Starting Point | Failure Conditions to Check |
-|---|---|---|
-| Fixed flow like Input → Search → Generation | LCEL | Input key mismatch, missing search results |
-| General Agent where the model selects tools | `create_agent` | Tool failure, exceeding iteration count/cost |
+| Scenario                                                 | Starting Point         | Failure Conditions to Check                           |
+| -------------------------------------------------------- | ---------------------- | ----------------------------------------------------- |
+| Fixed flow like Input → Search → Generation              | LCEL                   | Input key mismatch, missing search results            |
+| General Agent where the model selects tools              | `create_agent`         | Tool failure, exceeding iteration count/cost          |
 | Explicitly controlling approval, branching, and recovery | LangGraph `StateGraph` | Duplicate side effects during replay, checkpoint loss |
 
 Switching frameworks does not automatically solve search quality or authorization verification. Middleware is the point connecting [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] and guardrails, and tracing requires sensitive information redaction and sampling policies.
@@ -107,8 +107,10 @@ Switching frameworks does not automatically solve search quality or authorizatio
 LangChain provides a common interface for model integration and Agent construction. When designing more granular execution order and state transitions, LangGraph is used directly. Observability tools like LangSmith are optional, and tracking setup and data transmission scope are reviewed separately.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex|LlamaIndex]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]]
 
 ## Sources
+
 - LangChain, [v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) (Checked 2026-11-01)
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)

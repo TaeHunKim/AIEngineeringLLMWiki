@@ -70,6 +70,7 @@ def extract_relevant_sentences(query: str, chunk: str) -> str:
 ### 3. Map-Reduce 요약 (긴 문서)
 
 문서 전체를 한 번에 처리하기 어려울 때:
+
 ```mermaid
 flowchart TD
     D[긴 문서] -->|청크로 분할| C1[청크1] & C2[청크2] & C3[청크3]
@@ -86,6 +87,7 @@ flowchart TD
 ### 5. Selective Context (선택적 컨텍스트)
 
 모든 도구 설명, Few-shot 예시를 항상 포함하지 않고 필요한 것만 동적으로 선택:
+
 ```python
 # 쿼리 관련 도구만 포함
 def select_relevant_tools(query: str, all_tools: list) -> list:
@@ -97,12 +99,12 @@ def select_relevant_tools(query: str, all_tools: list) -> list:
 
 ## 압축 기법 비교
 
-| 기법 | 압축률 | 품질 손실 | 속도 | 적합 케이스 |
-|------|-------|---------|------|-----------|
-| LLM Lingua | 50~80% | 낮음 | 빠름 | RAG 컨텍스트 |
-| LLM Summarization | 70~90% | 중간 | 느림 | 긴 문서 처리 |
-| Contextual Compression | 40~60% | 낮음 | 중간 | RAG 청크 |
-| Conv. Summary Memory | 60~80% | 낮음 | 느림 | 긴 대화 세션 |
+| 기법                   | 압축률 | 품질 손실 | 속도 | 적합 케이스  |
+| ---------------------- | ------ | --------- | ---- | ------------ |
+| LLM Lingua             | 50~80% | 낮음      | 빠름 | RAG 컨텍스트 |
+| LLM Summarization      | 70~90% | 중간      | 느림 | 긴 문서 처리 |
+| Contextual Compression | 40~60% | 낮음      | 중간 | RAG 청크     |
+| Conv. Summary Memory   | 60~80% | 낮음      | 느림 | 긴 대화 세션 |
 
 ## Lost in the Middle 문제
 
@@ -113,9 +115,11 @@ def select_relevant_tools(query: str, all_tools: list) -> list:
 Context Compression은 **비용 최적화**와 **성능 향상** 두 가지를 동시에 달성한다. 불필요한 토큰 제거는 API 비용을 줄이고, 핵심 정보 집중은 모델의 응답 품질을 높인다. 특히 컨텍스트 창이 긴 Agent 시스템에서 누적 컨텍스트 관리의 핵심 기법이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]]
 
 ## 출처
+
 - Jiang et al. (2023) "LLMLingua: Compressing Prompts for Accelerated Inference" — [arXiv:2310.05736](https://arxiv.org/abs/2310.05736)
 - Liu et al. (2023) "Lost in the Middle: How Language Models Use Long Contexts" — [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)
 - LangChain "Contextual Compression" — [python.langchain.com](https://python.langchain.com/docs/how_to/contextual_compression/)

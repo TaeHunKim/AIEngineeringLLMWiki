@@ -49,7 +49,9 @@ flowchart TD
 ### Phase 2: 쿼리 처리 (두 가지 모드)
 
 #### Local Search (지역 검색)
+
 특정 엔티티에 대한 구체적 질문:
+
 ```
 질문: "Apple의 CEO는 누구이며 그의 경력은?"
 
@@ -60,7 +62,9 @@ flowchart TD
 ```
 
 #### Global Search (전역 검색)
+
 데이터셋 전체에 걸친 요약·분석 질문:
+
 ```
 질문: "이 보고서에서 다루는 주요 테마는?"
 
@@ -71,7 +75,9 @@ flowchart TD
 ```
 
 #### DRIFT Search (하이브리드 검색)
+
 Local과 Global 각각의 약점 — 지역 검색은 전역 맥락을 놓치고, 전역 검색은 세부 사실을 놓친다 — 을 보완하기 위해 Microsoft가 추가한 세 번째 모드:
+
 ```
 DRIFT = Dynamic Reasoning and Inference with Flexible Traversal
 
@@ -79,6 +85,7 @@ DRIFT = Dynamic Reasoning and Inference with Flexible Traversal
 2. 시드를 바탕으로 후속 질문을 생성해 Local Search로 세부 엔티티까지 탐색
 3. 필요에 따라 그래프를 유연하게 넘나들며(traversal) 답변을 정제
 ```
+
 벡터 RAG 대비 우수한 성능을 보인 것으로 보고되었으며, Local/Global 양쪽의 장점을 모두 취하려는 시도다.
 
 ## 구현 예시 (Microsoft GraphRAG)
@@ -144,6 +151,7 @@ asyncio.run(main())
 ## 성능 특성
 
 Microsoft의 평가(Podcast transcript, News article):
+
 - **Comprehensiveness**: GraphRAG +16.3% (vs Vector RAG)
 - **Diversity**: GraphRAG +62.9%
 - **Empowerment**: GraphRAG +35.5%
@@ -162,6 +170,7 @@ Microsoft Research가 2024년 11월 공개한 GraphRAG의 저비용 버전. 기�
 ## Neo4j GraphRAG
 
 Neo4j도 LPG 기반 GraphRAG 구현 제공:
+
 ```python
 from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.retrievers import VectorCypherRetriever
@@ -188,14 +197,14 @@ Microsoft GraphRAG 외에 널리 쓰이는 오픈소스 대안. Guo et al. (2024
 
 ## Graph RAG vs Vector RAG
 
-| 기준 | Vector RAG | Graph RAG |
-|------|-----------|-----------|
-| **검색 방식** | 의미 유사도 | 그래프 탐색 + 유사도 |
-| **Multi-hop** | 어려움 | 자연스러움 |
-| **글로벌 요약** | 불가 | 가능 |
-| **구축 비용** | 낮음 | 높음 (LLM 엔티티 추출)¹ |
-| **쿼리 속도** | 빠름 | 느림 |
-| **적합 케이스** | 구체적 사실 검색 | 복잡한 분석, 주제 파악 |
+| 기준            | Vector RAG       | Graph RAG               |
+| --------------- | ---------------- | ----------------------- |
+| **검색 방식**   | 의미 유사도      | 그래프 탐색 + 유사도    |
+| **Multi-hop**   | 어려움           | 자연스러움              |
+| **글로벌 요약** | 불가             | 가능                    |
+| **구축 비용**   | 낮음             | 높음 (LLM 엔티티 추출)¹ |
+| **쿼리 속도**   | 빠름             | 느림                    |
+| **적합 케이스** | 구체적 사실 검색 | 복잡한 분석, 주제 파악  |
 
 ¹ LazyGraphRAG·LightRAG 등 최신 변형은 이 구축 비용 문제를 상당 부분 완화한다.
 
@@ -213,18 +222,20 @@ Graph RAG는 기업 내 대규모 비정형 데이터에서 **인사이트를 �
 
 GraphRAG는 Knowledge Graph 개념을 기반으로 한다. 관련 하위 문서:
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 지식 그래프 개요 — 트리플, 엔티티-관계 모델 |
+| 문서                                                                                                                 | 내용                                           |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]]         | 지식 그래프 개요 — 트리플, 엔티티-관계 모델    |
 | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|Knowledge_Graph/LPG_and_RDF]] | Labeled Property Graph (Neo4j) vs RDF (SPARQL) |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Knowledge_Graph/Ontology]] | OWL 온톨로지, 도메인 온톨로지, 추론 엔진 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Knowledge_Graph/Ontology]]       | OWL 온톨로지, 도메인 온톨로지, 추론 엔진       |
 
 Graph RAG의 Phase 1(지식 그래프 구축)은 위 Knowledge Graph 개념을 LLM으로 자동화한 것이다. 수동으로 Knowledge Graph를 구축하는 전통적 방식과 달리, LLM이 문서에서 엔티티와 관계를 자동 추출한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF|Knowledge_Graph/LPG_and_RDF]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Knowledge_Graph/Ontology]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|RAG/Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|RAG/Vector_Storage]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]]
 
 ## 출처
+
 - Microsoft Research "GraphRAG: Unlocking LLM discovery on narrative private data" — [microsoft.com](https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/)
 - Edge et al. (2024) "From Local to Global: A Graph RAG Approach" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - Neo4j "The GraphRAG Manifesto" — [neo4j.com](https://neo4j.com/blog/genai/graphrag-manifesto/)

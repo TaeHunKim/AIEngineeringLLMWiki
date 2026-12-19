@@ -32,11 +32,11 @@ Industry indicators (as of 2026):
 
 ## Three Optimization Mechanisms
 
-| Document | Content |
-|----------|---------|
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity-Aware Model Routing]] | Judges request complexity and automatically switches to a lighter/local model — FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic Task Scriptification]] | Auto-compiles repeated deterministic tasks into validated scripts/tools — Agentic Compilation, Tool-Making, LOOP Skill Engine |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context Usage Auditing]] | Audits and removes RAG context that was retrieved but never actually used |
+| Document                                                                                                                             | Content                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity-Aware Model Routing]]         | Judges request complexity and automatically switches to a lighter/local model — FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic Task Scriptification]] | Auto-compiles repeated deterministic tasks into validated scripts/tools — Agentic Compilation, Tool-Making, LOOP Skill Engine                   |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context Usage Auditing]]                         | Audits and removes RAG context that was retrieved but never actually used                                                                       |
 
 [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]], which skips the request altogether, is a caching layer used together with these mechanisms.
 
@@ -59,21 +59,23 @@ This is essentially the unit-economics principle from [[en/AI/Engineering/Operat
 
 ## Position within Loop Engineering: Specialization over New Hierarchy
 
-| Document | Focus | Relationship with Cost Engineering |
-|------|------|---------------------------|
-| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]] | Request Unit Techniques Library (Cache, Routing, Batch, Speculative Decoding) | Defines techniques that are automatically adjusted by Cost Engineering |
-| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | Failure Collection · Held-out Evaluation · A/B · Deployment · Rollback Operational Loops | Evaluates quality, cost, and latency together, and verifies cost optimization candidates through the same deployment gate |
-| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | FinOps Economic Measurement, Safe Deployment (Shadow/Canary) | Provides the economic metrics and deployment safeguards needed when the three mechanisms of Cost Engineering are actually applied |
-| **Cost Engineering** (This Chapter) | **Automation and Orchestration** of the patterns from the three documents above, with cost as the objective function | Specialization that elevates the level of automation of existing Loop Engineering execution cases without introducing new control targets |
+| Document                                                                                  | Focus                                                                                                                | Relationship with Cost Engineering                                                                                                        |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]]   | Request Unit Techniques Library (Cache, Routing, Batch, Speculative Decoding)                                        | Defines techniques that are automatically adjusted by Cost Engineering                                                                    |
+| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]]   | Failure Collection · Held-out Evaluation · A/B · Deployment · Rollback Operational Loops                             | Evaluates quality, cost, and latency together, and verifies cost optimization candidates through the same deployment gate                 |
+| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | FinOps Economic Measurement, Safe Deployment (Shadow/Canary)                                                         | Provides the economic metrics and deployment safeguards needed when the three mechanisms of Cost Engineering are actually applied         |
+| **Cost Engineering** (This Chapter)                                                       | **Automation and Orchestration** of the patterns from the three documents above, with cost as the objective function | Specialization that elevates the level of automation of existing Loop Engineering execution cases without introducing new control targets |
 
 ## Role in AI Engineering
 
 Cost Engineering applies the principle Loop Engineering already established — a feedback loop that feeds production data back into system improvement — to a concrete, easily measurable objective metric (cost), attempting to fully automate it. Each of the three mechanisms has clear savings potential but also its own distinct failure mode (routing misjudgment, script misapplication, under-retrieval of context), so none of them should ever be applied fully automatically without the safe-deployment patterns from [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]].
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]
 
 ## Sources
+
 - Finout, ["How FinOps Must Evolve for the Agentic Era of AI"](https://www.finout.io/blog/how-finops-must-evolve-for-the-agentic-era-of-ai) (2026)
 - Frugal, ["What Is Application Cost Engineering?"](https://frugal.co/blog/what-is-application-cost-engineering) (2026)
 - Amnic, ["Best AI Agents for FinOps in 2026"](https://amnic.com/blogs/top-ai-agent-tools-for-finops) (2026)

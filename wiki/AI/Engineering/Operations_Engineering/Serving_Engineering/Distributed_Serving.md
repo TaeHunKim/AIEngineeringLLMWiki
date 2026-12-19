@@ -59,6 +59,7 @@ Prefill 풀에서 계산된 KV Cache를 Decode 풀로 옮기는 과정 자체가
 ```
 
 보고된 수치(2026-09 vLLM 블로그 기준, 모두 특정 하드웨어·워크로드 조건)는 다음과 같다.
+
 - L40S 2장, 8k 프롬프트: 통합 서빙은 0.4 req/s에서 p99 ITL이 23 → 169 ms로 뛰었고, P/D 분리는 25~52 ms를 유지했다. 대신 P/D의 median TTFT는 2.2초로 통합(0.7초)보다 나빴다.
 - AMD MoRI-IO(Qwen3-235B-A22B-FP8, MI300X 8장, 8 req/s): TTFT 1초·ITL 50 ms를 모두 만족한 요청이 100개 중 73개로, 통합(30개) 대비 goodput 약 2.4배.
 - llm-d(gpt-oss-120b, H200 16장): 같은 GPU의 통합 replica 대비 평균 end-to-end 지연 약 59%, P95 약 67% 감소.
@@ -118,20 +119,22 @@ Goodput 기반 스케줄링:
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | **같은 GPU(풀) 안에서** 메모리·배칭을 최적화하는 기법 |
-| **본 문서 (Distributed_Serving)** | **여러 GPU·여러 리전에 걸쳐** 물리적으로 자원을 분리·확장하는 기법 |
+| 문서                                                                                                   | 다루는 것                                                          |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | **같은 GPU(풀) 안에서** 메모리·배칭을 최적화하는 기법              |
+| **본 문서 (Distributed_Serving)**                                                                      | **여러 GPU·여러 리전에 걸쳐** 물리적으로 자원을 분리·확장하는 기법 |
 
 ## AI Engineering에서의 역할
 
 Disaggregated Serving과 TP/PP/EP는 단일 GPU 최적화(Inference_Internals)만으로는 감당할 수 없는 규모 — 초대형 모델, 초고처리량 서비스 — 에서 등장하는 다음 단계의 최적화다. 이 단계에 도달한 조직에게는 인프라 구성 자체가 모델 성능만큼 중요한 아키텍처 결정이 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]
 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]]
 
 ## 출처
+
 - NVIDIA "Dynamo: Disaggregated Serving" — [developer.nvidia.com](https://developer.nvidia.com/blog/introducing-nvidia-dynamo/)
 - llm-d 프로젝트 — [llm-d.ai](https://llm-d.ai)
 - vLLM Blog "Taking vLLM Apart: A Practical Guide to Disaggregated Serving" (2026-09-29) — [vllm.ai](https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide)

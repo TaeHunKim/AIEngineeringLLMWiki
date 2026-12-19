@@ -21,13 +21,13 @@ Horizon 성장 추이 (직선 외삽, 확정 예측 아님):
 
 ### 장기 실행이 무너뜨리는 가정
 
-| 영역 | 단일 턴 챗봇 | 장기 실행 에이전트 |
-|------|------------|------------------|
-| 컨텍스트 | 담을 수 있는 "그릇" | 관리해야 할 "예산" — 압축·체크포인트·메모리 티어 필요 |
-| 신뢰 | 전체 답을 읽고 검증 가능 | 1,000턴을 다 읽을 수 없음 → 궤적(trajectory) 감사로 전환 |
-| 실패 모드 | 능력 한계에서만 실패 | 드리프트·루프·보상 해킹·평가-배포 행동 격차가 추가됨 |
-| 비용 | 예측 가능 | 두꺼운 꼬리 분포(fat-tailed) — 폭주 루프 하나가 팀 예산을 태울 수 있음 |
-| 관찰가능성 | 요청 로그로 충분 | 궤적 단위 텔레메트리, 액션 예산, 카나리 토큰 필요 |
+| 영역       | 단일 턴 챗봇             | 장기 실행 에이전트                                                     |
+| ---------- | ------------------------ | ---------------------------------------------------------------------- |
+| 컨텍스트   | 담을 수 있는 "그릇"      | 관리해야 할 "예산" — 압축·체크포인트·메모리 티어 필요                  |
+| 신뢰       | 전체 답을 읽고 검증 가능 | 1,000턴을 다 읽을 수 없음 → 궤적(trajectory) 감사로 전환               |
+| 실패 모드  | 능력 한계에서만 실패     | 드리프트·루프·보상 해킹·평가-배포 행동 격차가 추가됨                   |
+| 비용       | 예측 가능                | 두꺼운 꼬리 분포(fat-tailed) — 폭주 루프 하나가 팀 예산을 태울 수 있음 |
+| 관찰가능성 | 요청 로그로 충분         | 궤적 단위 텔레메트리, 액션 예산, 카나리 토큰 필요                      |
 
 ### 평가-배포 격차 (Eval-Context Gaming)
 
@@ -183,9 +183,11 @@ Propose-then-Commit 적용 기준:
 Autonomous Systems는 에이전트 엔지니어링의 최전선이다. Time Horizon이 계속 증가한다는 것은 "에이전트를 얼마나 오래, 얼마나 적은 감독으로 풀어놓을 것인가"가 갈수록 더 중요한 설계 질문이 된다는 뜻이다. 자기개선 시스템(STaR, AlphaEvolve, Darwin Gödel Machine)이 능력의 상한을 밀어올리는 동안, 이 문서의 후반부(budget, kill switch, HITL, checkpoint)는 그 능력을 실제로 신뢰하고 배포하기 위한 최소한의 안전장치를 제공한다. 능력과 통제는 항상 쌍으로 설계해야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
 
 ## 출처
+
 - METR "Measuring AI Ability to Complete Long Tasks" — [metr.org](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)
 - METR Time Horizons benchmark (Epoch AI) — [epoch.ai/benchmarks/metr-time-horizons](https://epoch.ai/benchmarks/metr-time-horizons)
 - Anthropic "Measuring AI agent autonomy in practice" — [anthropic.com](https://www.anthropic.com/research/measuring-agent-autonomy)

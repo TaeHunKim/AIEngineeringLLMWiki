@@ -13,25 +13,25 @@ Where [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Gua
 
 ## The Isolation Spectrum
 
-| Level | Representative tech | Boundary | Startup / overhead | Good fit |
-|------|----------|------|-------------------|-------------|
-| Process restriction | seccomp, Landlock, macOS Seatbelt | Same kernel, syscall and path restrictions | Near zero | Limiting file and network access for local CLI agents |
-| Container | Docker, namespaces + cgroups | Shares the host kernel | Fast, low | Trusted single-tenant code; a single kernel vulnerability allows escape |
-| User-space kernel | gVisor | Syscalls intercepted by a user-space kernel (Sentry) | Fast; syscall-heavy work slows down | Multi-tenant code execution; shrinks kernel attack surface while keeping container compatibility |
-| microVM | Firecracker, Kata Containers, Cloud Hypervisor | Separate guest kernel per VM (KVM) | Around hundreds of ms (cut by snapshots and warm pools), memory per VM | The de facto standard for untrusted, multi-tenant agent code |
-| WebAssembly | Wasmtime, Pyodide | Capability-based runtime | Very fast | Pure compute code; heavy language and library constraints |
+| Level               | Representative tech                            | Boundary                                             | Startup / overhead                                                     | Good fit                                                                                         |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Process restriction | seccomp, Landlock, macOS Seatbelt              | Same kernel, syscall and path restrictions           | Near zero                                                              | Limiting file and network access for local CLI agents                                            |
+| Container           | Docker, namespaces + cgroups                   | Shares the host kernel                               | Fast, low                                                              | Trusted single-tenant code; a single kernel vulnerability allows escape                          |
+| User-space kernel   | gVisor                                         | Syscalls intercepted by a user-space kernel (Sentry) | Fast; syscall-heavy work slows down                                    | Multi-tenant code execution; shrinks kernel attack surface while keeping container compatibility |
+| microVM             | Firecracker, Kata Containers, Cloud Hypervisor | Separate guest kernel per VM (KVM)                   | Around hundreds of ms (cut by snapshots and warm pools), memory per VM | The de facto standard for untrusted, multi-tenant agent code                                     |
+| WebAssembly         | Wasmtime, Pyodide                              | Capability-based runtime                             | Very fast                                                              | Pure compute code; heavy language and library constraints                                        |
 
 The common rule of thumb: **if user- or model-generated code runs on infrastructure shared by multiple tenants, containers alone are not enough.** Firecracker is a microVM designed for AWS Lambda and Fargate around a minimal attack surface, and it underpins most major managed agent sandboxes today.
 
 ## Managed Sandboxes and Orchestration
 
-| Product / project | Isolation | Character |
-|--------------|------|------|
-| E2B | Firecracker microVM | Code execution API; keeps a sandbox alive across agent turns, configurable lifetime |
-| Vercel Sandbox | Firecracker microVM | Short code execution; sessions capped at a few hours |
-| Modal | Sandbox primitives on a serverless runtime | GPU and long-running jobs, persistent volumes |
-| Daytona | Development workspace | Persistent environments for agents that work on a repository like a human developer |
-| Kubernetes `agent-sandbox` (SIG Apps) | gVisor or Kata selected via RuntimeClass | Declarative API for your own cluster. Provides `Sandbox` (a single pod with stable hostname, network identity, and persistent storage), `SandboxTemplate`, `SandboxClaim`, and `SandboxWarmPool` CRDs |
+| Product / project                     | Isolation                                  | Character                                                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E2B                                   | Firecracker microVM                        | Code execution API; keeps a sandbox alive across agent turns, configurable lifetime                                                                                                                   |
+| Vercel Sandbox                        | Firecracker microVM                        | Short code execution; sessions capped at a few hours                                                                                                                                                  |
+| Modal                                 | Sandbox primitives on a serverless runtime | GPU and long-running jobs, persistent volumes                                                                                                                                                         |
+| Daytona                               | Development workspace                      | Persistent environments for agents that work on a repository like a human developer                                                                                                                   |
+| Kubernetes `agent-sandbox` (SIG Apps) | gVisor or Kata selected via RuntimeClass   | Declarative API for your own cluster. Provides `Sandbox` (a single pod with stable hostname, network identity, and persistent storage), `SandboxTemplate`, `SandboxClaim`, and `SandboxWarmPool` CRDs |
 
 (This is a 2026-10 snapshot; re-check features and limits against each vendor's docs.)
 
@@ -71,21 +71,23 @@ Set CPU, memory, disk, process-count, and wall-clock limits per sandbox. The goa
 
 ## Boundaries
 
-| Topic | Covers | Document |
-|------|----------|------|
-| Policies, filters, callbacks | What to allow or block | [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] |
-| Permission modes, approval gates | When a human steps in | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]], [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Agent identity and authorization | Who the agent is and which resources it may access | [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] |
-| **Agent Sandbox** | Where execution happens and how far damage can reach when it is breached | This document |
+| Topic                            | Covers                                                                   | Document                                                                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Policies, filters, callbacks     | What to allow or block                                                   | [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]                                                                                            |
+| Permission modes, approval gates | When a human steps in                                                    | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]], [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
+| Agent identity and authorization | Who the agent is and which resources it may access                       | [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]]                                                                                                            |
+| **Agent Sandbox**                | Where execution happens and how far damage can reach when it is breached | This document                                                                                                                                                                              |
 
 ## Role in AI Engineering
 
 Sandboxing is a line of defense that starts from the premise that prompt injection cannot be fully prevented. Even when model-level defenses and guardrails fail, it keeps the damage within one VM and the network scope that VM was granted. As a result, the ceiling on how much autonomy you can give an agent is often set less by model capability than by **the strength of isolation and egress control**.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]
 
 ## Sources
+
 - Agache et al. (2020) "Firecracker: Lightweight Virtualization for Serverless Applications", NSDI '20 — [usenix.org](https://www.usenix.org/conference/nsdi20/presentation/agache)
 - gVisor documentation — [gvisor.dev](https://gvisor.dev/docs/)
 - Kubernetes SIG Apps `agent-sandbox` — [GitHub](https://github.com/kubernetes-sigs/agent-sandbox)

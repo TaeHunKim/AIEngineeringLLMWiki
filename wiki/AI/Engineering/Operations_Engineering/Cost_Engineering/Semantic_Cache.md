@@ -87,12 +87,12 @@ class SemanticCache:
 
 연구 결과 (GPT Semantic Cache, 2024) [2]:
 
-| 지표 | 수치 |
-|------|------|
-| 캐시 히트율 | 61.6 ~ 68.8% |
-| 히트 정확도 | 97% 이상 |
-| 레이턴시 감소 | API 호출 없이 즉시 응답 |
-| 비용 절감 | 동일 트래픽 대비 60~70% API 호출 감소 |
+| 지표          | 수치                                  |
+| ------------- | ------------------------------------- |
+| 캐시 히트율   | 61.6 ~ 68.8%                          |
+| 히트 정확도   | 97% 이상                              |
+| 레이턴시 감소 | API 호출 없이 즉시 응답               |
+| 비용 절감     | 동일 트래픽 대비 60~70% API 호출 감소 |
 
 ---
 
@@ -126,8 +126,10 @@ Semantic Cache는 의미 유사도가 높더라도 **결론이 정반대이거�
 Semantic Cache는 **Loop Engineering의 Runtime Optimization** 레이어에서 핵심 역할을 한다 (→ [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]]). 반복적인 질문이 많은 고객 지원, 내부 도구, 교육 플랫폼에서 API 비용을 극적으로 절감한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|RAG/Vector_Storage]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Context_Engineering/Prompt_Caching]]
 
 ## 출처
+
 1. GPTCache GitHub — [github.com/zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
 2. "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching" (2024) — [arXiv:2411.05276](https://arxiv.org/abs/2411.05276)

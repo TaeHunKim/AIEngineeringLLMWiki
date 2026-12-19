@@ -10,11 +10,11 @@ LLM serving의 hardware 선택은 연산 성능뿐 아니라 메모리 용량·�
 
 ## GPU와 메모리
 
-| 계열 | 설계상 특징 |
-|---|---|
-| NVIDIA Hopper | H100·H200에 쓰이는 아키텍처로 Transformer Engine의 FP8·FP16 연산을 지원한다. |
-| NVIDIA Blackwell | Transformer Engine의 미세한 scaling과 FP4 지원을 제공한다. |
-| NVIDIA Vera Rubin | GPU와 rack-scale interconnect를 결합하고 NVFP4 inference를 지원한다. |
+| 계열              | 설계상 특징                                                                  |
+| ----------------- | ---------------------------------------------------------------------------- |
+| NVIDIA Hopper     | H100·H200에 쓰이는 아키텍처로 Transformer Engine의 FP8·FP16 연산을 지원한다. |
+| NVIDIA Blackwell  | Transformer Engine의 미세한 scaling과 FP4 지원을 제공한다.                   |
+| NVIDIA Vera Rubin | GPU와 rack-scale interconnect를 결합하고 NVFP4 inference를 지원한다.         |
 
 HBM 용량은 가중치와 KV cache를 얼마나 보관할지, 대역폭은 데이터를 연산기로 얼마나 빨리 공급할지에 영향을 준다. 실제 사용 가능 용량은 runtime과 activation, 동시 요청에 필요한 메모리를 제외하고 산정해야 한다. 수치 형식의 정확도 영향은 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]]에서 다룬다.
 
@@ -34,12 +34,12 @@ Prefill과 decode를 별도 자원에 배치하면 각 단계에 맞게 자원�
 
 ## 경계 정리
 
-| 인접 영역 | 구분 |
-|---|---|
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | 수치 형식과 정확도·메모리 trade-off를 다룬다. |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | 단일 서빙 풀의 메모리와 scheduling을 다룬다. |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | 다중 장치 배치와 KV 전송을 다룬다. |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | 모바일·edge의 자원과 열 제약을 다룬다. |
+| 인접 영역                                                                                              | 구분                                          |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]]            | 수치 형식과 정확도·메모리 trade-off를 다룬다. |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | 단일 서빙 풀의 메모리와 scheduling을 다룬다.  |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | 다중 장치 배치와 KV 전송을 다룬다.            |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | 모바일·edge의 자원과 열 제약을 다룬다.        |
 
 ## 관련 개념
 

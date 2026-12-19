@@ -12,6 +12,7 @@ aliases: ["en/ai/engineering/harness_engineering/harness_evaluation/benchmarking
 ## Major Benchmarks
 
 ### MMLU (Massive Multitask Language Understanding)
+
 - **Authors**: Hendrycks et al. (2021)
 - **Content**: 57 subjects × 15,000+ multiple choice questions (elementary math to professional law and medicine)
 - **Measures**: General world knowledge + problem-solving ability
@@ -25,6 +26,7 @@ Subject examples:
 ```
 
 ### HumanEval
+
 - **Authors**: Chen et al., OpenAI (2021)
 - **Content**: 164 Python function writing problems (docstring → code generation)
 - **Measures**: Coding ability (pass rate = pass@k)
@@ -35,7 +37,7 @@ Subject examples:
 def has_close_elements(numbers: List[float], threshold: float) -> bool:
     """Check if in given list of numbers, are any two numbers closer to each other
     than given threshold.
-    
+
     >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
     False
     >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
@@ -47,6 +49,7 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 **pass@k metric**: Probability that at least one of k generations passes the test
 
 ### HellaSwag
+
 - **Authors**: Zellers et al. (2019)
 - **Content**: Everyday situation next-sentence selection (4-choice)
 - **Measures**: Common sense reasoning
@@ -59,42 +62,48 @@ Wrong: "He jumped out of the car." (statistically plausible but contextually wro
 ```
 
 ### GSM8K
+
 - 8,500 elementary to middle school math word problems
 - Historically popular for Chain-of-Thought evaluation; now effectively saturated on frontier models
 
 ### MATH
+
 - High school to college mathematics competition problems
 - Includes calculus, linear algebra, probability (with reasoning models shifting evaluation toward AIME and FrontierMath)
 
 ### GPQA (Graduate-level Google-Proof Q&A)
+
 - Problems difficult even for PhD-level experts (biology, chemistry, physics)
 - Measures deep expertise "not easily found by Googling"
 
 ### SWE-bench
+
 - Real GitHub issue resolution benchmark
 - Measures an LLM's ability to fix real repository bugs and pass unit tests
 
 #### SWE-bench Verified (2024)
+
 - **Created by**: OpenAI, which removed issues with insufficient descriptions or that were inherently unsolvable from the original SWE-bench, producing a human-validated **500-problem subset**
 - **Significance**: The original SWE-bench had been criticized for mixing in "actually unsolvable" problems that skewed model comparisons. For a time it was the headline metric cited in frontier model announcements
 - **Current status**: OpenAI stopped reporting Verified scores in 2026-02. In its own audit, 59.4% of 138 problems that models often failed had flawed tests or problem descriptions, and it also found evidence of training-data contamination (vendor's own analysis)
 
 #### SWE-bench Pro (Scale AI, 2025-09)
+
 A harder problem set than Verified — requiring changes spanning multiple files and longer-horizon work. However, in a 2026-07 audit OpenAI estimated that about 30% of Pro tasks are broken (overly strict tests, underspecified prompts, etc.) and retracted its recommendation to adopt Pro (vendor's own analysis). Read coding benchmark scores only after checking task quality.
 
 ## Agent-Specific Benchmarks
 
-| Benchmark | Measures |
-|-----------|---------|
-| **BFCL** | Function Calling accuracy |
-| **τ-bench / τ²-bench** | Real business automation tasks — τ²-bench extends τ-bench to include multi-turn interaction with a user simulator |
-| **WebArena** | Web browser automation |
-| **OSWorld** | OS-level task execution |
-| **Terminal-Bench 2.0** | Complex task execution in a terminal environment — practical shell tasks mixing file manipulation, builds, and debugging |
-| **ARC-AGI-2** | Pure pattern reasoning — designed to resist solving via pretraining-data memorization, isolating "reasoning about novel problems" separately from agentic tool-use ability |
-| **GAIA** | General AI assistant capabilities |
-| **AgentBench** | Multi-environment agent capabilities |
-| **RULER / NoLiMa** | Effective long-context window measurement via multi-hop tracing and non-literal semantic inference beyond vanilla NIAH (→ [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost in the Middle]]) |
+| Benchmark              | Measures                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **BFCL**               | Function Calling accuracy                                                                                                                                                                                   |
+| **τ-bench / τ²-bench** | Real business automation tasks — τ²-bench extends τ-bench to include multi-turn interaction with a user simulator                                                                                           |
+| **WebArena**           | Web browser automation                                                                                                                                                                                      |
+| **OSWorld**            | OS-level task execution                                                                                                                                                                                     |
+| **Terminal-Bench 2.0** | Complex task execution in a terminal environment — practical shell tasks mixing file manipulation, builds, and debugging                                                                                    |
+| **ARC-AGI-2**          | Pure pattern reasoning — designed to resist solving via pretraining-data memorization, isolating "reasoning about novel problems" separately from agentic tool-use ability                                  |
+| **GAIA**               | General AI assistant capabilities                                                                                                                                                                           |
+| **AgentBench**         | Multi-environment agent capabilities                                                                                                                                                                        |
+| **RULER / NoLiMa**     | Effective long-context window measurement via multi-hop tracing and non-literal semantic inference beyond vanilla NIAH (→ [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost in the Middle]]) |
 
 ### GAIA (General AI Assistants)
 
@@ -136,7 +145,9 @@ Evaluates models on real work products with economic value. It consists of 1,320
 ## Benchmark Limitations
 
 ### 1. Data Contamination
+
 Performance overestimated when test questions are included in training data:
+
 ```
 LLM training data: web crawl up to 2021
 MMLU released: 2020 → some questions may be in training data
@@ -144,16 +155,21 @@ MMLU released: 2020 → some questions may be in training data
 ```
 
 ### 2. Simple Benchmark Optimization (Goodhart's Law)
+
 "When a measure becomes a target, it ceases to be a good measure":
+
 ```
 Model trained specifically for MMLU → high MMLU but diverges from actual capability
 ```
 
 ### 3. Narrow Measurement Scope
+
 Composite capabilities like multimodal, long context, code execution are hard to measure with a single benchmark.
 
 ### 4. Rapid Saturation
+
 Latest models nearly saturate existing benchmarks:
+
 - MMLU: Top models converging in the 85~90% range
 - HellaSwag: Top models 95%+ → no longer discriminating
 
@@ -161,9 +177,9 @@ Latest models nearly saturate existing benchmarks:
 
 The benchmark **dataset** and the **runner** that executes it against a model are separate things. The same benchmark yields different scores under different prompt formats, few-shot counts, and scoring methods, so pinning the runner for reproducibility is a precondition for comparison.
 
-| Framework | Notes |
-|-----------|-------|
-| **lm-evaluation-harness** (EleutherAI) | Runs dozens of standard benchmarks behind one interface; the basis of open-model comparison leaderboards |
+| Framework                                 | Notes                                                                                                                       |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **lm-evaluation-harness** (EleutherAI)    | Runs dozens of standard benchmarks behind one interface; the basis of open-model comparison leaderboards                    |
 | **Inspect AI** (UK AI Security Institute) | Open-source framework built on Task/Solver/Scorer; supports **agent evaluation** including tool use and sandboxed execution |
 
 Writing your own golden-set evaluation in the same structure (dataset + execution logic + scoring) lets public benchmarks and internal evals run in one pipeline.
@@ -196,10 +212,12 @@ weekly_benchmark_run = schedule(
 Benchmarking provides **objective criteria for model selection, prompt optimization, and fine-tuning effectiveness measurement**. The dual strategy of comparing models with community-recognized benchmarks while measuring actual production performance with internal domain-specific tests is recommended.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing|Eval Validity and Benchmark Auditing]]
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human Evaluation]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Loop_Engineering/RL Environments]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval-Driven Development]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]
 
 ## Sources
+
 - Hendrycks et al. (2021) "MMLU" — [arXiv:2009.03300](https://arxiv.org/abs/2009.03300)
 - Chen et al. (2021) "HumanEval" — [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
 - OpenAI (2024) "Introducing SWE-bench Verified" — [openai.com](https://openai.com/index/introducing-swe-bench-verified/)

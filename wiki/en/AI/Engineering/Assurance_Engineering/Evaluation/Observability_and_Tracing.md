@@ -25,12 +25,12 @@ Why LLM Observability is needed:
 
 ## Core Tracking Metrics
 
-| Category | Metrics | How to collect |
-|---|---|---|
-| Cost | Input, output and cached tokens; cost per request and per user | `usage` field of API responses × per-model price table |
-| Latency | TTFT (Time to First Token), TPOT (time per output token), end-to-end latency P50/P95/P99 | Time of first streamed chunk, span duration |
-| Quality | Faithfulness, relevance and hallucination scores; user feedback | Online evaluation with [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM-as-a-Judge]] on sampled traces |
-| Agent | Tool-call success rate, step count, retries, task completion rate | Tool span attributes, trajectory evaluation |
+| Category | Metrics                                                                                  | How to collect                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Cost     | Input, output and cached tokens; cost per request and per user                           | `usage` field of API responses × per-model price table                                                                         |
+| Latency  | TTFT (Time to First Token), TPOT (time per output token), end-to-end latency P50/P95/P99 | Time of first streamed chunk, span duration                                                                                    |
+| Quality  | Faithfulness, relevance and hallucination scores; user feedback                          | Online evaluation with [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM-as-a-Judge]] on sampled traces |
+| Agent    | Tool-call success rate, step count, retries, task completion rate                        | Tool span attributes, trajectory evaluation                                                                                    |
 
 ```python
 # Cost calculation — read prices from config instead of hard-coding (models and prices change often)
@@ -118,12 +118,12 @@ register(project_name="my-llm-app", auto_instrument=True)
 
 ## Platform Selection Guide
 
-| Criterion | Recommendation |
-|------|------|
-| LangChain ecosystem | LangSmith |
-| Self-hosting required | Langfuse |
-| RAG-evaluation focus | Arize Phoenix |
-| Experiments / prompt research | W&B Weave |
+| Criterion                     | Recommendation                                                        |
+| ----------------------------- | --------------------------------------------------------------------- |
+| LangChain ecosystem           | LangSmith                                                             |
+| Self-hosting required         | Langfuse                                                              |
+| RAG-evaluation focus          | Arize Phoenix                                                         |
+| Experiments / prompt research | W&B Weave                                                             |
 | Consolidate into existing APM | OTel GenAI instrumentation + existing backend such as Datadog/Grafana |
 
 ## Agent Observability
@@ -171,12 +171,12 @@ flowchart LR
 
 ### Alert Criteria
 
-| Alert | Example condition | Channel |
-|---|---|---|
-| Latency spike | P99 latency > 10 s | Slack |
-| Error rate | error rate > 5% | PagerDuty |
+| Alert               | Example condition                                   | Channel    |
+| ------------------- | --------------------------------------------------- | ---------- |
+| Latency spike       | P99 latency > 10 s                                  | Slack      |
+| Error rate          | error rate > 5%                                     | PagerDuty  |
 | Quality degradation | Mean online evaluation score < baseline − tolerance | Team email |
-| Cost spike | Hourly cost > budget cap | Slack |
+| Cost spike          | Hourly cost > budget cap                            | Slack      |
 
 Set the quality-alert baseline from the first 1–2 weeks of data after deployment, and reset it whenever the model or prompt version changes.
 
@@ -185,9 +185,11 @@ Set the quality-alert baseline from the first 1–2 weeks of data after deployme
 Observability is **the nervous system of production AI systems**. It lets you answer with data questions like "why are user complaints rising?", "which queries cost the most?" and "did performance improve after fine-tuning?" In agent systems, standard instrumentation + Dynamic Sampling + dual dashboards are needed to observe agent quality, not just LLM calls. Without it you operate a black box that can't be improved.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]
 
 ## Sources
+
 - MLflow "Top 5 LLM and Agent Observability Tools in 2026" — [mlflow.org](https://mlflow.org/top-5-agent-observability-tools/)
 - LangSmith docs — [docs.langchain.com](https://docs.langchain.com/langsmith/home)
 - Langfuse official docs — [langfuse.com](https://langfuse.com)

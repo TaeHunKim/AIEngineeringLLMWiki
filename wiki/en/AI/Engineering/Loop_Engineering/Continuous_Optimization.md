@@ -98,12 +98,12 @@ The expected output is `b`. Since the comparison of lists is lexicographical (co
 
 ## Change Units and Rollback
 
-| Change Target | What to Record | Response in Case of Failure |
-|---|---|---|
-| Prompt / DSPy artifact | Model ID, prompt hash, data split, metric | Restore previous artifact |
-| Retrieval | embedding model, index version, chunking/filter | Restore index and query settings together |
-| Fine-tuning | base model, dataset, objective, checkpoint | Restore traffic to baseline |
-| Tool / Memory | schema, policy, data migration | Independently verify external side effects and data compatibility |
+| Change Target          | What to Record                                  | Response in Case of Failure                                       |
+| ---------------------- | ----------------------------------------------- | ----------------------------------------------------------------- |
+| Prompt / DSPy artifact | Model ID, prompt hash, data split, metric       | Restore previous artifact                                         |
+| Retrieval              | embedding model, index version, chunking/filter | Restore index and query settings together                         |
+| Fine-tuning            | base model, dataset, objective, checkpoint      | Restore traffic to baseline                                       |
+| Tool / Memory          | schema, policy, data migration                  | Independently verify external side effects and data compatibility |
 
 ## RLVR and Test-Time Compute
 
@@ -116,9 +116,11 @@ Test-Time Compute is a method that allocates computation for candidate generatio
 Continuous Optimization connects improvement ideas to verifiable deployment changes. Reproducibility, held-out performance, and rollback capability are prioritized over the highest score of the candidate.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT/LoRA/QLoRA]] · [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
 
 ## Sources
+
 - SciPy, [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) — Welch's t-test and independent samples assumption
 - Khattab et al. (2023), [DSPy](https://arxiv.org/abs/2310.03714)
 - Shao et al. (2024), [DeepSeekMath](https://arxiv.org/abs/2402.03300)

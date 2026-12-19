@@ -13,13 +13,13 @@ aliases: ["ai/engineering/flow_engineering/linear_flow/langchain"]
 
 이 문서의 API 기준은 `langchain==1.4.7`, `langgraph==1.2.19`, Python 3.12다(2026-11-01 확인). 서비스 연결 예제는 설명용이며, 모델 접근 권한·API key와 provider 패키지가 필요하다. 특정 모델 이름은 배포 환경에서 지원 여부를 확인해 설정한다.
 
-| 목적 | 현재 구성 | Legacy 코드에서 확인할 것 |
-|---|---|---|
-| Agent 생성 | `langchain.agents.create_agent` | `langgraph.prebuilt.create_react_agent`에서 migration |
-| 프롬프트·메시지·Runnable | `langchain_core` | 옛 `LLMChain` 등은 `langchain-classic` 영역 |
-| 대화 상태 | Agent state + checkpointer | `ConversationBufferMemory` 계열을 신규 설계의 기본값으로 사용하지 않음 |
-| 문서 로더·splitter | `langchain_community.document_loaders`, `langchain_text_splitters` | 옛 `langchain.document_loaders`·`langchain.text_splitter` import |
-| Provider integration | `langchain_openai` 등 별도 패키지 | 모델·패키지 버전을 함께 고정 |
+| 목적                     | 현재 구성                                                          | Legacy 코드에서 확인할 것                                              |
+| ------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Agent 생성               | `langchain.agents.create_agent`                                    | `langgraph.prebuilt.create_react_agent`에서 migration                  |
+| 프롬프트·메시지·Runnable | `langchain_core`                                                   | 옛 `LLMChain` 등은 `langchain-classic` 영역                            |
+| 대화 상태                | Agent state + checkpointer                                         | `ConversationBufferMemory` 계열을 신규 설계의 기본값으로 사용하지 않음 |
+| 문서 로더·splitter       | `langchain_community.document_loaders`, `langchain_text_splitters` | 옛 `langchain.document_loaders`·`langchain.text_splitter` import       |
+| Provider integration     | `langchain_openai` 등 별도 패키지                                  | 모델·패키지 버전을 함께 고정                                           |
 
 ## LCEL: 순차 파이프라인
 
@@ -94,11 +94,11 @@ result = agent.invoke(
 
 ## LangChain과 LangGraph 선택
 
-| 상황 | 출발점 | 확인할 실패 조건 |
-|---|---|---|
-| 입력→검색→생성처럼 고정된 흐름 | LCEL | 입력 key 불일치, 검색 결과 누락 |
-| 모델이 도구를 선택하는 일반 Agent | `create_agent` | tool 실패, 반복 횟수·비용 초과 |
-| 승인·분기·복구를 명시적으로 제어 | LangGraph `StateGraph` | replay 중 side effect 중복, checkpoint 유실 |
+| 상황                              | 출발점                 | 확인할 실패 조건                            |
+| --------------------------------- | ---------------------- | ------------------------------------------- |
+| 입력→검색→생성처럼 고정된 흐름    | LCEL                   | 입력 key 불일치, 검색 결과 누락             |
+| 모델이 도구를 선택하는 일반 Agent | `create_agent`         | tool 실패, 반복 횟수·비용 초과              |
+| 승인·분기·복구를 명시적으로 제어  | LangGraph `StateGraph` | replay 중 side effect 중복, checkpoint 유실 |
 
 프레임워크를 바꾼다고 검색 품질이나 권한 검증이 자동으로 해결되지는 않는다. Middleware는 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]와 guardrail을 연결하는 지점이며, tracing에는 민감 정보 redaction과 sampling 정책이 필요하다.
 
@@ -107,8 +107,10 @@ result = agent.invoke(
 LangChain은 모델 integration과 Agent 구성의 공통 인터페이스를 제공한다. 더 세밀한 실행 순서·상태 전이를 설계할 때는 LangGraph를 직접 사용한다. LangSmith 같은 observability 도구는 선택 사항이며, 추적 설정과 데이터 전송 범위를 별도로 검토한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex|LlamaIndex]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]
 
 ## 출처
+
 - LangChain, [v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) (2026-11-01 확인)
 - LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)

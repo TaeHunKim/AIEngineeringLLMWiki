@@ -1,6 +1,7 @@
 # Whitepaper: Foundational Large Language Models & Text Generation
 
 ## 메타데이터
+
 - **파일명**: `whitepaper_Foundational Large Language models & text generation_v2.pdf`
 - **저자**: Mohammadamin Barektain, Anant Nawalgaria, Daniel J. Mankowitz, Majd Al Merey, Yaniv Leviathan, Massimo Mascaro, Matan Kalman, Elena Buchatskaya, Aliaksei Severyn, Irina Sigler, Antonio Gulli (Google)
 - **발행 시점**: 2025년 2월
@@ -8,37 +9,46 @@
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-foundational-llm-and-text-generation
 
 ## 요약
+
 Foundational LLM은 prefix가 주어졌을 때 다음 토큰의 확률을 매기는 모델. 이전엔 RNN(LSTM/GRU)이 표준이었지만 sequential·vanishing gradient 문제로 한계가 있었고, **Transformer (Vaswani 2017)**가 self-attention과 병렬화로 이를 깨뜨렸다. 본 백서는 Foundational LLM이 어떻게 text generation을 수행하는지, 그리고 SFT·RLHF·PEFT·LoRA 같은 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] 기법과 추론 가속 기술까지 망라한다.
 
 ## Transformer 아키텍처
+
 - Encoder + Decoder. Self-attention으로 병렬화. Output size는 입력에 선형.
 - **입력 파이프라인**: Normalization → Tokenization (subword) → Embedding (lookup) → Positional Encoding (덧셈)
 
 ### Self-Attention 수식
+
 각 토큰별 Q = X·W_q, K = X·W_k, V = X·W_v. **Attention = softmax(QKᵀ / √d_k) · V**. √d_k 스케일링이 gradient 안정화. 예: "The tiger jumped out of a tree to get a drink because it was thirsty"에서 self-attention이 "the tiger"와 "it"을 연결.
 
 ### Multi-Head Attention
+
 독립 Q/K/V projection을 가진 여러 head 병렬 → concat → linear projection. 장기 의존성 처리 향상.
 
 ### Add & Norm + Feedforward
+
 각 블록에 residual + layer norm, attention sublayer + position-wise FFN(두 linear + ReLU/GELU).
 
 ### 변형
+
 - **Encoder**: 입력 → contextual embedding (BERT)
 - **Decoder**: 마스킹된 self-attention (autoregressive) + encoder-decoder cross-attention
 - **Decoder-only**: 현대 LLM의 지배적 형태 (GPT/LLaMA/Gemini)
 - **Encoder-only** (BERT): 생성 불가
 
 ### Mixture of Experts (MoE)
+
 다수 expert + gating network. **희소 활성화** — 토큰당 일부 expert만. GLaM, Mixtral, Gemini 1.5/2.0.
 
 ## Reasoning 기법
+
 - **Chain-of-Thought (CoT)**: 중간 단계 생성
 - **Tree-of-Thoughts (ToT)**: 탐색으로 다중 경로
 - **Least-to-Most prompting**: 하위 문제부터 점층
 - Instruction tuning, RLHF, knowledge distillation, beam search, temperature scaling, RAG ([[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]])
 
 ## 학습
+
 - 토크나이저: **BPE** 또는 **Unigram** (HF, SentencePiece — Kudo & Richardson 2018)
 - 손실: cross-entropy
 - 목적:
@@ -48,6 +58,7 @@ Foundational LLM은 prefix가 주어졌을 때 다음 토큰의 확률을 매기
 - Context length trade-off: 길수록 풍부하지만 compute/memory 증가
 
 ## 모델 진화 (구체적 모델들)
+
 - **GPT-1** (OpenAI 2018, 117M, 1.25B tokens) — Decoder-only. BooksCorpus(5GB, 7000+권) 사전학습 + supervised FT. delimiter `$` 사용.
 - **BERT** (Google 2018) — Encoder-only. MLM + NSP. 이해 태스크 강함, 생성 불가.
 - **GPT-2** (2019, 1.5B, 10B tokens) — WebText(40GB, 45M Reddit pages, karma≥3). **Zero-shot task transfer** 시연. Performance scales log-linear.
@@ -69,17 +80,19 @@ Foundational LLM은 prefix가 주어졌을 때 다음 토큰의 확률을 매기
 - 기타: Qwen 1.5 (Alibaba 0.5B–72B), Yi (01.AI 6B/34B), Grok 3 (xAI, 1M 컨텍스트), GPT-NeoX, GPT-J, Alpaca, Vicuna, Falcon, PHI, NVLM, DBRX.
 
 ### Comparison Table (선별)
-| Model | Params | Vocab | Embed | Heads | Layers | Context | Pretrain |
-|---|---|---|---|---|---|---|---|
-| Attention (2017) | 213M | 37K | 1024 | 16 | 6 | — | 160M |
-| GPT (2018) | 117M | 40K | 768 | 12 | 12 | 512 | 1.25B |
-| GPT-2 (2019) | 1.5B | 50K | 1600 | 25 | 48 | 1024 | 10B |
-| GPT-3 (2020) | 175B | 50K | 12288 | 96 | 96 | 2048 | 300B |
-| LaMDA (2021) | 137B | 32K | 8192 | 128 | 64 | — | 168B |
-| Gopher (2021) | 280B | 32K | 16384 | 128 | 80 | 2048 | 300B |
-| Chinchilla (2022) | 70B | 32K | 8192 | 64 | 80 | 2048 | 1.4T |
+
+| Model             | Params | Vocab | Embed | Heads | Layers | Context | Pretrain |
+| ----------------- | ------ | ----- | ----- | ----- | ------ | ------- | -------- |
+| Attention (2017)  | 213M   | 37K   | 1024  | 16    | 6      | —       | 160M     |
+| GPT (2018)        | 117M   | 40K   | 768   | 12    | 12     | 512     | 1.25B    |
+| GPT-2 (2019)      | 1.5B   | 50K   | 1600  | 25    | 48     | 1024    | 10B      |
+| GPT-3 (2020)      | 175B   | 50K   | 12288 | 96    | 96     | 2048    | 300B     |
+| LaMDA (2021)      | 137B   | 32K   | 8192  | 128   | 64     | —       | 168B     |
+| Gopher (2021)     | 280B   | 32K   | 16384 | 128   | 80     | 2048    | 300B     |
+| Chinchilla (2022) | 70B    | 32K   | 8192  | 64    | 80     | 2048    | 1.4T     |
 
 ## Fine-Tuning
+
 - **Pretraining**: 라벨 없음, 주~월, GPU/TPU 집약 → **Fine-tuning**: 훨씬 저렴, 라벨 데이터.
 - **SFT 변형**: instruction/dialogue/safety tuning.
 - **RLHF**: reward model(SFT 모델 초기화)을 인간 선호 쌍으로 학습 → 정책 그래디언트로 SFT 모델 fine-tune. Captures 안전성·도움됨·공정성·진실성.
@@ -87,6 +100,7 @@ Foundational LLM은 prefix가 주어졌을 때 다음 토큰의 확률을 매기
 - **DPO** (Rafailov 2023): 명시적 RM 없이 직접 preference 최적화.
 
 ### PEFT
+
 - **Adapter** (Houlsby 2019): 작은 모듈 삽입, 그것만 학습
 - **LoRA** (Hu 2021): 가중치 업데이트를 low-rank 두 행렬로 근사. 원본 frozen. 모듈 swap 가능
 - **QLoRA** (Dettmers 2023): quantized 가중치 위 LoRA
@@ -94,10 +108,13 @@ Foundational LLM은 prefix가 주어졌을 때 다음 토큰의 확률을 매기
 - 비용: full FT > LoRA > soft prompting (좋음) / 성능: full FT ≥ LoRA ≥ soft prompting
 
 ## 사용
+
 ### Prompt Engineering
+
 Zero-shot, Few-shot (3–5 예제), CoT.
 
 ### Sampling / Decoding
+
 - **Greedy** — argmax, 반복적
 - **Random** — 확률 비례 샘플링, 창의적이나 nonsense 위험
 - **Temperature** — logits / T. T>1 다양성↑, T<1 sharpening
@@ -107,13 +124,17 @@ Zero-shot, Few-shot (3–5 예제), CoT.
 - 태스크별 튜닝: 사실 QA는 낮은 T, 창작은 높은 T
 
 ### 평가
+
 3 pillar: (1) 프로덕션 트래픽 미러 평가셋, (2) E2E 평가 (RAG·agent 워크플로우 포함), (3) 비즈니스 결과 기반 rubric. 3 method: 정량 지표 / 인간 평가 / **LLM autorater** (인간 판단으로 calibration, position bias 주의 — Shi 2024).
 
 ## 추론 가속
+
 ### Trade-off
+
 Quality vs Latency/Cost; Latency vs Cost(throughput).
 
 ### 출력 근사 (정확도 저하 가능)
+
 - **Quantization** — FP32 → INT8/INT4. 메모리·통신·hw fast-path. **QAT** > post-hoc. 예: MobileNet SSD 2× 속도, 2% accuracy 손실 (Jacob 2017). per-channel/group granularity (Zhang 2023).
 - **Distillation**:
   - Data distillation (Bucila 2006) — teacher가 합성 데이터 생성
@@ -121,23 +142,28 @@ Quality vs Latency/Cost; Latency vs Cost(throughput).
   - On-policy distillation (Agarwal 2024) — student RL 시퀀스에 teacher 피드백
 
 ### 출력 보존 (정확도 동일)
+
 - **FlashAttention** (Tri Dao 2022) — IO-aware attention, HBM↔SRAM/VMEM 데이터 이동 최소화. 2–4× 가속
 - **Prefix Caching** — prefill phase의 KV cache를 prefix 공유 요청에 재사용. **Context Caching**으로 Google AI Studio·Vertex AI에 제공. prefix 변경 금물 (timestamp 등)
 - **Speculative Decoding** (Leviathan 2022) — 작은 drafter가 후보 토큰 선행, 본 모델이 병렬 검증. 본 10ms + drafter 1ms로 3 토큰 30→13ms. 품질 중립
 
 ### Batching/Parallelism
+
 Decode = memory-bound (배칭 적합), Prefill = compute-bound. Sequence/Pipeline/Tensor parallelism. 통신 비용이 주요 제약.
 
 ## 응용
+
 - **Code/Math**: AlphaCode 2 (Gemini + 검색/툴, Codeforces top 15%), FunSearch (cap-set 문제, bin-packing), AlphaGeometry (neuro-symbolic, IMO geometry 25/30)
 - 번역, 요약, QA, 챗봇, 콘텐츠 생성, NLI, 텍스트 분류, 텍스트 분석
 - **Multimodal**: 이미지/비디오 스토리텔링, 맞춤 교육, 보조 기술, 의료 이미지+리포트, 신약 개발
 
 ## Key Takeaways
+
 - Transformer는 토대, 파라미터 + 데이터 구성 모두 중요(Chinchilla scaling).
 - Fine-tuning 순서: SFT → RLHF/RLAIF/DPO → PEFT (LoRA/soft prompting).
 - 추론 가속은 출력 근사(quantization/distillation)와 출력 보존(FlashAttention/prefix caching/speculative decoding)으로 양분.
 - 샘플링 파라미터(T·top-K·top-P)는 태스크에 따라 튜닝.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT / LoRA / QLoRA]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/sources/whitepaper_emebddings_vectorstores_v2|Embeddings & Vector Stores]]

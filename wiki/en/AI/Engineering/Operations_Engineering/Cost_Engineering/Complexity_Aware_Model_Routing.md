@@ -80,9 +80,11 @@ Complexity-Aware Model Routing is, among the three mechanisms covered by [[en/AI
 Implementing the router itself as a generative LLM call lets routing cost eat into the savings. [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]], which return per-option probabilities from a single input prefill, are candidates for a low-cost router.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic Task Scriptification]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]]
 
 ## Sources
+
 - Chen, Zaharia & Zou (2023) "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance" — [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
 - Ong et al. (ICLR 2025) "RouteLLM: Learning to Route LLMs with Preference Data" — [arXiv:2406.18665](https://arxiv.org/abs/2406.18665)
 - "Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing" (2026) — [arXiv:2605.18796](https://arxiv.org/abs/2605.18796)

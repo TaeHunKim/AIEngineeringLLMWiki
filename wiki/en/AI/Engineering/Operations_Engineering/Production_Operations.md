@@ -29,12 +29,12 @@ The selection criteria typically fall on three axes: compliance requirements (fi
 
 A **single control point** for traffic passing through multiple LLM Providers, internal teams, and MCP Servers. Overlaps with the MCP Gateway/Registry ecosystem covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], but AI Gateways are a broader concept covering not just MCP traffic but all LLM API calls.
 
-| Gateway | Features |
-|---------|---------|
-| **LiteLLM** | Integrates 100+ LLM Providers as OpenAI-compatible API, open-source, self-hostable |
+| Gateway     | Features                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| **LiteLLM** | Integrates 100+ LLM Providers as OpenAI-compatible API, open-source, self-hostable               |
 | **Portkey** | Specialized in observability, caching, and fallback policies; built-in prompt version management |
-| **Kong** | AI plugins on general-purpose API Gateway — easy integration with existing API infrastructure |
-| **Bifrost** | High-performance Go-based AI gateway, targeting low overhead |
+| **Kong**    | AI plugins on general-purpose API Gateway — easy integration with existing API infrastructure    |
+| **Bifrost** | High-performance Go-based AI gateway, targeting low overhead                                     |
 
 ```
 What the gateway handles centrally:
@@ -137,9 +137,11 @@ For standardization, **FOCUS 1.5** (ratified by the FinOps Foundation on 2026-12
 Production Operations is the layer that operates individual optimization techniques ([[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]) safely, observably, and with accountability tracking at organizational scale. At the scale where a single prompt change or model upgrade affects millions of users, releasing a change without gateways, progressive deployment, A/B testing, and chaos engineering itself becomes a risk.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance and Compliance]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]]
 
 ## Sources
+
 - LiteLLM official docs — [docs.litellm.ai](https://docs.litellm.ai)
 - Portkey official docs — [portkey.ai/docs](https://portkey.ai/docs)
 - GrowthBook official docs — [docs.growthbook.io](https://docs.growthbook.io)

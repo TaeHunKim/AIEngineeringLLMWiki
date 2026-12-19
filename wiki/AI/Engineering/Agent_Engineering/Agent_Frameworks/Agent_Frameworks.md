@@ -1,6 +1,10 @@
 ---
 order: 0
-aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks", "ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure"]
+aliases:
+  [
+    "ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks",
+    "ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure",
+  ]
 ---
 
 # Agent Frameworks (에이전트 프레임워크)
@@ -11,11 +15,11 @@ aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_framework
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, 조건부 종료, checkpoint·재개와 side effect |
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 인덱싱-질의 파이프라인, 이벤트 기반 Workflows |
+| 문서                                                                         | 내용                                                   |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]]   | LCEL, v1 create_agent·Middleware, legacy API 구분      |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]]   | StateGraph, 조건부 종료, checkpoint·재개와 side effect |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 인덱싱-질의 파이프라인, 이벤트 기반 Workflows          |
 
 ## LangGraph — 상태 그래프
 
@@ -39,16 +43,17 @@ result = await agent.run("src/ 디렉터리 전체를 async/await 패턴으로 �
 
 **4개 레이어 아키텍처**:
 
-| 레이어 | 역할 | 주요 기능 |
-|--------|------|----------|
-| Execution Environment | 도구 실행 환경 | MCP 서버 연동, 샌드박스 코드 실행, 타입 안전 이벤트 스트리밍 |
-| Context Management | 컨텍스트 최적화 | 자동 요약·오프로딩, AGENTS.md 기반 skill loading, prompt caching |
-| Delegation | 하위 위임 | `write_todos`로 태스크 플래닝, subagent spawning(독립 context window) |
-| Steering | 제어·안전 | Human-in-the-Loop 인터럽트, 파일시스템 접근 제어(선언적) |
+| 레이어                | 역할            | 주요 기능                                                             |
+| --------------------- | --------------- | --------------------------------------------------------------------- |
+| Execution Environment | 도구 실행 환경  | MCP 서버 연동, 샌드박스 코드 실행, 타입 안전 이벤트 스트리밍          |
+| Context Management    | 컨텍스트 최적화 | 자동 요약·오프로딩, AGENTS.md 기반 skill loading, prompt caching      |
+| Delegation            | 하위 위임       | `write_todos`로 태스크 플래닝, subagent spawning(독립 context window) |
+| Steering              | 제어·안전       | Human-in-the-Loop 인터럽트, 파일시스템 접근 제어(선언적)              |
 
 **LangGraph와의 관계**: LangGraph = 저수준 그래프 런타임(커스텀 워크플로 최대 제어권), Deep Agents = 프로덕션 에이전트를 위한 opinionated harness 레이어(기본값 제공, 빠른 시작). 두 레이어는 스택에서 공존한다.
 
 **특징**:
+
 - **`write_todos`**: 복잡한 목표를 구조화된 태스크 트리로 분해 → 단계별 추적
 - **Subagent spawning**: 각 서브태스크를 독립된 context window에서 병렬 실행 — 메인 에이전트 컨텍스트 오염 없음 (→ [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]]의 Orchestrator 패턴)
 - **Virtual filesystem**: 세션 간 지식 영속화 — AGENTS.md로 skill을 정적 로딩, 대형 tool 결과는 파일에 오프로드
@@ -104,6 +109,7 @@ result = Runner.run_sync(support_agent, "환불 어떻게 하나요?")
 ```
 
 **핵심 개념**:
+
 - **Handoffs**: 한 에이전트가 대화의 제어권을 통째로 다른 에이전트에 넘김 (CrewAI의 역할 분담과 달리 대화 컨텍스트가 그대로 이전)
 - **Guardrails**: 입출력에 대한 병렬 체크 함수 — 조건 위반 시 실행 중단 → [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]]
 - **Tracing**: 내장 실행 추적 — OpenAI 대시보드에서 바로 시각화
@@ -161,6 +167,7 @@ asyncio.run(main())
 ```
 
 **특징**:
+
 - **Subagents**: 컨텍스트를 분리한 채로 위임되는 하위 에이전트 — 메인 에이전트의 컨텍스트 창을 오염시키지 않음
 - **Session**: 대화 transcript가 로컬에 자동 저장되어 `resume`·`continue_conversation`·`fork_session`으로 이어서 실행한다. 다른 호스트에서 재개하려면 `session_store` adapter로 외부 저장소에 mirroring한다 (→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 durable execution과 같은 문제의식)
 - Claude Code가 실전에서 검증한 "하네스" 설계를 그대로 재사용 가능
@@ -176,18 +183,18 @@ asyncio.run(main())
 
 ## 프레임워크 선택 가이드
 
-| 프레임워크 | 핵심 은유 | 강점 | 적합 상황 |
-|-----------|---------|------|----------|
-| LangGraph | 상태 그래프 | 체크포인터, cyclical flow, 세밀한 상태 제어 | 복잡한 조건부 분기·HITL 그래프 |
-| Deep Agents | Agent harness | 장기 태스크 플래닝, subagent spawning, 컨텍스트 오프로딩 | LangGraph 위에서 프로덕션 에이전트를 빠르게 구축 |
-| Microsoft Agent Framework | 통합 엔터프라이즈 SDK | .NET+Python, MCP/A2A 네이티브, Azure 거버넌스 | 엔터프라이즈 .NET/Azure 및 대규모 멀티 에이전트 |
-| CrewAI | 역할 크루 + Flows | 빠른 프로토타이핑, 직관적 역할 분담 | 명확히 분업 가능한 태스크 (조사→작성→검토) |
-| OpenAI Agents SDK | Handoff | 내장 Guardrails/Tracing | OpenAI 생태계, 고객지원형 분기 |
-| Claude Agent SDK | Subagent + Session | Claude Code 하네스 재사용 | 코딩 에이전트, 장기 세션 재개 |
-| Pydantic AI | 타입 안전 DI | 엄격한 Pydantic 검증, 낮은 추상화 오버헤드 | Python 백엔드·강타입 프로덕션 서비스 |
-| Agno | 경량 런타임 | 낮은 오버헤드, 멀티모달 | 지연시간에 민감한 Python 프로덕션 배포 |
-| Vercel AI SDK / Mastra | TS 스트리밍·워크플로 | JS/TS 웹 생태계 통합 | 풀스택 Node.js / Next.js 팀 |
-| Spring AI / Dapr Agents | 분산 마이크로서비스 | JVM·사이드카 상태/pub-sub/신원 통합 | 기존 Java/Kubernetes 분산 백엔드 |
+| 프레임워크                | 핵심 은유             | 강점                                                     | 적합 상황                                        |
+| ------------------------- | --------------------- | -------------------------------------------------------- | ------------------------------------------------ |
+| LangGraph                 | 상태 그래프           | 체크포인터, cyclical flow, 세밀한 상태 제어              | 복잡한 조건부 분기·HITL 그래프                   |
+| Deep Agents               | Agent harness         | 장기 태스크 플래닝, subagent spawning, 컨텍스트 오프로딩 | LangGraph 위에서 프로덕션 에이전트를 빠르게 구축 |
+| Microsoft Agent Framework | 통합 엔터프라이즈 SDK | .NET+Python, MCP/A2A 네이티브, Azure 거버넌스            | 엔터프라이즈 .NET/Azure 및 대규모 멀티 에이전트  |
+| CrewAI                    | 역할 크루 + Flows     | 빠른 프로토타이핑, 직관적 역할 분담                      | 명확히 분업 가능한 태스크 (조사→작성→검토)       |
+| OpenAI Agents SDK         | Handoff               | 내장 Guardrails/Tracing                                  | OpenAI 생태계, 고객지원형 분기                   |
+| Claude Agent SDK          | Subagent + Session    | Claude Code 하네스 재사용                                | 코딩 에이전트, 장기 세션 재개                    |
+| Pydantic AI               | 타입 안전 DI          | 엄격한 Pydantic 검증, 낮은 추상화 오버헤드               | Python 백엔드·강타입 프로덕션 서비스             |
+| Agno                      | 경량 런타임           | 낮은 오버헤드, 멀티모달                                  | 지연시간에 민감한 Python 프로덕션 배포           |
+| Vercel AI SDK / Mastra    | TS 스트리밍·워크플로  | JS/TS 웹 생태계 통합                                     | 풀스택 Node.js / Next.js 팀                      |
+| Spring AI / Dapr Agents   | 분산 마이크로서비스   | JVM·사이드카 상태/pub-sub/신원 통합                      | 기존 Java/Kubernetes 분산 백엔드                 |
 
 ## Agent Framework Tradeoffs
 
@@ -212,9 +219,11 @@ asyncio.run(main())
 Agent Frameworks는 에이전트 설계의 "언어"에서 "제품"으로의 전환을 대표한다. 프레임워크 선택은 아키텍처([[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]])와 워크플로 패턴([[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]]) 결정 이후에 이뤄져야 하는 구현 세부사항이며, 잘못된 순서로 접근하면(프레임워크부터 고르고 아키텍처를 끼워 맞추면) 불필요한 복잡도로 이어진다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]]
 
 ## 출처
+
 - Microsoft Research "AutoGen v0.4: A New Foundation" — [microsoft.com/research](https://www.microsoft.com/en-us/research/blog/autogen-v0-4-reimagining-the-foundation-agentic-ai-frameworks/)
 - Microsoft "Microsoft Agent Framework" 1.0 GA 발표 (2026-04-03) — [microsoft.com](https://www.microsoft.com)
 - CrewAI 공식 문서 — [docs.crewai.com](https://docs.crewai.com)

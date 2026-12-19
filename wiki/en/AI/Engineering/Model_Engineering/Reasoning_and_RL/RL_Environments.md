@@ -44,15 +44,15 @@ Environments built for LLM agents layer this same skeleton with "action" mapped 
 
 "Gym for agents"-style projects have exploded in a short span. Notable ones:
 
-| Environment/Framework | Notes |
-|---|---|
-| **SWE-Gym** | Based on real GitHub issues — shares SWE-bench's philosophy ("problems real developers filed, not ones researchers made up") |
-| **GEM** | Most faithfully follows the Gymnasium API; 24+ built-in games, math, and code environments |
-| **RAGEN / VAGEN** | Specialized for multi-turn agents / vision-language agents |
-| **AgentGym** | General-purpose framework for collecting and training on agent trajectories |
-| **verifiers** | Bundles the broadest set of components — datasets, tools, rubrics, rollout harness, trainer |
-| **SkyRL, OpenEnv** | Focused on scalability and distributed execution |
-| **WebArena, OSWorld, ToolBench** | Benchmark-cum-environments specialized for web browsing, computer use, and tool use respectively |
+| Environment/Framework            | Notes                                                                                                                        |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **SWE-Gym**                      | Based on real GitHub issues — shares SWE-bench's philosophy ("problems real developers filed, not ones researchers made up") |
+| **GEM**                          | Most faithfully follows the Gymnasium API; 24+ built-in games, math, and code environments                                   |
+| **RAGEN / VAGEN**                | Specialized for multi-turn agents / vision-language agents                                                                   |
+| **AgentGym**                     | General-purpose framework for collecting and training on agent trajectories                                                  |
+| **verifiers**                    | Bundles the broadest set of components — datasets, tools, rubrics, rollout harness, trainer                                  |
+| **SkyRL, OpenEnv**               | Focused on scalability and distributed execution                                                                             |
+| **WebArena, OSWorld, ToolBench** | Benchmark-cum-environments specialized for web browsing, computer use, and tool use respectively                             |
 
 Stateful environments have also emerged — for example, one that maintains 164 database tables and 512 tools, where actions in one task genuinely affect the state seen by the next task. In such environments, preventing cross-task contamination (side effects from one episode leaking into the next) becomes its own engineering problem.
 
@@ -64,7 +64,7 @@ A good RL environment needs not just a reward function but a **verifier** — a 
 - **Model-based verifiers**: a separate LLM grades the outcome — reusing the same mechanism as [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]], but as a training-time reward signal instead of an evaluation-time one.
 - **HITL verifiers**: a human grades directly — most expensive, but needed for subjective quality (tone, creativity) that can't be programmatically verified.
 
-**A recent observation in reward design: reward *timing* matters more than reward *content*.** Rewarding only at episode end (outcome reward) trains slowly; rewarding densely at every step risks the agent finding shortcuts to hack the reward. Practice is converging on **hybrid rubrics that combine outcome verification with step-wise scoring**.
+**A recent observation in reward design: reward _timing_ matters more than reward _content_.** Rewarding only at episode end (outcome reward) trains slowly; rewarding densely at every step risks the agent finding shortcuts to hack the reward. Practice is converging on **hybrid rubrics that combine outcome verification with step-wise scoring**.
 
 ## Automated Environment Generation
 
@@ -93,21 +93,23 @@ The value of this framing lies in explicitly demonstrating that "building good e
 
 RL Environments are adjacent to the following concepts but have a different focus.
 
-| Document | Focus | Relationship with RL Environments |
-|---|---|---|
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Assurance_Engineering/Benchmarking]] | **Static** evaluation benchmarks like SWE-bench — measuring model performance without training | The same benchmark (SWE-bench) can be used for evaluation and as an RL training environment (SWE-Gym) — the difference is whether it's "just measuring, or using that signal for training" |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Assurance_Engineering/Agent_as_a_Judge]] | Pre-validating agent behavior using **Agent Simulation** before deployment | The mechanism overlaps with the model-based verifier of RL Environments, but Agent-as-a-Judge is a pre-deployment quality gate, whereas RL Environments provide a reward signal within the training loop. |
-| [[en/AI/Engineering/Loop_Engineering/Data_Flywheel\|Loop_Engineering/Data_Flywheel]] | Creating synthetic training data from real data collected in production (loop) | RL Environments differ in that they obtain signals from **pre-designed simulations** rather than production data, but there are cases where the two methods are combined to re-inject production failure cases as new tasks for the RL environment. |
-| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Loop_Engineering/Continuous_Optimization]] | Failure collection · held-out evaluation · A/B · deployment · rollback operational loop | RL Environments provide a reward signal for training, and candidates undergo separate evaluation and deployment loops after training. |
+| Document                                                                                                        | Focus                                                                                          | Relationship with RL Environments                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Assurance_Engineering/Benchmarking]]         | **Static** evaluation benchmarks like SWE-bench — measuring model performance without training | The same benchmark (SWE-bench) can be used for evaluation and as an RL training environment (SWE-Gym) — the difference is whether it's "just measuring, or using that signal for training"                                                          |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Assurance_Engineering/Agent_as_a_Judge]] | Pre-validating agent behavior using **Agent Simulation** before deployment                     | The mechanism overlaps with the model-based verifier of RL Environments, but Agent-as-a-Judge is a pre-deployment quality gate, whereas RL Environments provide a reward signal within the training loop.                                           |
+| [[en/AI/Engineering/Loop_Engineering/Data_Flywheel\|Loop_Engineering/Data_Flywheel]]                            | Creating synthetic training data from real data collected in production (loop)                 | RL Environments differ in that they obtain signals from **pre-designed simulations** rather than production data, but there are cases where the two methods are combined to re-inject production failure cases as new tasks for the RL environment. |
+| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Loop_Engineering/Continuous_Optimization]]        | Failure collection · held-out evaluation · A/B · deployment · rollback operational loop        | RL Environments provide a reward signal for training, and candidates undergo separate evaluation and deployment loops after training.                                                                                                               |
 
 ## Role in AI Engineering
 
 RL Environments are the prerequisite infrastructure that makes training techniques like RLVR viable in practice. No matter how good the RL algorithm is, it's useless without a trustworthy reward signal — and by 2025–2026 the industry has recognized that producing that signal (task design, domain expertise, building verifiers, reward design, and running all of this at scale) is itself a substantial engineering investment.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Assurance_Engineering/Benchmarking]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Assurance_Engineering/Agent_as_a_Judge]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Model_Engineering/Full_Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
 
 ## Sources
+
 - "A Taxonomy of RL Environments for LLM Agents" (2026) — [leehanchung.github.io](https://leehanchung.github.io/blogs/2026/03/21/rl-environments-for-llm-agents/)
 - "The Ultimate Guide to RL Environments: Building and Scaling Them in the LLM Era" (2026) — [adithyask-rl-environments-guide.hf.space](https://adithyask-rl-environments-guide.hf.space/)
 - GitHub "awesome-agent-rl-environments" (catalog of SWE-Gym, GEM, RAGEN, AgentGym, WebArena, OSWorld, ToolBench, etc.) — [github.com/v01dmur10c/awesome-agent-rl-environments](https://github.com/v01dmur10c/awesome-agent-rl-environments)

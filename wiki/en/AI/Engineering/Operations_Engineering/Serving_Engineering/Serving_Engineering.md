@@ -53,43 +53,45 @@ Goodput
 
 ## Self-Hosted Serving Option Comparison
 
-| Engine | Strengths | Best for |
-|------|------|------------|
-| **vLLM** | PagedAttention, broad model support, mature ecosystem | The default choice for general-purpose production serving |
-| **SGLang** | RadixAttention, strong on structured output | Agent/multi-turn workloads with heavy prefix sharing |
-| **TensorRT-LLM** | NVIDIA GPU optimization, FP8/NVFP4 | When maximum throughput is needed on the latest NVIDIA hardware |
-| **llama.cpp** | Runs on CPU/edge too, low resource requirements | Local/edge deployment, small models |
-| **Ollama** | Built on llama.cpp, very easy to install/manage | Developer local environments, prototyping |
-| **TGI** (HuggingFace) | Integrated with the HuggingFace ecosystem | Quickly serving HF Hub models |
+| Engine                | Strengths                                             | Best for                                                        |
+| --------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
+| **vLLM**              | PagedAttention, broad model support, mature ecosystem | The default choice for general-purpose production serving       |
+| **SGLang**            | RadixAttention, strong on structured output           | Agent/multi-turn workloads with heavy prefix sharing            |
+| **TensorRT-LLM**      | NVIDIA GPU optimization, FP8/NVFP4                    | When maximum throughput is needed on the latest NVIDIA hardware |
+| **llama.cpp**         | Runs on CPU/edge too, low resource requirements       | Local/edge deployment, small models                             |
+| **Ollama**            | Built on llama.cpp, very easy to install/manage       | Developer local environments, prototyping                       |
+| **TGI** (HuggingFace) | Integrated with the HuggingFace ecosystem             | Quickly serving HF Hub models                                   |
 
 ## Sub-documents
 
-| Document | Contents |
-|------|------|
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | Optimization within a single GPU (pool) — KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative Decoding]] | Draft-model-based acceleration — EAGLE-3, Medusa, n-gram/Prompt Lookup, acceptance rate |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Multi-GPU/multi-region — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP parallelism, goodput scheduling, cold start |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained Decoding]] | FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, LiteRT-LM / Apple Foundation Models, local + cloud hybrid routing |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators\|Hardware and Accelerators]] | GPUs, specialized accelerators, memory and heterogeneous placement |
+| Document                                                                                                              | Contents                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]]             | Optimization within a single GPU (pool) — KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative Decoding]]           | Draft-model-based acceleration — EAGLE-3, Medusa, n-gram/Prompt Lookup, acceptance rate                                                  |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]]             | Multi-GPU/multi-region — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP parallelism, goodput scheduling, cold start           |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained Decoding]]           | FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar·Outlines·llguidance                                                   |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]]             | SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, LiteRT-LM / Apple Foundation Models, local + cloud hybrid routing         |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators\|Hardware and Accelerators]] | GPUs, specialized accelerators, memory and heterogeneous placement                                                                       |
 
 ## Boundaries
 
-| Document | Covers |
-|------|-----------|
-| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime Optimization]] | Reducing the **number of requests/tokens on the API-calling side** itself — Semantic Cache, model routing, batching, streaming |
-| **This chapter (Serving_Engineering)** | Processing already-arrived requests **inside the serving engine** as efficiently as possible from a GPU-resource standpoint |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | A watcher agent that **autonomously monitors and adjusts** the cost metrics of both layers above |
-| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]] | **Organization-level** production operations — gateways, deployment strategy, etc. |
+| Document                                                                                         | Covers                                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime Optimization]]          | Reducing the **number of requests/tokens on the API-calling side** itself — Semantic Cache, model routing, batching, streaming |
+| **This chapter (Serving_Engineering)**                                                           | Processing already-arrived requests **inside the serving engine** as efficiently as possible from a GPU-resource standpoint    |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | A watcher agent that **autonomously monitors and adjusts** the cost metrics of both layers above                               |
+| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]]        | **Organization-level** production operations — gateways, deployment strategy, etc.                                             |
 
 ## Role in AI Engineering
 
 For organizations that have reached the scale where self-hosting becomes more cost-effective than API calls (the point where request volume is high enough that self-hosted GPU infrastructure costs less than metered API pricing), optimization at this layer directly shows up in total cost of ownership (TCO). As techniques like PagedAttention and RadixAttention become built into serving engines by default, practitioners implement them less often themselves, but "which engine to choose and why" remains an architectural decision.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]]
 
 ## Sources
+
 - Kwon et al. (2023) "Efficient Memory Management for LLM Serving with PagedAttention" — [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)
 - Zheng et al. (2024) "SGLang: Efficient Execution of Structured Language Model Programs" — [arXiv:2312.07104](https://arxiv.org/abs/2312.07104)
 - NVIDIA "TensorRT-LLM" docs — [nvidia.github.io/TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/)

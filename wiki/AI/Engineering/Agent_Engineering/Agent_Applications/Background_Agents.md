@@ -12,11 +12,11 @@ order: 6
 
 ## 세 가지 형태
 
-| 형태 | 시작 | 사용자 접점 | 사례 (2026-10) |
-|------|------|------------|----------------|
-| **Delegated (위임형)** | 사용자가 태스크를 명시적으로 넘김 | 완료·검토 요청 알림 | 클라우드 코딩 에이전트(이슈 → PR) |
-| **Parallel (병렬형)** | 하나의 요청을 여러 에이전트로 분할 | 대화 안에서 진행 상황 추적, 완료된 하위 작업을 열어 검토 | OpenAI GPT-6 Pro parallel agents (2026-10-16, ChatGPT Pro) |
-| **Proactive (선제형)** | 에이전트가 주기적으로 연결된 앱을 확인하고 스스로 할 일을 찾음 | 아침 브리프, 주의가 필요할 때만 메시지 | Anthropic Claude Duet (2026-10-21, research preview) |
+| 형태                   | 시작                                                           | 사용자 접점                                              | 사례 (2026-10)                                             |
+| ---------------------- | -------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
+| **Delegated (위임형)** | 사용자가 태스크를 명시적으로 넘김                              | 완료·검토 요청 알림                                      | 클라우드 코딩 에이전트(이슈 → PR)                          |
+| **Parallel (병렬형)**  | 하나의 요청을 여러 에이전트로 분할                             | 대화 안에서 진행 상황 추적, 완료된 하위 작업을 열어 검토 | OpenAI GPT-6 Pro parallel agents (2026-10-16, ChatGPT Pro) |
+| **Proactive (선제형)** | 에이전트가 주기적으로 연결된 앱을 확인하고 스스로 할 일을 찾음 | 아침 브리프, 주의가 필요할 때만 메시지                   | Anthropic Claude Duet (2026-10-21, research preview)       |
 
 뒤로 갈수록 "무엇을 할지" 결정권이 사용자에서 에이전트로 넘어간다. 그만큼 승인 게이트와 알림 설계의 비중이 커진다.
 
@@ -49,11 +49,11 @@ Anthropic이 공개한 Claude Duet 설명(2026-10-21 발표, 10-23 보안 문서
 
 ### 3제품 비교 (2026 하반기)
 
-| 제품 | 전용 실행 환경 | 감시·권한 계층 | 승인 게이트 |
-|------|----------------|----------------|-------------|
-| **Meta Muse** (2026-09) | Muse Secure VM + 전용 브라우저 | **Sentinel** 감시 에이전트 + 보안 자격 증명 저장소 | 결제·이메일 발송 등 민감 행동 전 명시적 승인 |
-| **OpenAI Dots** (2026-09) | dot별 격리 클라우드 VM + 브라우저 | 커스텀 규칙 + Auto-review 레이어, 기본 백그라운드는 읽기 전용 | 메시지 발송·지출·코드 병합 등 상태 변경 전 승인 |
-| **Anthropic Claude Duet** (2026-10) | 독립 클라우드 VM + 분리 브라우저 | 작업 모델 밖 분류기 + 자격 증명 proxy 격리 | 비가역 행동 정확한 미리보기 후 승인, 고위험 행동은 승인해도 차단 |
+| 제품                                | 전용 실행 환경                    | 감시·권한 계층                                                | 승인 게이트                                                      |
+| ----------------------------------- | --------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Meta Muse** (2026-09)             | Muse Secure VM + 전용 브라우저    | **Sentinel** 감시 에이전트 + 보안 자격 증명 저장소            | 결제·이메일 발송 등 민감 행동 전 명시적 승인                     |
+| **OpenAI Dots** (2026-09)           | dot별 격리 클라우드 VM + 브라우저 | 커스텀 규칙 + Auto-review 레이어, 기본 백그라운드는 읽기 전용 | 메시지 발송·지출·코드 병합 등 상태 변경 전 승인                  |
+| **Anthropic Claude Duet** (2026-10) | 독립 클라우드 VM + 분리 브라우저  | 작업 모델 밖 분류기 + 자격 증명 proxy 격리                    | 비가역 행동 정확한 미리보기 후 승인, 고위험 행동은 승인해도 차단 |
 
 ## 설계 고려사항
 
@@ -71,22 +71,24 @@ background 실행이라도 사용자가 도중에 방향을 바꿀 수 있어야
 
 ## 경계 정리
 
-| 주제 | 초점 | 문서 |
-|------|------|------|
-| 클라우드 코딩 에이전트 | 코드 도메인의 위임형 실행, worktree 병렬 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
-| 장기 실행 자율 시스템 | 단일 장기 실행의 신뢰성·안전장치·자기개선 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Computer Use | 화면·브라우저 조작 능력 자체 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
-| HITL 패턴 | 승인·중단 그래프 설계 | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
-| **Background Agents** | 세션과 분리된 실행의 트리거·알림·승인·검토 | 이 문서 |
+| 주제                   | 초점                                       | 문서                                                                                             |
+| ---------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| 클라우드 코딩 에이전트 | 코드 도메인의 위임형 실행, worktree 병렬   | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]]             |
+| 장기 실행 자율 시스템  | 단일 장기 실행의 신뢰성·안전장치·자기개선  | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]   |
+| Computer Use           | 화면·브라우저 조작 능력 자체               | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
+| HITL 패턴              | 승인·중단 그래프 설계                      | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]                      |
+| **Background Agents**  | 세션과 분리된 실행의 트리거·알림·승인·검토 | 이 문서                                                                                          |
 
 ## AI Engineering에서의 역할
 
 Background 에이전트는 에이전트를 "부르면 답하는 도구"에서 "맡겨두면 일하는 동료"로 바꾼다. 이때 어려운 문제는 모델 능력보다 **언제 혼자 하고 언제 묻는가**라는 위임 경계의 설계다. 2026년 제품들은 읽기·준비는 자율, 비가역 행동은 정확한 미리보기 후 승인, 일부 고위험 행동은 승인해도 금지하는 3단 구조로 수렴하고 있다. 이 구조를 지탱하는 것은 sandbox, 자격 증명 격리, 작업 모델 밖의 행동 검사 같은 인프라다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## 출처
+
 - OpenAI "ChatGPT Release Notes" — GPT-6 Pro parallel agents (2026-10-16) — [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 - Anthropic "Introducing Claude Duet" (2026-10-21) — [claude.com](https://claude.com/resources/articles/claude-duet)
 - Anthropic "Claude Duet Safety, Privacy, and Security" (2026-10-23) — [claude.com](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)

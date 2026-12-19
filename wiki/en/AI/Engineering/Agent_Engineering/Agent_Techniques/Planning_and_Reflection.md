@@ -11,6 +11,7 @@ Mechanisms for agents to **plan ahead** to achieve complex goals (Planning) and 
 ## Planning Techniques
 
 ### Plan-and-Solve (Wang et al., 2023)
+
 Explicitly create a plan before solving the problem:
 
 ```
@@ -70,6 +71,7 @@ app = graph.compile()
 ```
 
 Where ReAct re-decides "what to do next" at every step, Plan-and-Execute fixes the big picture first, reducing goal drift on long tasks. Reasoning models absorb much of planning into internal reasoning, but an **explicit plan state** is still useful for tool work spanning dozens of steps or tasks needing human pre-approval — it becomes something you can checkpoint, resume after interruption, and have a person review.
+
 ### ReWOO (Reasoning WithOut Observation)
 
 A Plan-and-Execute variant proposed by Xu et al. (2023). Unlike regular ReAct which interleaves "reason → act → observe" at each step with LLM calls, **ReWOO designs all tool calls at once in the planning phase** and has a separate worker handle execution.
@@ -136,7 +138,7 @@ reflection_prompt = ChatPromptTemplate.from_messages([
     Goal: {goal}
     Actions taken: {actions}
     Final result: {result}
-    
+
     Analyze what went wrong in this attempt and specifically describe
     how to improve in the next attempt.
     """)
@@ -175,35 +177,38 @@ CRITIC:      Validates with external tools → "This sentence in the response co
 ## Human-in-the-Loop at the Planning Stage
 
 Showing a draft plan to a person before execution and taking corrections is the cheapest way to avoid wasted cost on long tasks. A common setup pauses after the planner node with LangGraph's `interrupt()`, takes approval or edits, and resumes; implementation patterns are covered in [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]].
+
 ## Planning vs Reflection Comparison
 
-| | Planning | Reflection |
-|--|---------|-----------|
-| **Timing** | Before execution | After execution |
-| **Purpose** | Design efficient execution path | Learn from failures |
+|                | Planning                                 | Reflection                            |
+| -------------- | ---------------------------------------- | ------------------------------------- |
+| **Timing**     | Before execution                         | After execution                       |
+| **Purpose**    | Design efficient execution path          | Learn from failures                   |
 | **Memory use** | Reference strategy from long-term memory | Store reflections in long-term memory |
-| **LLM calls** | 1~2 additional | 1 additional |
+| **LLM calls**  | 1~2 additional                           | 1 additional                          |
 
 ## Planning/Reasoning Technique Comparison
 
-| Technique | LLM call cost | Strength | Weakness |
-|----------|--------------|---------|---------|
-| Plan-and-Solve | Low | Simple, fast | Difficult to re-plan |
-| ReWOO | Low (plan 1 + solve 1) | Parallel tool calls, token savings | Cannot dynamically re-plan based on observations |
-| ReAct | Medium (call per step) | Flexible response to observations | Cost increases proportionally to steps |
-| Tree of Thoughts | High | Multi-path exploration, strong on complex problems | Excessive cost for simple tasks |
-| LATS | Very high | ToT + environment feedback, highest performance | Complex implementation, maximum cost |
-| Self-Refine | Medium (per iteration) | No external tools needed | May not catch hallucinations |
-| CRITIC | Medium~high | Tool-based validation suppresses hallucinations | Limited to domains with verification tools |
+| Technique        | LLM call cost          | Strength                                           | Weakness                                         |
+| ---------------- | ---------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| Plan-and-Solve   | Low                    | Simple, fast                                       | Difficult to re-plan                             |
+| ReWOO            | Low (plan 1 + solve 1) | Parallel tool calls, token savings                 | Cannot dynamically re-plan based on observations |
+| ReAct            | Medium (call per step) | Flexible response to observations                  | Cost increases proportionally to steps           |
+| Tree of Thoughts | High                   | Multi-path exploration, strong on complex problems | Excessive cost for simple tasks                  |
+| LATS             | Very high              | ToT + environment feedback, highest performance    | Complex implementation, maximum cost             |
+| Self-Refine      | Medium (per iteration) | No external tools needed                           | May not catch hallucinations                     |
+| CRITIC           | Medium~high            | Tool-based validation suppresses hallucinations    | Limited to domains with verification tools       |
 
 ## Role in AI Engineering
 
 Planning & Reflection elevates agents from "executors" to "self-improving systems." Especially for repetitive tasks (code debugging, research, content generation), the Reflexion pattern achieves continuously improving quality without human supervision. ReWOO/ToT/LATS form a spectrum of "how broadly to search," while Self-Refine/CRITIC form a spectrum of "what basis to use for self-correction."
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]
 
 ## Sources
+
 - Shinn et al. (2023) "Reflexion: Language Agents with Verbal Reinforcement Learning" — [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)
 - Wang et al. (2023) "Plan-and-Solve Prompting" — [arXiv:2305.04091](https://arxiv.org/abs/2305.04091)
 - Xu et al. (2023) "ReWOO: Decoupling Reasoning from Observations" — [arXiv:2305.18323](https://arxiv.org/abs/2305.18323)

@@ -22,11 +22,11 @@ flowchart LR
 
 ## GRPO, DAPO, GSPO
 
-| 방법 | 핵심 아이디어 | 주의점 |
-|---|---|---|
-| GRPO | 같은 prompt의 여러 응답에 대한 reward를 비교해 advantage를 추정하고 별도 value model을 없앤다. | 그룹의 다양성과 reward 신뢰도가 중요하다. |
-| DAPO | clip 범위를 분리하고 동적 샘플링, token-level loss, 긴 출력에 대한 보상 조정을 사용한다. | 기법 조합과 학습 설정에 따라 결과가 달라진다. |
-| GSPO | sequence likelihood에 기반한 importance ratio와 sequence-level clipping을 사용한다. | 연구진은 MoE 학습의 안정성 개선을 보고했으나 일반적인 성능 보장은 아니다. |
+| 방법 | 핵심 아이디어                                                                                  | 주의점                                                                    |
+| ---- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| GRPO | 같은 prompt의 여러 응답에 대한 reward를 비교해 advantage를 추정하고 별도 value model을 없앤다. | 그룹의 다양성과 reward 신뢰도가 중요하다.                                 |
+| DAPO | clip 범위를 분리하고 동적 샘플링, token-level loss, 긴 출력에 대한 보상 조정을 사용한다.       | 기법 조합과 학습 설정에 따라 결과가 달라진다.                             |
+| GSPO | sequence likelihood에 기반한 importance ratio와 sequence-level clipping을 사용한다.            | 연구진은 MoE 학습의 안정성 개선을 보고했으나 일반적인 성능 보장은 아니다. |
 
 ## 비동기 Rollout과 정책 Staleness
 
@@ -38,12 +38,12 @@ On-policy distillation은 student가 생성한 rollout에 teacher의 학습 신�
 
 ## 경계 정리
 
-| 인접 영역 | 구분 |
-|---|---|
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full Fine-Tuning]] | 학습 가능한 파라미터 범위와 objective의 차이를 다룬다. |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward Models and Verifiers]] | 학습 신호와 검증기의 설계를 다룬다. |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | agent가 행동하고 피드백을 받는 환경을 다룬다. |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]] | 모델 가중치를 업데이트하지 않는 추론 시점 연산을 다룬다. |
+| 인접 영역                                                                                                      | 구분                                                     |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full Fine-Tuning]]                    | 학습 가능한 파라미터 범위와 objective의 차이를 다룬다.   |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward Models and Verifiers]] | 학습 신호와 검증기의 설계를 다룬다.                      |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]]                         | agent가 행동하고 피드백을 받는 환경을 다룬다.            |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]]     | 모델 가중치를 업데이트하지 않는 추론 시점 연산을 다룬다. |
 
 ## 관련 개념
 

@@ -6,7 +6,7 @@ order: 5
 
 ## Overview
 
-**Agentic RAG** is an architecture that combines traditional RAG pipelines with autonomous agents. Unlike Naive RAG which follows a simple linear flow of "query → retrieve → generate," the LLM operates in a **control loop** where it decides *what, when, and how to retrieve*, and re-retrieves or employs other tools when results are insufficient.
+**Agentic RAG** is an architecture that combines traditional RAG pipelines with autonomous agents. Unlike Naive RAG which follows a simple linear flow of "query → retrieve → generate," the LLM operates in a **control loop** where it decides _what, when, and how to retrieve_, and re-retrieves or employs other tools when results are insufficient.
 
 As of 2025, a survey paper (Agentic RAG Survey, arXiv 2501.09136) defines it as:
 
@@ -31,14 +31,14 @@ flowchart TD
     end
 ```
 
-| Type | Naive RAG | Advanced RAG | Agentic RAG |
-|------|-----------|--------------|-------------|
-| Retrieval count | 1 (fixed) | 1 (sophisticated) | Dynamic (repeat as needed) |
-| Retrieval source | Single vector DB | Hybrid | Multiple tools/DBs |
-| Self-evaluation | None | None | Yes |
-| Multi-hop reasoning | Not possible | Partially possible | Possible |
-| Cost | Low | Medium | High (~10x) |
-| Complex query accuracy | ~34% | ~60% | ~89% |
+| Type                   | Naive RAG        | Advanced RAG       | Agentic RAG                |
+| ---------------------- | ---------------- | ------------------ | -------------------------- |
+| Retrieval count        | 1 (fixed)        | 1 (sophisticated)  | Dynamic (repeat as needed) |
+| Retrieval source       | Single vector DB | Hybrid             | Multiple tools/DBs         |
+| Self-evaluation        | None             | None               | Yes                        |
+| Multi-hop reasoning    | Not possible     | Partially possible | Possible                   |
+| Cost                   | Low              | Medium             | High (~10x)                |
+| Complex query accuracy | ~34%             | ~60%               | ~89%                       |
 
 ## Core Architecture Patterns
 
@@ -133,6 +133,7 @@ flowchart TD
 ```
 
 Complexity signals:
+
 - Query length and clause count
 - Multi-hop markers like "compare", "and also", "relationship between"
 - Number of entities (2+ means complex)
@@ -164,12 +165,12 @@ flowchart TD
 
 ## Framework Support
 
-| Framework | Supported patterns |
-|-----------|----------|
-| **LangGraph** | State graph-based Agentic RAG, CRAG, Self-RAG implementation |
-| **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG |
-| **LangChain** | `create_agent` + RAG tools |
-| **AutoGen** | Multi-Agent RAG, inter-agent retrieval collaboration |
+| Framework      | Supported patterns                                           |
+| -------------- | ------------------------------------------------------------ |
+| **LangGraph**  | State graph-based Agentic RAG, CRAG, Self-RAG implementation |
+| **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG              |
+| **LangChain**  | `create_agent` + RAG tools                                   |
+| **AutoGen**    | Multi-Agent RAG, inter-agent retrieval collaboration         |
 
 ## Performance Trade-offs
 
@@ -189,12 +190,14 @@ Cost:
 ## When to Use Agentic RAG
 
 **Use when:**
+
 - Multi-hop questions requiring answers to cross multiple documents/DBs
 - When a single retrieval is insufficient and a reasoning-retrieval loop is needed
 - When integrating multiple heterogeneous data sources (SQL, API, documents)
 - Domains where result accuracy guarantees matter more than cost (medical, legal, financial)
 
 **Don't use when:**
+
 - Simple FAQ or single document retrieval is sufficient
 - Extremely latency-sensitive real-time services
 - High-frequency simple queries with cost constraints
@@ -213,7 +216,9 @@ It is becoming the de facto standard architecture for domains where simple retri
 
 - Asai et al. (2025) "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG" — [arXiv:2501.09136](https://arxiv.org/abs/2501.09136)
 - Asai et al. (2023) "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection" — [arXiv:2310.11511](https://arxiv.org/abs/2310.11511)
+
 5. Yan et al. (2024) "CRAG — Corrective Retrieval Augmented Generation" — [arXiv:2401.15884](https://arxiv.org/abs/2401.15884)
 6. Analytics Vidhya "Corrective RAG (CRAG) in Action" (2024) — [analyticsvidhya.com](https://www.analyticsvidhya.com/blog/2024/12/corrective-rag/)
+
 - Weaviate "What Is Agentic RAG?" — [weaviate.io/blog/what-is-agentic-rag](https://weaviate.io/blog/what-is-agentic-rag)
 - Neo4j "What is Agentic RAG?" — [neo4j.com/blog/agentic-ai/what-is-agentic-rag](https://neo4j.com/blog/agentic-ai/what-is-agentic-rag/)

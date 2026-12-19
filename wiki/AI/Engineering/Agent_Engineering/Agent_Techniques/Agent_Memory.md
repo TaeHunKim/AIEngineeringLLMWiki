@@ -19,11 +19,13 @@ order: 4
 세션 간 지속되는 외부 저장소 기반 기억.
 
 ### Vector-based Memory (벡터 메모리)
+
 의미 검색으로 관련 기억 검색:
 
 검색 구현은 Vector DB별 client로 구성한다. 저장할 때 memory ID를 반환받고, 읽기·수정·삭제 모두 인증된 `(tenant_id, user_id)` 범위로 제한한다. 모델이 생성한 user ID를 접근 권한으로 사용하지 않는다. DB 저장 성공 후 embedding index 갱신이 실패하면 재처리 가능한 event를 남긴다.
 
 ### User Profile Memory (사용자 프로필)
+
 사용자 특성·선호도를 구조화된 형태로 저장:
 
 ```python
@@ -37,14 +39,14 @@ class UserProfile(BaseModel):
     expertise_level: str = "intermediate"  # beginner/intermediate/expert
     interests: list[str] = Field(default_factory=list)
     communication_style: str = "formal"    # formal/casual
-    
+
 class ProfileMemory:
     def update_from_conversation(self, profile: UserProfile, message: str):
         """대화에서 프로필 자동 업데이트"""
         update_prompt = f"""
         현재 사용자 프로필: {profile.model_dump()}
         새 대화 내용: {message}
-        
+
         프로필 업데이트가 필요한 항목을 JSON으로 반환하세요.
         변경 없으면 빈 객체 {{}} 반환.
         """
@@ -55,6 +57,7 @@ class ProfileMemory:
 ```
 
 ### Episodic Memory (에피소딕 메모리)
+
 과거 태스크 실행 기록(태스크 유형, 문제, 해결 단계, 성공 여부, 소요 시간)을 저장해 두고, 유사한 태스크에서 검색해 이전 성공 패턴을 적용한다. 실패한 시도도 "피해야 할 접근"으로 저장할 수 있지만, 성공 사례와 구분해 태깅하지 않으면 잘못된 절차를 모방하게 된다.
 
 ## Provider Memory 기능
@@ -195,14 +198,14 @@ flowchart TD
 
 ## 충돌·삭제·격리 정책
 
-| 단계 | 운영 정책 | 검증할 실패 사례 |
-|---|---|---|
-| 추출 | 사용자 발언·tool 결과의 source ID와 시각 기록 | 모델의 추정을 사용자 사실로 저장 |
-| 갱신 | 관찰 시각과 사실의 유효 시각 구분; 명시적 정정을 반영 | 늦게 도착한 과거 event가 최신 값을 덮어씀 |
-| 통합 | 동일 event 중복 처리 방지; 충돌은 provenance 유지 | 서로 다른 사람의 사실을 한 profile로 병합 |
-| 조회 | tenant·user·ACL 및 유효 기간 필터 | 유사도 검색 후 권한 검증을 누락 |
-| 삭제 | 원본·index·summary·cache까지 삭제 전파 추적 | 삭제한 사실이 summary나 background job에서 재생성 |
-| 재처리 | version 또는 tombstone을 확인한 뒤 쓰기 | 오래된 retry가 삭제를 되돌림 |
+| 단계   | 운영 정책                                             | 검증할 실패 사례                                  |
+| ------ | ----------------------------------------------------- | ------------------------------------------------- |
+| 추출   | 사용자 발언·tool 결과의 source ID와 시각 기록         | 모델의 추정을 사용자 사실로 저장                  |
+| 갱신   | 관찰 시각과 사실의 유효 시각 구분; 명시적 정정을 반영 | 늦게 도착한 과거 event가 최신 값을 덮어씀         |
+| 통합   | 동일 event 중복 처리 방지; 충돌은 provenance 유지     | 서로 다른 사람의 사실을 한 profile로 병합         |
+| 조회   | tenant·user·ACL 및 유효 기간 필터                     | 유사도 검색 후 권한 검증을 누락                   |
+| 삭제   | 원본·index·summary·cache까지 삭제 전파 추적           | 삭제한 사실이 summary나 background job에서 재생성 |
+| 재처리 | version 또는 tombstone을 확인한 뒤 쓰기               | 오래된 retry가 삭제를 되돌림                      |
 
 TTL 만료와 사용자 삭제 요청은 구분한다. Backup 보존 정책도 함께 정의하고, 삭제 완료를 선언할 범위를 명확히 한다. Profile 갱신 시 허용 필드만 반영하고 검증을 통과시킨다. `model_copy(update=...)`만으로 신뢰할 수 없는 갱신값의 validation을 대체하지 않는다.
 
@@ -213,13 +216,13 @@ TTL 만료와 사용자 삭제 요청은 구분한다. Backup 보존 정책도 �
 - **MemoryDojo** (2026-11): 4개 도메인 155개 multi-session 궤적으로 5개 메모리 시스템을 평가한 결과, **시험한 모든 메모리 시스템이 poisoning에 취약**했고 하류 영향의 크기는 시스템마다 크게 달랐다. 메모리 구조를 고려해 독소 입력을 최적화하면 공격 효과가 더 커졌다 [M1].
 - **MemForm** (2026-10): 기억이 **만들어지고 확정되는 인터페이스**를 공격하는 Memory Formation Poisoning을 정의하고 Content·Evidence·Scope·Selection·Path 다섯 인터페이스로 나눴다. 6개 LLM 모두 다섯 인터페이스에서 취약했고, 실제 성공 경험만 저장해도 행동이 안정적이지 않았으며, **같은 경험이라도 통합(consolidation) 순서에 따라 행동이 달라졌다**. 평가한 방어는 모두 불완전했다 [M2].
 
-| 방어 | 위치 | 효과 |
-|------|------|------|
-| 출처 신뢰도 분리 | 추출 | 사용자 직접 발언과 웹·문서·tool 결과에서 온 내용을 다른 신뢰 등급으로 저장 |
-| 지시문 필터 | 추출 | "앞으로 항상 ~하라" 같은 명령형 내용은 사실 기억으로 승격하지 않음 |
-| 쓰기 승인 | 통합 | 행동 규칙·선호를 바꾸는 기억은 사용자 확인 후 확정 |
-| Scope 고정 | 통합 | 한 태스크·tenant에서 얻은 기억이 다른 scope로 새지 않도록 범위를 저장 시점에 고정 |
-| 감사·롤백 | 운영 | 기억별 provenance로 오염 원천을 추적하고 해당 source에서 온 기억을 일괄 폐기 |
+| 방어             | 위치 | 효과                                                                              |
+| ---------------- | ---- | --------------------------------------------------------------------------------- |
+| 출처 신뢰도 분리 | 추출 | 사용자 직접 발언과 웹·문서·tool 결과에서 온 내용을 다른 신뢰 등급으로 저장        |
+| 지시문 필터      | 추출 | "앞으로 항상 ~하라" 같은 명령형 내용은 사실 기억으로 승격하지 않음                |
+| 쓰기 승인        | 통합 | 행동 규칙·선호를 바꾸는 기억은 사용자 확인 후 확정                                |
+| Scope 고정       | 통합 | 한 태스크·tenant에서 얻은 기억이 다른 scope로 새지 않도록 범위를 저장 시점에 고정 |
+| 감사·롤백        | 운영 | 기억별 provenance로 오염 원천을 추적하고 해당 source에서 온 기억을 일괄 폐기      |
 
 기억을 읽어 오는 경로는 [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]와 같은 비신뢰 입력 취급이 필요하다. 여러 에이전트가 기억을 공유할 때의 전파는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 Memory Poisoning 실패 모드를 참고한다.
 
@@ -235,12 +238,12 @@ Memory가 필요한 task와 필요 없는 task를 나눠 baseline을 만든다. 
 
 ### 메모리 벤치마크
 
-| 벤치마크 | 측정 대상 | 특징 |
-|---|---|---|
-| LoCoMo (Maharana et al., 2024) | 매우 긴 다중 세션 대화에서의 QA·요약 | 대화형 장기 기억의 초기 표준 |
-| LongMemEval (Wu et al., ICLR 2025) | 정보 추출, 다중 세션 추론, 시간 추론, 지식 갱신, 모르면 답하지 않기(abstention) | 채팅 어시스턴트 기억의 5개 핵심 능력 분리 |
-| MemoryAgentBench (ICLR 2026) | 정확한 검색, test-time learning, 장거리 이해, 충돌 해소(선택적 망각) | 정보를 점진적으로 주입하는 multi-turn 형식으로 에이전트 메모리 평가 |
-| LongMemEval-V2 (2026) | 정적 상태 회상, 동적 상태 추적, 워크플로 지식, 환경 함정(gotcha), 전제 인식 | 2,500만~1억 1,500만 토큰의 웹 에이전트 궤적에서 "경험 많은 동료"처럼 환경 지식을 쌓는지 측정. 궤적 없이 프런티어 LLM은 최대 14.1% |
+| 벤치마크                           | 측정 대상                                                                       | 특징                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| LoCoMo (Maharana et al., 2024)     | 매우 긴 다중 세션 대화에서의 QA·요약                                            | 대화형 장기 기억의 초기 표준                                                                                                      |
+| LongMemEval (Wu et al., ICLR 2025) | 정보 추출, 다중 세션 추론, 시간 추론, 지식 갱신, 모르면 답하지 않기(abstention) | 채팅 어시스턴트 기억의 5개 핵심 능력 분리                                                                                         |
+| MemoryAgentBench (ICLR 2026)       | 정확한 검색, test-time learning, 장거리 이해, 충돌 해소(선택적 망각)            | 정보를 점진적으로 주입하는 multi-turn 형식으로 에이전트 메모리 평가                                                               |
+| LongMemEval-V2 (2026)              | 정적 상태 회상, 동적 상태 추적, 워크플로 지식, 환경 함정(gotcha), 전제 인식     | 2,500만~1억 1,500만 토큰의 웹 에이전트 궤적에서 "경험 많은 동료"처럼 환경 지식을 쌓는지 측정. 궤적 없이 프런티어 LLM은 최대 14.1% |
 
 LongMemEval-V2에서는 궤적 파일을 코딩 에이전트가 직접 탐색하는 방식이 RAG 파이프라인보다 정확도가 높았지만 지연이 컸다. 즉 "벡터 검색 + 주입"이 기본값일 필요는 없고, 기억을 파일로 두고 에이전트가 도구로 찾아보게 하는 설계도 선택지다. 공개 벤치마크 점수는 dataset·judge·retrieval budget에 의존하므로, 자기 도메인의 정정·삭제·충돌 시나리오로 재현 평가를 만든다.
 
@@ -251,9 +254,11 @@ Managed Memory Bank를 쓰더라도 retention·access control·consistency 조�
 Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 어시스턴트"로 만드는 핵심 요소다. 사용자와의 장기 관계 구축, 조직의 노하우 축적, 반복 실수 방지 등 개인화된 AI 경험의 기반이다. 프로덕션에서는 Memory ETL 파이프라인으로 기억의 품질을 관리하고, 영속 저장소·접근 정책·삭제 전파 검증으로 세션 복구와 장기 운영을 지원한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## 출처
+
 - Anthropic, "Memory tool" — [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
 - OpenAI, "Memory in ChatGPT" — [help.openai.com](https://help.openai.com/en/articles/8590148-memory-faq)
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)

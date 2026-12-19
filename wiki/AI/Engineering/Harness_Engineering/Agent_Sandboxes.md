@@ -13,25 +13,25 @@ aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_sandboxes
 
 ## 격리 수준 스펙트럼
 
-| 수준 | 대표 기술 | 경계 | 시작 시간·오버헤드 | 적합한 경우 |
-|------|----------|------|-------------------|-------------|
-| 프로세스 제한 | seccomp, Landlock, macOS Seatbelt | 같은 커널, syscall·경로 제한 | 거의 0 | 로컬 CLI 에이전트의 파일·네트워크 접근 제한 |
-| 컨테이너 | Docker, namespaces + cgroups | 같은 호스트 커널 공유 | 빠름, 낮음 | 신뢰된 단일 테넌트 코드. 커널 취약점 하나로 탈출 가능 |
-| 사용자 공간 커널 | gVisor | syscall을 사용자 공간 커널(Sentry)이 가로챔 | 빠름, syscall 집약 작업은 느려짐 | 멀티테넌트 코드 실행. 컨테이너 호환성을 유지하며 커널 공격면 축소 |
-| microVM | Firecracker, Kata Containers, Cloud Hypervisor | VM마다 별도 게스트 커널(KVM) | 수백 ms 내외(스냅샷·warm pool로 단축), VM당 메모리 | 비신뢰·멀티테넌트 에이전트 코드의 사실상 표준 |
-| WebAssembly | Wasmtime, Pyodide | capability 기반 런타임 | 매우 빠름 | 순수 계산형 코드. 언어·라이브러리 제약 큼 |
+| 수준             | 대표 기술                                      | 경계                                        | 시작 시간·오버헤드                                 | 적합한 경우                                                       |
+| ---------------- | ---------------------------------------------- | ------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------- |
+| 프로세스 제한    | seccomp, Landlock, macOS Seatbelt              | 같은 커널, syscall·경로 제한                | 거의 0                                             | 로컬 CLI 에이전트의 파일·네트워크 접근 제한                       |
+| 컨테이너         | Docker, namespaces + cgroups                   | 같은 호스트 커널 공유                       | 빠름, 낮음                                         | 신뢰된 단일 테넌트 코드. 커널 취약점 하나로 탈출 가능             |
+| 사용자 공간 커널 | gVisor                                         | syscall을 사용자 공간 커널(Sentry)이 가로챔 | 빠름, syscall 집약 작업은 느려짐                   | 멀티테넌트 코드 실행. 컨테이너 호환성을 유지하며 커널 공격면 축소 |
+| microVM          | Firecracker, Kata Containers, Cloud Hypervisor | VM마다 별도 게스트 커널(KVM)                | 수백 ms 내외(스냅샷·warm pool로 단축), VM당 메모리 | 비신뢰·멀티테넌트 에이전트 코드의 사실상 표준                     |
+| WebAssembly      | Wasmtime, Pyodide                              | capability 기반 런타임                      | 매우 빠름                                          | 순수 계산형 코드. 언어·라이브러리 제약 큼                         |
 
 공통된 판단 기준은 이렇다. **사용자나 모델이 만든 코드를 여러 테넌트가 공유하는 인프라에서 실행한다면 컨테이너만으로는 부족하다.** Firecracker는 AWS Lambda·Fargate용으로 최소 공격면을 목표로 설계된 microVM이고, 현재 주요 관리형 에이전트 sandbox 대부분의 기반이다.
 
 ## 관리형 sandbox와 오케스트레이션
 
-| 제품·프로젝트 | 격리 | 성격 |
-|--------------|------|------|
-| E2B | Firecracker microVM | 코드 실행 API. 여러 에이전트 턴에 걸쳐 sandbox 유지, 수명 설정 가능 |
-| Vercel Sandbox | Firecracker microVM | 짧은 코드 실행. 세션은 수 시간 상한 |
-| Modal | 서버리스 런타임의 sandbox primitive | GPU·장시간 작업, volume 영속화 |
-| Daytona | 개발 워크스페이스 | 저장소 단위로 사람 개발자처럼 일하는 에이전트용 영속 환경 |
-| Kubernetes `agent-sandbox` (SIG Apps) | RuntimeClass로 gVisor·Kata 선택 | 자체 클러스터용 선언형 API. `Sandbox`(stable hostname·network identity·영속 스토리지를 가진 단일 pod), `SandboxTemplate`, `SandboxClaim`, `SandboxWarmPool` CRD 제공 |
+| 제품·프로젝트                         | 격리                                | 성격                                                                                                                                                                 |
+| ------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E2B                                   | Firecracker microVM                 | 코드 실행 API. 여러 에이전트 턴에 걸쳐 sandbox 유지, 수명 설정 가능                                                                                                  |
+| Vercel Sandbox                        | Firecracker microVM                 | 짧은 코드 실행. 세션은 수 시간 상한                                                                                                                                  |
+| Modal                                 | 서버리스 런타임의 sandbox primitive | GPU·장시간 작업, volume 영속화                                                                                                                                       |
+| Daytona                               | 개발 워크스페이스                   | 저장소 단위로 사람 개발자처럼 일하는 에이전트용 영속 환경                                                                                                            |
+| Kubernetes `agent-sandbox` (SIG Apps) | RuntimeClass로 gVisor·Kata 선택     | 자체 클러스터용 선언형 API. `Sandbox`(stable hostname·network identity·영속 스토리지를 가진 단일 pod), `SandboxTemplate`, `SandboxClaim`, `SandboxWarmPool` CRD 제공 |
 
 (2026-10 기준 스냅샷이며 기능·상한은 각 벤더 문서로 재확인해야 한다.)
 
@@ -71,21 +71,23 @@ CPU·메모리·디스크·프로세스 수·실행 시간 상한을 sandbox 단
 
 ## 경계 정리
 
-| 주제 | 다루는 것 | 문서 |
-|------|----------|------|
-| 정책·필터·콜백 | 무엇을 허용·차단할지 | [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] |
-| 권한 모드·승인 게이트 | 사람이 언제 개입할지 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]], [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Agent Identity·인가 | 에이전트가 누구이고 어떤 자원에 접근할 수 있는지 | [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] |
-| **Agent Sandbox** | 실행이 어디서 일어나고, 뚫렸을 때 피해가 어디까지인지 | 이 문서 |
+| 주제                  | 다루는 것                                             | 문서                                                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 정책·필터·콜백        | 무엇을 허용·차단할지                                  | [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]                                                                                         |
+| 권한 모드·승인 게이트 | 사람이 언제 개입할지                                  | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]], [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
+| Agent Identity·인가   | 에이전트가 누구이고 어떤 자원에 접근할 수 있는지      | [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]]                                                                                                         |
+| **Agent Sandbox**     | 실행이 어디서 일어나고, 뚫렸을 때 피해가 어디까지인지 | 이 문서                                                                                                                                                                              |
 
 ## AI Engineering에서의 역할
 
 Sandbox는 프롬프트 인젝션을 완전히 막을 수 없다는 전제에서 출발하는 방어선이다. 모델 수준 방어와 가드레일이 실패해도 피해가 VM 하나와 그 VM이 허락받은 네트워크 범위를 넘지 않도록 만든다. 그래서 에이전트에 부여할 수 있는 자율성의 상한은 모델 능력보다 **격리와 egress 통제의 강도**에 의해 결정되는 경우가 많다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]
 
 ## 출처
+
 - Agache et al. (2020) "Firecracker: Lightweight Virtualization for Serverless Applications", NSDI '20 — [usenix.org](https://www.usenix.org/conference/nsdi20/presentation/agache)
 - gVisor 문서 — [gvisor.dev](https://gvisor.dev/docs/)
 - Kubernetes SIG Apps `agent-sandbox` — [GitHub](https://github.com/kubernetes-sigs/agent-sandbox)

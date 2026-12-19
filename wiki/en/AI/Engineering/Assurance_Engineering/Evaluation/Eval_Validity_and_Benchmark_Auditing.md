@@ -10,13 +10,13 @@ Evaluation **validity** concerns whether a score actually measures the intended 
 
 ## Common Failure Modes
 
-| Problem | Signals | Response |
-|---|---|---|
-| Contamination | Evaluation problems or answers were exposed in training or tuning | Track data provenance; use private evaluation and separate probes |
-| Saturation | Scores cluster near the ceiling, making model differences hard to distinguish | Combine evaluations of different difficulty and scope |
-| Broken task | Tests reject correct implementations or pass incomplete answers | Independently review specification, reference answer and tests |
-| Environment mismatch | Results depend on tool versions, permissions or time limits | Pin the environment and harness version; reproduce and analyze sensitivity |
-| Scoring bias | A judge favors length, format or model family | Cross-check against human evaluation and audit errors |
+| Problem              | Signals                                                                       | Response                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Contamination        | Evaluation problems or answers were exposed in training or tuning             | Track data provenance; use private evaluation and separate probes          |
+| Saturation           | Scores cluster near the ceiling, making model differences hard to distinguish | Combine evaluations of different difficulty and scope                      |
+| Broken task          | Tests reject correct implementations or pass incomplete answers               | Independently review specification, reference answer and tests             |
+| Environment mismatch | Results depend on tool versions, permissions or time limits                   | Pin the environment and harness version; reproduce and analyze sensitivity |
+| Scoring bias         | A judge favors length, format or model family                                 | Cross-check against human evaluation and audit errors                      |
 
 ## SWE-bench Audit Cases
 
@@ -34,12 +34,12 @@ In a subsequent audit of the SWE-bench Pro public split, OpenAI combined automat
 
 ## Boundaries
 
-| Adjacent area | Distinction |
-|---|---|
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | Compares what public benchmarks measure. |
+| Adjacent area                                                                                           | Distinction                                                             |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                       | Compares what public benchmarks measure.                                |
 | [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | Covers evaluation loops that detect regressions in development changes. |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human Evaluation]] | Covers rater selection, agreement and human judgment. |
-| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous Optimization]] | Connects post-deployment signals to improvement. |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human Evaluation]]               | Covers rater selection, agreement and human judgment.                   |
+| [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous Optimization]]                 | Connects post-deployment signals to improvement.                        |
 
 ## Related Concepts
 

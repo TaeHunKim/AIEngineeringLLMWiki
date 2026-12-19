@@ -14,6 +14,7 @@ order: 0
 - [[AI/Engineering/index|AI Engineering Wiki]]: AI Engineering 전체 아키텍처 — Model/Prompt/Context/Agent/Harness/Assurance/Operations/Loop 8계층
 
 #### Model Engineering
+
 - [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Engineering/Model_Engineering/Large_Language_Models]]: decoder-only Transformer, base/instruct/reasoning 단계 구분, open-weight vs closed API
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Engineering/Model_Engineering/Pre-training_and_Continual_Learning]]: Pre-training 기초, Chinchilla 스케일링 법칙, 재앙적 망각 대응 전략
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Engineering/Model_Engineering/Full_Fine-Tuning]]: 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분
@@ -38,6 +39,7 @@ order: 0
 - [[AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|Engineering/Model_Engineering/World_Models_and_VLA]]: VLA → World Action Models(WAM), Diffusion/Flow Matching 액션 헤드, System 1/2, Cosmos·$\pi_0$·OpenVLA
 
 #### Prompt Engineering
+
 - [[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|Engineering/Prompt_Engineering/System_and_Role_Prompting]]: System Prompt 구조, 역할 유형, Constitutional AI
 - [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Engineering/Prompt_Engineering/Few_shot_Prompting]]: GPT-3 (Brown 2020) Zero/One/Few-shot 기원
 - [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Engineering/Prompt_Engineering/Chain_of_Thought]]: Wei 2022 CoT, Yao 2023 ToT, Self-Consistency
@@ -46,6 +48,7 @@ order: 0
 - [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Engineering/Prompt_Engineering/Automatic_Prompt_Optimization]]: APE/OPRO/TextGrad·GEPA, DSPy 선택·컴파일·독립 평가
 
 #### Context Engineering
+
 - [[AI/Engineering/Context_Engineering/LLM_Memory|Engineering/Context_Engineering/LLM_Memory]]: 저장 위치·scope·지속성, context 선택, Memory와 RAG의 관계
 - [[AI/Engineering/Context_Engineering/Prompt_Caching|Engineering/Context_Engineering/Prompt_Caching]]: 정적 프리픽스 설계, Cache Breakpoint/TTL, Semantic Cache와의 차이
 - [[AI/Engineering/Context_Engineering/Context_Compression|Engineering/Context_Engineering/Context_Compression]]: LLM Lingua, Map-Reduce, Lost in the Middle
@@ -69,6 +72,7 @@ order: 0
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval]]: 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교
 
 #### Agent Engineering
+
 - [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Engineering/Agent_Engineering/Agent_Core_Pillars]]: Lilian Weng 2023 — Planning/Memory/Tools 3기둥
 - [[AI/Engineering/Agent_Engineering/Agent_Architectures|Engineering/Agent_Engineering/Agent_Architectures]]: Single/Orchestrator/Router/Multi-Agent
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Engineering/Agent_Engineering/Anthropic_Workflow_Patterns]]: Prompt Chaining/Routing/Parallelization/Orchestrator-Workers/Evaluator-Optimizer (Anthropic 2024)
@@ -96,6 +100,7 @@ order: 0
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Engineering/Agent_Engineering/Security_Agents]]: 자율 취약점 발견·패치와 에이전트 기반 공격 대응, 듀얼유즈 거버넌스
 
 #### Harness Engineering
+
 - [[AI/Engineering/Harness_Engineering/Harness_Engineering|Engineering/Harness_Engineering/Harness_Engineering]]: harness의 정의와 구성요소, 관리형 harness
 - [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Engineering/Harness_Engineering/Tool_Use_and_Function_Calling]]: Tool 호출·결과 계약, 권한 검증, retry·idempotency
 - [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Engineering/Harness_Engineering/Permissions_and_Hooks]]: 실행 권한, 승인 정책, tool·turn hook
@@ -105,6 +110,7 @@ order: 0
 - [[AI/Engineering/Harness_Engineering/Agent_Workbench|Engineering/Harness_Engineering/Agent_Workbench]]: 지침·상태·범위·검증·인계의 7가지 표면, Workbench Pack
 
 #### Assurance Engineering
+
 - [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Engineering/Assurance_Engineering/Assurance_Engineering]]: Safety + Evaluation + Alignment·Governance, 인접 용어
 - [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Engineering/Assurance_Engineering/Safety/Guardrail_Engineering]]: NeMo Guardrails, Guardrails AI, LlamaGuard, PVE 간접 인젝션 방어, 워터마킹
 - [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM 패턴, Spotlighting
@@ -122,6 +128,7 @@ order: 0
 - [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance]]: RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드
 
 #### Operations Engineering
+
 - [[AI/Engineering/Operations_Engineering/Operations_Engineering|Engineering/Operations_Engineering/Operations_Engineering]]: LLMOps·AgentOps 계보, 서빙에서 비용까지의 층위
 - [[AI/Engineering/Operations_Engineering/Production_Operations|Engineering/Operations_Engineering/Production_Operations]]: AI 게이트웨이, 배포 전략, A/B 테스트, SRE/카오스, FinOps
 - [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Engineering/Operations_Engineering/Runtime_Optimization]]: API 호출 측 최적화 — Semantic Cache, Model Routing, 배칭, 스트리밍
@@ -141,6 +148,7 @@ order: 0
 - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]: GPU, 가속기, 메모리와 배치
 
 #### Loop Engineering
+
 - [[AI/Engineering/Loop_Engineering/Data_Flywheel|Engineering/Loop_Engineering/Data_Flywheel]]: Agent-in-the-Loop, 자기 강화 데이터 수집 사이클
 - [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Engineering/Loop_Engineering/Continuous_Optimization]]: 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프
 - [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Engineering/Loop_Engineering/Self_Evolving_Harnesses]]: 가중치 고정 harness 진화 루프, AHE/HarnessEvolve/RRSI/MOSS, held-out 검증
@@ -151,24 +159,29 @@ order: 0
 ## Sources
 
 ### AI Engineering from Scratch (강의 시리즈, 2026)
+
 - [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch): Rohit Ghumare 외, 20 Phase 435레슨 오픈소스 커리큘럼. 이번 위키 업데이트에서는 언어모델·에이전트 엔지니어링에 해당하는 Phase 11(LLM Engineering), 13(Tools & Protocols), 14(Agent Engineering), 15(Autonomous Systems), 16(Multi-Agent & Swarms), 17(Infrastructure & Production), 18(Ethics/Safety/Alignment)을 반영. 수학 기초·ML 기본기·컴퓨터 비전·음성 신호처리 등 모델을 처음부터 만들고 학습시키는 저수준 Phase(0-10, 12)는 기존 위키의 Model Engineering보다 더 본질적인 내용이라 제외.
 
 ### Agents (구글/캐글 시리즈)
+
 - [[AI/sources/Introduction_to_Agents|Introduction_to_Agents]]: Agent 5단계 분류, 5단계 Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
 - [[AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]]: Extensions/Functions/Data Stores 비교, ReAct/CoT/ToT, LangChain quickstart, 멀티에이전트
 - [[AI/sources/Agent_Quality|Agent_Quality]]: Outside-In 프레임워크, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
 - [[AI/sources/Agents_Companion_v2|Agents_Companion_v2]]: AgentOps 계층, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor 패러다임
 
 ### 도구 통합 및 컨텍스트
+
 - [[AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]: Host/Client/Server 아키텍처, JSON-RPC 2.0, primitives, 보안 위협 5가지
 - [[AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]]: 3 Buckets, Session vs Memory 구분, ETL pipeline, Provenance, Memory-as-a-Tool
 - [[AI/sources/Agentic_RAG|Agentic_RAG]]: Agentic RAG Survey(2025), Self-RAG(NeurIPS 2023), CRAG 등 핵심 논문 요약
 
 ### 임베딩 및 기반 모델
+
 - [[AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]]: Precision@k/nDCG, Word2Vec~ColPali 진화, LSH/HNSW/ScaNN, Vertex Vector Search
 - [[AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]]: Transformer 수식, GPT~DeepSeek-R1 진화, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
 
 ### 도메인 특화 및 운영
+
 - [[AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]]: SecLM 3-layer+PET 어댑터, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 임상 검증 3단계
 - [[AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]]: LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, Vertex AI 8개 기능군, Tool Registry
 - [[AI/sources/Prototype_to_Production|Prototype_to_Production]]: 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 보안 3-layer, Agent Cards

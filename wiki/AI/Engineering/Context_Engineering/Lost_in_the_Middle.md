@@ -22,12 +22,12 @@ flowchart LR
 
 ### 핵심 발견
 
-| 발견 | 내용 |
-|------|------|
-| **U자형 성능 곡선** | 정답이 컨텍스트 앞/뒤에 있을 때 성능이 가장 높고, 중간에 있을 때 최저 |
-| **컨텍스트 길이 비례** | 컨텍스트가 길수록 중간 활용도 저하가 심화됨 |
-| **Long-context 모델도 동일** | 긴 컨텍스트를 지원하도록 훈련된 모델도 동일한 패턴을 보임 |
-| **성능 격차** | 최적 위치(앞/뒤) vs 최악 위치(중간) 간 최대 20%p 이상 성능 차이 |
+| 발견                         | 내용                                                                  |
+| ---------------------------- | --------------------------------------------------------------------- |
+| **U자형 성능 곡선**          | 정답이 컨텍스트 앞/뒤에 있을 때 성능이 가장 높고, 중간에 있을 때 최저 |
+| **컨텍스트 길이 비례**       | 컨텍스트가 길수록 중간 활용도 저하가 심화됨                           |
+| **Long-context 모델도 동일** | 긴 컨텍스트를 지원하도록 훈련된 모델도 동일한 패턴을 보임             |
+| **성능 격차**                | 최적 위치(앞/뒤) vs 최악 위치(중간) 간 최대 20%p 이상 성능 차이       |
 
 ```python
 # 실험 예시: 정답 문서 위치별 Exact Match 점수 (20개 문서 기준, Claude-2)
@@ -165,9 +165,11 @@ flowchart TD
 Lost in the Middle은 RAG 파이프라인 설계에서 간과하기 쉬운 함정이다. 좋은 Retriever와 Reranker를 구축해도, 최종적으로 LLM에 전달하는 **문서 순서 설계를 소홀히 하면 성능이 저하**된다. 특히 컨텍스트 창이 수십만 토큰으로 커지는 환경일수록 이 문제가 두드러지므로, 컨텍스트 순서를 명시적으로 최적화하는 로직을 파이프라인에 포함시켜야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|RAG/Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|RAG/Chunking_Strategies]]
 
 ## 출처
+
 1. Liu et al. (2023) "Lost in the Middle: How Language Models Use Long Contexts" — [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)
 2. Towards AI: "Lost in the Middle: How Context Engineering Solves AI's Long-Context Problem" — [pub.towardsai.net](https://pub.towardsai.net/why-language-models-are-lost-in-the-middle-629b20d86152)
 3. arXiv (2025): "Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs" — [arxiv.org/html/2510.10276v1](https://arxiv.org/html/2510.10276v1)

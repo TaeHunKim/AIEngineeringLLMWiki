@@ -81,24 +81,24 @@ result = agent.invoke({
 ```python
 def react_agent(question: str, tools: dict, max_steps: int = 10) -> str:
     history = []
-    
+
     for step in range(max_steps):
         # 1. Think + decide action
         prompt = build_react_prompt(question, history)
         thought_action = llm.generate(prompt)
-        
+
         # 2. Parse: action or final answer?
         if "Final Answer:" in thought_action:
             return extract_final_answer(thought_action)
-        
+
         action, action_input = parse_action(thought_action)
-        
+
         # 3. Execute tool
         if action in tools:
             observation = tools[action](action_input)
         else:
             observation = f"Error: Unknown tool '{action}'"
-        
+
         # 4. Update history
         history.append({
             "thought": extract_thought(thought_action),
@@ -106,7 +106,7 @@ def react_agent(question: str, tools: dict, max_steps: int = 10) -> str:
             "action_input": action_input,
             "observation": observation
         })
-    
+
     return "Max steps reached without final answer"
 ```
 
@@ -139,16 +139,17 @@ Question: {question}
 
 ## ReAct Limitations and Improvements
 
-| Limitation | Solution |
-|------------|---------|
-| Context loss in long loops | Context Compression |
-| Wrong action selection | Add planning stage (Plan-and-Solve) |
-| Loop cost | Caching, early exit conditions |
-| Explores only single path | Combine with Tree of Thoughts |
+| Limitation                 | Solution                            |
+| -------------------------- | ----------------------------------- |
+| Context loss in long loops | Context Compression                 |
+| Wrong action selection     | Add planning stage (Plan-and-Solve) |
+| Loop cost                  | Caching, early exit conditions      |
+| Explores only single path  | Combine with Tree of Thoughts       |
 
 ## Relationship with Reflexion
 
 Reflexion (→ [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]) extends ReAct by adding **verbal self-reflection after failure**:
+
 ```
 ReAct:     Think → Act → Observe → repeat
 Reflexion: Fail → Generate reflection → Store in memory → Use in next attempt
@@ -159,9 +160,11 @@ Reflexion: Fail → Generate reflection → Store in memory → Use in next atte
 ReAct is the **fundamental design principle** of modern LLM agent architectures. LangGraph's default agent pattern, OpenAI Assistants, and Anthropic Claude's agent mode are all based on ReAct's ideas. It is the first pattern to apply when implementing "thinking and acting" agents.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]
 
 ## Sources
+
 - Yao et al. (2022) "ReAct: Synergizing Reasoning and Acting in Language Models" — [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
 - LangGraph ReAct example — [langchain-ai.github.io/langgraph](https://langchain-ai.github.io/langgraph/tutorials/introduction/)
 - Google AI for Developers "ReAct agent with LangGraph" — [ai.google.dev](https://ai.google.dev/gemini-api/docs/langgraph-example)

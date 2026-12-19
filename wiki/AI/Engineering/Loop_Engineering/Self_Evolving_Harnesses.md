@@ -29,12 +29,12 @@ Self-Evolving Harness 루프 (모델 가중치 고정):
 
 ## 대표 연구 (2026)
 
-| 연구 | 진화 대상 | 핵심 아이디어 | 보고된 결과 |
-|------|----------|--------------|------------|
-| **AHE** (Agentic Harness Engineering, 2604.25850) | 코딩 에이전트 harness 전체 | 관찰가능성 3축 — component(파일 단위로 편집·되돌리기 가능), experience(trajectory를 계층형 증거 코퍼스로 압축), decision(각 수정에 예측을 붙여 다음 라운드에서 검증) | Terminal-Bench 2 pass@1 69.7% → 77.0%(10회 반복), 사람이 설계한 Codex-CLI harness(71.9%) 상회. 고정된 harness가 SWE-bench-verified로 전이되며 토큰 12% 절감 |
-| **HarnessEvolve** (2609.00829) | prompt·skill·tool·실행 로직 | 정답을 주고 실행한 **reference trajectory**와 실패 run을 정렬해 오류 신호 추출 → 군집화로 체계적 실패 패턴 발견. Quality gate(데이터 누출·프롬프트 비대 필터) + Performance gate(현재 배치 개선 & 최근 배치 비퇴행) | 오픈 도메인·엔터프라이즈 시나리오에서 기존 baseline 상회(자사 보고) |
-| **RRSI** (2609.24972) | prompt·제어 흐름·tooling·memory·context 관리 | 재귀적 자기개선의 **과적합 억제**. Proposer는 한 번에 묶을 수 있는 수정 수를 시간에 따라 줄이는 예산(annealing), Selector는 벤치마크 특화 수정을 걸러내는 critic과 너무 작거나 비싸거나 쓸모없어진 변경을 지우는 pruner | 8개 벤치마크에서 진화 대상 split +6.0p, OOD 5개 벤치마크 +4.3p, 정규화 없는 진화 대비 policy 토큰 30% 절감 |
-| **MOSS** (2605.22794) | 에이전트 **소스 코드** | 텍스트 산출물만 고치는 한계를 넘어 source-level 재작성. 프로덕션 실패 배치를 근거로 외부 coding-agent CLI에 수정 위임 → ephemeral worker에서 실패 배치 replay로 검증 → 사용자 동의 후 컨테이너 교체, health probe 실패 시 롤백 | OpenClaw 4개 태스크 평균 점수 0.25 → 0.61(1 사이클, 사람 개입 없음) |
+| 연구                                              | 진화 대상                                    | 핵심 아이디어                                                                                                                                                                                                                  | 보고된 결과                                                                                                                                                 |
+| ------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **AHE** (Agentic Harness Engineering, 2604.25850) | 코딩 에이전트 harness 전체                   | 관찰가능성 3축 — component(파일 단위로 편집·되돌리기 가능), experience(trajectory를 계층형 증거 코퍼스로 압축), decision(각 수정에 예측을 붙여 다음 라운드에서 검증)                                                           | Terminal-Bench 2 pass@1 69.7% → 77.0%(10회 반복), 사람이 설계한 Codex-CLI harness(71.9%) 상회. 고정된 harness가 SWE-bench-verified로 전이되며 토큰 12% 절감 |
+| **HarnessEvolve** (2609.00829)                    | prompt·skill·tool·실행 로직                  | 정답을 주고 실행한 **reference trajectory**와 실패 run을 정렬해 오류 신호 추출 → 군집화로 체계적 실패 패턴 발견. Quality gate(데이터 누출·프롬프트 비대 필터) + Performance gate(현재 배치 개선 & 최근 배치 비퇴행)            | 오픈 도메인·엔터프라이즈 시나리오에서 기존 baseline 상회(자사 보고)                                                                                         |
+| **RRSI** (2609.24972)                             | prompt·제어 흐름·tooling·memory·context 관리 | 재귀적 자기개선의 **과적합 억제**. Proposer는 한 번에 묶을 수 있는 수정 수를 시간에 따라 줄이는 예산(annealing), Selector는 벤치마크 특화 수정을 걸러내는 critic과 너무 작거나 비싸거나 쓸모없어진 변경을 지우는 pruner        | 8개 벤치마크에서 진화 대상 split +6.0p, OOD 5개 벤치마크 +4.3p, 정규화 없는 진화 대비 policy 토큰 30% 절감                                                  |
+| **MOSS** (2605.22794)                             | 에이전트 **소스 코드**                       | 텍스트 산출물만 고치는 한계를 넘어 source-level 재작성. 프로덕션 실패 배치를 근거로 외부 coding-agent CLI에 수정 위임 → ephemeral worker에서 실패 배치 replay로 검증 → 사용자 동의 후 컨테이너 교체, health probe 실패 시 롤백 | OpenClaw 4개 태스크 평균 점수 0.25 → 0.61(1 사이클, 사람 개입 없음)                                                                                         |
 
 AHE의 ablation은 이득의 대부분이 system prompt가 아니라 **tool, middleware, long-term memory** 수정에서 나왔다고 보고한다. 프롬프트 최적화만으로는 닿지 않는 영역이 있다는 근거다.
 
@@ -62,23 +62,25 @@ AHE의 ablation은 이득의 대부분이 system prompt가 아니라 **tool, mid
 
 ## 경계 정리
 
-| 주제 | 무엇을 바꾸는가 | 문서 |
-|------|----------------|------|
-| Automatic Prompt Optimization | 프롬프트 문구·예시 | [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] |
-| DSPy / GEPA / RLVR | 프롬프트 프로그램, 또는 가중치 | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] |
-| Data Flywheel | 학습 데이터 → 가중치 | [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] |
-| Deterministic Task Scriptification | 반복 태스크를 스크립트로 고정(비용 목적) | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
-| Darwin Gödel Machine, AlphaEvolve | 에이전트 코드·알고리즘의 개방형 진화(능력 상한 탐색) | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| **Self-Evolving Harness** | 가중치 고정, harness 전체를 프로덕션·벤치마크 증거로 진화 | 이 문서 |
+| 주제                               | 무엇을 바꾸는가                                           | 문서                                                                                                                              |
+| ---------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Automatic Prompt Optimization      | 프롬프트 문구·예시                                        | [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]]                                |
+| DSPy / GEPA / RLVR                 | 프롬프트 프로그램, 또는 가중치                            | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]]                                              |
+| Data Flywheel                      | 학습 데이터 → 가중치                                      | [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]]                                                                  |
+| Deterministic Task Scriptification | 반복 태스크를 스크립트로 고정(비용 목적)                  | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
+| Darwin Gödel Machine, AlphaEvolve  | 에이전트 코드·알고리즘의 개방형 진화(능력 상한 탐색)      | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]                                    |
+| **Self-Evolving Harness**          | 가중치 고정, harness 전체를 프로덕션·벤치마크 증거로 진화 | 이 문서                                                                                                                           |
 
 ## AI Engineering에서의 역할
 
 Self-Evolving Harness는 Loop Engineering의 "배포가 시작이다" 원칙을 harness 수준으로 확장한다. 가중치를 건드리지 않으므로 학습 인프라가 필요 없고, 수정 단위가 파일·스냅샷이라 되돌리기 쉽다. 그래서 파인튜닝보다 먼저 시도할 수 있는 개선 루프다. 다만 RRSI와 SEAGym이 보여주듯 이 루프는 벤치마크에 쉽게 과적합된다. 진화 능력 자체보다 **게이트와 평가를 얼마나 엄격하게 설계하는지**가 성패를 가른다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic_Prompt_Optimization]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance_Engineering]]
 
 ## 출처
+
 - Lin et al. (2026) "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses" — [arXiv:2604.25850](https://arxiv.org/abs/2604.25850)
 - Jiang et al. (2026) "HarnessEvolve: Learning from Reference Trajectories for Reliable Agent Self-Evolution" — [arXiv:2609.00829](https://arxiv.org/abs/2609.00829)
 - Xia et al. (2026) "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses" — [arXiv:2609.24972](https://arxiv.org/abs/2609.24972)

@@ -12,11 +12,11 @@ Where [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Pr
 
 ## Protocol Layer Map
 
-| Layer | Question | Representative protocols | Led by |
-|------|------|---------------|------|
-| **Commerce / Checkout** | In what format are product discovery, cart, discounts, orders, and fulfillment exchanged | UCP, ACP | Google + retailers / OpenAI + Stripe |
-| **Authorization / Evidence** | What is the evidence that the user approved this purchase | AP2 (Mandate) | Google → FIDO working groups |
-| **Settlement (machine-to-machine)** | How are APIs, data, and content paid for per request | x402, MPP | Coinbase → x402 Foundation / Stripe + Tempo |
+| Layer                               | Question                                                                                 | Representative protocols | Led by                                      |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------- |
+| **Commerce / Checkout**             | In what format are product discovery, cart, discounts, orders, and fulfillment exchanged | UCP, ACP                 | Google + retailers / OpenAI + Stripe        |
+| **Authorization / Evidence**        | What is the evidence that the user approved this purchase                                | AP2 (Mandate)            | Google → FIDO working groups                |
+| **Settlement (machine-to-machine)** | How are APIs, data, and content paid for per request                                     | x402, MPP                | Coinbase → x402 Foundation / Stripe + Tempo |
 
 These layers are **combined** rather than competing. UCP explicitly states compatibility with AP2 and supports A2A and MCP as transports [1]. Shopping where a person chooses centers on the top two layers; an agent calling a paid API centers on the bottom layer.
 
@@ -73,11 +73,11 @@ A protocol co-authored by Stripe and Tempo that likewise follows an HTTP 402 →
 
 AWS has bundled these layers into a managed capability.
 
-| When | What |
-|------|------|
+| When               | What                                                                                                                                                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-05-07 preview | Built with Coinbase and Stripe. Connect a Coinbase CDP or Stripe Privy wallet; **session-level spending limits** enforced deterministically at the infrastructure layer. On a 402, it handles x402 negotiation, wallet authentication, payment, and proof delivery [7] |
-| 2026-08-18 GA | x402 + **MPP support added**, the x402 `upto` scheme where price depends on usage, and the Coinbase x402 Bazaar MCP server connected through AgentCore Gateway [8] |
-| 2026-11 | Option to **pay x402 sellers on AWS Marketplace through the AWS bill** [9] |
+| 2026-08-18 GA      | x402 + **MPP support added**, the x402 `upto` scheme where price depends on usage, and the Coinbase x402 Bazaar MCP server connected through AgentCore Gateway [8]                                                                                                     |
+| 2026-11            | Option to **pay x402 sellers on AWS Marketplace through the AWS bill** [9]                                                                                                                                                                                             |
 
 The key design point is that **the infrastructure, not the model's judgment, enforces the spending limit**. Telling the model "don't exceed $100" in the prompt can be bypassed, but if the payment layer rejects requests over the limit, the model cannot exceed it no matter what instructions it receives.
 
@@ -85,12 +85,12 @@ The key design point is that **the infrastructure, not the model's judgment, enf
 
 ### 1. Put Limits and Approvals in a Deterministic Layer
 
-| Control | Location | Example |
-|------|------|-----|
-| Per-session / day / transaction limits | Payment infrastructure | AgentCore session limits, single-use virtual cards |
-| Merchant / category allow-list | Payment infrastructure / Gateway | Pay only approved merchants |
-| Human approval | Orchestration | HITL when an amount threshold is exceeded |
-| Evidence of user intent | Protocol | AP2 Mandate signature |
+| Control                                | Location                         | Example                                            |
+| -------------------------------------- | -------------------------------- | -------------------------------------------------- |
+| Per-session / day / transaction limits | Payment infrastructure           | AgentCore session limits, single-use virtual cards |
+| Merchant / category allow-list         | Payment infrastructure / Gateway | Pay only approved merchants                        |
+| Human approval                         | Orchestration                    | HITL when an amount threshold is exceeded          |
+| Evidence of user intent                | Protocol                         | AP2 Mandate signature                              |
 
 The approval gate in [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] must show the **exact amount and payee** before an irreversible action.
 
@@ -115,9 +115,11 @@ So that a retry after a network failure does not become a double charge, attach 
 - In practice, start with the narrow scope of "an agent buys paid APIs and data within limits," and keep a human approval gate for autonomous consumer purchases.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## Sources
+
 - [1] Google Developers Blog (2026-01-11) "Under the Hood: Universal Commerce Protocol (UCP)" — [developers.googleblog.com](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/)
 - [2] Agentic Commerce Protocol repository — [github.com/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol)
 - [3] AP2 project site & repository — [ap2-protocol.org](https://ap2-protocol.org/), [github.com/google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2)

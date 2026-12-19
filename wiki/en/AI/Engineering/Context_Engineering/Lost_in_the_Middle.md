@@ -22,12 +22,12 @@ The original paper "Lost in the Middle: How Language Models Use Long Contexts" (
 
 ### Key Findings
 
-| Finding | Content |
-|------|------|
-| **U-shaped performance curve** | Performance highest when answer is at front/back of context, lowest in the middle |
-| **Proportional to context length** | Middle utilization degradation worsens as context gets longer |
-| **Same for long-context models** | Models trained to support long contexts show the same pattern |
-| **Performance gap** | Up to 20%+ performance difference between optimal (front/back) vs worst (middle) position |
+| Finding                            | Content                                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------------------------- |
+| **U-shaped performance curve**     | Performance highest when answer is at front/back of context, lowest in the middle         |
+| **Proportional to context length** | Middle utilization degradation worsens as context gets longer                             |
+| **Same for long-context models**   | Models trained to support long contexts show the same pattern                             |
+| **Performance gap**                | Up to 20%+ performance difference between optimal (front/back) vs worst (middle) position |
 
 ```python
 # Experiment example: Exact Match scores by answer document position
@@ -166,9 +166,11 @@ Accordingly, **front/back placement, aggressive token pruning ([[en/AI/Engineeri
 Lost in the Middle is a trap that's easy to overlook in RAG pipeline design. Even if a good Retriever and Reranker are built, **neglecting the final document order design sent to the LLM degrades performance**. Especially as context windows grow to hundreds of thousands of tokens, this problem becomes more prominent, so logic for explicitly optimizing context order must be included in the pipeline.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]]
 
 ## Sources
+
 1. Liu et al. (2023) "Lost in the Middle: How Language Models Use Long Contexts" — [arXiv:2307.03172](https://arxiv.org/abs/2307.03172)
 2. Towards AI: "Lost in the Middle: How Context Engineering Solves AI's Long-Context Problem" — [pub.towardsai.net](https://pub.towardsai.net/why-language-models-are-lost-in-the-middle-629b20d86152)
 3. arXiv (2025): "Lost in the Middle: An Emergent Property from Information Retrieval Demands in LLMs" — [arxiv.org/html/2510.10276v1](https://arxiv.org/html/2510.10276v1)

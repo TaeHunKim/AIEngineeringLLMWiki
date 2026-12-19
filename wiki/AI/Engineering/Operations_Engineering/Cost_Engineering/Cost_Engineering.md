@@ -31,11 +31,11 @@ aliases: ["ai/engineering/loop_engineering/cost_engineering/cost_engineering"]
 
 ## 세 가지 최적화 메커니즘
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | 요청 복잡도를 판단해 경량/로컬 모델로 자동 전환 — FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
+| 문서                                                                                                                              | 내용                                                                                                              |
+| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]]         | 요청 복잡도를 판단해 경량/로컬 모델로 자동 전환 — FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
 | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] | 반복되는 결정론적 작업을 검증된 스크립트/도구로 자동 컴파일 — Agentic Compilation, Tool-Making, LOOP Skill Engine |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context_Usage_Auditing]] | 검색됐지만 실제로 쓰이지 않은 RAG 컨텍스트를 감사·제거 |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context_Usage_Auditing]]                         | 검색됐지만 실제로 쓰이지 않은 RAG 컨텍스트를 감사·제거                                                            |
 
 요청 자체를 생략하는 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]]는 위 메커니즘과 함께 쓰는 캐시 계층이다.
 
@@ -56,21 +56,23 @@ aliases: ["ai/engineering/loop_engineering/cost_engineering/cost_engineering"]
 
 ## Loop Engineering 내 위치: 새 계층이 아니라 특수화
 
-| 문서 | 초점 | Cost Engineering과의 관계 |
-|------|------|---------------------------|
-| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]] | 요청 단위 기법 라이브러리 (캐시, 라우팅, 배치, 스펙큘레이티브 디코딩) | Cost Engineering이 자동으로 조정하는 대상이 되는 기법들을 정의 |
-| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프 | 품질·비용·latency를 함께 평가하고 비용 최적화 후보도 같은 배포 gate로 검증 |
-| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | FinOps 경제성 측정, 안전 배포(Shadow/Canary) | Cost Engineering의 세 메커니즘이 실제 적용될 때 필요한 경제성 지표와 배포 안전장치를 제공 |
-| **Cost Engineering** (이 챕터) | 위 세 문서의 패턴을 비용을 목표함수로 삼아 **자율화·오케스트레이션** | 새로운 통제 대상을 도입하지 않고, 기존 Loop Engineering의 실행 사례를 자동화 수준을 끌어올려 특수화한 것 |
+| 문서                                                                                   | 초점                                                                  | Cost Engineering과의 관계                                                                                |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]]   | 요청 단위 기법 라이브러리 (캐시, 라우팅, 배치, 스펙큘레이티브 디코딩) | Cost Engineering이 자동으로 조정하는 대상이 되는 기법들을 정의                                           |
+| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]]   | 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프                   | 품질·비용·latency를 함께 평가하고 비용 최적화 후보도 같은 배포 gate로 검증                               |
+| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | FinOps 경제성 측정, 안전 배포(Shadow/Canary)                          | Cost Engineering의 세 메커니즘이 실제 적용될 때 필요한 경제성 지표와 배포 안전장치를 제공                |
+| **Cost Engineering** (이 챕터)                                                         | 위 세 문서의 패턴을 비용을 목표함수로 삼아 **자율화·오케스트레이션**  | 새로운 통제 대상을 도입하지 않고, 기존 Loop Engineering의 실행 사례를 자동화 수준을 끌어올려 특수화한 것 |
 
 ## AI Engineering에서의 역할
 
 Cost Engineering은 Loop Engineering이 이미 확립한 "프로덕션 데이터를 다시 시스템 개선에 활용하는 피드백 루프"라는 원칙을, 비용이라는 구체적이고 측정하기 쉬운 목표 지표에 적용해 완전히 자동화하려는 시도다. 세 메커니즘 각각은 명확한 절감 효과가 있지만 동시에 고유한 실패 모드(라우팅 오판, 스크립트 오적용, 컨텍스트 과소 검색)를 가지므로, 어떤 경우에도 [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]]의 안전 배포 패턴 없이 완전 자동 적용해서는 안 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop_Engineering/Loop_Engineering]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]]
 
 ## 출처
+
 - Finout, ["How FinOps Must Evolve for the Agentic Era of AI"](https://www.finout.io/blog/how-finops-must-evolve-for-the-agentic-era-of-ai) (2026)
 - Frugal, ["What Is Application Cost Engineering?"](https://frugal.co/blog/what-is-application-cost-engineering) (2026)
 - Amnic, ["Best AI Agents for FinOps in 2026"](https://amnic.com/blogs/top-ai-agent-tools-for-finops) (2026)

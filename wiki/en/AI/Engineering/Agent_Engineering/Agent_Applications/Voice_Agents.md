@@ -32,13 +32,13 @@ Waiting for each stage to finish pushes latency past 1–2 seconds, so productio
 
 Voice agent architectures split into **Cascaded (ASR → LLM → TTS)** pipelines and **Native Speech-to-Speech (S2S)** models (OpenAI Realtime API over WebRTC, Gemini Live API, Kyutai Moshi) that process and generate audio tokens directly. Underlying audio model representations are covered in [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]].
 
-| Dimension | Cascaded (ASR → LLM → TTS) | Native Speech-to-Speech (S2S) |
-|---|---|---|
-| **Latency (TTFB)** | ~300–600ms (with parallel streaming) | **~200–350ms** (single end-to-end model) |
-| **Prosody, Emotion & Barge-in** | Tone and intonation lost in text transcription | Preserves prosody, emotion, and natural full-duplex barge-in |
-| **Tool Calling & Instruction Adherence** | **High** (mature text-based reasoning and schema validation) | Can be less reliable on complex multi-tool chains |
-| **Guardrails & Auditability** | Immediate text-layer guardrails and logging | Direct audio output requires post-hoc transcription for audit |
-| **Cost Optimization** | Swap and optimize ASR/LLM/TTS independently | Higher per-minute cost due to audio token pricing |
+| Dimension                                | Cascaded (ASR → LLM → TTS)                                   | Native Speech-to-Speech (S2S)                                 |
+| ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| **Latency (TTFB)**                       | ~300–600ms (with parallel streaming)                         | **~200–350ms** (single end-to-end model)                      |
+| **Prosody, Emotion & Barge-in**          | Tone and intonation lost in text transcription               | Preserves prosody, emotion, and natural full-duplex barge-in  |
+| **Tool Calling & Instruction Adherence** | **High** (mature text-based reasoning and schema validation) | Can be less reliable on complex multi-tool chains             |
+| **Guardrails & Auditability**            | Immediate text-layer guardrails and logging                  | Direct audio output requires post-hoc transcription for audit |
+| **Cost Optimization**                    | Swap and optimize ASR/LLM/TTS independently                  | Higher per-minute cost due to audio token pricing             |
 
 In production, teams choose **Cascaded** when reliable multi-tool execution and regulatory auditability (finance, healthcare, contact centers) dominate, and **Native S2S** when ultra-low latency and natural prosody (tutoring, live coaching) come first—or a hybrid where S2S manages the live conversation while delegating heavy reasoning and tool execution to a text backend agent.
 
@@ -88,9 +88,11 @@ When a database lookup or external API call takes 1–3 seconds mid-conversation
 Voice Agents apply the strictest latency discipline across [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] streaming/TTFT techniques and [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|low-latency generation models]]. Perceived quality is often governed less by raw LLM intelligence than by real-time systems engineering—WebRTC transport, semantic endpointing, and clean barge-in state reconciliation.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
+
 - Pipecat Documentation — [docs.pipecat.ai](https://docs.pipecat.ai)
 - LiveKit Agents Documentation — [docs.livekit.io/agents](https://docs.livekit.io/agents/)
 - OpenAI Realtime API Guide — [platform.openai.com/docs/guides/realtime](https://platform.openai.com/docs/guides/realtime)

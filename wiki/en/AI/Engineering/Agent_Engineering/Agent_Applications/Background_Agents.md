@@ -12,11 +12,11 @@ While [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Cod
 
 ## Three Forms
 
-| Form | Initiation | User Touchpoint | Example (Oct 2026) |
-|---|---|---|---|
-| **Delegated** | User explicitly passes the task | Completion/review request notification | Cloud coding agent (Issue → PR) |
-| **Parallel** | A single request is divided among multiple agents | Tracking progress within the conversation, opening completed subtasks for review | OpenAI GPT-6 Pro parallel agents (Oct 16, 2026, ChatGPT Pro) |
-| **Proactive** | The agent periodically checks connected apps and finds tasks to perform autonomously | Morning brief, messages only when attention is needed | Anthropic Claude Duet (Oct 21, 2026, research preview) |
+| Form          | Initiation                                                                           | User Touchpoint                                                                  | Example (Oct 2026)                                           |
+| ------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Delegated** | User explicitly passes the task                                                      | Completion/review request notification                                           | Cloud coding agent (Issue → PR)                              |
+| **Parallel**  | A single request is divided among multiple agents                                    | Tracking progress within the conversation, opening completed subtasks for review | OpenAI GPT-6 Pro parallel agents (Oct 16, 2026, ChatGPT Pro) |
+| **Proactive** | The agent periodically checks connected apps and finds tasks to perform autonomously | Morning brief, messages only when attention is needed                            | Anthropic Claude Duet (Oct 21, 2026, research preview)       |
 
 Further down the table, the decision of "what to do" shifts from the user to the agent. Consequently, the importance of approval gates and notification design increases.
 
@@ -49,10 +49,10 @@ The description of Claude Duet released by Anthropic (announced 2026-10-21, secu
 
 ### Three-Product Comparison (H2 2026)
 
-| Product | Dedicated Runtime | Oversight / Permission Layer | Approval Gate |
-|------|----------------|----------------|-------------|
-| **Meta Muse** (2026-09) | Muse Secure VM + dedicated browser | **Sentinel** oversight agent + secure credential store | Explicit approval before sensitive actions (purchases, sending emails) |
-| **OpenAI Dots** (2026-09) | Isolated cloud VM + browser per dot | Custom rules + Auto-review layer, read-only background default | Approval before state-changing actions (sending messages, spending, code merges) |
+| Product                             | Dedicated Runtime                       | Oversight / Permission Layer                                   | Approval Gate                                                                           |
+| ----------------------------------- | --------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Meta Muse** (2026-09)             | Muse Secure VM + dedicated browser      | **Sentinel** oversight agent + secure credential store         | Explicit approval before sensitive actions (purchases, sending emails)                  |
+| **OpenAI Dots** (2026-09)           | Isolated cloud VM + browser per dot     | Custom rules + Auto-review layer, read-only background default | Approval before state-changing actions (sending messages, spending, code merges)        |
 | **Anthropic Claude Duet** (2026-10) | Independent cloud VM + isolated browser | Classifier outside the task model + credential proxy isolation | Exact preview before irreversible actions; high-risk actions blocked even with approval |
 
 ## Design Considerations
@@ -71,22 +71,24 @@ Even if running in the background, users must be able to change direction midway
 
 ## Boundary Definitions
 
-| Topic | Focus | Document |
-|------|------|------|
-| Cloud Coding Agent | Delegated execution of code domains, worktree parallelism | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
-| Long-running Autonomous Systems | Reliability, safety mechanisms, and self-improvement of single long-running systems | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
-| Computer Use | The ability to operate screen and browser | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
-| HITL Pattern | Design of approval and suspension graphs | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
-| **Background Agents** | Triggers, notifications, approvals, and reviews for executions separated from sessions | This document |
+| Topic                           | Focus                                                                                  | Document                                                                                            |
+| ------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Cloud Coding Agent              | Delegated execution of code domains, worktree parallelism                              | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]]             |
+| Long-running Autonomous Systems | Reliability, safety mechanisms, and self-improvement of single long-running systems    | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]   |
+| Computer Use                    | The ability to operate screen and browser                                              | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
+| HITL Pattern                    | Design of approval and suspension graphs                                               | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]                      |
+| **Background Agents**           | Triggers, notifications, approvals, and reviews for executions separated from sessions | This document                                                                                       |
 
 ## Role in AI Engineering
 
 The Background Agent transforms agents from "tools that answer when called" to "colleagues that work autonomously." The difficult problem here is designing the delegation boundary: **when to work alone versus when to ask.** Products in 2026 are converging on a three-tier structure: autonomous reading and preparation, irreversible actions requiring approval after accurate preview, and certain high-risk actions that are forbidden even with approval. The infrastructure supporting this structure includes sandboxing, credential isolation, and behavior checking outside the task model.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## Sources
+
 - OpenAI "ChatGPT Release Notes" — GPT-6 Pro parallel agents (2026-10-16) — [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 - Anthropic "Introducing Claude Duet" (2026-10-21) — [claude.com](https://claude.com/resources/articles/claude-duet)
 - Anthropic "Claude Duet Safety, Privacy, and Security" (2026-10-23) — [claude.com](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)

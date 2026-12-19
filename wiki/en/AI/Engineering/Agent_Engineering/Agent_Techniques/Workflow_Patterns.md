@@ -1,6 +1,10 @@
 ---
 order: 1
-aliases: ["en/ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns", "en/ai/engineering/flow_engineering/graph_flow/cyclic_flows"]
+aliases:
+  [
+    "en/ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns",
+    "en/ai/engineering/flow_engineering/graph_flow/cyclic_flows",
+  ]
 ---
 
 # Anthropic's Workflow Patterns
@@ -53,6 +57,7 @@ A classifier LLM evaluates the input and delegates to the appropriate sub-LLM or
 ### 3. Parallelization
 
 Run N LLM calls simultaneously and aggregate results. Two forms:
+
 - **Sectioning**: Process different pieces in parallel, then combine
 - **Voting**: Run the same prompt N times, then take majority/synthesis
 
@@ -100,13 +105,13 @@ def should_continue(state) -> str:
 
 ## 5 Patterns Summary
 
-| Pattern | When to use | LLM call form |
-|---------|-------------|---------------|
-| Prompt Chaining | Clear linear steps | Sequential |
-| Routing | Categorically different inputs | Classification → branch |
-| Parallelization | Independent subtasks | Parallel N calls |
-| Orchestrator-Workers | Dynamic task distribution | Orchestrator + workers |
-| Evaluator-Optimizer | Output needing iterative improvement | Propose ↔ evaluate loop |
+| Pattern              | When to use                          | LLM call form           |
+| -------------------- | ------------------------------------ | ----------------------- |
+| Prompt Chaining      | Clear linear steps                   | Sequential              |
+| Routing              | Categorically different inputs       | Classification → branch |
+| Parallelization      | Independent subtasks                 | Parallel N calls        |
+| Orchestrator-Workers | Dynamic task distribution            | Orchestrator + workers  |
+| Evaluator-Optimizer  | Output needing iterative improvement | Propose ↔ evaluate loop |
 
 ## When Workflow Beats Agent
 
@@ -123,6 +128,7 @@ def should_continue(state) -> str:
 ## When to Introduce Frameworks
 
 Anthropic's conclusion is clear: **direct API calls are sufficient for most work.** Frameworks are only introduced when patterns truly require:
+
 - Durable state → LangGraph ([[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]])
 - Actor-model-based concurrency → AutoGen v0.4
 - Role templating → CrewAI
@@ -139,9 +145,11 @@ Detailed framework comparison → [[en/AI/Engineering/Agent_Engineering/Agent_Fr
 Anthropic's 5 workflow patterns are the most frequently cited "vocabulary" in agent design. Before introducing complex multi-agent frameworks, checking whether these 5 patterns alone can solve the problem is becoming the industry standard. While Agent Architectures addresses "who executes," Workflow Patterns addresses "in what order to combine LLM calls."
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]]
 
 ## Sources
+
 - Schluntz, E. & Zhang, B. (Anthropic, 2024) "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - Anthropic "Effective context engineering for AI agents" (2025) — [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - AI Engineering from Scratch, Phase 14 · Lesson 12 "Anthropic's Workflow Patterns" — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering/12-anthropic-workflow-patterns)

@@ -38,15 +38,15 @@ Speculative Decoding:
 
 ## 주요 변형
 
-| 기법 | 핵심 아이디어 | 특징 |
-|------|--------------|------|
-| **SpecInfer** | 트리 구조로 여러 추측 경로를 동시에 제시 | 단일 선형 시퀀스보다 수락 기회 자체가 늘어남 |
-| **Medusa** | 별도의 작은 Draft 모델 없이, Target 모델에 여러 개의 추가 예측 head를 부착 | 여러 head가 여러 미래 위치의 토큰을 동시에 병렬 예측 |
-| **EAGLE** | Target 모델의 마지막 hidden state를 재사용하는 특화 draft head | 단순 토큰 재사용보다 문맥 정보를 더 잘 보존해 수락률 향상 |
-| **EAGLE-3** | 여러 레이어의 hidden state를 결합하고 트리 기반 추측·학습 방식을 개선 | 이전 세대(EAGLE/EAGLE-2) 대비 수락률과 속도 향상 폭이 더 큼 |
-| **DFlash** | 경량 블록 디퓨전 어댑터에 target 문맥 특징을 주입해 토큰 블록을 병렬 draft 생성 | 병렬 draft로 무손실 speculative decoding 가속 ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
-| **DSpark** | 반자기회귀 drafter + 토큰 신뢰도·부하 기반 검증 길이 동적 조절 | 뒤쪽 토큰 수락률 저하와 검증 낭비 완화 ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147)) |
-| **n-gram / Prompt Lookup Decoding** | 별도 모델 없이, 입력 프롬프트 안에서 n-gram이 반복되는 패턴을 그대로 추측에 사용 | 코드 편집·문서 요약처럼 입력과 출력이 많이 겹치는 태스크에서 매우 저렴하게 효과적 |
+| 기법                                | 핵심 아이디어                                                                    | 특징                                                                                                 |
+| ----------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **SpecInfer**                       | 트리 구조로 여러 추측 경로를 동시에 제시                                         | 단일 선형 시퀀스보다 수락 기회 자체가 늘어남                                                         |
+| **Medusa**                          | 별도의 작은 Draft 모델 없이, Target 모델에 여러 개의 추가 예측 head를 부착       | 여러 head가 여러 미래 위치의 토큰을 동시에 병렬 예측                                                 |
+| **EAGLE**                           | Target 모델의 마지막 hidden state를 재사용하는 특화 draft head                   | 단순 토큰 재사용보다 문맥 정보를 더 잘 보존해 수락률 향상                                            |
+| **EAGLE-3**                         | 여러 레이어의 hidden state를 결합하고 트리 기반 추측·학습 방식을 개선            | 이전 세대(EAGLE/EAGLE-2) 대비 수락률과 속도 향상 폭이 더 큼                                          |
+| **DFlash**                          | 경량 블록 디퓨전 어댑터에 target 문맥 특징을 주입해 토큰 블록을 병렬 draft 생성  | 병렬 draft로 무손실 speculative decoding 가속 ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
+| **DSpark**                          | 반자기회귀 drafter + 토큰 신뢰도·부하 기반 검증 길이 동적 조절                   | 뒤쪽 토큰 수락률 저하와 검증 낭비 완화 ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147))        |
+| **n-gram / Prompt Lookup Decoding** | 별도 모델 없이, 입력 프롬프트 안에서 n-gram이 반복되는 패턴을 그대로 추측에 사용 | 코드 편집·문서 요약처럼 입력과 출력이 많이 겹치는 태스크에서 매우 저렴하게 효과적                    |
 
 ## 프로덕션 현황
 
@@ -69,6 +69,7 @@ Speculative Decoding:
 ```
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]]
 
 ## AI Engineering에서의 역할
@@ -76,6 +77,7 @@ Speculative Decoding:
 정확한 speculative sampling은 Target의 출력 분포를 보존할 수 있지만, Draft 계산과 검증의 추가 비용 때문에 항상 빨라지는 것은 아니다. 실제 요청 분포와 부하에서 latency와 throughput을 측정해야 한다.
 
 ## 출처
+
 - Leviathan et al. (2023) "Fast Inference from Transformers via Speculative Decoding" — [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)
 - Miao et al. (2023) "SpecInfer: Accelerating Generative LLM Serving with Speculative Inference and Token Tree Verification" — [arXiv:2305.09781](https://arxiv.org/abs/2305.09781)
 - Cai et al. (2024) "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads" — [arXiv:2401.10774](https://arxiv.org/abs/2401.10774)

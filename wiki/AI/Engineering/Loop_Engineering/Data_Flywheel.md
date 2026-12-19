@@ -27,22 +27,22 @@ from langsmith import Client
 
 class AgentInTheLoop:
     """실행하면서 동시에 학습 데이터를 생성하는 에이전트"""
-    
+
     def __init__(self, agent, evaluator, data_store):
         self.agent = agent
         self.evaluator = evaluator
         self.data_store = data_store
-    
+
     def run_and_collect(self, user_query: str) -> dict:
         # 1. 에이전트 실행
         response = self.agent.run(user_query)
-        
+
         # 2. 자동 품질 평가
         quality_score = self.evaluator.score(
             query=user_query,
             response=response
         )
-        
+
         # 3. 고품질 응답만 데이터셋에 추가
         if quality_score >= 0.8:
             self.data_store.add({
@@ -51,9 +51,9 @@ class AgentInTheLoop:
                 "quality_score": quality_score,
                 "timestamp": datetime.now().isoformat()
             })
-        
+
         return {"response": response, "score": quality_score}
-    
+
     def trigger_finetuning_if_ready(self, threshold=1000):
         """충분한 데이터가 쌓이면 파인튜닝 트리거"""
         if len(self.data_store) >= threshold:
@@ -104,7 +104,7 @@ from ragas.metrics import faithfulness, answer_relevancy
 def auto_filter_high_quality(samples: list) -> list:
     """LLM 판사로 고품질 샘플만 선별"""
     results = evaluate(dataset=samples, metrics=[faithfulness, answer_relevancy])
-    
+
     high_quality = [
         sample for sample, score in zip(samples, results.scores)
         if score["answer_relevancy"] > 0.8 and score["faithfulness"] > 0.9
@@ -146,6 +146,7 @@ flowchart LR
 ```
 
 핵심 4요소:
+
 1. 데이터 수집 파이프라인 (자동화 필수)
 2. 품질 필터링 (LLM-as-a-Judge 또는 인간)
 3. 학습 트리거 (데이터 임계치 도달 시)
@@ -159,20 +160,20 @@ class DataQualityPipeline:
         # 1. 기본 필터
         if len(raw_sample["output"]) < 50:  # 너무 짧은 응답 제거
             return None
-        
+
         # 2. 중복 제거
         if self.is_duplicate(raw_sample):
             return None
-        
+
         # 3. 독성 필터
         if self.toxicity_score(raw_sample["output"]) > 0.3:
             return None
-        
+
         # 4. 품질 점수
         quality = self.llm_judge(raw_sample)
         if quality < 0.7:
             return None
-        
+
         return {**raw_sample, "quality_score": quality}
 ```
 
@@ -198,13 +199,13 @@ Agent Quality Flywheel:
   에이전트 실행 → execution trace → Critic Agent 평가
   → 실패 패턴 식별 → 개선 → Agent Simulation 검증
   → 배포 → 반복
-  
+
   핵심 차이: 데이터가 텍스트가 아닌 "실행 궤적"
 ```
 
 에이전트 플라이휠이 잘 돌기 위한 인프라: Agent Observability Suite(계측) + Critic Agent(평가) + Agent Simulation(검증) + Agent Registry(버전 관리). 자세한 내용 → [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]
 
-## Self-Evolving Data Flywheel *(2025-2026)*
+## Self-Evolving Data Flywheel _(2025-2026)_
 
 합성 후보와 실행 궤적을 검증해 학습 데이터로 재사용할 수 있다. 실제 운영 trace와 시뮬레이터의 합성 trace를 함께 활용하는 dual flywheel에서는 각각의 출처·품질·분포를 별도로 추적해야 한다. 자동 검증이 항상 정답을 보장하거나 개선을 보장하지는 않는다. RL 환경과 검증 가능한 보상은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] 및 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]를 참고한다.
 
@@ -213,9 +214,11 @@ Agent Quality Flywheel:
 Data Flywheel은 운영 신호를 평가와 개선에 연결한다. 에이전트 시스템에서는 실행 궤적의 수집·검증·개인정보 보호와 독립적인 회귀 평가가 필요하다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human_Evaluation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop_Engineering/Loop_Networks_and_Anchors]]
 
 ## 출처
+
 - Lilian Weng (2023) "LLM-powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
 - "Self-Evolving Data Flywheel" — [emergentmind.com](https://www.emergentmind.com/topics/self-evolving-data-flywheel-d6bab9fb-b333-4f84-a20a-5dcf55ee8dbd)
 - "AgenticQwen: Training Small Agentic LMs with Dual Data Flywheels" (2025) — [arxiv.org/abs/2604.21590](https://arxiv.org/abs/2604.21590)

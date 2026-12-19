@@ -26,11 +26,11 @@ flowchart LR
 
 로봇 관절 제어는 텍스트와 달리 고주파(10~50Hz)·고자유도(DoF) 연속 공간의 문제다.
 
-| 액션 표현 방식 | 메커니즘 | 강점 | 한계 |
-|---|---|---|---|
-| **이산 액션 토큰화** (초기 RT-2, 기본 OpenVLA) | 연속 좌표를 256개 빈(bin)으로 양자화해 LLM 어휘 토큰처럼 자기회귀 생성 | 기존 VLM 파이프라인 그대로 재사용 | 양자화 오차, 다봉 분포(multimodal action) 표현 한계, 자기회귀 지연 |
-| **Action Chunking + 병렬 L1 회귀** (OpenVLA-OFT [2]) | 미래 $K$스텝 액션 덩어리를 병렬 디코딩 + 연속 회귀 헤드로 예측 | 추론 속도 대폭 향상, 부드러운 궤적 | 고복잡 양손 조작에서의 다봉 분포 한계 |
-| **Flow Matching / Diffusion Action Head** ($\pi_0$ [3]) | VLM 백본의 문맥 표현을 조건으로 연속 액션 청크를 Flow Matching/디퓨전으로 디노이징 | 부드러운 연속 제어, 양손·정밀 조작에서 다봉 분포 표현 우수 | 스텝별 디노이징 연산 관리 필요 |
+| 액션 표현 방식                                          | 메커니즘                                                                           | 강점                                                       | 한계                                                               |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| **이산 액션 토큰화** (초기 RT-2, 기본 OpenVLA)          | 연속 좌표를 256개 빈(bin)으로 양자화해 LLM 어휘 토큰처럼 자기회귀 생성             | 기존 VLM 파이프라인 그대로 재사용                          | 양자화 오차, 다봉 분포(multimodal action) 표현 한계, 자기회귀 지연 |
+| **Action Chunking + 병렬 L1 회귀** (OpenVLA-OFT [2])    | 미래 $K$스텝 액션 덩어리를 병렬 디코딩 + 연속 회귀 헤드로 예측                     | 추론 속도 대폭 향상, 부드러운 궤적                         | 고복잡 양손 조작에서의 다봉 분포 한계                              |
+| **Flow Matching / Diffusion Action Head** ($\pi_0$ [3]) | VLM 백본의 문맥 표현을 조건으로 연속 액션 청크를 Flow Matching/디퓨전으로 디노이징 | 부드러운 연속 제어, 양손·정밀 조작에서 다봉 분포 표현 우수 | 스텝별 디노이징 연산 관리 필요                                     |
 
 ## System 1 / System 2 이중 아키텍처
 
@@ -47,30 +47,32 @@ flowchart LR
 
 ## 주요 생태계 지형
 
-| 계열 | 주체 | 핵심 특징 |
-|---|---|---|
-| **OpenVLA / OpenVLA-OFT** | Stanford / 오픈소스 | 7B 오픈웨이트 VLA [1], 병렬 디코딩·액션 청킹·연속 회귀 최적화 파인튜닝 레시피(OFT) [2] |
-| **$\pi_0$ / $\pi_{0.5}$ / $\pi_{0.7}$** | Physical Intelligence | VLM + Flow Matching 액션 헤드 [3], 이종 데이터 공동 학습을 통한 오픈월드 일반화 [4] 및 제어 가능성 확장 |
-| **Cosmos / GR00T** | NVIDIA | Physical AI용 World Foundation Model 플랫폼(Cosmos [5], Cosmos-Reason1 [6], 옴니모달 Cosmos 3 [7])과 휴머노이드 파운데이션 모델 |
-| **Gemini Robotics** | Google DeepMind | Embodied Reasoning(System 2)과 저수준 실행 정책(System 1)을 결합한 멀티모달 로봇 모델군 |
+| 계열                                    | 주체                  | 핵심 특징                                                                                                                       |
+| --------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **OpenVLA / OpenVLA-OFT**               | Stanford / 오픈소스   | 7B 오픈웨이트 VLA [1], 병렬 디코딩·액션 청킹·연속 회귀 최적화 파인튜닝 레시피(OFT) [2]                                          |
+| **$\pi_0$ / $\pi_{0.5}$ / $\pi_{0.7}$** | Physical Intelligence | VLM + Flow Matching 액션 헤드 [3], 이종 데이터 공동 학습을 통한 오픈월드 일반화 [4] 및 제어 가능성 확장                         |
+| **Cosmos / GR00T**                      | NVIDIA                | Physical AI용 World Foundation Model 플랫폼(Cosmos [5], Cosmos-Reason1 [6], 옴니모달 Cosmos 3 [7])과 휴머노이드 파운데이션 모델 |
+| **Gemini Robotics**                     | Google DeepMind       | Embodied Reasoning(System 2)과 저수준 실행 정책(System 1)을 결합한 멀티모달 로봇 모델군                                         |
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|---|---|
-| **본 문서 (World_Models_and_VLA)** | 물리 동역학 예측(World Models)과 로봇 연속 제어(VLA/WAM) 모델 아키텍처·생태계 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]] | 이미지·오디오·비디오 이해·생성용 VLM/멀티모달 모델 일반 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] | 물리 세계가 아닌 디지털 화면·GUI를 조작하는 소프트웨어 에이전트 |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 검증 가능한 보상 기반 강화학습 훈련 환경 설계 |
+| 문서                                                                                             | 다루는 것                                                                     |
+| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| **본 문서 (World_Models_and_VLA)**                                                               | 물리 동역학 예측(World Models)과 로봇 연속 제어(VLA/WAM) 모델 아키텍처·생태계 |
+| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]]            | 이미지·오디오·비디오 이해·생성용 VLM/멀티모달 모델 일반                       |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] | 물리 세계가 아닌 디지털 화면·GUI를 조작하는 소프트웨어 에이전트               |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]]           | 검증 가능한 보상 기반 강화학습 훈련 환경 설계                                 |
 
 ## AI Engineering에서의 역할
 
 World Models와 VLA는 AI Engineering의 출력 공간을 "토큰·API 호출"에서 **시공간 물리 시뮬레이션과 연속 제어**로 확장한다. 디지털 에이전트에서 축적된 멀티모달 사전학습, 합성 데이터 큐레이션, System 1/2 계층화, 시뮬레이션 기반 평가([[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]) 패턴이 물리 세계로 그대로 전이되는 접점이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large_Language_Models]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
+
 - [1] Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)
 - [2] Kim, Finn & Liang (2025) "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success (OpenVLA-OFT)" — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645)
 - [3] Black et al. (Physical Intelligence, 2024) "π₀: A Vision-Language-Action Flow Model for General Robot Control" — [arXiv:2410.24164](https://arxiv.org/abs/2410.24164)

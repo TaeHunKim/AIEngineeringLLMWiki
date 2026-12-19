@@ -148,13 +148,13 @@ Cemri et al. (2025, arXiv:2503.13657, NeurIPS 2025)이 **1,642개의 실제 실�
 
 에이전트들이 서로 **동질화**될 때 발생하는 5가지 관련 실패:
 
-| 실패 유형 | 설명 |
-|----------|------|
-| **Monoculture Collapse** | 같은 베이스 모델 사용 → 오류까지 상관관계를 가짐 (세 에이전트가 같은 환각을 공유) |
-| **Conformity Bias** | 가장 확신에 찬(목소리 큰) 에이전트 쪽으로 나머지가 쏠림 — 그 답이 틀렸어도 |
-| **Deficient Theory of Mind** | 다른 에이전트의 믿음 상태를 못 읽어 조정 실패 |
-| **Mixed-Motive Dynamics** | 부분적으로만 이해관계가 일치하는 에이전트들이 아무도 만족 못하는 절충안으로 수렴 |
-| **Cascading Reliability Failures** | 한 컴포넌트의 오류 패턴이 의존 컴포넌트로 전파 |
+| 실패 유형                          | 설명                                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| **Monoculture Collapse**           | 같은 베이스 모델 사용 → 오류까지 상관관계를 가짐 (세 에이전트가 같은 환각을 공유) |
+| **Conformity Bias**                | 가장 확신에 찬(목소리 큰) 에이전트 쪽으로 나머지가 쏠림 — 그 답이 틀렸어도        |
+| **Deficient Theory of Mind**       | 다른 에이전트의 믿음 상태를 못 읽어 조정 실패                                     |
+| **Mixed-Motive Dynamics**          | 부분적으로만 이해관계가 일치하는 에이전트들이 아무도 만족 못하는 절충안으로 수렴  |
+| **Cascading Reliability Failures** | 한 컴포넌트의 오류 패턴이 의존 컴포넌트로 전파                                    |
 
 ### Cascading Failure 예시 — Retry Storm
 
@@ -177,11 +177,13 @@ Cemri et al. (2025, arXiv:2503.13657, NeurIPS 2025)이 **1,642개의 실제 실�
 ### STRATUS — 탐지·진단·검증 3인조
 
 STRATUS(NeurIPS 2025)는 세 전문 에이전트를 배치해 실패 대응 성공률을 1.5배 높인다:
+
 ```
 Detection Agent:  증상 패턴 감시 (높은 불일치율, 재시도 급증, 정확도 드리프트)
 Diagnosis Agent:  증상으로부터 MAST 범주 기준 근본 원인 추론
 Validation Agent: 완화 조치 적용 후 증상이 실제로 해소됐는지 확인
 ```
+
 SRE(Site Reliability Engineering)의 사고 대응 방식을 멀티 에이전트 시스템에 그대로 적용한 것이다.
 
 ### 실패 모드 감사(Audit) 루틴
@@ -202,9 +204,11 @@ SRE(Site Reliability Engineering)의 사고 대응 방식을 멀티 에이전트
 멀티 에이전트 시스템은 단일 에이전트보다 강력하지만, 조정 실패의 새로운 표면을 함께 들여온다. Cemri et al.의 수치(41~86.7% 실패율)가 보여주듯 "에이전트를 여러 개 두면 더 낫다"는 직관은 검증 없이는 위험하다. 실무에서는 조정 패턴을 고를 때 항상 대응하는 실패 모드와 완화책(명시적 역할 계약, 독립 Verifier, Circuit Breaker, 정기 MAST 감사)을 함께 설계해야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep_Research_Agents]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research (Multi-Agent Collusion)]]
 
 ## 출처
+
 - Cemri et al. (2025) "Why Do Multi-Agent LLM Systems Fail? (MAST)" — [arXiv:2503.13657](https://arxiv.org/abs/2503.13657), NeurIPS 2025
 - "Groupthink failures in multi-agent LLMs" (2025) — [arXiv:2508.05687](https://arxiv.org/abs/2508.05687)
 - Park et al. (2023) "Generative Agents: Interactive Simulacra of Human Behavior" — [arXiv:2304.03442](https://arxiv.org/abs/2304.03442)

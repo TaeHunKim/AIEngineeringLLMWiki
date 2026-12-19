@@ -3,15 +3,25 @@
 문서 인제스트 및 업데이트 기록을 시간순으로 추적합니다.
 
 ## [2026-05-02] ingest | 22365_19_Agents_v8.pdf
+
 ## [2026-05-02] ingest | Agent Quality.pdf
+
 ## [2026-05-02] ingest | Introduction to Agents.pdf
+
 ## [2026-05-02] ingest | Agents_Companion_v2 (3).pdf
+
 ## [2026-05-02] ingest | Agent Tools & Interoperability with Model Context Protocol (MCP).pdf
-## [2026-05-02] ingest | Context Engineering_ Sessions & Memory.pdf
+
+## [2026-05-02] ingest | Context Engineering\_ Sessions & Memory.pdf
+
 ## [2026-05-02] ingest | whitepaper_emebddings_vectorstores_v2.pdf
+
 ## [2026-05-02] ingest | whitepaper_Foundational Large Language models & text generation_v2.pdf
+
 ## [2026-05-02] ingest | 22365_13_Solving Domain-Specific problems using LLMs_v7.pdf
+
 ## [2026-05-02] ingest | 22365_14_Operationalizing Generative AI on Vertex AI_v7 (1).pdf
+
 ## [2026-05-02] ingest | Prototype to Production.pdf
 
 ## [2026-05-02] enrich | sources/ — 7개 보강 (Introduction_to_Agents, 22365_19_Agents_v8, Agent_Quality, Agents_Companion_v2, Agent_Tools_MCP, Context_Engineering_Sessions_Memory, whitepaper_embeddings_vectorstores, whitepaper_Foundational_LLMs)
@@ -25,6 +35,7 @@
 ## [2026-06-13] create | Engineering/ — AI Engineering 섹션 신설 (35개 파일)
 
 ### Model Engineering (5)
+
 - Pre-training_and_Continual_Learning.md — Chinchilla 스케일링, EWC, Replay, MixOut
 - Full_Fine-Tuning.md — SFT, RLHF(PPO), DPO, GPU 메모리 계산
 - PEFT_LoRA_QLoRA.md — Hu 2021 LoRA, Dettmers 2023 QLoRA, NF4, 이중 양자화
@@ -32,6 +43,7 @@
 - Model_Distillation.md — Hinton 2015, Teacher-Student, DistilBERT/Phi/DeepSeek-R1
 
 ### Prompt Engineering (5)
+
 - System_and_Role_Prompting.md — System Prompt 구성, 역할 유형, Constitutional AI
 - Few_shot_Prompting.md — Brown 2020 GPT-3, Zero/One/Few-shot
 - Chain_of_Thought.md — Wei 2022 CoT, Yao 2023 ToT, Self-Consistency
@@ -39,6 +51,7 @@
 - Structured_Output.md — JSON Mode, Pydantic, Instructor 라이브러리
 
 ### Context Engineering (9)
+
 - RAG/Chunking_Strategies.md — 5가지 청킹 전략, NVIDIA 2024 벤치마크
 - RAG/Vector_Storage.md — HNSW/FAISS/ScaNN, 7개 DB 비교
 - RAG/Advanced_Retrieval.md — Cross-Encoder 리랭킹, Multi-Query, RRF
@@ -50,6 +63,7 @@
 - Context_Compression.md — LLM Lingua, Map-Reduce, Lost in the Middle
 
 ### Flow Engineering (7)
+
 - Linear_Flow/LangChain.md — LCEL, Memory, LangSmith (Harrison Chase 2022)
 - Linear_Flow/LlamaIndex.md — 5단계 파이프라인, AutoMergingRetriever (Jerry Liu 2022)
 - Linear_Flow/Tool_Use_and_Function_Calling.md — OpenAI/Anthropic Function Calling
@@ -59,6 +73,7 @@
 - Graph_Flow/Human_in_the_Loop.md — Breakpoints, Edit & Continue, Time Travel
 
 ### Agent Engineering (5)
+
 - Agent_Core_Pillars.md — Lilian Weng 2023, Planning/Memory/Tools
 - Agent_Architectures.md — Single/Orchestrator/Router/Multi-Agent
 - Planning_and_Reflection.md — Plan-and-Solve, Reflexion (NeurIPS 2023)
@@ -66,6 +81,7 @@
 - Agent_Skills_and_Protocols.md — Anthropic Skills, Google A2A 2025, MCP
 
 ### Harness Engineering (6)
+
 - Guardrail_Engineering.md — NeMo Guardrails, Guardrails AI, LlamaGuard
 - LLM_as_a_Judge.md — Zheng 2023 MT-Bench, RAGAS, 4가지 편향
 - Benchmarking.md — MMLU/HumanEval/SWE-bench/BFCL, pass@k
@@ -74,6 +90,7 @@
 - Red_Teaming.md — HarmBench 2024, PAIR, Many-shot Jailbreaking (Anthropic 2024)
 
 ### Loop Engineering (3)
+
 - Data_Flywheel.md — Agent-in-the-Loop, 자기 강화 데이터 사이클
 - Continuous_Optimization.md — DSPy/MIPROv2 (Khattab 2023), A/B 테스트
 - Runtime_Optimization.md — GPTCache 시맨틱 캐시, Model Routing, 비용 제어 루프
@@ -81,6 +98,7 @@
 ## [2026-06-13] update | index.md — Engineering 섹션 추가 (35개 문서 링크)
 
 ## [2026-06-15] refactor | Agent_Skills_and_Protocols — MCP·A2A 독립 문서 분리
+
 - Agent_Skills_and_Protocols.md → overview로 재작성 (Agent Skills + 프로토콜 비교표)
 - Agent_Skills_and_Protocols/MCP.md 신설 — Host-Client-Server 아키텍처, 4 Primitives, 보안 위협 5가지, 2026 현황 (Linux Foundation 기증, 주간 다운로드 2천만+)
 - Agent_Skills_and_Protocols/A2A.md 신설 — Agent Card, 태스크 요청/응답 구조, v1.0 스펙, 150개+ 조직 지지 현황
@@ -92,6 +110,7 @@
 강의 시리즈(20 Phase, 435레슨) 중 언어모델·에이전트 엔지니어링에 해당하는 Phase 11·13·14·15·16·17·18을 반영. 수학 기초·ML 기본기·딥러닝 코어·컴퓨터 비전·음성처리·RL·LLM 사전학습(Phase 0-10, 12)은 기존 Model Engineering보다 더 본질적인 내용이라 제외.
 
 ### Agent Engineering (6개 신규 + 2개 확장)
+
 - Anthropic_Workflow_Patterns.md 신설 — 5가지 워크플로 패턴, Workflow vs Agent 구분 (Schluntz & Zhang, Anthropic 2024)
 - Agent_Frameworks.md 신설 — AutoGen v0.4(액터 모델), CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
 - Multi_Agent_Coordination.md 신설 — 조정 패턴, 통신 프로토콜, MASFT/MAST 실패 분류 (Cemri et al. NeurIPS 2025), Groupthink 계열
@@ -103,6 +122,7 @@
 - Agent_Skills_and_Protocols/MCP.md 확장 — Transports, Resources/Prompts/Sampling 심화, Roots/Elicitation, Async Tasks, MCP Apps, OAuth 2.1, Gateway/Registry 생태계 추가
 
 ### Harness Engineering (2개 신규 + 2개 확장)
+
 - Alignment_Research.md 신설 — Reward Hacking, Sycophancy, Mesa-Optimization, Sleeper Agents, In-Context Scheming, Alignment Faking, AI Control, Scalable Oversight
 - AI_Governance_and_Compliance.md 신설 — RSP v3.0/Preparedness Framework/FSF, METR 외부평가, CAIS/CAISI, EU AI Act/한국 AI 기본법, 모델 카드, WMDP
 - Guardrail_Engineering.md 확장 — 간접 프롬프트 인젝션 방어(PVE), 워터마킹(SynthID/Stable Signature/C2PA), 차등 프라이버시, 편향/공정성, 모더레이션 추가
@@ -110,10 +130,12 @@
 - Benchmarking.md 확장 — GAIA, AgentBench 상세 추가
 
 ### Loop Engineering (1개 신규 + 1개 확장)
+
 - Production_Operations.md 신설 — AI 게이트웨이(LiteLLM/Portkey/Kong), 배포 전략, A/B 테스트(GrowthBook/Statsig), 부하 테스트, SRE/카오스 엔지니어링, FinOps, 관리형 LLM 플랫폼
 - Runtime_Optimization.md 확장 — vLLM PagedAttention/연속 배칭, SGLang RadixAttention, TensorRT-LLM FP8/NVFP4, Disaggregated Prefill/Decode, 셀프호스팅 서빙 비교 추가
 
 ### 인덱스 업데이트
+
 - AI/index.md — Sources에 AI Engineering from Scratch 항목 추가, Agent/Harness/Loop Engineering 섹션 링크 갱신
 - Engineering/index.md — 목차에 신규 9개 문서 반영, order/nav_order 프론트매터 정합성 유지
 - Agent_Engineering.md, Harness_Engineering.md, Loop_Engineering.md — 하위 문서 표 갱신
@@ -195,16 +217,19 @@
 - 9번째 최상위 챕터 신설은 기각: 업계의 "Environment Engineering"이 사실상 기존 Harness Engineering과 동의어로 쓰이고 있어 중복으로 판단. RL 학습·평가 환경이라는 별도 의미만 Loop Engineering 하위 단일 문서로 편입
 
 ### Context Engineering (1개 신규)
+
 - `Agentic_Context_Management.md`(order:7) 신설 — Context Rot(Chroma 2025 기술 리포트) vs Lost in the Middle 구분표, Write/Select/Compress/Isolate 4대 전략(Lance Martin/LangChain, Anthropic 2025), Compaction, Sub-agent Context Isolation, Governance Decay(arXiv:2606.22528) 위험
 - 갱신: `Context_Engineering.md`·`Context_Compression.md`·`Lost_in_the_Middle.md`·`LLM_Memory.md`(KO+EN) 및 `Agent_Engineering/Agent_Memory.md`·`Multi_Agent_Coordination.md`·`Graph_Engineering/Multi_Agent_Topology.md`·`Harness_Engineering/Harness_Safety/Guardrail_Engineering.md`·`Loop_Engineering/Cost_Engineering/Context_Usage_Auditing.md`(KO+EN)에 역링크 추가
 
 ### Prompt Engineering (1개 신규 + 1개 확장)
+
 - `Prompt_Caching.md`(order:6) 신설 — KV Cache 재사용 원리, 정적 프리픽스 우선 배치, Anthropic vs OpenAI Cache Breakpoint/TTL/비용 비교표, Semantic Cache와의 층위 차이, 장기 에이전트 루프에서 Compaction과의 상쇄 관계(arXiv:2601.06007)
 - `Chain_of_Thought.md`(KO+EN) 확장 — Least-to-Most(Zhou 2022)·Self-Ask(Press 2022)·Program-of-Thought(Chen 2022) 추가, "Reasoning 모델 시대의 CoT" 섹션(내장 추론/thinking budget/thinking block 미재사용/적응형 모드, 명시적 CoT가 여전히 유효한 경우) 신설
 - `Prompt_Engineering.md`(KO+EN) 하위 문서 표·실무 순서 서술 갱신
 - 적용 제외: `System_and_Role_Prompting.md`는 2026-07-24에 이미 보강되어 스코프 제외
 
 ### Flow Engineering (3개 문서 확장 + 1개 신규 섹션)
+
 - `LangChain.md`(KO+EN) — v1.0: `create_agent`, Middleware, Content Blocks, "2.0까지 breaking change 없음" 반영
 - `LangGraph.md`(KO+EN) — v1.0 및 2026 Q2: TimeoutPolicy, 노드 단위 에러 핸들러(Saga/보상 트랜잭션), Cooperative Graceful Shutdown, DeltaChannel, v2 Streaming API(`StreamPart`)
 - `LlamaIndex.md`(KO+EN) — Workflows 1.0(2026-06-22): 이벤트 기반 오케스트레이션, Python+TS, 데이터 인프라 회사로의 포지셔닝 이동
@@ -213,15 +238,18 @@
 - `Agent_Frameworks.md`(KO+EN) — AutoGen 섹션에 "2026년 현황: Microsoft Agent Framework로 통합, 유지보수 모드 전환" 추가
 
 ### Model Engineering (1개 신규 + 1개 확장)
+
 - `Model_Architectures_and_MoE.md`(order:6) 신설 — Dense vs MoE(Total/Active Params 분리와 에이전트 서빙 비용), RoPE 외삽 한계→Position Interpolation→NTK-aware→YaRN(2024~2026 표준)→LongRoPE, SLM-for-Agents(Belcak et al. NVIDIA 2025, arXiv:2506.02153), Runtime_Optimization과의 경계(무엇을 서빙 vs 어떻게 서빙)
 - `Full_Fine-Tuning.md`(KO+EN) — "계보의 다음 단계: GRPO/RLVR" 절 추가(상세는 Continuous_Optimization으로 위임, 여기서는 가중치 갱신 기법 계보 관점만)
 - `Model_Engineering.md`(KO+EN) 하위 문서 표·다이어그램·선택 결정 트리 갱신
 
 ### Loop Engineering (1개 신규)
+
 - `RL_Environments.md`(order:5) 신설 — RLVR이 요구하는 "검증 가능한 보상을 어디서 얻는가"를 Continuous_Optimization("어떻게 훈련하는가")과 구분. Gymnasium API 계보, 2025-2026 지형(SWE-Gym/GEM/RAGEN/AgentGym/verifiers/SkyRL/OpenEnv/WebArena/OSWorld/ToolBench), Verifier 3유형(프로그램적/모델 기반/HITL), "보상 시점이 내용보다 중요" 관찰, 자동 환경 생성, Benchmarking/Agent-as-a-Judge/Data_Flywheel과의 경계표(Cost_Engineering.md의 "특수화" 패턴 준용)
 - 갱신: `Loop_Engineering.md` 하위 문서 표에 Cost_Engineering 자식 3개(기존 누락) + RL_Environments 추가, `Continuous_Optimization.md`·`Data_Flywheel.md`·`Benchmarking.md`·`Agent_as_a_Judge.md`(KO+EN)에 역링크
 
 ### 인덱스·정합성 갱신
+
 - `Engineering/index.md`·`AI/index.md`(KO+EN 4파일)에 신규 4개 문서 전체 등록
 - `AI/index.md`(KO+EN)에 기존에 존재했으나 목록 누락 상태였던 페이지 약 20개 추가(Agent_Deployment, Agent_as_a_Judge, LLM_Memory, Semantic_Cache, Lost_in_the_Middle, Open_Knowledge_Format, RAG, Agentic_RAG, Hybrid_RAG, Multimodal_RAG, NL2SQL, SQL_RAG, Knowledge_Graph, MCP/A2A/AG_UI, Cost_Engineering 자식 3개, `sources/Agentic_RAG`)
 - `Retrieval_Strategies.md`(KO+EN) 하위 문서 표에 누락돼 있던 Hybrid_RAG·Multimodal_RAG·Agentic_KG_Construction 행 추가
@@ -246,23 +274,28 @@
 - **제외한 항목** (이미 충분히 커버됨을 grep으로 확인 후 신규 작성 보류): Reasoning 모델 프롬프팅(`Chain_of_Thought.md`에 이미 20줄 서술 존재), RLVR/GRPO(`Continuous_Optimization.md`+`RL_Environments.md`), 기존 에이전트 벤치마크(GAIA/SWE-bench/OSWorld/WebArena/τ-bench는 `Benchmarking.md`에 이미 존재 — 신규 3종만 추가).
 
 ### Harness Engineering (1개 신규 + 2개 확장)
+
 - `Prompt_Injection_Defense.md`(order:11) 신설 — `lethal trifecta|rule of two|CaMeL|dual-LLM` grep 0건 확인 후 작성. Lethal Trifecta(Willison), Meta Rule of Two, Sandbox/allow-list 단독 방어 실패 사례 2건, CaMeL(capability 기반, arXiv:2503.18813), Dual-LLM 패턴(Willison 2023), Spotlighting, MCP 고유 공격면(Tool Poisoning/Rug Pull)과의 연결. `Red_Teaming.md`(공격 발견)·`Guardrail_Engineering.md`(범용 방어 스택)과의 경계표 포함
 - `Benchmarking.md`(KO+EN) — Terminal-Bench 2.0, ARC-AGI-2, SWE-Bench Pro 3종 추가, τ-bench를 τ²-bench까지 확장
 - `Harness_Engineering.md`(KO+EN) — "명명 충돌: Agent Harness와의 구분" 절 신설. 2026년 업계 일부(LangChain/Anthropic)가 "agent harness"를 실행 스캐폴딩(runtime/context/capability/governance/protocol adapter 5계층) 의미로 쓰기 시작한 것과, 이 위키의 좁은 정의(Guardrails+Evaluation+Observability)가 다름을 `Cost_Engineering.md`의 "특수화" 명시 선례를 따라 명문화
 
 ### Model Engineering (3개 신규)
+
 - `Synthetic_Data_and_Curation.md`(order:7) 신설 — `self-instruct|evol-instruct|model collapse|decontamination` grep 0건 확인 후 작성. Self-Instruct(arXiv:2212.10560)/Evol-Instruct(WizardLM), judge 필터링이 최대 레버라는 관찰, dedup/decontamination/PII 위생, Constitutional AI 데이터, model collapse(Shumailov et al. 2024, Nature) 위험, 라이선스 추적. `Data_Flywheel.md`(운영 피드백)·`Model_Distillation.md`(가중치 증류)와 경계표
 - `Multimodal_Models.md`(order:8) 신설 — VLM 어댑터 결합형(LLaVA 계보) vs 네이티브 멀티모달 사전학습 2계보, 이미지 토큰화·해상도 타일링, 오디오(cascade vs native speech-to-speech), 비디오 프레임 샘플링, MMMU/MathVista/DocVQA. `Multimodal_RAG.md`(검색)·`Computer_Use_and_Voice_Agents.md`(행동공간)와 경계표
 - `Tokenization.md`(order:9) 신설 — `tokeniz|BPE` grep 부수적 1건만 확인 후 작성. BPE/WordPiece/SentencePiece/Unigram, 어휘 크기 트레이드오프, **다국어·한국어 토큰 효율 불이익**(같은 의미에 더 많은 토큰 소비 → 비용·컨텍스트 예산 불이익), 숫자/코드 토큰화가 산술·코딩 성능에 미치는 영향, tokenizer 불일치 실무. `Cost_Engineering/`·`Prompt_Caching.md`와 경계표
 
 ### Prompt Engineering (1개 신규)
+
 - `Automatic_Prompt_Optimization.md`(order:7) 신설 — "프롬프트를 사람이 안 쓴다" 패러다임 전환. APE(arXiv:2211.01910)/OPRO(arXiv:2309.03409)/TextGrad(arXiv:2406.07496), GEPA(ICLR 2026, arXiv:2507.19457 — GRPO 대비 rollout 35배 절감 + 20% 성능 향상) 상세, DSPy 옵티마이저 계보(BootstrapFewShot→COPRO→MIPROv2→GEPA) 선택 가이드. 상세 파이프라인·운영 루프는 `Continuous_Optimization.md`에 위임(`Full_Fine-Tuning.md`가 GRPO/RLVR 상세를 위임한 선례 준용)
 
 ### Context Engineering — Retrieval Strategies (2개 신규 + RAG 폴더 재번호)
+
 - `Embedding_Models.md`(order:5, `Retrieval_Strategies/` 직속) 신설 — 전용 문서 0개, `sources/whitepaper_emebddings_vectorstores_v2.md`(Google, 2025-02) 미증류 확인 후 작성. Bi-encoder/Cross-encoder/Late Interaction(ColBERT/XTR/ColPali) 3분류, Matryoshka Representation Learning(Kusupati 2022, 3072→1024차원 시 저장 1/3·품질 하락 ~2%), MTEB/BEIR와 그 한계, 도메인 파인튜닝(hard negative mining), 한국어 임베딩 고려사항, 리랭커 모델 비교. 미증류 소스를 출처로 연결
 - `RAG/Document_Ingestion.md`(order:1) 신설 — RAG 챕터가 청킹부터 시작해 파싱 단계가 빠져 있던 공백. PDF/표/수식 파싱, OCR 경유 vs OCR-free(ColPali/ColQwen), 도구 지형(Unstructured.io/LlamaParse/Docling/Marker), 메타데이터·구조 보존, 증분 인덱싱. **`RAG/` 폴더 기존 order 1~7을 2~8로 재번호**(Chunking_Strategies·Vector_Storage·Advanced_Retrieval·HyDE·Agentic_RAG·Hybrid_RAG·Multimodal_RAG, KO+EN 14파일 프론트매터만 기계적 수정)
 
 ### Loop Engineering — Serving_Engineering 신설 (Runtime_Optimization 분리)
+
 - `Runtime_Optimization.md`(418줄, 위키 전체 최대 분량)를 `Cost_Engineering/` 선례(인덱스+자식, "특수화" 명시)를 따라 분리. 새 서브폴더 `Loop_Engineering/Serving_Engineering/`(KO+EN 8파일):
   - `Serving_Engineering.md`(order:0) — "새 계층이 아니라 Runtime_Optimization의 인프라 층위" 위치 정의, Prefill/Decode 2단계 구조, TTFT/TPOT/Goodput 지표, 엔진 선택 결정표(vLLM/SGLang/TensorRT-LLM/llama.cpp/Ollama/TGI)
   - `Inference_Internals.md`(order:1) — KV Cache 병목, PagedAttention(vLLM), Continuous Batching, Chunked Prefill(SARATHI, arXiv:2308.16369), RadixAttention(SGLang), FlashAttention(arXiv:2205.14135), TensorRT-LLM FP8/NVFP4
@@ -272,6 +305,7 @@
 - `RL_Environments.md`(KO+EN) — Agentic Environment Engineering 서베이(arXiv:2606.12191)의 Modeling→Synthesis→Evaluation→Application 라이프사이클 프레이밍 절 추가
 
 ### 구조적 결함 수정
+
 - `quartz.ts` `FOLDER_ORDER` — `graph_engineering`(8번째 최상위 계층)·`cost_engineering`·`serving_engineering`이 누락되어 기본값(99)으로 폴백, 사이드바 최하단에 정렬되던 버그 수정
 - EN `Engineering/` 트리의 `[[AI/sources/...]]` 인용 25건이 EN 대응 문서에서 전부 누락(`en/AI/sources/` 링크 0건)되어 있던 것을 확인 후 13개 파일에 `[[en/AI/sources/...]]` 인용 복원(`LLM_as_a_Judge`·`Observability_and_Tracing`·`Agent_as_a_Judge`·`Guardrail_Engineering`·`Vector_Storage`·`Tool_Use_and_Function_Calling`·`AgentOps`·`Agent_Deployment`·`Agent_Architectures`·`Agent_Core_Pillars`·`Agent_Memory`·`A2A`·`MCP`). `AgentOps.md`(EN)는 인용 복원 과정에서 KO에는 있으나 EN에서 통째로 누락돼 있던 가격·성능 오버헤드 소절과 참고문헌 번호 각주까지 함께 보강
 - EN `Agent_Skills_and_Protocols.md`(162→273줄) — KO(293줄) 대비 누락돼 있던 Claude Code Plugins/Skills, Skill Registry, A2UI 멀티플랫폼 렌더러 표, Gemini Enterprise 통합, MCP UI/AG-UI/A2UI 비교, AP2 Mandate 상세·현황 절 보강
@@ -279,6 +313,7 @@
 - `SCHEMA.md`에 "이중 언어 미러 규칙" 절 신설 — KO/EN 동시 작성, `order:` 동일, `en/` wikilink 접두, 표 안 파이프 이스케이프, 신규 폴더 생성 시 `quartz.ts` `FOLDER_ORDER` 등록 필요성을 명문화(기존에는 `CLAUDE.md`에만 있던 규칙)
 
 ### 인덱스 갱신
+
 - `Engineering/index.md`·`AI/index.md`(KO+EN 4파일)에 신규 문서 10개(Prompt_Injection_Defense, Synthetic_Data_and_Curation, Multimodal_Models, Tokenization, Automatic_Prompt_Optimization, Embedding_Models, Document_Ingestion, Serving_Engineering 자식 3개) 전체 등록, Retrieval_Strategies.md 하위 문서 표 갱신
 - 적용 제외: KO/EN 링크 드리프트 19쌍, EN `SCHEMA.md`/`log.md` 부재라는 구조적 비대칭(기존에도 스코프 밖으로 유지되던 항목) — 이번에도 그대로 보류
 
@@ -331,6 +366,7 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - **검증**: `npm run lint:wiki` 0건.
 
 ## [2026-10-04] lint | KO/EN 구조 parity 검사(L8·L9) 추가
+
 - **변경**: `scripts/lint-wiki.mjs`에 L8(heading 레벨 시퀀스 KO/EN 일치)·L9(wikilink 대상 집합 KO/EN 일치) 추가. Claude Code Stop hook(`.claude/settings.json`), git pre-commit(`scripts/hooks/`, `npm prepare`로 설치), CI(`deploy.yml`)에서 `lint:wiki` 자동 실행.
 - **정리**: 기존 드리프트 35건 해소 — EN에 누락돼 있던 섹션(Autonomous_Systems 5개, Multi_Agent_Coordination 5개, MCP 3개, AG_UI 3개, Agent_Memory 3개 등)을 KO 기준으로 번역해 추가, KO의 자기 링크 2건 제거, `AgentOps.md` KO에 누락된 역할 섹션 추가, `index.md` EN에 Sources 섹션 추가.
 - **검증**: `npm run lint:wiki` 0건.
@@ -343,14 +379,17 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - **검증**: `npm run lint:wiki` 0건.
 
 ## [2026-10-06] update | Decision_Models에 AnyJev 반영
+
 - **변경**: 구현 접근 표 Logprob wrapper 행에 AnyJev 추가, Logprob wrapper 한계 단락 뒤에 AnyJev의 L0/L1/L2 요약(cyclic shift·prior correction·temperature·closed-form linear head)과 상용 API 제약 추가, Calibration에 coverage@risk 항목, 출처에 AnyJev repo 추가. 별도 섹션·문서는 만들지 않음.
 
 ## [2026-10-06] lint | 외부 링크 검사(L10·L11) 추가
+
 - **변경**: `scripts/lint-wiki.mjs`에 L10(KO/EN 외부 링크 URL 집합 일치)·L11(markdown 링크 대상 괄호 미닫힘) 추가. 둘 다 코드 블록·inline code를 제외한 사본을 읽어 예시 코드 오탐을 막는다. 계기: 번역 스크립트가 `Jev_(AI_model)` URL의 `)`를 빠뜨렸는데 기존 lint가 못 잡음.
 - **정리**: L10이 찾은 기존 드리프트 17건 해소 — EN 문서 17개에 누락돼 있던 출처 32줄(+ Agent_as_a_Judge 본문 GitHub 링크 1줄)을 KO 기준으로 번역해 추가.
 - **검증**: 깨진 URL·inline code·코드 블록·title 링크·괄호 URL 케이스로 오탐/미탐 확인, `npm run lint:wiki` 0건.
 
 ## [2026-10-09] create | Multimodal_Embeddings 신설 + Embedding_Models 보강
+
 - **신규**: `Retrieval_Strategies/Multimodal_Embeddings.md`(order 6) — CLIP/SigLIP/ImageBind 정렬 학습, dual-encoder·VLM 기반 단일 임베더·multi-vector 구조 분류, modality gap, 모델 비교(EmbeddingGemma 2, Gemini Embedding 2, Qwen3-VL-Embedding, Voyage Multimodal 3.5, Cohere Embed v4, jina-embeddings-v5-omni 등), MMEB/ViDoRe/MAEB 평가.
 - **보강**: `Embedding_Models.md` — InfoNCE 학습 원리, LLM 기반 임베더와 instruction prefix, BGE-M3·SPLADE 통합 모델, 임베딩 양자화(int8/binary), 대표 모델 표(2026-10 기준), 모델 버전 고정·재임베딩 운영.
 - **링크**: `Retrieval_Strategies.md`, `Multimodal_RAG.md`, `Multimodal_Models.md`, `Engineering/index.md`, `AI/index.md`에 신규 문서 연결.
@@ -365,6 +404,7 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - **검증**: `npm run lint:wiki` 0건.
 
 ## [2026-10-10] update | Decision_Models에 OpenAI Decisions API · Microsoft-Decision-1 반영
+
 - **신규 섹션**: `Decision_Models.md`에 "프런티어 랩의 진입" — Jev / OpenAI Decisions API(`gpt-6-luna`, 2026-10-06 public beta) / Microsoft-Decision-1(Qwen3.5-9B post-training, 2026-10-09 Foundry) 비교 표, 각 API 특징(`confidence` 산출 미공개, `refusal`, 이미지 입력, 가격), BANKING77 독립 비교(ECE는 Decisions, Brier는 Jev 우위).
 - **보강**: 구현 접근 표 학습형 행에 Microsoft-Decision-1, 사용 패턴 라우팅 항목에 에이전트 통제·음성 연동, 출처 5건.
 - **요약 줄**: `Model_Types.md`, `Model_Engineering.md`, `Engineering/index.md` 설명 갱신.
@@ -423,7 +463,6 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - **예제 검증**: scratch venv(Python 3.14, langchain 1.5.2, langgraph 1.2.24, mcp 2.3.0, ag-ui-protocol, langfuse 5.2.0, cohere 7.3.2)에서 Plan-and-Execute 그래프, sub-agent-as-tool `create_agent`, LangGraph interrupt/resume HITL, AG-UI 이벤트 인코딩, `MCPServer` tool/resource 등록, Langfuse `@observe`를 stub 모델로 실행 확인. 유료 API 호출 없음. 전체 KO/EN `python` 코드 블록 `ast.parse` 통과(수식 의사코드 3곳은 `text` 펜스로 변경).
 - **보류/미확인**: Mercury 3(2026-10, 2차 출처만), Black Hat 2026 브라우저 에이전트 발표, WWDC 2026 온디바이스 모델 사양, DeepSeek V4, Rubric-ARM·QUBRIC·COPC·ADIndex·SAO·VCPO 등 abstract 미확인 arXiv ID, World models(Genie 3), TRM은 기재하지 않음. DiffusionGemma 처리량 수치(~1,500 tok/s)는 1차 출처에서 확인하지 못해 제외.
 - **검증**: `npm run lint:wiki` 위반 0건, 저장소 테스트·Quartz build는 커밋 전 실행(아래 커밋 참조).
-
 
 ## [2026-12-12] update | AI Engineering 구조 정비 및 2026년 하반기 트렌드 반영 — 신규 4건, 분리 1건, 통합·삭제 1건, 보강 12건
 

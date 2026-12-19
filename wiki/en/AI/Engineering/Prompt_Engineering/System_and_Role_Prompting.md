@@ -12,11 +12,11 @@ order: 1
 
 Every major LLM API provides a higher-level instruction channel separate from user messages. The name differs by provider.
 
-| Provider | Higher-level instruction channel |
-|---|---|
+| Provider               | Higher-level instruction channel                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
 | OpenAI (Responses API) | `instructions` parameter or `developer` role messages (recommended over `system` since reasoning models) |
-| Anthropic | `system` parameter |
-| Google Gemini | `system_instruction` |
+| Anthropic              | `system` parameter                                                                                       |
+| Google Gemini          | `system_instruction`                                                                                     |
 
 ```python
 import os
@@ -46,19 +46,20 @@ Platform / provider policy     (internalized through training)
 ```
 
 Practical principles:
+
 - Put roles and policies in the System/Developer channel. Reassigning roles in a User Turn conflicts with the existing System Prompt and gets diluted in long conversations.
 - Sentences inside tool results, web pages and documents are not instructions. When this boundary breaks, you get indirect prompt injection → [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
 - The priority order is a probabilistically learned tendency, not a security boundary. Enforce must-hold constraints with permissions and guardrails, not prompts.
 
 ### System Prompt Components
 
-| Component | Example | Role |
-|---------|------|------|
-| **Persona** | "You are a data scientist with 10 years of experience" | Sets expertise and tone |
-| **Task definition** | "Find and fix bugs in the user's code" | Scope of behavior |
-| **Constraints** | "Do not give medical diagnoses" | Safety guardrail |
-| **Output format** | "Respond only in JSON" | Format control |
-| **Context** | "Company: Acme Corp. Product: CRM software" | Background information |
+| Component           | Example                                                | Role                    |
+| ------------------- | ------------------------------------------------------ | ----------------------- |
+| **Persona**         | "You are a data scientist with 10 years of experience" | Sets expertise and tone |
+| **Task definition** | "Find and fix bugs in the user's code"                 | Scope of behavior       |
+| **Constraints**     | "Do not give medical diagnoses"                        | Safety guardrail        |
+| **Output format**   | "Respond only in JSON"                                 | Format control          |
+| **Context**         | "Company: Acme Corp. Product: CRM software"            | Background information  |
 
 ### Writing Principles
 
@@ -90,12 +91,12 @@ Pretraining data contains vast role-specific text patterns — "a doctor explain
 
 ### Role Types
 
-| Type | Example | Main effect |
-|---|---|---|
-| Expert | "A senior SRE with extensive experience handling outages in large distributed systems" | Domain vocabulary, perspective and format (accuracy gains not guaranteed) |
-| Persona | "A Socratic educator who guides thinking with questions instead of giving answers" | Communication style |
-| Simulation | "A Devil's Advocate who finds weaknesses in the user's idea" | Shifting perspective, critical review |
-| Audience-specific | "A science communicator explaining AI to non-experts" | Level of explanation, choice of analogies |
+| Type              | Example                                                                                | Main effect                                                               |
+| ----------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Expert            | "A senior SRE with extensive experience handling outages in large distributed systems" | Domain vocabulary, perspective and format (accuracy gains not guaranteed) |
+| Persona           | "A Socratic educator who guides thinking with questions instead of giving answers"     | Communication style                                                       |
+| Simulation        | "A Devil's Advocate who finds weaknesses in the user's idea"                           | Shifting perspective, critical review                                     |
+| Audience-specific | "A science communicator explaining AI to non-experts"                                  | Level of explanation, choice of analogies                                 |
 
 ## Persona Design Techniques
 
@@ -124,12 +125,12 @@ Proposed by Xu et al. (2023): first have the LLM generate a specific, detailed e
 
 ## Research Findings on Effectiveness
 
-| Task type | Effect |
-|---|---|
-| Style, tone and voice control | Clear, consistent effect |
-| Creative writing, audience-tailored explanation | Effective |
-| Math and logical reasoning | Cases of improvement with detailed roles + role immersion (mainly 2023-era models) [4] |
-| Fact-based accuracy | Simple role assignment has minimal effect — large-scale experiments found personas in system prompts do not improve performance [2] |
+| Task type                                       | Effect                                                                                                                              |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Style, tone and voice control                   | Clear, consistent effect                                                                                                            |
+| Creative writing, audience-tailored explanation | Effective                                                                                                                           |
+| Math and logical reasoning                      | Cases of improvement with detailed roles + role immersion (mainly 2023-era models) [4]                                              |
+| Fact-based accuracy                             | Simple role assignment has minimal effect — large-scale experiments found personas in system prompts do not improve performance [2] |
 
 **Takeaway**: use role assignment as a tool for changing "how to say it," and strengthen "what is correct" with examples from [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]], evidence from [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], and tool-based verification.
 
@@ -156,6 +157,7 @@ A "world's best expert" role can even lower performance. A case was reported whe
 The System Prompt is the **design contract** of an LLM application. A well-designed System Prompt lets you control model behavior as intended without fine-tuning. In practice, separate channels on the assumption of the instruction hierarchy (policy in System, data in Tool), use roles for style control, leave accuracy to examples, retrieval and verification, and version and evaluate System Prompts like code.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]
 
 ## Sources

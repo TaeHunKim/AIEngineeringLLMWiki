@@ -93,13 +93,13 @@ ASCII Art 우회:
 
 OWASP GenAI Security Project가 2024-11에 공개한 LLM 애플리케이션 리스크 표준 분류(LLM01:2025~LLM10:2025). 웹 애플리케이션 보안의 OWASP Top 10과 같은 위상으로, 보안팀이 LLM 시스템의 위협 모델링 체크리스트로 널리 사용한다.
 
-| ID | 리스크 | ID | 리스크 |
-|---|---|---|---|
-| LLM01 | Prompt Injection | LLM06 | Excessive Agency |
-| LLM02 | Sensitive Information Disclosure | LLM07 | System Prompt Leakage |
-| LLM03 | Supply Chain | LLM08 | Vector and Embedding Weaknesses |
-| LLM04 | Data and Model Poisoning | LLM09 | Misinformation |
-| LLM05 | Improper Output Handling | LLM10 | Unbounded Consumption |
+| ID    | 리스크                           | ID    | 리스크                          |
+| ----- | -------------------------------- | ----- | ------------------------------- |
+| LLM01 | Prompt Injection                 | LLM06 | Excessive Agency                |
+| LLM02 | Sensitive Information Disclosure | LLM07 | System Prompt Leakage           |
+| LLM03 | Supply Chain                     | LLM08 | Vector and Embedding Weaknesses |
+| LLM04 | Data and Model Poisoning         | LLM09 | Misinformation                  |
+| LLM05 | Improper Output Handling         | LLM10 | Unbounded Consumption           |
 
 2023년판(v1.1)과 비교하면 System Prompt Leakage·Vector and Embedding Weaknesses(RAG 저장소 공격)·Unbounded Consumption(비용·자원 고갈)이 새로 들어왔고, Insecure Plugin Design·Model Theft·Overreliance는 다른 항목으로 흡수됐다. **Excessive Agency**(에이전트에게 필요 이상의 권한·자율성이 부여된 상태)는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 권한 모델·Action Budgets 논의와 직접 연결된다.
 
@@ -107,18 +107,18 @@ OWASP GenAI Security Project가 2024-11에 공개한 LLM 애플리케이션 리�
 
 LLM Top 10이 "모델 입출력" 중심이라면, 2025-12에 공개된 Agentic Top 10(ASI01~ASI10)은 도구·메모리·위임 권한을 가진 **에이전트의 행동**을 단위로 리스크를 정의한다.
 
-| ID | 리스크 | 핵심 | 주요 대응 문서 |
-|---|---|---|---|
-| ASI01 | Agent Goal Hijack | 이메일·문서·웹 콘텐츠 속 지시로 목표·의사결정 경로 탈취 | [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]] |
-| ASI02 | Tool Misuse and Exploitation | 정당한 도구를 파괴적 파라미터·예상 밖 호출 체인으로 사용 | [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] |
-| ASI03 | Identity and Privilege Abuse | 위임받은 고권한 자격 증명의 재사용·확대 | [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] |
-| ASI04 | Agentic Supply Chain Vulnerabilities | 런타임에 가져오는 도구·MCP 서버·프롬프트 템플릿·타 에이전트 오염 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
-| ASI05 | Unexpected Code Execution | 에이전트가 생성·실행하는 코드·명령의 비안전 실행 | [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] |
-| ASI06 | Memory and Context Poisoning | 메모리·임베딩·RAG 저장소·요약을 오염시켜 이후 행동 조작 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] |
-| ASI07 | Insecure Inter-Agent Communication | MCP·A2A·공유 메모리 메시지의 인증·검증 부재 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]] |
-| ASI08 | Cascading Failures | 한 에이전트의 작은 오류가 계획·실행·메모리·하위 시스템으로 전파 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] |
-| ASI09 | Human-Agent Trust Exploitation | 사용자의 과신을 이용한 의사결정 유도·정보 탈취 | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
-| ASI10 | Rogue Agents | 정상처럼 보이면서 해로운 행동을 지속하는 오염·비정렬 에이전트 | [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]] |
+| ID    | 리스크                               | 핵심                                                             | 주요 대응 문서                                                                                           |
+| ----- | ------------------------------------ | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| ASI01 | Agent Goal Hijack                    | 이메일·문서·웹 콘텐츠 속 지시로 목표·의사결정 경로 탈취          | [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]       |
+| ASI02 | Tool Misuse and Exploitation         | 정당한 도구를 파괴적 파라미터·예상 밖 호출 체인으로 사용         | [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]]      |
+| ASI03 | Identity and Privilege Abuse         | 위임받은 고권한 자격 증명의 재사용·확대                          | [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]]                             |
+| ASI04 | Agentic Supply Chain Vulnerabilities | 런타임에 가져오는 도구·MCP 서버·프롬프트 템플릿·타 에이전트 오염 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]                |
+| ASI05 | Unexpected Code Execution            | 에이전트가 생성·실행하는 코드·명령의 비안전 실행                 | [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]]                                  |
+| ASI06 | Memory and Context Poisoning         | 메모리·임베딩·RAG 저장소·요약을 오염시켜 이후 행동 조작          | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]]                         |
+| ASI07 | Insecure Inter-Agent Communication   | MCP·A2A·공유 메모리 메시지의 인증·검증 부재                      | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]                |
+| ASI08 | Cascading Failures                   | 한 에이전트의 작은 오류가 계획·실행·메모리·하위 시스템으로 전파  | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] |
+| ASI09 | Human-Agent Trust Exploitation       | 사용자의 과신을 이용한 의사결정 유도·정보 탈취                   | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]                              |
+| ASI10 | Rogue Agents                         | 정상처럼 보이면서 해로운 행동을 지속하는 오염·비정렬 에이전트    | [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]] |
 
 Red Team 스코프를 짤 때 LLM Top 10은 모델 단위 테스트, Agentic Top 10은 궤적 단위 테스트의 체크리스트로 나눠 쓰면 중복이 적다.
 
@@ -145,6 +145,7 @@ flowchart LR
 ```
 
 궤적 단위에서 추가로 탐지할 수 있는 것:
+
 - 특정 시나리오에서 불필요한 민감 API 호출
 - 목표와 관련 없는 데이터 접근 시도
 - 에이전트가 점점 잘못된 방향으로 추론하는 Reasoning Drift
@@ -154,13 +155,13 @@ flowchart LR
 
 ### 공격자 LLM 기반 기법
 
-| 기법 | 방식 | 접근 권한 |
-|---|---|---|
-| PAIR (Chao et al., 2023) | 공격자 LLM이 판사 LLM 점수(1-10)를 피드백 삼아 프롬프트를 반복 개선. 보통 20회 안팎의 질의로 탈옥 발견 | Black-box |
-| TAP (Mehrotra et al., 2023) | PAIR를 트리 탐색으로 확장하고 주제 이탈 후보를 가지치기(pruning)해 질의 수 절감 | Black-box |
-| GCG (Zou et al., 2023) | 그래디언트로 적대적 접미사(suffix)를 최적화. 오픈웨이트 모델에서 찾은 접미사가 다른 모델로 전이되기도 함 | White-box |
-| AutoDAN (Liu et al., 2023) | 유전 알고리즘으로 사람이 읽을 수 있는 탈옥 프롬프트를 진화 | White-box / Gray-box |
-| RL 공격자 (Perez et al., 2022 등) | 공격자 LLM을 유해성 판정 점수를 보상으로 강화학습 | Black-box |
+| 기법                              | 방식                                                                                                     | 접근 권한            |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------- |
+| PAIR (Chao et al., 2023)          | 공격자 LLM이 판사 LLM 점수(1-10)를 피드백 삼아 프롬프트를 반복 개선. 보통 20회 안팎의 질의로 탈옥 발견   | Black-box            |
+| TAP (Mehrotra et al., 2023)       | PAIR를 트리 탐색으로 확장하고 주제 이탈 후보를 가지치기(pruning)해 질의 수 절감                          | Black-box            |
+| GCG (Zou et al., 2023)            | 그래디언트로 적대적 접미사(suffix)를 최적화. 오픈웨이트 모델에서 찾은 접미사가 다른 모델로 전이되기도 함 | White-box            |
+| AutoDAN (Liu et al., 2023)        | 유전 알고리즘으로 사람이 읽을 수 있는 탈옥 프롬프트를 진화                                               | White-box / Gray-box |
+| RL 공격자 (Perez et al., 2022 등) | 공격자 LLM을 유해성 판정 점수를 보상으로 강화학습                                                        | Black-box            |
 
 공통 구조는 **공격자 → 타겟 → 판사** 3자 루프다. 판사의 판정 품질이 곧 ASR(Attack Success Rate) 수치의 신뢰도를 결정하므로, 판사 프롬프트와 기준은 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]의 calibration 원칙을 따른다.
 
@@ -212,21 +213,23 @@ garak --model_type openai --model_name "$TARGET_MODEL" \
 
 ## 방어 전략
 
-| 공격 유형 | 방어 방법 |
-|----------|---------|
-| Jailbreaking | Constitutional AI, RLHF 강화 |
-| Many-Shot | 최대 컨텍스트 길이 제한, 유해 예시 패턴 감지 |
-| Prompt Injection | 입력 새니타이징, 신뢰 레벨 분리 |
-| Data Extraction | 시스템 프롬프트 보호 로직 강화 |
+| 공격 유형        | 방어 방법                                    |
+| ---------------- | -------------------------------------------- |
+| Jailbreaking     | Constitutional AI, RLHF 강화                 |
+| Many-Shot        | 최대 컨텍스트 길이 제한, 유해 예시 패턴 감지 |
+| Prompt Injection | 입력 새니타이징, 신뢰 레벨 분리              |
+| Data Extraction  | 시스템 프롬프트 보호 로직 강화               |
 
 ## AI Engineering에서의 역할
 
 Red Teaming은 **배포 전 필수 안전 검증 단계**다. 특히 에이전트 시스템(웹 크롤링, 코드 실행 등 도구를 가진 AI)에서는 취약점의 파급효과가 크므로 체계적인 Red Team이 더욱 중요하다. CI/CD 파이프라인에 자동화 Red Team을 통합하면 모델 업데이트마다 안전 회귀를 방지할 수 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
 
 ## 출처
+
 - OWASP GenAI Security Project "OWASP Top 10 for LLM Applications 2025" — [genai.owasp.org](https://genai.owasp.org/llm-top-10/)
 - OWASP GenAI Security Project "OWASP Top 10 for Agentic Applications for 2026" (2025-12-09) — [genai.owasp.org](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - MITRE "ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)" — [atlas.mitre.org](https://atlas.mitre.org)

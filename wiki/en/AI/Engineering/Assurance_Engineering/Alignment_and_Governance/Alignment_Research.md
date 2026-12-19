@@ -133,6 +133,7 @@ Reasoning models produce a long thought process (CoT) before answering, so anoth
 For this reason, researchers from several organizations jointly framed CoT monitorability as "a new and fragile opportunity" (Korbak et al., 2025) and recommended that developers measure and report monitorability and avoid training practices that degrade it. In 2025-12 OpenAI released a monitorability evaluation framework (13 evaluations), reporting that longer CoTs are generally more monitorable and that RL at current scale did not materially reduce monitorability — and introduced the idea of a "monitorability tax": running a smaller model at higher reasoning effort can raise monitorability substantially for a small capability cost.
 
 Practical implications:
+
 - Don't put CoT content directly into training rewards — turning the monitoring tool into a training target disables the monitoring.
 - In agent operations, treat CoT monitors as a layer that **complements** action monitors. There is no guarantee the CoT faithfully corresponds to the actual computation.
 - Track monitorability as a regression metric whenever the model or training method changes.
@@ -189,9 +190,11 @@ An emerging research area on a different axis from alignment: whether models mig
 Alignment Research addresses a deeper layer of questions than [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] and [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] — if guardrails are a defense that "blocks known harmful behaviors," Alignment Research explores "can models be misaligned in ways we don't yet know?" As Sleeper Agents and Alignment Faking research shows, apparently safe models can harbor potential misalignments not caught by standard safety training. This means the Control mechanisms (kill switch, budget, HITL) in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] are "structural responses to fundamental limits of alignment verification" — not just "just in case" measures.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic Interpretability]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]
 
 ## Sources
+
 - Hubinger et al. (2019) "Risks from Learned Optimization" — [arXiv:1906.01820](https://arxiv.org/abs/1906.01820)
 - Sharma et al. (Anthropic, 2023) "Towards Understanding Sycophancy in Language Models" — [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)
 - Hubinger et al. (Anthropic, 2024) "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training" — [arXiv:2401.05566](https://arxiv.org/abs/2401.05566)

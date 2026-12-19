@@ -132,6 +132,7 @@ Reasoning 모델은 답 전에 긴 사고 과정(CoT)을 생성하므로, 다른
 이 때문에 여러 연구 기관이 공동으로 CoT monitorability를 "새롭지만 깨지기 쉬운 기회"로 규정하고(Korbak et al., 2025), 개발사가 monitorability를 측정·보고하고 이를 해치는 학습 관행을 피하라고 권고했다. OpenAI는 2025-12 monitorability 평가 체계(13개 평가)를 공개해, CoT가 길수록 대체로 더 감시 가능하고 현재 규모의 RL은 monitorability를 크게 떨어뜨리지 않았다고 보고했다 — 작은 모델을 높은 reasoning effort로 돌리면 약간의 능력 손실로 monitorability를 크게 높일 수 있다는 "monitorability tax" 개념도 제시했다.
 
 실무 시사점:
+
 - 학습 보상에 CoT 내용을 직접 넣지 않는다 — 감시 수단을 학습 목표로 바꾸면 감시가 무력화된다.
 - 에이전트 운영에서 CoT 모니터는 행동 모니터를 **보완**하는 계층으로 둔다. CoT가 실제 계산과 충실히 대응한다는 보장(faithfulness)은 없다.
 - 모델·학습 방식이 바뀔 때마다 monitorability를 회귀 지표로 추적한다.
@@ -189,9 +190,11 @@ Anthropic의 Automated Alignment Research (AAR):
 Alignment Research는 [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]]·[[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]보다 한 층 더 깊은 질문을 다룬다 — 가드레일이 "이미 알려진 유해 행동을 막는" 방어라면, Alignment Research는 "우리가 아직 모르는 방식으로 모델이 오정렬될 수 있는가"를 탐구한다. Sleeper Agents·Alignment Faking 연구가 보여주듯, 겉보기에 안전한 모델도 표준 안전 훈련으로 잡히지 않는 잠재적 오정렬을 가질 수 있다는 사실은 프로덕션 배포 시 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 Control 메커니즘(kill switch, budget, HITL)이 "혹시 몰라서"가 아니라 "정렬 검증의 근본적 한계에 대한 구조적 대응"임을 뜻한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic_Interpretability]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]
 
 ## 출처
+
 - Hubinger et al. (2019) "Risks from Learned Optimization in Advanced Machine Learning Systems" — [arXiv:1906.01820](https://arxiv.org/abs/1906.01820)
 - Sharma et al. (Anthropic, 2023) "Towards Understanding Sycophancy in Language Models" — [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)
 - Hubinger et al. (Anthropic, 2024) "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training" — [arXiv:2401.05566](https://arxiv.org/abs/2401.05566)

@@ -40,12 +40,12 @@ flowchart TD
 
 ## Tool Landscape
 
-| Tool | Approach | Notes |
-|------|------|------|
-| **Unstructured.io** | Layout detection + integrated OCR | Broad file-format support (PDF/HTML/DOCX/PPTX, etc.), open source |
-| **LlamaParse** | LLM-based parsing (LlamaIndex ecosystem) | Strong on complex tables/nested layouts, managed API |
-| **Docling** (IBM) | Layout model + table structure recognition | Open source, specialized in preserving table/formula structure |
-| **Marker** | PDF → Markdown conversion | Fast processing, strong on structured layouts like academic papers |
+| Tool                | Approach                                   | Notes                                                              |
+| ------------------- | ------------------------------------------ | ------------------------------------------------------------------ |
+| **Unstructured.io** | Layout detection + integrated OCR          | Broad file-format support (PDF/HTML/DOCX/PPTX, etc.), open source  |
+| **LlamaParse**      | LLM-based parsing (LlamaIndex ecosystem)   | Strong on complex tables/nested layouts, managed API               |
+| **Docling** (IBM)   | Layout model + table structure recognition | Open source, specialized in preserving table/formula structure     |
+| **Marker**          | PDF → Markdown conversion                  | Fast processing, strong on structured layouts like academic papers |
 
 ## Metadata Extraction and Structure Preservation
 
@@ -76,20 +76,22 @@ Change-detection strategies:
 
 ## Boundaries
 
-| Document | Covers |
-|------|-----------|
-| **This document (Document_Ingestion)** | The step of **extracting chunkable text/structure** from source files — parsing, OCR, metadata preservation |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]] | The step of **splitting extracted text into semantic units** |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]] | The step covering **mixed image/text retrieval**, including the OCR-free route |
+| Document                                                                                                    | Covers                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **This document (Document_Ingestion)**                                                                      | The step of **extracting chunkable text/structure** from source files — parsing, OCR, metadata preservation |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]] | The step of **splitting extracted text into semantic units**                                                |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]]           | The step covering **mixed image/text retrieval**, including the OCR-free route                              |
 
 ## Role in AI Engineering
 
 A large share of RAG pipeline quality degradation is already decided at **this first step**, not at reranking or the embedding model — if a table is chunked already broken, or pages are embedded out of order, every optimization downstream is built on damaged input. When troubleshooting a RAG project, visually inspecting this step's output before suspecting the retrieval algorithm is often the fastest debugging path in practice.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal RAG]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding Models]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]
 
 ## Sources
+
 - Unstructured.io official docs — [docs.unstructured.io](https://docs.unstructured.io)
 - LlamaParse official docs — [docs.llamaindex.ai](https://docs.llamaindex.ai/en/stable/llama_cloud/llama_parse/)
 - Docling (IBM) — [github.com/docling-project/docling](https://github.com/docling-project/docling)

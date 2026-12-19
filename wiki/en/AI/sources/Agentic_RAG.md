@@ -7,6 +7,7 @@ References for the wiki document [[en/AI/Engineering/Context_Engineering/Retriev
 ## Key Papers
 
 ### Agentic RAG Survey (2025)
+
 - **Title**: Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG
 - **Authors**: Aditi Singh, Abul Ehtesham, Saket Kumar, Tala Talaei Khoei
 - **Published**: arXiv, January 2025
@@ -14,6 +15,7 @@ References for the wiki document [[en/AI/Engineering/Context_Engineering/Retriev
 - **Summary**: Presents a comprehensive taxonomy of Agentic RAG. Classifies architectures based on agent cardinality, control structure, autonomy, and knowledge representation. Summarizes application fields such as healthcare, finance, and education, alongside open challenges like evaluation and governance.
 
 ### Self-RAG (2023)
+
 - **Title**: Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection
 - **Authors**: Asai et al. (University of Washington)
 - **Published**: NeurIPS 2023
@@ -21,6 +23,7 @@ References for the wiki document [[en/AI/Engineering/Context_Engineering/Retriev
 - **Summary**: Introduces special reflection tokens such as `[Retrieve]`, `[IsRel]`, `[IsSup]`, and `[IsUse]` to enable the LLM to determine the necessity of retrieval and the quality of the results by itself. Achieved the lowest hallucination rate of 5.8% among 12 RAG variants on clinical QA.
 
 ### CRAG — Corrective RAG (2024)
+
 - **Title**: Corrective Retrieval Augmented Generation
 - **Authors**: Yan et al.
 - **Published**: arXiv, January 2024

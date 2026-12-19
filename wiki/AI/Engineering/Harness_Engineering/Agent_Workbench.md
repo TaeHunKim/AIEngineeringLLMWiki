@@ -1,6 +1,9 @@
 ---
 order: 6
-aliases: ["ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench"]
+aliases:
+  [
+    "ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench",
+  ]
 ---
 
 # Agent Workbench (에이전트 워크벤치)
@@ -17,15 +20,15 @@ aliases: ["ai/engineering/agent_engineering/agent_infrastructure/eval_driven_dev
 
 ### 7가지 워크벤치 표면 (7 Surfaces)
 
-| 표면 | 담는 것 | 없을 때의 실패 |
-|------|--------|-------------|
-| **Instructions** | 시작 규칙, 금지된 행동, "완료"의 정의 | 에이전트가 무엇이 "출하 가능"인지 추측함 |
-| **State** | 현재 태스크, 건드린 파일, 막힌 지점, 다음 행동 | 매 세션이 0부터 재시작 |
-| **Scope** | 허용/금지 파일, 인수 기준 | 무관한 코드로 수정이 새어나감 |
-| **Feedback** | 실제 명령 출력이 루프에 캡처됨 | 400 에러에도 "성공"을 선언 |
-| **Verification** | 테스트, lint, 스모크 실행, 범위 체크 | "괜찮아 보임"이 그대로 main에 반영 |
-| **Review** | 다른 역할로 진행하는 2차 검토 | 빌더가 자기 숙제를 스스로 채점 |
-| **Handoff** | 무엇이 바뀌었고, 왜, 무엇이 남았는지 | 다음 세션이 모든 걸 처음부터 재발견 |
+| 표면             | 담는 것                                        | 없을 때의 실패                           |
+| ---------------- | ---------------------------------------------- | ---------------------------------------- |
+| **Instructions** | 시작 규칙, 금지된 행동, "완료"의 정의          | 에이전트가 무엇이 "출하 가능"인지 추측함 |
+| **State**        | 현재 태스크, 건드린 파일, 막힌 지점, 다음 행동 | 매 세션이 0부터 재시작                   |
+| **Scope**        | 허용/금지 파일, 인수 기준                      | 무관한 코드로 수정이 새어나감            |
+| **Feedback**     | 실제 명령 출력이 루프에 캡처됨                 | 400 에러에도 "성공"을 선언               |
+| **Verification** | 테스트, lint, 스모크 실행, 범위 체크           | "괜찮아 보임"이 그대로 main에 반영       |
+| **Review**       | 다른 역할로 진행하는 2차 검토                  | 빌더가 자기 숙제를 스스로 채점           |
+| **Handoff**      | 무엇이 바뀌었고, 왜, 무엇이 남았는지           | 다음 세션이 모든 걸 처음부터 재발견      |
 
 ```mermaid
 flowchart LR
@@ -49,16 +52,16 @@ flowchart LR
 
 "하네스 엔지니어링(harness engineering)"이라는 용어로 여러 벤더(LangChain, OpenAI, Anthropic, Martin Fowler 등)가 각자 다른 어휘로 같은 것을 설명하고 있다. 하지만 7가지 표면은 결국 분산 백엔드 시스템이 이미 오래전부터 필요로 했던 8가지 원시 요소로 환원된다:
 
-| 원시 요소 | 정체 | 에이전트에서의 대응물 |
-|----------|------|---------------------|
-| Function | 타입이 있는 핸들러 | 도구 호출, 규칙 검사, 검증 단계, 모델 호출 |
-| Worker | 장기 실행 프로세스 | 빌더, 리뷰어, 검증자, MCP 서버 |
-| Trigger | 함수를 호출하는 이벤트 소스 | 에이전트 루프 틱, HTTP 요청, 큐 메시지, cron, 훅 |
-| Runtime | 무엇이 어디서 실행될지 결정하는 경계 | Claude Code 프로세스, LangGraph 런타임 |
-| HTTP/RPC | 호출자-워커 간 통신선 | 도구 호출 프로토콜, MCP 요청 |
-| Queue | 트리거-워커 사이 내구성 있는 버퍼 | 태스크 보드, 피드백 로그, 리뷰 인박스 |
-| Session Persistence | 크래시·재시작에도 살아남는 상태 | `agent_state.json`, 체크포인트, 리포지토리 자체 |
-| Authorization Policy | 누가 어떤 함수를 어떤 범위로 호출 가능한지 | 허용/금지 파일, 승인 경계, MCP capability list |
+| 원시 요소            | 정체                                       | 에이전트에서의 대응물                            |
+| -------------------- | ------------------------------------------ | ------------------------------------------------ |
+| Function             | 타입이 있는 핸들러                         | 도구 호출, 규칙 검사, 검증 단계, 모델 호출       |
+| Worker               | 장기 실행 프로세스                         | 빌더, 리뷰어, 검증자, MCP 서버                   |
+| Trigger              | 함수를 호출하는 이벤트 소스                | 에이전트 루프 틱, HTTP 요청, 큐 메시지, cron, 훅 |
+| Runtime              | 무엇이 어디서 실행될지 결정하는 경계       | Claude Code 프로세스, LangGraph 런타임           |
+| HTTP/RPC             | 호출자-워커 간 통신선                      | 도구 호출 프로토콜, MCP 요청                     |
+| Queue                | 트리거-워커 사이 내구성 있는 버퍼          | 태스크 보드, 피드백 로그, 리뷰 인박스            |
+| Session Persistence  | 크래시·재시작에도 살아남는 상태            | `agent_state.json`, 체크포인트, 리포지토리 자체  |
+| Authorization Policy | 누가 어떤 함수를 어떤 범위로 호출 가능한지 | 허용/금지 파일, 승인 경계, MCP capability list   |
 
 이렇게 환원하면 "Ralph Loop"(에이전트가 일찍 멈추려 할 때 원래 의도를 새 컨텍스트로 재주입)은 결국 세션 지속성을 가진 requeue 트리거이고, "Plan/Execute/Verify"는 상태와 큐로 통신하는 3개의 워커일 뿐임을 알 수 있다. 벤더마다 용어는 다르지만 엔지니어링은 동일하다.
 
@@ -111,9 +114,11 @@ agent-workbench-pack/
 Agent Workbench는 "모델이 얼마나 똑똑한가"에서 "시스템이 얼마나 신뢰할 수 있는가"로 초점을 옮기는 2026년의 핵심 흐름이다. Terminal Bench·Vercel·Harvey의 사례가 보여주듯, 같은 모델이라도 하네스(워크벤치) 설계만으로 성공률이 극적으로 달라진다. 본 문서의 7가지 표면은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 실패 모드(MASFT/MAST)를 예방하는 구체적 엔지니어링 대응책이기도 하다 — 예를 들어 Verification Gate는 "Verification Gap" 실패를, Handoff는 "Coordination Failure"를 구조적으로 줄인다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]]
 
 ## 출처
+
 - LangChain "The Anatomy of an Agent Harness" — [blog.langchain.com](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 - MongoDB "The Agent Harness: Why the LLM Is the Smallest Part of Your Agent System" — [mongodb.com](https://www.mongodb.com/company/blog/technical/agent-harness-why-llm-is-smallest-part-of-your-agent-system)
 - Anthropic "Effective harnesses for long-running agents" — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)

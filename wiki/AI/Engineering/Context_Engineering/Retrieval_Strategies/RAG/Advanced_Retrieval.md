@@ -64,15 +64,15 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 
 ### 주요 Reranker 모델 비교
 
-| 모델 | 타입 | 특징 |
-|------|------|------|
-| **BAAI/bge-reranker-v2-m3** | Cross-encoder (오픈) | 다국어, 568M params, 셀프호스팅 기본 선택지 |
-| **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (오픈) | LLM 기반, 다국어·긴 문서, 크기별 지연·정확도 선택 |
-| **Cohere Rerank 4 (Pro / Fast)** | API | 관리형, 다국어, 반구조화 JSON, 32K 컨텍스트 지원 |
-| **Voyage rerank-3** | API | 최대 32K 컨텍스트, 자연어 프롬프트 기반 instruction following |
-| **Jina Reranker v3 / v3.5** | 오픈 가중치·API | 0.6B listwise(LBNL 아키텍처), 다국어, v3.5에서 131K 컨텍스트 확장 |
-| **ColBERT v2** | Late Interaction | 토큰별 MaxSim, 사전 인덱싱으로 빠른 재정렬 |
-| **FlashRank** | Cross-encoder (경량) | MiniLM 기반, CPU 실행 가능 |
+| 모델                             | 타입                 | 특징                                                              |
+| -------------------------------- | -------------------- | ----------------------------------------------------------------- |
+| **BAAI/bge-reranker-v2-m3**      | Cross-encoder (오픈) | 다국어, 568M params, 셀프호스팅 기본 선택지                       |
+| **Qwen3-Reranker** (0.6B/4B/8B)  | Cross-encoder (오픈) | LLM 기반, 다국어·긴 문서, 크기별 지연·정확도 선택                 |
+| **Cohere Rerank 4 (Pro / Fast)** | API                  | 관리형, 다국어, 반구조화 JSON, 32K 컨텍스트 지원                  |
+| **Voyage rerank-3**              | API                  | 최대 32K 컨텍스트, 자연어 프롬프트 기반 instruction following     |
+| **Jina Reranker v3 / v3.5**      | 오픈 가중치·API      | 0.6B listwise(LBNL 아키텍처), 다국어, v3.5에서 131K 컨텍스트 확장 |
+| **ColBERT v2**                   | Late Interaction     | 토큰별 MaxSim, 사전 인덱싱으로 빠른 재정렬                        |
+| **FlashRank**                    | Cross-encoder (경량) | MiniLM 기반, CPU 실행 가능                                        |
 
 순위는 벤치마크·도메인·언어마다 달라지므로, 후보 2~3개를 자기 데이터의 질의-정답 쌍으로 직접 비교해 고른다 [1].
 
@@ -124,6 +124,7 @@ Dense+Sparse 결과를 모델 없이 순위만으로 결합하는 RRF는 reranke
 ```
 
 **실무 팁:**
+
 - Top-K는 Stage 1에서 50~100, Stage 2 출력은 3~5로 좁히는 것이 일반적
 - 문서를 512 토큰 안팎으로 truncate하면 reranking 속도와 품질 균형을 맞출 수 있음
 - 정적 코퍼스에서는 쿼리-문서 점수를 캐싱하면 중복 비용 절감 가능
@@ -140,6 +141,7 @@ Dense+Sparse 결과를 모델 없이 순위만으로 결합하는 RRF는 reranke
 #### Cross-Encoder 전용 모델 대비 트레이드오프
 
 일반 목적 LLM을 listwise reranker로 쓰면 전용 Cross-encoder보다 지연이 수 배~십수 배 길고 비용도 높으며, 벤치마크 정확도에서도 전용 모델을 넘지 못하는 경우가 많다(전용 reranker 벤더의 자체 측정 [8]이라 수치 자체보다 경향으로 참고). 주요 단점:
+
 - **Score 비일관성**: LLM은 절대 점수(0~1)를 안정적으로 출력하도록 훈련되지 않아 calibration이 불량
 - **Pointwise의 취약성**: 후보 문서를 개별적으로 평가하므로 문서 간 상대 비교 신호를 잃음
 - **실시간 부적합**: 수십 개 후보를 대화형 지연 예산 안에서 처리하기 어려움
@@ -160,7 +162,9 @@ Dense+Sparse 결과를 모델 없이 순위만으로 결합하는 RRF는 reranke
 ## Query Transformation (쿼리 변환)
 
 ### Query Rewriting (쿼리 재작성)
+
 원본 쿼리를 검색에 더 효과적인 형태로 변환:
+
 ```python
 import os
 from openai import OpenAI
@@ -177,7 +181,9 @@ def rewrite_query(user_query: str) -> str:
 ```
 
 ### Step-Back Prompting
+
 구체적 질문을 더 추상적인 질문으로 변환하여 배경 지식 검색:
+
 ```
 원본: "GPT-4의 RLHF는 어떻게 작동하나요?"
 Step-back: "강화학습으로 LLM을 학습하는 방법은?"
@@ -185,7 +191,9 @@ Step-back: "강화학습으로 LLM을 학습하는 방법은?"
 ```
 
 ### Multi-Query Retrieval
+
 단일 쿼리를 여러 관점의 쿼리로 확장:
+
 ```python
 import os
 from pydantic import BaseModel
@@ -203,7 +211,9 @@ def generate_multi_queries(question: str) -> list[str]:
 ```
 
 ### Decomposition (질문 분해)
+
 복잡한 질문을 서브 질문으로 분해 후 단계적 검색:
+
 ```
 복잡한 질문: "A사와 B사의 2024년 매출과 영업이익을 비교하고 성장률을 계산하세요"
 
@@ -216,6 +226,7 @@ def generate_multi_queries(question: str) -> list[str]:
 ```
 
 ### HyDE (Hypothetical Document Embeddings)
+
 Gao et al.(2022)이 제안한 Zero-shot 쿼리 확장 기법 [10]. 짧은 질문과 긴 설명문 사이의 **표현 불일치(Query-Document Gap)**를 해소하기 위해, LLM으로 가상의 답변 문서를 먼저 생성한 뒤 **가상 문서의 임베딩**으로 실제 벡터 DB를 검색한다. Dense 인코더의 bottleneck 특성 덕분에 가상 문서에 사실 오류가 섞여도 의미적 방향만 추출되어 전문 도메인(의료·법률·기술 문서)에서 recall이 개선된다. 여러 가상 문서를 생성해 임베딩을 평균 내는 **Multi-HyDE** 변형도 쓰인다.
 
 ```python
@@ -242,6 +253,7 @@ def hyde_embed(query: str) -> list[float]:
 ## RAG Fusion
 
 Multi-query + RRF를 결합한 패턴:
+
 ```mermaid
 flowchart TD
     Q[사용자 쿼리] -->|LLM으로 4개 쿼리 생성| Q1[쿼리1] & Q2[쿼리2] & Q3[쿼리3] & Q4[쿼리4]
@@ -259,21 +271,23 @@ flowchart TD
 
 ## 평가 지표
 
-| 지표 | 의미 | 계산 |
-|------|------|------|
-| **Precision@K** | 상위 K개 중 관련 문서 비율 | TP / K |
-| **Recall@K** | 전체 관련 문서 중 상위 K에 포함된 비율 | TP / 전체 관련 |
-| **MRR** | 첫 번째 관련 문서의 역수 순위 평균 | Σ(1/rank_i) / N |
-| **NDCG** | 랭킹 품질 (관련성 + 순서 고려) | 복합 계산 |
+| 지표            | 의미                                   | 계산            |
+| --------------- | -------------------------------------- | --------------- |
+| **Precision@K** | 상위 K개 중 관련 문서 비율             | TP / K          |
+| **Recall@K**    | 전체 관련 문서 중 상위 K에 포함된 비율 | TP / 전체 관련  |
+| **MRR**         | 첫 번째 관련 문서의 역수 순위 평균     | Σ(1/rank_i) / N |
+| **NDCG**        | 랭킹 품질 (관련성 + 순서 고려)         | 복합 계산       |
 
 ## AI Engineering에서의 역할
 
 Advanced Retrieval은 RAG 파이프라인의 **정밀도 레이어**다. 기본 검색이 "관련 문서를 찾는" 것이라면, 고급 검색은 "가장 유용한 컨텍스트를 최적 형태로 제공하는" 것이다. Reranking만으로도 RAG 응답 품질을 15~30% 향상시킬 수 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]]
 
 ## 출처
+
 1. Reranking for RAG: +40% Accuracy with Cross-Encoders (2025 Guide) — [ailog.fr](https://app.ailog.fr/en/blog/guides/reranking)
 2. Build BGE Reranker: Cross-Encoder Reranking for Better RAG — [markaicode.com](https://markaicode.com/bge-reranker-cross-encoder-reranking-rag/)
 3. Cohere Rerank Best Practices — [docs.cohere.com](https://docs.cohere.com/docs/reranking-best-practices)
@@ -284,4 +298,5 @@ Advanced Retrieval은 RAG 파이프라인의 **정밀도 레이어**다. 기본 
 8. Houir Alami (2025) "Should You Use LLMs for Reranking? Pointwise, Listwise, and Cross-Encoders" — [zeroentropy.dev](https://zeroentropy.dev/articles/should-you-use-llms-for-reranking-a-deep-dive-into-pointwise-listwise-and-cross-encoders/)
 9. "A Thorough Comparison of Cross-Encoders and LLMs for Reranking SPLADE" — [arXiv:2403.10407](https://arxiv.org/html/2403.10407v1)
 10. Gao et al. (2022) "Precise Zero-Shot Dense Retrieval without Relevance Labels" (HyDE) — [arXiv:2212.10496](https://arxiv.org/abs/2212.10496)
+
 - LangChain Advanced RAG 문서 — [python.langchain.com](https://python.langchain.com/docs/how_to/multi_query/)

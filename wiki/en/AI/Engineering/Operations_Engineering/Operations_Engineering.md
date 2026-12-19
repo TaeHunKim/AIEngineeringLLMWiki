@@ -24,25 +24,27 @@ The bottom layer processes requests on one GPU (or one pool), and orchestration 
 
 ## Documents
 
-| Document | Contents |
-|------|------|
+| Document                                                                                                  | Contents                                                                                   |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering\|Serving Engineering]] | Inside the serving engine — KV cache, speculative decoding, distributed serving, on-device |
-| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity |
-| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]] | AI gateway, rollout strategies, A/B, SRE, FinOps |
-| [[en/AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | Agent operations methodology and tools |
-| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime Optimization]] | Call-side optimization — caching, routing, batching, streaming |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | Watcher pattern that decides on and carries out cost reduction |
+| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]]                           | Agent Runtime, Memory Bank, Gateway, Registry, Identity                                    |
+| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]]                 | AI gateway, rollout strategies, A/B, SRE, FinOps                                           |
+| [[en/AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]]                                           | Agent operations methodology and tools                                                     |
+| [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime Optimization]]                   | Call-side optimization — caching, routing, batching, streaming                             |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]]          | Watcher pattern that decides on and carries out cost reduction                             |
 
 ## Boundaries
 
-| Adjacent area | What it covers |
-|---|---|
-| [[en/AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]] | The agent execution logic that handles one request — tools, sandbox, approval |
+| Adjacent area                                                                            | What it covers                                                                            |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]]       | The agent execution logic that handles one request — tools, sandbox, approval             |
 | [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering\|Assurance Engineering]] | Safety, evaluation, governance, including instrumentation standards and tracing platforms |
-| [[en/AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]] | Loops that improve the system using signals gathered in operation |
+| [[en/AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]]                | Loops that improve the system using signals gathered in operation                         |
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]]
 
 ## Sources
+
 - [[en/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|Vertex AI]] — Google, "Operationalizing Generative AI on Vertex AI using MLOps" (2025-02)

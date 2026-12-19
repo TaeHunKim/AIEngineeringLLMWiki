@@ -12,6 +12,7 @@ aliases: ["ai/engineering/flow_engineering/graph_flow/human_in_the_loop"]
 ## 왜 필요한가
 
 완전 자동 에이전트는 다음 상황에서 위험:
+
 ```
 위험 시나리오:
   에이전트: "고객 DB에서 특정 레코드를 삭제하겠습니다"
@@ -28,6 +29,7 @@ aliases: ["ai/engineering/flow_engineering/graph_flow/human_in_the_loop"]
 ### 1. Breakpoints (정적 중단점)
 
 미리 정의한 노드에서 항상 중단:
+
 ```python
 # LangGraph 정적 중단점
 graph = builder.compile(
@@ -42,12 +44,13 @@ result = graph.invoke(initial_state, config)
 ### 2. Dynamic Interrupts (동적 인터럽트)
 
 실행 중 조건에 따라 동적으로 중단:
+
 ```python
 from langgraph.types import interrupt
 
 def action_node(state: AgentState):
     action = state["planned_action"]
-    
+
     # 위험한 작업인 경우에만 인터럽트
     if action.is_destructive or action.cost > 100_000:
         # 인간에게 검토 요청
@@ -56,10 +59,10 @@ def action_node(state: AgentState):
             "estimated_cost": action.cost,
             "question": "이 작업을 승인하시겠습니까?"
         })
-        
+
         if not approval["approved"]:
             return {"status": "rejected", "reason": approval.get("reason")}
-    
+
     # 승인 후 실행
     result = execute_action(action)
     return {"action_result": result}
@@ -68,6 +71,7 @@ def action_node(state: AgentState):
 ### 3. Edit & Continue (수정 후 계속)
 
 인간이 에이전트 상태를 수정한 후 재개:
+
 ```python
 # 그래프 실행 (중단점에서 멈춤)
 thread_config = {"configurable": {"thread_id": "task_123"}}
@@ -90,6 +94,7 @@ final_result = graph.invoke(None, thread_config)
 ### 4. Time Travel (시간 여행)
 
 이전 체크포인트로 롤백:
+
 ```python
 # 모든 체크포인트 히스토리 확인
 history = graph.get_state_history(thread_config)
@@ -106,6 +111,7 @@ result = graph.invoke(None, old_config)
 ### Interrupt-on-Action (권장)
 
 파괴적 작업에만 인터럽트 적용:
+
 ```python
 DESTRUCTIVE_ACTIONS = ["delete", "send", "publish", "transfer_money"]
 
@@ -117,6 +123,7 @@ def should_interrupt(state: AgentState) -> bool:
 ### Approval Workflow
 
 다단계 승인 프로세스:
+
 ```python
 def approval_node(state: AgentState):
     # Level 1: 팀장 승인 (10만원 이상)
@@ -124,19 +131,20 @@ def approval_node(state: AgentState):
         team_lead_approval = interrupt({"approver": "team_lead", "amount": state["cost"]})
         if not team_lead_approval["approved"]:
             return {"status": "rejected"}
-    
+
     # Level 2: CFO 승인 (500만원 이상)
     if state["cost"] > 5_000_000:
         cfo_approval = interrupt({"approver": "cfo", "amount": state["cost"]})
         if not cfo_approval["approved"]:
             return {"status": "rejected"}
-    
+
     return {"status": "approved"}
 ```
 
 ## HITL + 비동기 실행
 
 장시간 작업에서 인간 응답을 기다리는 동안 서버 리소스 낭비 방지:
+
 ```python
 # 1. 작업 시작 → 인터럽트에서 중단
 task_id = start_async_task(initial_state)
@@ -225,9 +233,11 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 HITL은 **에이전트 시스템의 안전 밸브**다. 완전 자동화와 안전성 사이의 균형을 잡아주며, 규제 산업(금융, 의료, 법률)에서 AI 자동화 도입을 가능하게 한다. Anthropic의 에이전트 안전 가이드라인에서도 위험 작업 전 인간 검토를 강력 권고한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]
 
 ## 출처
+
 - LangChain 공식 "Making it easier to build HITL agents with interrupt" — [langchain.com](https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt)
 - LangGraph HITL How-to — [langchain-ai.github.io](https://langchain-ai.github.io/langgraph/cloud/how-tos/human_in_the_loop_breakpoint/)
 - "Architecting Human-in-the-Loop Agents" — [Medium](https://medium.com/data-science-collective/architecting-human-in-the-loop-agents-interrupts-persistence-and-state-management-in-langgraph-fa36c9663d6f)

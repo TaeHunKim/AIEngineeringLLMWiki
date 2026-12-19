@@ -71,16 +71,18 @@ flowchart LR
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|---|---|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | 공개 벤치마크의 구성, 지표, 한계 |
-| **Eval-Driven Development** | 자기 제품의 케이스로 개발 루프를 운영하는 방법 |
+| 문서                                                                                 | 다루는 것                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]       | 공개 벤치마크의 구성, 지표, 한계                       |
+| **Eval-Driven Development**                                                          | 자기 제품의 케이스로 개발 루프를 운영하는 방법         |
 | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 배포 후 프로덕션 실패를 수집해 다시 배포하는 운영 루프 |
-| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | 에이전트 실행 안에서 검증을 강제하는 Verification Gate |
+| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]              | 에이전트 실행 안에서 검증을 강제하는 Verification Gate |
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]]
 
 ## 출처
+
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - AI Engineering from Scratch, Phase 14 · Lesson 30 (Eval-Driven Development) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

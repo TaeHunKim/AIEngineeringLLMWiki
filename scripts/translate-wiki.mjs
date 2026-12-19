@@ -52,7 +52,9 @@ class TranslationFailure extends Error {}
 // ---------- LLM ----------
 async function healthCheck() {
   if (!LLM_URL || !LLM_MODEL) {
-    throw new Unavailable("WIKI_LLM_URL / WIKI_LLM_MODEL 이 설정되지 않았습니다 (.env.example 참고)")
+    throw new Unavailable(
+      "WIKI_LLM_URL / WIKI_LLM_MODEL 이 설정되지 않았습니다 (.env.example 참고)",
+    )
   }
   const modelsUrl = LLM_URL.replace(/\/chat\/completions\/?$/, "/models")
   let res
@@ -222,14 +224,19 @@ async function translateFence(block, warnings, where) {
     const body = lines[i].slice(indent.length)
     let done = null
     for (const temp of [0, 0.3]) {
-      const out = cleanOutputCode(await chat(SYSTEM_CODE_LINE, body, temp)).replace(/^```[a-z]*\n?|\n?```$/g, "")
+      const out = cleanOutputCode(await chat(SYSTEM_CODE_LINE, body, temp)).replace(
+        /^```[a-z]*\n?|\n?```$/g,
+        "",
+      )
       if (!out.includes("\n") && !HANGUL.test(out) && out.trim()) {
         done = out
         break
       }
     }
     if (done === null) {
-      warnings.push(`${where}: 코드 블록 ${i + 1}번째 줄의 한글을 번역하지 못해 원본을 유지했습니다`)
+      warnings.push(
+        `${where}: 코드 블록 ${i + 1}번째 줄의 한글을 번역하지 못해 원본을 유지했습니다`,
+      )
       continue
     }
     lines[i] = indent + done
@@ -335,7 +342,8 @@ function align(oldS, newS) {
   const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0))
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
-      dp[i][j] = oldS[i].text === newS[j].text ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
+      dp[i][j] =
+        oldS[i].text === newS[j].text ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
     }
   }
   const map = new Array(m).fill(-1)
@@ -352,7 +360,10 @@ function align(oldS, newS) {
 // ---------- per-file ----------
 function gitShow(path) {
   try {
-    return execFileSync("git", ["show", `HEAD:${path}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+    return execFileSync("git", ["show", `HEAD:${path}`], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    })
   } catch {
     return null
   }
@@ -396,7 +407,8 @@ async function translateFile(koPath, report) {
     try {
       secs.push(await translateSection(newSecs[i].text, warnings, where, aliasCache))
     } catch (e) {
-      if (e instanceof TranslationFailure) throw new TranslationFailure(`${where}\n    ${e.message}`)
+      if (e instanceof TranslationFailure)
+        throw new TranslationFailure(`${where}\n    ${e.message}`)
       throw e
     }
     translated.push(where)
@@ -425,14 +437,17 @@ function changedKoFiles() {
   return [...names].filter((f) => f.endsWith(".md") && existsSync(f))
 }
 
-const isMeta = (f) => META_FILES.has(f.split("/").pop()) && toPosix(f) === `${KO_ROOT}/${f.split("/").pop()}`
+const isMeta = (f) =>
+  META_FILES.has(f.split("/").pop()) && toPosix(f) === `${KO_ROOT}/${f.split("/").pop()}`
 
 async function main() {
   try {
     await healthCheck()
   } catch (e) {
     if (e instanceof Unavailable) {
-      console.error(`✗ translate-wiki: ${e.message}\n  → 로컬 LLM을 쓸 수 없습니다. EN 문서를 직접 작성한 뒤 npm run lint:wiki 를 실행하세요.`)
+      console.error(
+        `✗ translate-wiki: ${e.message}\n  → 로컬 LLM을 쓸 수 없습니다. EN 문서를 직접 작성한 뒤 npm run lint:wiki 를 실행하세요.`,
+      )
       process.exit(3)
     }
     throw e
@@ -442,8 +457,9 @@ async function main() {
     return
   }
 
-  const files = (flag("--changed") ? changedKoFiles() : positional.map(toPosix))
-    .filter((f) => toPosix(f).startsWith(KO_ROOT + "/") && !isMeta(toPosix(f)))
+  const files = (flag("--changed") ? changedKoFiles() : positional.map(toPosix)).filter(
+    (f) => toPosix(f).startsWith(KO_ROOT + "/") && !isMeta(toPosix(f)),
+  )
   if (files.length === 0) {
     console.log("번역할 KO 문서가 없습니다. (--changed 또는 파일 경로를 지정하세요)")
     return
@@ -467,9 +483,12 @@ async function main() {
     }
   }
 
-  if (report.warnings.length) console.log(`\n경고:\n${report.warnings.map((w) => `  - ${w}`).join("\n")}`)
+  if (report.warnings.length)
+    console.log(`\n경고:\n${report.warnings.map((w) => `  - ${w}`).join("\n")}`)
   if (report.translated.length) {
-    console.log(`\nClaude 리뷰 대상 (git diff wiki/en 에서 의미·용어 확인):\n${report.translated.map((s) => `  - ${s}`).join("\n")}`)
+    console.log(
+      `\nClaude 리뷰 대상 (git diff wiki/en 에서 의미·용어 확인):\n${report.translated.map((s) => `  - ${s}`).join("\n")}`,
+    )
   }
   if (failed) {
     console.error(`\n✗ translate-wiki: ${failed}개 파일 실패 (위 블록은 EN을 직접 작성/수정하세요)`)

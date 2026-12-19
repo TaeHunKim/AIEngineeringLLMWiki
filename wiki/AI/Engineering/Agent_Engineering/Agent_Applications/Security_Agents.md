@@ -16,12 +16,12 @@ order: 8
 
 2025-08-08 발표된 결선 결과는 "Cyber Reasoning System(CRS)"이 오픈소스 코드에서 취약점을 찾고 패치까지 자동으로 생성할 수 있음을 보였다 [1].
 
-| 항목 | 결과 |
-|------|------|
-| 합성 취약점 | 63개 중 54개 발견(86%), 43개 패치 |
-| 실제(비합성) 취약점 | 18개 발견, 11개 패치 |
-| 평균 비용·시간 | 태스크당 약 $152, 패치 평균 45분 |
-| 순위 | Team Atlanta(Georgia Tech·Samsung Research·KAIST·POSTECH) 1위, Trail of Bits 2위, Theori 3위 |
+| 항목                | 결과                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| 합성 취약점         | 63개 중 54개 발견(86%), 43개 패치                                                            |
+| 실제(비합성) 취약점 | 18개 발견, 11개 패치                                                                         |
+| 평균 비용·시간      | 태스크당 약 $152, 패치 평균 45분                                                             |
+| 순위                | Team Atlanta(Georgia Tech·Samsung Research·KAIST·POSTECH) 1위, Trail of Bits 2위, Theori 3위 |
 
 7개 결선 CRS는 OSI 승인 라이선스로 공개하기로 했다. 대부분 **퍼저 + LLM** 하이브리드 구조로, 퍼저가 크래시를 찾고 LLM이 하네스 작성·원인 분석·패치 생성을 맡는다.
 
@@ -58,11 +58,11 @@ Cloud Security Alliance는 이를 "patch-to-exploit 파이프라인"으로 정�
 
 ### 방어자에게 의미하는 것
 
-| 변화 | 대응 |
-|------|------|
-| 패치 공개 → 익스플로잇 간격 축소 | 패치 SLA 단축, 긴급 변경 절차 사전 검증 |
-| 대량·병렬 탐색 | SBOM으로 영향 범위를 즉시 파악, 노출 표면 축소 |
-| 공격 측도 같은 도구 사용 | 방어 측도 AI 보조 코드 리뷰·variant analysis를 SDLC에 상시 편입 |
+| 변화                             | 대응                                                            |
+| -------------------------------- | --------------------------------------------------------------- |
+| 패치 공개 → 익스플로잇 간격 축소 | 패치 SLA 단축, 긴급 변경 절차 사전 검증                         |
+| 대량·병렬 탐색                   | SBOM으로 영향 범위를 즉시 파악, 노출 표면 축소                  |
+| 공격 측도 같은 도구 사용         | 방어 측도 AI 보조 코드 리뷰·variant analysis를 SDLC에 상시 편입 |
 
 ## 듀얼유즈 거버넌스
 
@@ -82,9 +82,11 @@ Cloud Security Alliance는 이를 "patch-to-exploit 파이프라인"으로 정�
 - **규제**: 고위험 활용과 범용 모델의 사이버 능력 평가 요구는 [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] 참고.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
 
 ## 출처
+
 - [1] DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)
 - [2] Google Project Zero (2024-11-01) "From Naptime to Big Sleep" — [projectzero.google](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)
 - [3] Google (2025-07-15) "A summer of security: empowering cyber defenders with AI" — [blog.google](https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/)

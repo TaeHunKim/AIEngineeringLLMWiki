@@ -71,16 +71,18 @@ This is a generalization of Self-Refine from [[en/AI/Engineering/Agent_Engineeri
 
 ## Boundaries
 
-| Document | What it covers |
-|---|---|
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | Composition, metrics, and limits of public benchmarks |
-| **Eval-Driven Development** | Running the development loop on your own product's cases |
+| Document                                                                                | What it covers                                                           |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]       | Composition, metrics, and limits of public benchmarks                    |
+| **Eval-Driven Development**                                                             | Running the development loop on your own product's cases                 |
 | [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous Optimization]] | The post-deployment loop that collects production failures and redeploys |
-| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent Workbench]] | The Verification Gate that enforces checks inside agent execution |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent Workbench]]              | The Verification Gate that enforces checks inside agent execution        |
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]
 
 ## Sources
+
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - AI Engineering from Scratch, Phase 14 · Lesson 30 (Eval-Driven Development) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

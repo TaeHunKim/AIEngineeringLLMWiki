@@ -24,12 +24,12 @@ flowchart TD
     end
 ```
 
-| | Adapter-bridged (LLaVA lineage) | Native multimodal pretraining |
-|---|---|---|
-| **Composition** | Separately trained Vision Encoder + Projector + existing LLM | Trained jointly from scratch |
-| **Training cost** | Low (reuses existing components, only the projector is trained) | Very high (full retraining) |
-| **Performance ceiling** | Bounded by the pretraining limits of the Vision Encoder and LLM individually | Higher ceiling, since cross-modal interaction is learned from the start |
-| **Representative examples** | LLaVA, many early open-source VLMs | GPT-4o, Gemini, Claude's (native image processing) family |
+|                             | Adapter-bridged (LLaVA lineage)                                              | Native multimodal pretraining                                           |
+| --------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Composition**             | Separately trained Vision Encoder + Projector + existing LLM                 | Trained jointly from scratch                                            |
+| **Training cost**           | Low (reuses existing components, only the projector is trained)              | Very high (full retraining)                                             |
+| **Performance ceiling**     | Bounded by the pretraining limits of the Vision Encoder and LLM individually | Higher ceiling, since cross-modal interaction is learned from the start |
+| **Representative examples** | LLaVA, many early open-source VLMs                                           | GPT-4o, Gemini, Claude's (native image processing) family               |
 
 ## Image Tokenization and Resolution Tiling
 
@@ -73,22 +73,22 @@ Sampling strategies:
 
 ## Multimodal Evaluation Benchmarks
 
-| Benchmark | Measures |
-|---|---|
-| **MMMU** | College-level multimodal reasoning (image+text problems across subjects) |
-| **MathVista** | Solving math problems that include visual elements |
-| **DocVQA** | Question answering over document images (including table/form understanding) |
+| Benchmark     | Measures                                                                     |
+| ------------- | ---------------------------------------------------------------------------- |
+| **MMMU**      | College-level multimodal reasoning (image+text problems across subjects)     |
+| **MathVista** | Solving math problems that include visual elements                           |
+| **DocVQA**    | Question answering over document images (including table/form understanding) |
 
 These benchmarks are generally tracked separately from the text-only benchmarks in [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] (MMLU, GSM8K, etc.) — because text-reasoning ability and visual-understanding ability don't necessarily improve together.
 
 ## Boundary Definitions
 
-| Document | Scope |
-|------|-----------|
-| **This Document (Multimodal_Models)** | The **architecture itself** of VLM/Audio/Video models — encoder fusion methods, tokenization, evaluation |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | Text-only model types themselves — overview of decoder-only, distinction between base/instruct/reasoning |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | The multimodal **embedding models themselves** — alignment learning, modality gap, model comparison |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]] | **Retrieval** using multimodal embeddings — CLIP shared embeddings, ColPali OCR-free retrieval |
+| Document                                                                                                                                                                                    | Scope                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **This Document (Multimodal_Models)**                                                                                                                                                       | The **architecture itself** of VLM/Audio/Video models — encoder fusion methods, tokenization, evaluation               |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]]                                                                                            | Text-only model types themselves — overview of decoder-only, distinction between base/instruct/reasoning               |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]]                                                                                            | The multimodal **embedding models themselves** — alignment learning, modality gap, model comparison                    |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]]                                                                                           | **Retrieval** using multimodal embeddings — CLIP shared embeddings, ColPali OCR-free retrieval                         |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice Agents]] | **Action space** (screenshot-based manipulation, voice conversation) using multimodal models — agent-level utilization |
 
 ## Role in AI Engineering
@@ -96,9 +96,11 @@ These benchmarks are generally tracked separately from the text-only benchmarks 
 Multimodal support is no longer a "special feature" — it's the default for frontier models. The fact that image tokens can consume far more context than text tokens has a direct impact on both Cost Engineering and Context Engineering — an agent design that repeatedly feeds screenshots into context has a much steeper cost curve than a text-only design.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal RAG]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal Embeddings]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]
 
 ## Sources
+
 - Liu et al. (2023) "Visual Instruction Tuning (LLaVA)" — [arXiv:2304.08485](https://arxiv.org/abs/2304.08485)
 - Radford et al. (2021) "Learning Transferable Visual Models From Natural Language Supervision (CLIP)" — [arXiv:2103.00020](https://arxiv.org/abs/2103.00020)
 - Yue et al. (2023) "MMMU: A Massive Multi-discipline Multimodal Understanding Benchmark" — [arXiv:2311.16502](https://arxiv.org/abs/2311.16502)

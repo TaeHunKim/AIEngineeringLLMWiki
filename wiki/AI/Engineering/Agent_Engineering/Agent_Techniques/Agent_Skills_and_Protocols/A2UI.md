@@ -14,11 +14,29 @@ A2UI는 **JSONL 기반 선언적 프로토콜**이다. 에이전트는 마크다
 
 ```json
 [
-  {"id": "header-1", "type": "Heading", "props": {"level": 2, "text": "삼성전자 (005930) 분석"}},
-  {"id": "chart-1", "type": "LineChart",
-   "props": {"data": [{"date": "2026-01", "price": 78000}, {"date": "2026-06", "price": 82000}],
-             "xKey": "date", "yKey": "price", "title": "최근 6개월 주가"}},
-  {"id": "action-1", "type": "Button", "props": {"label": "포트폴리오에 추가", "action": "add_to_portfolio"}}
+  {
+    "id": "header-1",
+    "type": "Heading",
+    "props": { "level": 2, "text": "삼성전자 (005930) 분석" }
+  },
+  {
+    "id": "chart-1",
+    "type": "LineChart",
+    "props": {
+      "data": [
+        { "date": "2026-01", "price": 78000 },
+        { "date": "2026-06", "price": 82000 }
+      ],
+      "xKey": "date",
+      "yKey": "price",
+      "title": "최근 6개월 주가"
+    }
+  },
+  {
+    "id": "action-1",
+    "type": "Button",
+    "props": { "label": "포트폴리오에 추가", "action": "add_to_portfolio" }
+  }
 ]
 ```
 
@@ -39,11 +57,11 @@ LLM이 HTML/JS를 직접 생성해 iframe에 넣는 방식과 비교하면 표�
 
 ## AG-UI · MCP Apps와의 경계
 
-| | 다루는 것 | 적합한 상황 |
-|---|---|---|
-| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]] | 에이전트-클라이언트 간 이벤트 스트림(텍스트·도구 호출·상태) **전송** | 에이전트와 사용자의 양방향 실시간 협업 |
-| A2UI | 화면에 무엇을 그릴지의 **선언적 UI 페이로드** | 상황별 맞춤 인터랙티브 인터페이스 생성 |
-| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP Apps]] | MCP 서버가 제공하는 UI 리소스를 호스트가 렌더링 | 도구 제공자가 자신의 UI를 함께 배포 |
+|                                                                                                | 다루는 것                                                            | 적합한 상황                            |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------- |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI\|AG-UI]]  | 에이전트-클라이언트 간 이벤트 스트림(텍스트·도구 호출·상태) **전송** | 에이전트와 사용자의 양방향 실시간 협업 |
+| A2UI                                                                                           | 화면에 무엇을 그릴지의 **선언적 UI 페이로드**                        | 상황별 맞춤 인터랙티브 인터페이스 생성 |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP Apps]] | MCP 서버가 제공하는 UI 리소스를 호스트가 렌더링                      | 도구 제공자가 자신의 UI를 함께 배포    |
 
 AG-UI와 A2UI는 층위가 달라 함께 쓰인다 — AG-UI 이벤트 스트림 위에 A2UI 페이로드를 실어 보내는 구성이 가능하다. 반대로 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use]]는 에이전트가 기존 UI를 **조작**하는 것이고, A2UI는 에이전트가 UI를 **생성**하는 것이다.
 
@@ -52,9 +70,11 @@ AG-UI와 A2UI는 층위가 달라 함께 쓰인다 — AG-UI 이벤트 스트림
 생성형 UI는 에이전트 응답의 "출력 형식" 문제를 텍스트 밖으로 확장한다. [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]이 JSON Schema로 출력 구조를 강제하듯, A2UI는 카탈로그로 UI 구조를 강제한다. 따라서 구현 시 핵심 엔지니어링 과제도 동일하다 — 스키마(카탈로그) 설계, 유효성 검증, 렌더링 실패 시 텍스트 fallback.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG_UI]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
+
 - Google Developers Blog "Introducing A2UI: An open project for agent-driven interfaces" — [developers.googleblog.com](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)
 - Google Developers Blog "A2UI v0.9: The New Standard for Portable, Framework-Agnostic Generative UI" — [developers.googleblog.com](https://developers.googleblog.com/a2ui-v0-9-generative-ui/)
 - AG2 Docs "A2UIAgent: Rich UI from Your AG2 Agents" — [docs.ag2.ai](https://docs.ag2.ai/latest/docs/blog/2026/03/20/AG2-A2UI/)

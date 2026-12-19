@@ -76,9 +76,11 @@ Complexity-Aware Model Routing은 [[AI/Engineering/Operations_Engineering/Cost_E
 라우터 자체를 생성형 LLM 호출로 구현하면 라우팅 비용이 절감분을 잠식한다. 입력 prefill 한 번으로 선택지별 확률을 돌려주는 [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]]은 저비용 라우터 후보다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic_Task_Scriptification]] · [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]]
 
 ## 출처
+
 - Chen, Zaharia & Zou (2023) "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance" — [arXiv:2305.05176](https://arxiv.org/abs/2305.05176)
 - Ong et al. (ICLR 2025) "RouteLLM: Learning to Route LLMs with Preference Data" — [arXiv:2406.18665](https://arxiv.org/abs/2406.18665)
 - "Calibrated Uncertainty for Cost-Optimal LLM Cascade Routing" (2026) — [arXiv:2605.18796](https://arxiv.org/abs/2605.18796)

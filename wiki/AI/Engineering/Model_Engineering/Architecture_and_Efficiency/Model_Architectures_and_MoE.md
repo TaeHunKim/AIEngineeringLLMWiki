@@ -34,14 +34,14 @@ MoE 모델 (예: 256개 Expert 중 토큰당 8개 활성화):
 
 빠르게 낡는 정보이므로 대표 사례만 짚는다. Total/Active 파라미터 비율의 감을 잡는 용도로 참고할 것.
 
-| 모델 | Total Params | Active Params | 비고 |
-|------|--------------|----------------|------|
-| Kimi K3 (2026-07) | 2.8T | 104B | 1M 컨텍스트, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653)) |
-| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | — | prefill 비용 절감 및 전역 KV cache 압축 중심 설계 ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969)) |
-| DeepSeek-V3 / R1 계열 | 671B | 37B | 라우팅+RLVR 결합 사례 (→ [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]의 GRPO 서술) |
-| MiniMax M3 (2026-06) | 229.9B | 9.8B | 256 fine-grained Expert |
-| NVIDIA Nemotron 3.5 Lightning | 30B | 3B | 장기 실행 에이전트용 저지연 설계, Speculative Decoding 내장 |
-| Cohere North Mini Code | 30B | 3B | 에이전틱 코딩 특화 |
+| 모델                          | Total Params                 | Active Params | 비고                                                                                                                              |
+| ----------------------------- | ---------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Kimi K3 (2026-07)             | 2.8T                         | 104B          | 1M 컨텍스트, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653))                        |
+| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | —             | prefill 비용 절감 및 전역 KV cache 압축 중심 설계 ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969))                          |
+| DeepSeek-V3 / R1 계열         | 671B                         | 37B           | 라우팅+RLVR 결합 사례 (→ [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]의 GRPO 서술) |
+| MiniMax M3 (2026-06)          | 229.9B                       | 9.8B          | 256 fine-grained Expert                                                                                                           |
+| NVIDIA Nemotron 3.5 Lightning | 30B                          | 3B            | 장기 실행 에이전트용 저지연 설계, Speculative Decoding 내장                                                                       |
+| Cohere North Mini Code        | 30B                          | 3B            | 에이전틱 코딩 특화                                                                                                                |
 
 ## 롱컨텍스트 아키텍처
 
@@ -74,12 +74,12 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 
 긴 컨텍스트 서빙의 병목은 연산보다 **KV cache 메모리**와 긴 시퀀스 어텐션 비용이다. Hybrid SSM이 일부 레이어를 어텐션 밖으로 빼는 접근이라면, 아래는 어텐션 자체를 가볍게 만드는 접근이다.
 
-| 기법 | 아이디어 | 줄이는 것 | 대표 모델 |
-|---|---|---|---|
-| **GQA** (Grouped-Query Attention) | 여러 query head가 K/V head를 공유 | KV cache 크기 (head 수에 비례해) | Llama 계열 등 대부분의 오픈 모델 |
-| **MLA** (Multi-head Latent Attention) | 토큰별 K/V를 저차원 latent 벡터로 압축해 latent만 캐시하고, 계산 시 복원 | KV cache 크기 — DeepSeek-V2는 이전 67B dense 대비 KV cache 93.3% 절감 보고 | DeepSeek-V2/V3 계열, Kimi K2 등 |
-| **NSA** (Native Sparse Attention) | 압축된 거친 블록 + 선택된 세밀한 블록 + sliding window를 결합, 학습 단계부터 sparse | 긴 시퀀스 어텐션 연산 | DeepSeek 연구 (ACL 2025) |
-| **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | 가벼운 인덱서(lightning indexer)로 top-k 토큰 선택 또는 압축된 토큰 스트림과 sliding window 결합 | 어텐션 연산 $O(L^2) \to O(L\cdot k)$ 및 1M급 컨텍스트 KV 비용 | DeepSeek-V3.2 / V4 계열 |
+| 기법                                                   | 아이디어                                                                                         | 줄이는 것                                                                  | 대표 모델                        |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | -------------------------------- |
+| **GQA** (Grouped-Query Attention)                      | 여러 query head가 K/V head를 공유                                                                | KV cache 크기 (head 수에 비례해)                                           | Llama 계열 등 대부분의 오픈 모델 |
+| **MLA** (Multi-head Latent Attention)                  | 토큰별 K/V를 저차원 latent 벡터로 압축해 latent만 캐시하고, 계산 시 복원                         | KV cache 크기 — DeepSeek-V2는 이전 67B dense 대비 KV cache 93.3% 절감 보고 | DeepSeek-V2/V3 계열, Kimi K2 등  |
+| **NSA** (Native Sparse Attention)                      | 압축된 거친 블록 + 선택된 세밀한 블록 + sliding window를 결합, 학습 단계부터 sparse              | 긴 시퀀스 어텐션 연산                                                      | DeepSeek 연구 (ACL 2025)         |
+| **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | 가벼운 인덱서(lightning indexer)로 top-k 토큰 선택 또는 압축된 토큰 스트림과 sliding window 결합 | 어텐션 연산 $O(L^2) \to O(L\cdot k)$ 및 1M급 컨텍스트 KV 비용              | DeepSeek-V3.2 / V4 계열          |
 
 서빙 관점의 주의점: MLA는 latent 복원 경로가 표준 어텐션과 달라 **서빙 엔진의 전용 커널 지원**이 있어야 이득이 난다(vLLM·SGLang 지원). DSA 같은 토큰 선택형 sparse attention은 연산을 줄이지만 선택 후보가 되는 전체 KV는 여전히 보관하므로, 메모리 절감은 MLA·양자화(FP8 KV cache)와 조합해야 한다. KV cache 관리 자체는 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]에서 다룬다.
 
@@ -102,9 +102,11 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 모델 아키텍처 선택은 대부분의 애플리케이션 팀에게는 보이지 않는 결정이다 — API로 제공되는 모델을 쓸 뿐 그 내부 구조를 바꾸지 않는다. 하지만 자체 호스팅, 온프레미스 배포, 비용에 극도로 민감한 대규모 에이전트 워크로드를 설계할 때는 이 선택이 직접적인 비용·지연시간 결정 요인이 된다 — Total/Active Params 비율이 곧 메모리 요구량과 토큰당 비용을 가르고, 컨텍스트 길이 아키텍처가 [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] 전체가 다룰 수 있는 상한선을 정한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural_Memory_and_Test_Time_Training]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Operations_Engineering/Distributed_Serving]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Operations_Engineering/Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
 
 ## 출처
+
 - Turing Post "10 Small Language Models to Know in 2026" — [turingpost.com](https://www.turingpost.com/p/slmslist)
 - Belcak et al. (NVIDIA, 2025) "Small Language Models are the Future of Agentic AI" — [arXiv:2506.02153](https://arxiv.org/abs/2506.02153)
 - Dao & Gu (2024) "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2)" — [arXiv:2405.21060](https://arxiv.org/abs/2405.21060)

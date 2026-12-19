@@ -21,12 +21,12 @@ flowchart LR
     METHOD --> UNI["Unigram<br/>starts from a large vocabulary and shrinks it probabilistically"]
 ```
 
-| Method | Merge criterion | Representative use |
-|------|-----------|-----------|
-| **BPE** | Repeatedly merges the most frequent adjacent character/byte pair | GPT family (tiktoken), most open-source LLMs |
-| **WordPiece** | Chooses the pair that maximizes language-model likelihood when merged | BERT family |
-| **SentencePiece** | Treats raw text, including whitespace, in a language-independent way (built on top of a unigram or BPE algorithm) | Multilingual models, T5, LLaMA |
-| **Byte-level fallback** | Characters not in the vocabulary are decomposed into UTF-8 bytes | The safety net in most modern tokenizers — eliminates "untokenizable strings" |
+| Method                  | Merge criterion                                                                                                   | Representative use                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **BPE**                 | Repeatedly merges the most frequent adjacent character/byte pair                                                  | GPT family (tiktoken), most open-source LLMs                                  |
+| **WordPiece**           | Chooses the pair that maximizes language-model likelihood when merged                                             | BERT family                                                                   |
+| **SentencePiece**       | Treats raw text, including whitespace, in a language-independent way (built on top of a unigram or BPE algorithm) | Multilingual models, T5, LLaMA                                                |
+| **Byte-level fallback** | Characters not in the vocabulary are decomposed into UTF-8 bytes                                                  | The safety net in most modern tokenizers — eliminates "untokenizable strings" |
 
 ## The Vocabulary Size Trade-off
 
@@ -97,20 +97,22 @@ Common practical issues:
 
 ## Boundaries
 
-| Document | Covers |
-|------|-----------|
-| **This document (Tokenization)** | The algorithm of the tokenizer **itself**, vocabulary-size trade-offs, per-language efficiency |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | Routing/caching/auditing strategies that **optimize** per-token cost |
-| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt Caching]] | How to design cache breakpoints using token **boundaries** |
+| Document                                                                                         | Covers                                                                                         |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **This document (Tokenization)**                                                                 | The algorithm of the tokenizer **itself**, vocabulary-size trade-offs, per-language efficiency |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | Routing/caching/auditing strategies that **optimize** per-token cost                           |
+| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt Caching]]                         | How to design cache breakpoints using token **boundaries**                                     |
 
 ## Role in AI Engineering
 
 The tokenizer is a layer that invisibly intervenes from the moment a prompt is written to the moment API cost is billed. When designing a multilingual service — Korean in particular — ignoring the token-efficiency penalty means cost and context-budget estimates made on an English baseline diverge sharply from actual operation. When choosing a model or routing strategy, "how efficient is this model's tokenizer for our service's language" is as practical a selection criterion as any benchmark score.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]
 
 ## Sources
+
 - Sennrich et al. (2016) "Neural Machine Translation of Rare Words with Subword Units (BPE)" — [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)
 - Kudo & Richardson (2018) "SentencePiece: A simple and language independent subword tokenizer" — [arXiv:1808.06226](https://arxiv.org/abs/1808.06226)
 - Kudo (2018) "Subword Regularization (Unigram)" — [arXiv:1804.10959](https://arxiv.org/abs/1804.10959)

@@ -3,7 +3,6 @@ order: 0
 nav_order: 60
 ---
 
-
 # Assurance Engineering (보증 엔지니어링)
 
 ## 개요
@@ -20,34 +19,34 @@ Assurance = Safety (방어) + Evaluation & Observability (측정·관찰) + Alig
 
 ### 안전
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Assurance_Engineering/Safety/Safety\|Safety]] | 카테고리 개요 |
-| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | NeMo Guardrails, Guardrails AI, LlamaGuard |
-| [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]] | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting |
-| [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | HarmBench, PAIR, Jailbreaking 탐지, OWASP LLM Top 10, Garak/PyRIT |
+| 문서                                                                                                     | 내용                                                                          |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Safety/Safety\|Safety]]                                           | 카테고리 개요                                                                 |
+| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]             | NeMo Guardrails, Guardrails AI, LlamaGuard                                    |
+| [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]       | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting                   |
+| [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]]                                 | HarmBench, PAIR, Jailbreaking 탐지, OWASP LLM Top 10, Garak/PyRIT             |
 | [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding\|Hallucination_and_Grounding]] | 환각 탐지·근거 검증, Semantic Entropy, claim 단위 groundedness, 프로덕션 스택 |
 
 ### 평가·관찰
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Evaluation\|Evaluation]] | 카테고리 개요 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | 자동 품질 평가 — MT-Bench, RAGAS, G-Eval, Prometheus |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]] | 에이전트 실행 궤적 평가, Critic Agent, Agent Simulation |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | MMLU/HumanEval/SWE-bench, pass@k |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 개발 루프 안의 eval 작성, 3단계 평가 레이어, 머지 게이트 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]] | Preference Annotation, IAA, Chatbot Arena |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix |
+| 문서                                                                                                     | 내용                                                     |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Evaluation\|Evaluation]]                               | 카테고리 개요                                            |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                       | 자동 품질 평가 — MT-Bench, RAGAS, G-Eval, Prometheus     |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]]                   | 에이전트 실행 궤적 평가, Critic Agent, Agent Simulation  |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                           | MMLU/HumanEval/SWE-bench, pass@k                         |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]]     | 개발 루프 안의 eval 작성, 3단계 평가 레이어, 머지 게이트 |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]]                   | Preference Annotation, IAA, Chatbot Arena                |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix                         |
 
 ### 정렬·거버넌스
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance\|Alignment_and_Governance]] | 카테고리 개요 |
-| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]] | Reward Hacking, Sleeper Agents, Agentic Misalignment, Alignment Faking, AI Control |
-| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability\|Mechanistic_Interpretability]] | Sparse Autoencoders, Circuit Tracing, 모델 내부 회로 분석 |
-| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance\|AI_Governance_and_Compliance]] | RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드 |
+| 문서                                                                                                                         | 내용                                                                               |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance\|Alignment_and_Governance]]         | 카테고리 개요                                                                      |
+| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]]                     | Reward Hacking, Sleeper Agents, Agentic Misalignment, Alignment Faking, AI Control |
+| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability\|Mechanistic_Interpretability]] | Sparse Autoencoders, Circuit Tracing, 모델 내부 회로 분석                          |
+| [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance\|AI_Governance_and_Compliance]] | RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드                 |
 
 ## 용어 주석
 
@@ -88,9 +87,11 @@ Red Team 없음 → 악의적 사용자가 시스템 오용
 Assurance Engineering은 **AI 시스템을 실험에서 프로덕션으로 전환하는 관문**이다. 규제 산업(금융, 의료, 법률)에서는 이 계층이 컴플라이언스 요건의 핵심이며, B2C 서비스에서는 브랜드 신뢰의 기반이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]]
 
 ## 출처
+
 - NIST "AI Risk Management Framework — AI Risks and Trustworthiness" — [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/)
 - UK DSIT "Introduction to AI assurance" (2024-02-12) — [gov.uk](https://www.gov.uk/government/publications/introduction-to-ai-assurance/introduction-to-ai-assurance)
 - Anthropic "Effective harnesses for long-running agents" (2025-11-26) — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)

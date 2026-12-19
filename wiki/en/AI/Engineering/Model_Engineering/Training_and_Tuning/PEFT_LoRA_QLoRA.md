@@ -11,6 +11,7 @@ order: 3
 ## LoRA (Low-Rank Adaptation)
 
 ### Origin
+
 - **Authors**: Hu et al., Microsoft (2021)
 - **Paper**: "LoRA: Low-Rank Adaptation of Large Language Models" ([arXiv:2106.09685](https://arxiv.org/abs/2106.09685))
 
@@ -28,13 +29,16 @@ r  : rank (hyperparameter, usually 4~64)
 ```
 
 Since r ≪ d, the number of trainable parameters is dramatically reduced:
+
 ```
 Parameter reduction = 1 - (2 × r) / d
 Example: d=4096, r=16 → trainable parameter ratio = 0.78%
 ```
 
 ### No Inference Overhead
+
 At inference, merging W + B×A preserves the original model structure:
+
 ```python
 # Merge weights before inference
 merged_weight = original_weight + lora_B @ lora_A
@@ -42,7 +46,9 @@ merged_weight = original_weight + lora_B @ lora_A
 ```
 
 ### Where to Apply
+
 Primarily applied to Attention layers (Q, K, V, O projections) in Transformers:
+
 ```
 Multi-Head Attention:
   Q_proj: W_Q + ΔW_Q (LoRA applied)
@@ -54,10 +60,12 @@ Multi-Head Attention:
 ## QLoRA (Quantized LoRA)
 
 ### Origin
+
 - **Authors**: Dettmers et al. (2023)
 - **Paper**: "QLoRA: Efficient Finetuning of Quantized LLMs" ([arXiv:2305.14314](https://arxiv.org/abs/2305.14314))
 
 ### Core Innovation
+
 Combining LoRA with **4-bit quantization** makes fine-tuning 70B models possible on consumer-grade GPUs:
 
 ```
@@ -94,34 +102,35 @@ model = get_peft_model(model, lora_config)
 
 ## LoRA Lineage Extensions (DoRA · rsLoRA · GaLore)
 
-| Technique | Key Improvement | When to Use |
-|---|---|---|
-| **DoRA** (Weight-Decomposed LoRA, ICML 2024) | Decomposes weights into magnitude and direction, updating only direction via low-rank adapters | When convergence quality closer to Full FT is needed |
-| **rsLoRA** (Rank-Stabilized LoRA) | Scales updates by $\alpha/\sqrt{r}$ instead of $\alpha/r$ | When high-rank LoRA ($r \ge 64$) training becomes unstable |
-| **GaLore** (Gradient Low-Rank Projection, ICML 2024) | Projects **optimizer gradients** rather than weights into a low-rank subspace | Memory-efficient full-parameter-level training without adapters |
+| Technique                                            | Key Improvement                                                                                | When to Use                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| **DoRA** (Weight-Decomposed LoRA, ICML 2024)         | Decomposes weights into magnitude and direction, updating only direction via low-rank adapters | When convergence quality closer to Full FT is needed            |
+| **rsLoRA** (Rank-Stabilized LoRA)                    | Scales updates by $\alpha/\sqrt{r}$ instead of $\alpha/r$                                      | When high-rank LoRA ($r \ge 64$) training becomes unstable      |
+| **GaLore** (Gradient Low-Rank Projection, ICML 2024) | Projects **optimizer gradients** rather than weights into a low-rank subspace                  | Memory-efficient full-parameter-level training without adapters |
 
 ## Multi-LoRA Serving (S-LoRA · Punica · vLLM)
 
 Because LoRA adapters are only tens of MBs, **a single Base Model can stay resident in GPU memory while different LoRA adapters are dynamically applied per request**.
+
 - **S-LoRA / Punica / vLLM Multi-LoRA**: Batch requests for different tenants/tasks together and execute `B @ A @ x` in parallel at the kernel level, serving hundreds of fine-tuned models on a single cluster without hosting separate 70B instances per tenant.
 
 ## Other PEFT Techniques
 
-| Technique | Approach | Characteristics |
-|------|------|------|
-| **Prompt Tuning** | Add trainable soft tokens before input | Model weights completely frozen |
-| **Prefix Tuning** | Add prefix vectors to each Transformer layer | Deeper adaptation possible |
-| **Adapter** | Insert small MLPs between Transformer layers | Modular, easy to manage |
-| **IA³** | Multiply trainable vectors on K, V, FF activations | Fewer parameters |
+| Technique         | Approach                                           | Characteristics                 |
+| ----------------- | -------------------------------------------------- | ------------------------------- |
+| **Prompt Tuning** | Add trainable soft tokens before input             | Model weights completely frozen |
+| **Prefix Tuning** | Add prefix vectors to each Transformer layer       | Deeper adaptation possible      |
+| **Adapter**       | Insert small MLPs between Transformer layers       | Modular, easy to manage         |
+| **IA³**           | Multiply trainable vectors on K, V, FF activations | Fewer parameters                |
 
 ## Performance Comparison
 
-| | Full FT | LoRA | QLoRA |
-|--|---------|------|-------|
-| **Performance** | Adjusts all weights | Depends on task and adapter configuration | Depends on task and quantization configuration |
-| **GPU memory** | Stores weights, gradients and optimizer state | Stores frozen base weights and adapter state | Stores quantized base weights and adapter state |
-| **Training speed** | Baseline | Depends on implementation and workload | Depends on quantization operations and implementation |
-| **Hardware** | Depends on model and training configuration | Depends on model and adapter configuration | Depends on quantization format and memory requirements |
+|                    | Full FT                                       | LoRA                                         | QLoRA                                                  |
+| ------------------ | --------------------------------------------- | -------------------------------------------- | ------------------------------------------------------ |
+| **Performance**    | Adjusts all weights                           | Depends on task and adapter configuration    | Depends on task and quantization configuration         |
+| **GPU memory**     | Stores weights, gradients and optimizer state | Stores frozen base weights and adapter state | Stores quantized base weights and adapter state        |
+| **Training speed** | Baseline                                      | Depends on implementation and workload       | Depends on quantization operations and implementation  |
+| **Hardware**       | Depends on model and training configuration   | Depends on model and adapter configuration   | Depends on quantization format and memory requirements |
 
 ## Practical Selection Guide
 
@@ -132,9 +141,11 @@ Estimate model size, sequence length, batch size, optimizer state and activation
 PEFT is the core tool of practical AI Engineering. It democratizes LLMs by enabling small teams to customize billion-parameter models on a single GPU. LoRA adapters are interchangeable, enabling Multi-LoRA serving patterns where multiple task-specific adapters run on the same base model.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]]
 
 ## Sources
+
 - Hu et al. (2021) "LoRA: Low-Rank Adaptation of Large Language Models" — [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 - Dettmers et al. (2023) "QLoRA: Efficient Finetuning of Quantized LLMs" — [arXiv:2305.14314](https://arxiv.org/abs/2305.14314)
 - Lightning AI "Finetuning LLMs with LoRA and QLoRA: Insights from Hundreds of Experiments" — [lightning.ai](https://lightning.ai/pages/community/lora-insights/)

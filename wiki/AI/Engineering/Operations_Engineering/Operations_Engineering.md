@@ -24,25 +24,27 @@ flowchart BT
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
+| 문서                                                                                                   | 내용                                                                          |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering\|Serving_Engineering]] | 서빙 엔진 내부 최적화 — KV cache, speculative decoding, 분산 서빙, 온디바이스 |
-| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity |
-| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | AI gateway, 배포 전략, A/B, SRE, FinOps |
-| [[AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | 에이전트 운영 방법론과 도구 |
-| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]] | API 호출 측 최적화 — 캐시, 라우팅, 배칭, 스트리밍 |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 비용 절감을 자율 판단·수행하는 워처 패턴 |
+| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]]                           | Agent Runtime, Memory Bank, Gateway, Registry, Identity                       |
+| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]]                 | AI gateway, 배포 전략, A/B, SRE, FinOps                                       |
+| [[AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]]                                           | 에이전트 운영 방법론과 도구                                                   |
+| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]]                   | API 호출 측 최적화 — 캐시, 라우팅, 배칭, 스트리밍                             |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]]          | 비용 절감을 자율 판단·수행하는 워처 패턴                                      |
 
 ## 경계 정리
 
-| 인접 영역 | 그쪽이 다루는 것 |
-|---|---|
-| [[AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]] | 요청 하나를 처리하는 agent 실행 로직 — tool, sandbox, 승인 |
-| [[AI/Engineering/Assurance_Engineering/Assurance_Engineering\|Assurance Engineering]] | 안전·평가·거버넌스. 계측 표준과 tracing 플랫폼 포함 |
-| [[AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]] | 운영에서 모은 신호로 시스템을 개선하는 루프 |
+| 인접 영역                                                                             | 그쪽이 다루는 것                                           |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| [[AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]]       | 요청 하나를 처리하는 agent 실행 로직 — tool, sandbox, 승인 |
+| [[AI/Engineering/Assurance_Engineering/Assurance_Engineering\|Assurance Engineering]] | 안전·평가·거버넌스. 계측 표준과 tracing 플랫폼 포함        |
+| [[AI/Engineering/Loop_Engineering/Loop_Engineering\|Loop Engineering]]                | 운영에서 모은 신호로 시스템을 개선하는 루프                |
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]
 
 ## 출처
+
 - [[AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|Vertex AI]] — Google, "Operationalizing Generative AI on Vertex AI using MLOps" (2025-02)

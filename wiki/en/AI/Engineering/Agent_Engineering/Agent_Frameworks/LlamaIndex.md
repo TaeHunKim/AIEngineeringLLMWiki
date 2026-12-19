@@ -20,6 +20,7 @@ aliases: ["en/ai/engineering/flow_engineering/linear_flow/llamaindex"]
 ### Data Layer
 
 **Documents & Nodes**:
+
 ```python
 from llama_index.core import Document, VectorStoreIndex
 from llama_index.core.node_parser import SentenceSplitter
@@ -36,6 +37,7 @@ index = VectorStoreIndex(nodes)
 ```
 
 **SimpleDirectoryReader**: Auto-load all documents in a folder
+
 ```python
 from llama_index.core import SimpleDirectoryReader
 
@@ -90,6 +92,7 @@ retriever = AutoMergingRetriever(
 ### Sub-Question Query Engine
 
 Decompose complex questions into sub-questions:
+
 ```python
 from llama_index.core.query_engine import SubQuestionQueryEngine
 from llama_index.core.tools import QueryEngineTool
@@ -159,18 +162,19 @@ LlamaIndex's positioning as a company has since shifted. Beyond a RAG framework,
 
 ## LlamaIndex vs LangChain
 
-| Criterion | LlamaIndex | LangChain |
-|-----------|-----------|----------|
-| **Specialization** | Data indexing + RAG | General-purpose LLM pipeline |
-| **Index types** | Various (Vector, Tree, List, KG) | Mainly Vector |
-| **RAG feature depth** | Deeper | Basic |
-| **Agent support** | Basic ReAct support | Requires LangGraph |
-| **Learning curve** | Medium | High |
-| **Ecosystem size** | Smaller than LangChain | Larger |
+| Criterion             | LlamaIndex                       | LangChain                    |
+| --------------------- | -------------------------------- | ---------------------------- |
+| **Specialization**    | Data indexing + RAG              | General-purpose LLM pipeline |
+| **Index types**       | Various (Vector, Tree, List, KG) | Mainly Vector                |
+| **RAG feature depth** | Deeper                           | Basic                        |
+| **Agent support**     | Basic ReAct support              | Requires LangGraph           |
+| **Learning curve**    | Medium                           | High                         |
+| **Ecosystem size**    | Smaller than LangChain           | Larger                       |
 
 ## LlamaCloud
 
 LlamaIndex's managed cloud service:
+
 - Managed indexing pipeline
 - Automatic re-indexing (on document changes)
 - Enterprise support
@@ -180,10 +184,13 @@ LlamaIndex's managed cloud service:
 LlamaIndex is the "Swiss Army knife" of RAG pipelines. It supports complex data-LLM integration patterns from simple VectorStore-based RAG to Multi-hop RAG, hierarchical retrieval, and multi-index configurations. When data is complex or sophisticated retrieval strategies are needed, LlamaIndex is more suitable than LangChain.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]]
 
 ## Sources
+
 - LlamaIndex Official Documentation — [docs.llamaindex.ai](https://docs.llamaindex.ai)
 - LlamaIndex GitHub — [github.com/run-llama/llama_index](https://github.com/run-llama/llama_index)
 - Galileo AI "LlamaIndex Complete Guide" — [galileo.ai](https://galileo.ai/blog/llamaindex-complete-guide-rag-data-workflows-llms)
+
 1. LlamaIndex "Announcing Workflows 1.0" (2025-06-30) — [llamaindex.ai](https://www.llamaindex.ai/blog/announcing-workflows-1-0-a-lightweight-framework-for-agentic-systems)

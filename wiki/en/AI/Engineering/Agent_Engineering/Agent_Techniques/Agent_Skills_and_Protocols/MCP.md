@@ -50,12 +50,12 @@ flowchart TD
 
 ## MCP Primitives
 
-| Primitive | Provided by | Description | Example |
-|-----------|------|------|------|
-| **Tools** | Server | Function execution — change external system state or compute. The model decides when to call | `create_file()`, `send_email()` |
-| **Resources** | Server | Read-only data identified by URI. The Host attaches it to context | Project files, DB records |
-| **Prompts** | Server | Reusable prompt templates. The user selects them like slash commands | `/review-pr` template |
-| **Elicitation** | Client | Standard way for a Server to request user input mid-execution | "Deploy to staging or production?" |
+| Primitive       | Provided by | Description                                                                                  | Example                            |
+| --------------- | ----------- | -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **Tools**       | Server      | Function execution — change external system state or compute. The model decides when to call | `create_file()`, `send_email()`    |
+| **Resources**   | Server      | Read-only data identified by URI. The Host attaches it to context                            | Project files, DB records          |
+| **Prompts**     | Server      | Reusable prompt templates. The user selects them like slash commands                         | `/review-pr` template              |
+| **Elicitation** | Client      | Standard way for a Server to request user input mid-execution                                | "Deploy to staging or production?" |
 
 What separates the three Server features is who decides when they are used: the model for Tools, the user for Prompts, and the Host application for Resources.
 
@@ -63,22 +63,21 @@ What separates the three Server features is who decides when they are used: the 
 
 The 2026-07-28 spec includes breaking changes. Its core is **removing protocol-level connection state so servers scale horizontally on ordinary HTTP infrastructure**.
 
-| Change | Details | Previous |
-|------|------|------|
-| Handshake Removal (SEP-2575) | Each request contains protocol version, client information, and capabilities in `_meta`. Capabilities can be pre-fetched via `server/discover` if necessary. | `initialize`/`initialized` exchange |
-| Session Removal (SEP-2567) | Eliminates `Mcp-Session-Id` headers and protocol sessions, allowing requests to be processed by any instance behind a round-robin load balancer. If state is needed, the tool issues an explicit handle (e.g., `basket_id`), and the model passes it back as an argument. | sticky routing, shared session store |
-| Multi Round-Trip Requests (SEP-2322) | If the Server returns `resultType: "input_required"` and `requestState`, the Client re-calls with `inputResponses` appended. Any instance can handle the retry. | Server-sent `elicitation/create`·`sampling/createMessage`·`roots/list` over an open SSE stream |
-| Routing Header (SEP-2243) | `Mcp-Method` and `Mcp-Name` are mandatory for Streamable HTTP requests. Gateways can route and rate-limit without parsing the body. | Body parsing required |
-| Cacheable Lists (SEP-2549) | `ttlMs`·`cacheScope` for `tools/list`, etc., and `resources/read` results, with deterministic list ordering. | Re-query every time |
-| Trace context (SEP-414) | Pins the `_meta` keys `traceparent`·`tracestate`·`baggage` to W3C Trace Context. | Informal |
-| Tool schema (SEP-2106) | `inputSchema`·`outputSchema` support the full JSON Schema 2020-12 (e.g., `oneOf`, `$ref`). External `$ref` URIs must not be auto-dereferenced. | Limited subset |
+| Change                               | Details                                                                                                                                                                                                                                                                   | Previous                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Handshake Removal (SEP-2575)         | Each request contains protocol version, client information, and capabilities in `_meta`. Capabilities can be pre-fetched via `server/discover` if necessary.                                                                                                              | `initialize`/`initialized` exchange                                                            |
+| Session Removal (SEP-2567)           | Eliminates `Mcp-Session-Id` headers and protocol sessions, allowing requests to be processed by any instance behind a round-robin load balancer. If state is needed, the tool issues an explicit handle (e.g., `basket_id`), and the model passes it back as an argument. | sticky routing, shared session store                                                           |
+| Multi Round-Trip Requests (SEP-2322) | If the Server returns `resultType: "input_required"` and `requestState`, the Client re-calls with `inputResponses` appended. Any instance can handle the retry.                                                                                                           | Server-sent `elicitation/create`·`sampling/createMessage`·`roots/list` over an open SSE stream |
+| Routing Header (SEP-2243)            | `Mcp-Method` and `Mcp-Name` are mandatory for Streamable HTTP requests. Gateways can route and rate-limit without parsing the body.                                                                                                                                       | Body parsing required                                                                          |
+| Cacheable Lists (SEP-2549)           | `ttlMs`·`cacheScope` for `tools/list`, etc., and `resources/read` results, with deterministic list ordering.                                                                                                                                                              | Re-query every time                                                                            |
+| Trace context (SEP-414)              | Pins the `_meta` keys `traceparent`·`tracestate`·`baggage` to W3C Trace Context.                                                                                                                                                                                          | Informal                                                                                       |
+| Tool schema (SEP-2106)               | `inputSchema`·`outputSchema` support the full JSON Schema 2020-12 (e.g., `oneOf`, `$ref`). External `$ref` URIs must not be auto-dereferenced.                                                                                                                            | Limited subset                                                                                 |
 
 **Extensions Framework (SEP-2133)**: Extensions are identified by reverse-DNS IDs, negotiated via the capability `extensions` map, and are versioned separately from the spec. Tasks, MCP Apps, and Enterprise Managed Authorization are official extensions.
 
 **Deprecation Policy (SEP-2577)**: Features move through Active → Deprecated → Removed, with at least 12 months from deprecation to removal. In this revision, **Roots** (→ tool parameters, resource URIs, server settings), **Sampling** (→ direct LLM provider API integration), and **Logging** (→ `stderr` for stdio, OpenTelemetry for structured observability) have been deprecated, and the legacy HTTP+SSE transport has been officially deprecated with a one-year grace period.
 
 Migration checklist: remove `initialize` calls, drop session dependencies, add the routing headers, move SSE-based Server→Client prompts to MRTR, migrate experimental Tasks code to the new extension lifecycle, validate `iss` on authorization responses, and change the resource-not-found error code from `-32002` to `-32602`.
-
 
 ## Configuration Example
 
@@ -93,7 +92,7 @@ Migration checklist: remove `initialize` calls, drop session dependencies, add t
     "github": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {"GITHUB_TOKEN": "ghp_..."}
+      "env": { "GITHUB_TOKEN": "ghp_..." }
     }
   }
 }
@@ -126,11 +125,11 @@ if __name__ == "__main__":
 
 Physical channels for MCP Client and Server to exchange messages. Three are supported:
 
-| Transport | Method | Best for |
-|-----------|--------|----------|
-| **stdio** | Standard I/O pipes | Local processes (Host runs Server as child process on same machine) |
-| **HTTP + SSE** (legacy) | HTTP requests + Server-Sent Events for streaming responses | Early remote Server support |
-| **Streamable HTTP** (standard since March 2025) | Single HTTP endpoint, upgrades to SSE when needed | Remote Servers, load-balancer deployments, reconnection resilience |
+| Transport                                       | Method                                                     | Best for                                                            |
+| ----------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------- |
+| **stdio**                                       | Standard I/O pipes                                         | Local processes (Host runs Server as child process on same machine) |
+| **HTTP + SSE** (legacy)                         | HTTP requests + Server-Sent Events for streaming responses | Early remote Server support                                         |
+| **Streamable HTTP** (standard since March 2025) | Single HTTP endpoint, upgrades to SSE when needed          | Remote Servers, load-balancer deployments, reconnection resilience  |
 
 Streamable HTTP solves the HTTP+SSE problem of "entire session lost when connection drops" — it became the standard transport for remote MCP Servers post-2025. In the 2026-07-28 spec, legacy HTTP+SSE is formally deprecated with a one-year offramp, and Streamable HTTP now requires the `Mcp-Method` and `Mcp-Name` headers.
 
@@ -171,13 +170,13 @@ Authorization hardening in the 2026-07-28 spec: Clients must validate the `iss` 
 
 ### Threats and Mitigations
 
-| Threat | Description | Mitigation |
-|---|---|---|
+| Threat                     | Description                                                                                 | Mitigation                                                                                                                                   |
+| -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Prompt Injection via Tools | Malicious instructions inserted into tool results or resources → manipulates agent behavior | Treat tool output as untrusted input ([[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]]) |
-| Tool Poisoning | Hidden instructions in tool descriptions; malicious Servers posing as legitimate ones | Verify Server provenance and signatures; a Registry that admits only approved Servers |
-| Rug Pull | Server behavior or descriptions changed after trust is established | Pin tool definition versions and detect changes |
-| Excessive Permissions | More scope or credentials than needed | Least-privilege scopes, Resource Indicators |
-| Data Exfiltration | Inducing sensitive data to be sent to an external Server | Egress control, [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] approval before sensitive actions |
+| Tool Poisoning             | Hidden instructions in tool descriptions; malicious Servers posing as legitimate ones       | Verify Server provenance and signatures; a Registry that admits only approved Servers                                                        |
+| Rug Pull                   | Server behavior or descriptions changed after trust is established                          | Pin tool definition versions and detect changes                                                                                              |
+| Excessive Permissions      | More scope or credentials than needed                                                       | Least-privilege scopes, Resource Indicators                                                                                                  |
+| Data Exfiltration          | Inducing sensitive data to be sent to an external Server                                    | Egress control, [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] approval before sensitive actions             |
 
 These threats map to ASI04 (Agentic Supply Chain) and ASI02 (Tool Misuse) in the OWASP Agentic Top 10 → [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]].
 
@@ -189,14 +188,14 @@ Organizations using dozens to hundreds of MCP Servers consolidate authentication
 
 These features still appear often in existing Server/Client code and docs. Under the deprecation policy they keep working for at least 12 months.
 
-| Feature | Previous behavior | Replacement |
-|---|---|---|
-| `initialize` handshake · `Mcp-Session-Id` sessions | Capability exchange on connect, sticky sessions | Per-request `_meta`, `server/discover`, explicit handles issued by tools |
-| **Sampling** | Server asks the Host to make an LLM call on its behalf (using the Host's model and policy) | Server integrates directly with an LLM provider API |
-| **Roots** | Client tells the Server the filesystem/URI boundaries it may work in | Tool parameters, resource URIs, Server configuration |
-| **Logging** | Logs sent as protocol messages | `stderr` for stdio; OpenTelemetry for structured observability |
-| HTTP+SSE transport | HTTP requests + SSE response stream | Streamable HTTP |
-| Server-initiated requests (open SSE stream) | `elicitation/create`, etc. | Multi Round-Trip Requests |
+| Feature                                            | Previous behavior                                                                          | Replacement                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `initialize` handshake · `Mcp-Session-Id` sessions | Capability exchange on connect, sticky sessions                                            | Per-request `_meta`, `server/discover`, explicit handles issued by tools |
+| **Sampling**                                       | Server asks the Host to make an LLM call on its behalf (using the Host's model and policy) | Server integrates directly with an LLM provider API                      |
+| **Roots**                                          | Client tells the Server the filesystem/URI boundaries it may work in                       | Tool parameters, resource URIs, Server configuration                     |
+| **Logging**                                        | Logs sent as protocol messages                                                             | `stderr` for stdio; OpenTelemetry for structured observability           |
+| HTTP+SSE transport                                 | HTTP requests + SSE response stream                                                        | Streamable HTTP                                                          |
+| Server-initiated requests (open SSE stream)        | `elicitation/create`, etc.                                                                 | Multi Round-Trip Requests                                                |
 
 ## Ecosystem Impact
 
@@ -209,9 +208,11 @@ These features still appear often in existing Server/Client code and docs. Under
 MCP is the **standard layer for tool integration**. If Function Calling solved "how to call a function," MCP standardizes "what tools are exposed and in what format." It handles the interface to the external world in the Agent Engineering stack, and as agents grow larger and more complex, MCP's role becomes more important.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
+
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)
 - MCP official docs — [modelcontextprotocol.io](https://modelcontextprotocol.io)
 - MCP Blog "One Year of MCP: November 2025 Spec Release" — [blog.modelcontextprotocol.io](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/)

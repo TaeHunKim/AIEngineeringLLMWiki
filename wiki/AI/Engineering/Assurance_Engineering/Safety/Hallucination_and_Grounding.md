@@ -13,10 +13,10 @@ aliases: ["ai/engineering/harness_engineering/harness_safety/hallucination_and_g
 
 ## 분류
 
-| 구분 | 정의 | 예 |
-|------|------|-----|
-| **Intrinsic (faithfulness 위반)** | 주어진 소스와 **모순**되는 출력 | 문서에는 "2023년"인데 요약에 "2021년" |
-| **Extrinsic (factuality 위반)** | 소스로 **검증 불가능**하거나 세계 지식과 어긋나는 출력 | 존재하지 않는 논문·API 인용 |
+| 구분                              | 정의                                                   | 예                                    |
+| --------------------------------- | ------------------------------------------------------ | ------------------------------------- |
+| **Intrinsic (faithfulness 위반)** | 주어진 소스와 **모순**되는 출력                        | 문서에는 "2023년"인데 요약에 "2021년" |
+| **Extrinsic (factuality 위반)**   | 소스로 **검증 불가능**하거나 세계 지식과 어긋나는 출력 | 존재하지 않는 논문·API 인용           |
 
 RAG 시스템에서는 주로 **faithfulness**(검색된 컨텍스트에 충실한가)가 측정 대상이고, 컨텍스트가 없는 일반 질의에서는 **factuality**가 대상이다. 둘은 탐지 기법도 다르다 — 전자는 소스와의 대조로, 후자는 모델 자체 신호(일관성·불확실성)나 외부 지식으로 검증한다.
 
@@ -64,17 +64,19 @@ logprob 기반 신뢰도는 저렴하지만 **calibration**이 보장되지 않�
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | 품질 평가 일반(관련성·톤·정확성), judge 편향 |
+| 문서                                                                                         | 다루는 것                                            |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]           | 품질 평가 일반(관련성·톤·정확성), judge 편향         |
 | [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | 입출력 차단 인프라(NeMo, LlamaGuard), 안전·정책 위반 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | 판정형 모델과 확률 calibration |
-| **본 문서** | "주장이 근거에 의해 뒷받침되는가" — 탐지·예방·정책 |
+| [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]]            | 판정형 모델과 확률 calibration                       |
+| **본 문서**                                                                                  | "주장이 근거에 의해 뒷받침되는가" — 탐지·예방·정책   |
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]
 
 ## 출처
+
 - [1] Farquhar et al. (2024) "Detecting hallucinations in large language models using semantic entropy" — Nature 630, 625–630, [nature.com](https://www.nature.com/articles/s41586-024-07421-0)
 - [2] Manakul et al. (2023) "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection" — [arXiv:2303.08896](https://arxiv.org/abs/2303.08896)
 - [3] Min et al. (2023) "FActScore: Fine-grained Atomic Evaluation of Factual Precision" — [arXiv:2305.14251](https://arxiv.org/abs/2305.14251)

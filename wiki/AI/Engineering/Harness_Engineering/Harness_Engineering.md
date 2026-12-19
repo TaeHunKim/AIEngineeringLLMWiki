@@ -33,28 +33,28 @@ flowchart TD
 
 ## 구성요소와 문서
 
-| 구성요소 | 답하는 질문 | 문서 |
-|---|---|---|
-| Tool 실행 계약 | 모델의 요청을 어떻게 검증하고 실행하는가 | [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] |
-| 권한·hook | 도구 실행을 어떻게 제어하고 검증하는가 | [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] |
-| 승인·개입 | 어느 지점에서 사람이 멈추고 확인하는가 | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
-| Sandbox | 생성된 코드를 어디에서, 무엇에 접근할 수 있게 실행하는가 | [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] |
-| 내구 실행 | 장애·재시작·장기 대기 뒤에 어떻게 이어 가는가 | [[AI/Engineering/Harness_Engineering/Durable_Execution\|Durable_Execution]] |
-| Workbench | 작업 지침·상태·범위·검증·인계를 무엇으로 남기는가 | [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] |
-| Context 관리 | 긴 작업에서 창에 무엇을 남기는가 | [[AI/Engineering/Context_Engineering/Agentic_Context_Management\|Agentic_Context_Management]] |
-| Capability surface | 어떤 지식과 도구를 어떻게 노출하는가 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
-| Harness 개선 | 실패 trace로부터 harness를 어떻게 바꾸는가 | [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]] |
+| 구성요소           | 답하는 질문                                              | 문서                                                                                                                                                                                                     |
+| ------------------ | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tool 실행 계약     | 모델의 요청을 어떻게 검증하고 실행하는가                 | [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]]                                                                                                      |
+| 권한·hook          | 도구 실행을 어떻게 제어하고 검증하는가                   | [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]]                                                                                                                      |
+| 승인·개입          | 어느 지점에서 사람이 멈추고 확인하는가                   | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]                                                                                                                              |
+| Sandbox            | 생성된 코드를 어디에서, 무엇에 접근할 수 있게 실행하는가 | [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]]                                                                                                                                  |
+| 내구 실행          | 장애·재시작·장기 대기 뒤에 어떻게 이어 가는가            | [[AI/Engineering/Harness_Engineering/Durable_Execution\|Durable_Execution]]                                                                                                                              |
+| Workbench          | 작업 지침·상태·범위·검증·인계를 무엇으로 남기는가        | [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]                                                                                                                                  |
+| Context 관리       | 긴 작업에서 창에 무엇을 남기는가                         | [[AI/Engineering/Context_Engineering/Agentic_Context_Management\|Agentic_Context_Management]]                                                                                                            |
+| Capability surface | 어떤 지식과 도구를 어떻게 노출하는가                     | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] |
+| Harness 개선       | 실패 trace로부터 harness를 어떻게 바꾸는가               | [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]]                                                                                                                     |
 
 ## 관리형 Harness
 
 agent loop와 실행 환경을 직접 만드는 대신 vendor가 운영하는 harness를 호출할 수 있다.
 
-| 제품 | 내용 | 상태 (2026-12 기준) |
-|---|---|---|
-| **Claude Managed Agents** (Anthropic) | 관리형 인프라에서 도는 구성 가능한 agent harness. Agent·Environment·Session·Events 개념, Anthropic 관리 또는 self-hosted sandbox | Beta |
-| **OpenAI Agents API** | OpenAI가 관리하는 API로 Codex harness를 제공. session, orchestration, context compaction, recovery를 OpenAI가 맡고, tool과 실행 환경은 애플리케이션이 고른다 | 2026-09-10 public beta |
-| **Amazon Bedrock Managed Agents, powered by OpenAI** | Agents API를 AWS에 맞춘 것. OpenAI harness와 추론이 Bedrock에서 돌고, 명령·tool은 AgentCore Runtime 또는 self-hosted compute에서 실행 | 2026-04-28 limited preview 발표, AWS 제품 페이지는 Preview |
-| **Codex** (오픈소스) | Codex CLI 저장소(Apache-2.0)에 harness 코드가 공개돼 있고, App Server의 JSON-RPC로 다른 클라이언트가 같은 agent loop를 구동 | 오픈소스 |
+| 제품                                                 | 내용                                                                                                                                                         | 상태 (2026-12 기준)                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| **Claude Managed Agents** (Anthropic)                | 관리형 인프라에서 도는 구성 가능한 agent harness. Agent·Environment·Session·Events 개념, Anthropic 관리 또는 self-hosted sandbox                             | Beta                                                       |
+| **OpenAI Agents API**                                | OpenAI가 관리하는 API로 Codex harness를 제공. session, orchestration, context compaction, recovery를 OpenAI가 맡고, tool과 실행 환경은 애플리케이션이 고른다 | 2026-09-10 public beta                                     |
+| **Amazon Bedrock Managed Agents, powered by OpenAI** | Agents API를 AWS에 맞춘 것. OpenAI harness와 추론이 Bedrock에서 돌고, 명령·tool은 AgentCore Runtime 또는 self-hosted compute에서 실행                        | 2026-04-28 limited preview 발표, AWS 제품 페이지는 Preview |
+| **Codex** (오픈소스)                                 | Codex CLI 저장소(Apache-2.0)에 harness 코드가 공개돼 있고, App Server의 JSON-RPC로 다른 클라이언트가 같은 agent loop를 구동                                  | 오픈소스                                                   |
 
 관리형 harness를 쓰면 loop·compaction·recovery 구현 부담이 줄지만, 동작을 바꿀 수 있는 범위와 데이터가 처리되는 위치가 vendor 계약에 묶인다. 직접 그래프를 짜는 선택지는 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]]에서 비교한다.
 
@@ -66,17 +66,19 @@ agent loop와 실행 환경을 직접 만드는 대신 vendor가 운영하는 ha
 
 ## 경계 정리
 
-| 인접 영역 | 그쪽이 다루는 것 | Harness가 다루는 것 |
-|---|---|---|
-| [[AI/Engineering/Agent_Engineering/Agent_Engineering\|Agent Engineering]] | 목표 추구 패턴, 멀티에이전트 협업, 프레임워크 선택 | 그 패턴이 실제로 실행되는 환경과 계약 |
-| [[AI/Engineering/Context_Engineering/Context_Engineering\|Context Engineering]] | 창에 담을 내용의 선택·압축·캐시 | 그 결정을 언제 적용할지 실행하는 loop |
-| [[AI/Engineering/Assurance_Engineering/Assurance_Engineering\|Assurance Engineering]] | 안전 방어, 평가, 정렬, 거버넌스 — 믿어도 되는지의 판단 | 권한·sandbox·승인처럼 실행 경로에서 강제하는 장치 |
-| [[AI/Engineering/Operations_Engineering/Operations_Engineering\|Operations Engineering]] | 서빙, 배포 플랫폼, 비용, 운영 | 요청 하나를 처리하는 agent 실행 로직 |
+| 인접 영역                                                                                | 그쪽이 다루는 것                                       | Harness가 다루는 것                               |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| [[AI/Engineering/Agent_Engineering/Agent_Engineering\|Agent Engineering]]                | 목표 추구 패턴, 멀티에이전트 협업, 프레임워크 선택     | 그 패턴이 실제로 실행되는 환경과 계약             |
+| [[AI/Engineering/Context_Engineering/Context_Engineering\|Context Engineering]]          | 창에 담을 내용의 선택·압축·캐시                        | 그 결정을 언제 적용할지 실행하는 loop             |
+| [[AI/Engineering/Assurance_Engineering/Assurance_Engineering\|Assurance Engineering]]    | 안전 방어, 평가, 정렬, 거버넌스 — 믿어도 되는지의 판단 | 권한·sandbox·승인처럼 실행 경로에서 강제하는 장치 |
+| [[AI/Engineering/Operations_Engineering/Operations_Engineering\|Operations Engineering]] | 서빙, 배포 플랫폼, 비용, 운영                          | 요청 하나를 처리하는 agent 실행 로직              |
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval_Driven_Development]]
 
 ## 출처
+
 - Anthropic "Effective harnesses for long-running agents" (2025-11-26) — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - OpenAI "Harness engineering: leveraging Codex in an agent-first world" (2026-02-11) — [openai.com](https://openai.com/index/harness-engineering/)
 - LangChain "The Anatomy of an Agent Harness" (2026-03-10) — [langchain.com](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness)

@@ -64,9 +64,11 @@ Because an auto-generated script must never perform actions beyond its intended 
 Unlike [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]], which substitutes a cheaper model, Deterministic Task Scriptification **eliminates the LLM call entirely** where possible — giving it the largest potential savings among the three mechanisms. At the same time, its failure mode when "deterministic" is judged incorrectly is the most dangerous, so it can only be applied in practice with all three safeguards — fallback, re-review, and sandboxing — in place together.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]]
 
 ## Sources
+
 - "Agentic Compilation: Mitigating the LLM Rerun Crisis for Minimized-Inference-Cost Web Automation" (2026) — [arXiv:2604.09718](https://arxiv.org/html/2604.09718v1)
 - "Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems" (2026) — [arXiv:2607.08010](https://arxiv.org/html/2607.08010v1)
 - "Good to Go: The LOOP Skill Engine That Hits 99% Success and Slashes Token Usage by 99% via One-Shot Recording and Deterministic Replay" (2026) — [arXiv:2605.14237](https://arxiv.org/pdf/2605.14237)

@@ -1,6 +1,11 @@
 ---
 order: 2
-aliases: ["ai/engineering/flow_engineering/flow_engineering", "ai/engineering/flow_engineering/linear_flow/linear_flow", "ai/engineering/flow_engineering/graph_flow/graph_flow"]
+aliases:
+  [
+    "ai/engineering/flow_engineering/flow_engineering",
+    "ai/engineering/flow_engineering/linear_flow/linear_flow",
+    "ai/engineering/flow_engineering/graph_flow/graph_flow",
+  ]
 ---
 
 # Agent Architectures
@@ -24,11 +29,11 @@ flowchart TD
     R -->|"비가역 행동"| HITL["Human-in-the-Loop 승인"]
 ```
 
-| 비교 | 결정론적 워크플로 | 그래프·에이전트 |
-|------|------|------|
-| 흐름 | 고정된 순서 | 분기·순환 가능 |
-| 디버깅·비용 예측 | 쉬움 | 어려움 |
-| 적합 사례 | RAG QA, 요약, 추출·변환 | 검증 후 재시도, 승인 단계, 동적 도구 선택 |
+| 비교             | 결정론적 워크플로       | 그래프·에이전트                           |
+| ---------------- | ----------------------- | ----------------------------------------- |
+| 흐름             | 고정된 순서             | 분기·순환 가능                            |
+| 디버깅·비용 예측 | 쉬움                    | 어려움                                    |
+| 적합 사례        | RAG QA, 요약, 추출·변환 | 검증 후 재시도, 승인 단계, 동적 도구 선택 |
 
 패턴의 어휘는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]], 상태 전이를 코드로 표현하는 방법은 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]], 장애 복구와 장기 대기는 [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]]에서 다룬다.
 
@@ -109,22 +114,24 @@ flowchart TD
     T -->|외부 이벤트·장기 태스크| LRA[Long-running Agent]
 ```
 
-| 아키텍처 | LLM 호출 수 | 비용 | 속도 | 실행 시간 |
-|---------|-----------|------|------|---------|
-| Single | 낮음 | 낮음 | 빠름 | 초~분 |
-| Router | 낮음 | 낮음 | 빠름 | 초~분 |
-| Orchestrator+Sub | 중간~높음 | 중간~높음 | 중간 | 분 |
-| Multi-Agent 병렬 | 높음 | 높음 | 빠름 (병렬) | 분 |
-| Long-running | 가변 | 가변 | 비동기 | 시간~일 |
+| 아키텍처         | LLM 호출 수 | 비용      | 속도        | 실행 시간 |
+| ---------------- | ----------- | --------- | ----------- | --------- |
+| Single           | 낮음        | 낮음      | 빠름        | 초~분     |
+| Router           | 낮음        | 낮음      | 빠름        | 초~분     |
+| Orchestrator+Sub | 중간~높음   | 중간~높음 | 중간        | 분        |
+| Multi-Agent 병렬 | 높음        | 높음      | 빠름 (병렬) | 분        |
+| Long-running     | 가변        | 가변      | 비동기      | 시간~일   |
 
 ## AI Engineering에서의 역할
 
 에이전트 아키텍처 선택은 AI 시스템 설계의 **핵심 아키텍처 결정**이다. 단순함에서 시작하고(Single Agent), 평가로 한계가 확인된 경우에만 Orchestrator·Multi-Agent로 확장하는 것이 모범 사례다. 복잡한 아키텍처는 성능을 높일 수 있지만 디버깅·비용·실패 모드도 함께 늘어난다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
 
 ## 출처
+
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)
 - Anthropic "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)
 - LangChain Multi-agent 문서 — [docs.langchain.com](https://docs.langchain.com/oss/python/langchain/multi-agent)

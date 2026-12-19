@@ -32,12 +32,12 @@ flowchart TD
     end
 ```
 
-| | Bi-encoder | Cross-encoder | Late Interaction (ColBERT) |
-|---|---|---|---|
-| **When computed** | Query/doc encoded independently (precomputed) | Query+doc fed together (real-time) | Query/doc encoded independently, per-token vectors kept |
-| **Speed** | Very fast (ANN index possible) | Slow (one forward pass per candidate) | Medium (more storage/compute than bi-encoder) |
-| **Accuracy** | Medium (whole sentence collapsed to one vector) | High (token-level interaction) | High (token-level interaction + precomputable) |
-| **Use** | First-pass retrieval (Top-K from a large candidate pool) | Reranking (reorder a small candidate set) | First-pass retrieval + fine-grained matching at once |
+|                           | Bi-encoder                                                                                             | Cross-encoder                                                                         | Late Interaction (ColBERT)                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **When computed**         | Query/doc encoded independently (precomputed)                                                          | Query+doc fed together (real-time)                                                    | Query/doc encoded independently, per-token vectors kept                    |
+| **Speed**                 | Very fast (ANN index possible)                                                                         | Slow (one forward pass per candidate)                                                 | Medium (more storage/compute than bi-encoder)                              |
+| **Accuracy**              | Medium (whole sentence collapsed to one vector)                                                        | High (token-level interaction)                                                        | High (token-level interaction + precomputable)                             |
+| **Use**                   | First-pass retrieval (Top-K from a large candidate pool)                                               | Reranking (reorder a small candidate set)                                             | First-pass retrieval + fine-grained matching at once                       |
 | **Representative models** | Sentence-BERT, E5, BGE, Qwen3-Embedding, gemini-embedding-001, EmbeddingGemma, OpenAI text-embedding-3 | Cohere Rerank, bge-reranker, Qwen3-Reranker, evolutions of Vertex's two-tower encoder | ColBERT (Khattab & Zaharia, 2020), XTR (Lee, 2023), ColPali (Faysse, 2024) |
 
 **Practical pattern**: first-pass retrieval over a large candidate pool with a bi-encoder (Top-100~500) → reorder with a cross-encoder or late-interaction model (Top-5~20). See [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] for where the reranking stage sits in the pipeline.
@@ -87,11 +87,11 @@ If the prefix convention specified in the model card (`query:`/`passage:`, `task
 
 When one model outputs multiple representations simultaneously, index design becomes simpler.
 
-| Model | Output |
-|------|------|
-| **BGE-M3** | outputs dense + sparse (lexical weights) + multi-vector (ColBERT-style) in a single forward pass, 100+ languages, 8K context |
-| **SPLADE** | trained sparse vectors over a vocabulary — searched via inverse index, including term expansion |
-| **UEmbed** (2026) | multimodal model that outputs dense + sparse from a single checkpoint |
+| Model             | Output                                                                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **BGE-M3**        | outputs dense + sparse (lexical weights) + multi-vector (ColBERT-style) in a single forward pass, 100+ languages, 8K context |
+| **SPLADE**        | trained sparse vectors over a vocabulary — searched via inverse index, including term expansion                              |
+| **UEmbed** (2026) | multimodal model that outputs dense + sparse from a single checkpoint                                                        |
 
 The retrieval design that combines Dense (semantic) and sparse (exact term matching) is discussed in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]].
 
@@ -99,23 +99,23 @@ The retrieval design that combines Dense (semantic) and sparse (exact term match
 
 Vector DB cost is determined by `number of documents × dimensions × precision`, so both the dimensions (MRL) and the precision are reduced.
 
-| Method | Storage | Notes |
-|------|--------|------|
-| float32 | 1× | Baseline |
-| int8 (scalar) | 1/4 | Almost no quality loss |
-| binary (1-bit) | 1/32 | Two-stage configuration is common: ultra-fast 1st search using Hamming distance → rescoring with original precision |
+| Method         | Storage | Notes                                                                                                               |
+| -------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| float32        | 1×      | Baseline                                                                                                            |
+| int8 (scalar)  | 1/4     | Almost no quality loss                                                                                              |
+| binary (1-bit) | 1/32    | Two-stage configuration is common: ultra-fast 1st search using Hamming distance → rescoring with original precision |
 
 If the model supports both MRL and quantization training (e.g., Matryoshka Quantization in 2025), the quality degradation is reduced in the combination of low dimension + low precision. Index-level compression (PQ, ScaNN) is covered in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]].
 
 ## Representative Models (As of October 2026)
 
-| Model | Release Date | Features |
-|------|------|------|
-| **gemini-embedding-001** (Google) | 2025-03 | MTEB Multilingual task mean 68.32 (Reported in paper, 1st at the time). Subsequent **Gemini Embedding 2** is multimodal → [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] |
-| **Qwen3-Embedding** 0.6B/4B/8B (Alibaba) | 2025-06 | Open weights, 8B achieved MTEB Multilingual 70.58 at release. Paired with Qwen3-Reranker of the same family |
-| **EmbeddingGemma** (Google) | 2025 | 308M on-device text embedder. Second generation (740M, multimodal, 2026-10) is referenced in [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] |
-| **harrier-oss-v1** 270M/0.6B/27B (Microsoft) | 2026-03~04 | MIT License, decoder-only + last-token pooling. Based on Microsoft reports, 27B achieved MTEB Multilingual v2 74.3, 0.6B 69.0, 270M 66.5. Instruction is required for queries |
-| **BGE-M3** (BAAI) | 2024 | Integrated dense+sparse+multi-vector, multilingual |
+| Model                                        | Release Date | Features                                                                                                                                                                                                                   |
+| -------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **gemini-embedding-001** (Google)            | 2025-03      | MTEB Multilingual task mean 68.32 (Reported in paper, 1st at the time). Subsequent **Gemini Embedding 2** is multimodal → [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] |
+| **Qwen3-Embedding** 0.6B/4B/8B (Alibaba)     | 2025-06      | Open weights, 8B achieved MTEB Multilingual 70.58 at release. Paired with Qwen3-Reranker of the same family                                                                                                                |
+| **EmbeddingGemma** (Google)                  | 2025         | 308M on-device text embedder. Second generation (740M, multimodal, 2026-10) is referenced in [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]]                              |
+| **harrier-oss-v1** 270M/0.6B/27B (Microsoft) | 2026-03~04   | MIT License, decoder-only + last-token pooling. Based on Microsoft reports, 27B achieved MTEB Multilingual v2 74.3, 0.6B 69.0, 270M 66.5. Instruction is required for queries                                              |
+| **BGE-M3** (BAAI)                            | 2024         | Integrated dense+sparse+multi-vector, multilingual                                                                                                                                                                         |
 
 **Note on Ranking Interpretation**: The top rankings on the 2026 leaderboard are frequently changing with new models like KaLM-Embedding-Gemma3-12B and QZhou-Embedding. Rankings also vary depending on the aggregation site, as subsets (English v2 / Multilingual v2 / Code) and metrics (task mean / task-type mean) differ. The scores above are self-reported values from each vendor/paper, and a final comparison should be made using the HF MTEB leaderboard for the same subset just before selection.
 
@@ -155,32 +155,34 @@ General-purpose embedding models degrade on specialized terminology, internal ja
 
 ## Reranker Models
 
-| Model | Approach | Notes |
-|------|------|------|
-| **Cohere Rerank** | Cross-encoder (API) | Multilingual, no separate infrastructure needed |
-| **bge-reranker** | Cross-encoder (open source) | Self-hosted, multiple sizes (base/large) |
-| **Qwen3-Reranker** | Cross-encoder (open source) | Latest generation, multilingual, long-context support |
-| **ColBERT/ColPali family** | Late Interaction | Same model can handle first-pass retrieval and reranking |
+| Model                      | Approach                    | Notes                                                    |
+| -------------------------- | --------------------------- | -------------------------------------------------------- |
+| **Cohere Rerank**          | Cross-encoder (API)         | Multilingual, no separate infrastructure needed          |
+| **bge-reranker**           | Cross-encoder (open source) | Self-hosted, multiple sizes (base/large)                 |
+| **Qwen3-Reranker**         | Cross-encoder (open source) | Latest generation, multilingual, long-context support    |
+| **ColBERT/ColPali family** | Late Interaction            | Same model can handle first-pass retrieval and reranking |
 
 Where a reranker sits in the pipeline and how it combines with techniques like RRF (Reciprocal Rank Fusion) is covered in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] — this document focuses on **the selection criteria for the reranker model itself**.
 
 ## Boundary Definitions
 
-| Document | Scope |
-|------|-----------|
-| **This Document (Embedding_Models)** | Architecture classification of embedding/re-ranker **models**, benchmark interpretation, dimension selection, fine-tuning |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | **Multimodal embedding models** that map images, audio, and video into a single space — alignment learning, modality gap, EmbeddingGemma 2, etc. |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector_Storage]] | Infrastructure for **storing** embeddings — ANN indexes (HNSW/FAISS/ScaNN), vector DB product selection |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced_Retrieval]] | How to place re-ranking and query transformation into the search **pipeline** |
+| Document                                                                                                  | Scope                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **This Document (Embedding_Models)**                                                                      | Architecture classification of embedding/re-ranker **models**, benchmark interpretation, dimension selection, fine-tuning                        |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]]          | **Multimodal embedding models** that map images, audio, and video into a single space — alignment learning, modality gap, EmbeddingGemma 2, etc. |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector_Storage]]         | Infrastructure for **storing** embeddings — ANN indexes (HNSW/FAISS/ScaNN), vector DB product selection                                          |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced_Retrieval]] | How to place re-ranking and query transformation into the search **pipeline**                                                                    |
 
 ## Role in AI Engineering
 
 RAG, GraphRAG, semantic cache, and Agentic RAG all ultimately rest on the premise that "good embeddings already exist." If that premise goes unexamined while only the retrieval pipeline is refined, no amount of improvement to reranking, chunking, or query transformation can lift the ceiling set by the embedding model's representational power. Choosing an embedding model is a decision that RAG projects tend to make first and revisit last — often the wrong order.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced_Retrieval]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal_RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Model_Engineering/Quantization]]
 
 ## Sources
+
 - [[en/AI/sources/whitepaper_emebddings_vectorstores_v2|Embeddings & Vector Stores]] (Google, Nawalgaria/Ren/Sugnet, February 2025 — Existing sources for this wiki)
 - Kusupati et al. (2022) "Matryoshka Representation Learning" — [arXiv:2205.13147](https://arxiv.org/abs/2205.13147)
 - Khattab & Zaharia (2020) "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT" — [arXiv:2004.12832](https://arxiv.org/abs/2004.12832)

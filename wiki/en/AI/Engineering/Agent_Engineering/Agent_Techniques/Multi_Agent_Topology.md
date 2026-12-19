@@ -1,13 +1,17 @@
 ---
 order: 6
-aliases: ["en/ai/engineering/graph_engineering/multi_agent_topology", "en/ai/engineering/graph_engineering/graph_engineering"]
+aliases:
+  [
+    "en/ai/engineering/graph_engineering/multi_agent_topology",
+    "en/ai/engineering/graph_engineering/graph_engineering",
+  ]
 ---
 
 # Multi-Agent Topology
 
 ## Overview
 
-TrueFoundry defines Graph Engineering as: *"designing which nodes exist (agents, deterministic functions, routers, human checkpoints), which transitions are permitted, and how the runtime work graph forms and mutates."* This differs from knowledge-graph engineering, which structures data — **topology** is about organizational structure.
+TrueFoundry defines Graph Engineering as: _"designing which nodes exist (agents, deterministic functions, routers, human checkpoints), which transitions are permitted, and how the runtime work graph forms and mutates."_ This differs from knowledge-graph engineering, which structures data — **topology** is about organizational structure.
 
 ```mermaid
 flowchart TD
@@ -26,24 +30,24 @@ flowchart TD
 
 "Graph Engineering" is a term that emerged in the industry around July 2026. Carlos E. Perez (Intuition Machine) frames it as the latest step in the naming sequence `prompt → context → harness → loop → graph engineering`. LangChain (Sydney Runkle) disputes its novelty, saying that "composing agents as graphs is what LangGraph has been doing for three years", and the concern of designing multi-agent organizations goes back to Horling & Lesser's 2005 survey of organizational paradigms. What has changed is that **each node of the graph holds a complete agent that reasons and acts on its own**, and therefore **an organization whose shape changes at run time has to be handled as a unit of governance**.
 
-| Perspective | Core claim | Focus |
-|------|-----------|------|
-| **LangChain** | Graphs (nodes/edges/state) impose structural constraints on agent behavior. What is new is that a complete agent can sit inside a node | Implementation mechanism |
-| **TrueFoundry** | Explicitly design the topology of a multi-agent system (who exists, what they own, which transitions are permitted) | Organizational structure + governance |
-| **Eigent** | Weaving multiple feedback loops (metrics, evals, audits, policies, workflows) into a network in which they monitor, constrain, and correct one another | Network of loops |
+| Perspective     | Core claim                                                                                                                                             | Focus                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| **LangChain**   | Graphs (nodes/edges/state) impose structural constraints on agent behavior. What is new is that a complete agent can sit inside a node                 | Implementation mechanism              |
+| **TrueFoundry** | Explicitly design the topology of a multi-agent system (who exists, what they own, which transitions are permitted)                                    | Organizational structure + governance |
+| **Eigent**      | Weaving multiple feedback loops (metrics, evals, audits, policies, workflows) into a network in which they monitor, constrain, and correct one another | Network of loops                      |
 
 The design and failure modes of the loop network Eigent describes are covered in [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]].
 
 ## Node Types
 
-| Node Type | Description |
-|-----------|-------------|
-| **Agentic Node** | A full agent running an observe-reason-act-verify loop. This is LangChain's "what's new" point — a node used to be a single LLM call, but can now be an entire agent system in itself (nested agency) |
-| **Deterministic Function** | Non-agentic computation with fixed input/output rules |
-| **Router** | A branch point deciding the next node |
-| **Join** | Consolidates results from parallel paths |
-| **Tool** | An MCP server or function call. This node is often actually the boundary where the graph reaches into an MCP server operated outside the organization (or by a different team) — which node may call which MCP server, and what authentication/rate limits apply to that call, is enforced at the Gateway/Registry layer covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]. In other words, a Tool node's "edge" is the point where this document's internal organizational trust relationships hand off to MCP's authentication and audit mechanisms |
-| **Human Checkpoint** | An approval gate — the organizational-graph counterpart of [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] |
+| Node Type                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Agentic Node**           | A full agent running an observe-reason-act-verify loop. This is LangChain's "what's new" point — a node used to be a single LLM call, but can now be an entire agent system in itself (nested agency)                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Deterministic Function** | Non-agentic computation with fixed input/output rules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Router**                 | A branch point deciding the next node                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Join**                   | Consolidates results from parallel paths                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Tool**                   | An MCP server or function call. This node is often actually the boundary where the graph reaches into an MCP server operated outside the organization (or by a different team) — which node may call which MCP server, and what authentication/rate limits apply to that call, is enforced at the Gateway/Registry layer covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]. In other words, a Tool node's "edge" is the point where this document's internal organizational trust relationships hand off to MCP's authentication and audit mechanisms |
+| **Human Checkpoint**       | An approval gate — the organizational-graph counterpart of [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Edges encode **delegation, trust, and data flow** between nodes — the direction and attributes of an edge express which node can monitor, own, or veto another.
 
@@ -70,13 +74,13 @@ In a static graph, transition paths are fixed at design time. With `Send()`-base
 
 The node/edge abstraction above isn't unique to LangGraph. The major frameworks in [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] each solve the same problem — who hands control to whom — in a different way.
 
-| Framework | Topology implementation | Mapping to this document's node/edge model |
-|-----------|--------------------------|----------------------------------------------|
-| **LangGraph** | Explicit `StateGraph` — nodes and conditional edges declared directly in code, with `Send()` for runtime fan-out | Maps most directly onto this document's node/edge abstraction (see example above) |
-| **AutoGen (Actor Model)** | Asynchronous message-passing actor model, coordinated via conversational GroupChat (e.g., Planner-Executor-Critic) | Edges form implicitly as a communication graph — "who sends a message to whom" — emerging from conversation flow rather than static declaration |
-| **CrewAI** | Role-based `Crew` + `Process` (sequential/hierarchical) — each agent assigned a role and goal | The Process type itself is a topology choice: sequential is a linear chain, hierarchical corresponds to this document's Router/manager node |
-| **OpenAI Agents SDK** | `Handoff` as a first-class primitive — an agent explicitly delegates control and conversation context to another agent | A handoff *is* an edge: "which agent this one can transition to next" is expressed as the list of handoffs declared on each agent |
-| **Google ADK** | Named `Sequential`/`Parallel`/`Loop` workflow agents plus routing agents | Maps nearly 1:1 onto this document's example Router and Join |
+| Framework                 | Topology implementation                                                                                                | Mapping to this document's node/edge model                                                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LangGraph**             | Explicit `StateGraph` — nodes and conditional edges declared directly in code, with `Send()` for runtime fan-out       | Maps most directly onto this document's node/edge abstraction (see example above)                                                               |
+| **AutoGen (Actor Model)** | Asynchronous message-passing actor model, coordinated via conversational GroupChat (e.g., Planner-Executor-Critic)     | Edges form implicitly as a communication graph — "who sends a message to whom" — emerging from conversation flow rather than static declaration |
+| **CrewAI**                | Role-based `Crew` + `Process` (sequential/hierarchical) — each agent assigned a role and goal                          | The Process type itself is a topology choice: sequential is a linear chain, hierarchical corresponds to this document's Router/manager node     |
+| **OpenAI Agents SDK**     | `Handoff` as a first-class primitive — an agent explicitly delegates control and conversation context to another agent | A handoff _is_ an edge: "which agent this one can transition to next" is expressed as the list of handoffs declared on each agent               |
+| **Google ADK**            | Named `Sequential`/`Parallel`/`Loop` workflow agents plus routing agents                                               | Maps nearly 1:1 onto this document's example Router and Join                                                                                    |
 
 The common thread: despite different names and APIs, every framework is making the same underlying design decision — defining node types plus transition rules. This makes it practically useful to redraw any framework's system in terms of this document's node/edge model, whichever one you're actually using.
 
@@ -113,24 +117,26 @@ Graph-of-Agents (GoA, 2026) is a framework that models multi-LLM collaboration a
 
 On MMLU/MMLU-Pro/GPQA, GoA with only 3 selected agents outperformed baselines using all 6 agents — evidence that topology design (who participates) matters more than simply adding more agents.
 
-Where GoA is a 2026 academic attempt to *automatically discover* graph topology, Horling & Lesser's 2005 survey "A Survey of Multi-agent Organizational Paradigms" (Knowledge Engineering Review 19(4)) already catalogued organizational paradigms — hierarchy, holarchy, coalition, team, congregation, society, federation, market, matrix — twenty years earlier, and showed that organizational structure has a quantitatively significant effect on system performance. The node types and monitor/own/veto edges in this document are, in fact, close variants of the hierarchy and federation paradigms — the name "Graph Engineering" is new, but the design problem it addresses (who reports to whom, who can veto whom) has long been studied in MAS research.
+Where GoA is a 2026 academic attempt to _automatically discover_ graph topology, Horling & Lesser's 2005 survey "A Survey of Multi-agent Organizational Paradigms" (Knowledge Engineering Review 19(4)) already catalogued organizational paradigms — hierarchy, holarchy, coalition, team, congregation, society, federation, market, matrix — twenty years earlier, and showed that organizational structure has a quantitatively significant effect on system performance. The node types and monitor/own/veto edges in this document are, in fact, close variants of the hierarchy and federation paradigms — the name "Graph Engineering" is new, but the design problem it addresses (who reports to whom, who can veto whom) has long been studied in MAS research.
 
 ## Boundaries with Other Graph Concepts
 
-| Concept | What the graph means | Question it answers |
-|---|---|---|
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | Execution flow graph (StateGraph, conditional edges, cycles) | How is the graph written in code |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entity-relation) | What is retrieved |
-| Multi-Agent Topology | Organizational graph (node authority and budget, delegation, monitoring, veto) | Who can do what |
+| Concept                                                                                                                                                                                             | What the graph means                                                           | Question it answers              |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------- |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]]                                                                                                                       | Execution flow graph (StateGraph, conditional edges, cycles)                   | How is the graph written in code |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entity-relation)                                                   | What is retrieved                |
+| Multi-Agent Topology                                                                                                                                                                                | Organizational graph (node authority and budget, delegation, monitoring, veto) | Who can do what                  |
 
 ## Role in AI Engineering
 
 Once a node can contain a full agent, a multi-agent system stops being "a pipeline of LLM calls" and becomes closer to "an organization of autonomous actors." Multi-Agent Topology is the practice of designing and controlling this organization, and should be read alongside the coordination patterns and failure modes in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] — where coordination patterns describe "how agents interact," topology first defines "what structure that interaction is allowed to take."
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
 
 ## Sources
+
 - Horling, B. & Lesser, V. (2005) "A Survey of Multi-agent Organizational Paradigms" — Knowledge Engineering Review 19(4):281-316
 - TrueFoundry, ["Graph Engineering for Multi-Agent Systems: Architecture, Governance, and Observability"](https://www.truefoundry.com/blog/graph-engineering-enterprise-guide) (2026)
 - LangChain, ["3 Years of Graph Engineering with LangGraph"](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) (2026)

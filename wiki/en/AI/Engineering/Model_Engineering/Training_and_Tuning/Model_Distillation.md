@@ -34,7 +34,9 @@ Distillation (Soft Label, T=4 temperature):
 ## LLM Distillation Methods
 
 ### White-box Distillation
+
 When access to Teacher's internal representations (layer activations, attention patterns) is possible:
+
 - **MiniLLM**: Optimizes mode capture of Teacher distribution via reverse KL divergence
 - **DistilBERT**: Compresses BERT to 6 layers, retains 97% performance, 60% faster
 
@@ -46,18 +48,24 @@ loss = CrossEntropy(student_output, labels)
 ```
 
 ### Black-box Distillation
+
 Uses only Teacher's outputs (text). Since most commercial APIs (OpenAI, Anthropic, etc.) prohibit using their outputs to train competing models under their Terms of Service, production teams typically use **open-weight Teachers** (e.g., DeepSeek-R1, Qwen, large Llama models) or proprietary internal Teachers:
+
 - **Alpaca / Vicuna (early examples)**: Early research using GPT-3.5/ChatGPT conversation data
 - **Open-weight Teacher distillation**: Distilling DeepSeek-R1 (671B) reasoning chains into smaller Qwen/Llama models (1.5B–70B)
 
 ### On-Policy Distillation (GKD)
+
 Offline SFT-based distillation trains only on a fixed Teacher-generated dataset, making the Student vulnerable to **exposure bias** once it generates a wrong token at inference time. **On-Policy Distillation (Generalized Knowledge Distillation, GKD)** (Agarwal et al., ICLR 2024) aligns the Student during training using **feedback from the Teacher's logit distribution (e.g., reverse KL) evaluated on Student-generated sequences**. Adopted as standard in Gemma 2/3 and modern small open-weight model training.
 
 ### Context / Prompt Distillation
+
 Instead of feeding thousands of tokens of long system prompts, few-shot examples, and guidelines on every request, **distill the Teacher's output distribution given the long context into a Student without the context**, permanently reducing prompt token costs and TTFT.
 
 ### Chain-of-Thought Distillation
+
 Transfer Teacher's reasoning process (CoT) to Student:
+
 ```
 Teacher (GPT-4):
   Q: "Solve x² + 5x + 6 = 0"
@@ -69,12 +77,12 @@ Student (small model):
 
 ## Distillation Strategy Comparison
 
-| Strategy | Access | Effectiveness | Cost |
-|------|---------|------|------|
-| **Logit Distillation** | Teacher logits | Medium | Teacher inference cost |
-| **Feature Distillation** | Teacher internal representations | High | White-box only |
-| **Data Augmentation** | Teacher text output | Low~Medium | API call cost |
-| **CoT Distillation** | Teacher reasoning chain | High (reasoning tasks) | API cost + long sequences |
+| Strategy                 | Access                           | Effectiveness          | Cost                      |
+| ------------------------ | -------------------------------- | ---------------------- | ------------------------- |
+| **Logit Distillation**   | Teacher logits                   | Medium                 | Teacher inference cost    |
+| **Feature Distillation** | Teacher internal representations | High                   | White-box only            |
+| **Data Augmentation**    | Teacher text output              | Low~Medium             | API call cost             |
+| **CoT Distillation**     | Teacher reasoning chain          | High (reasoning tasks) | API cost + long sequences |
 
 ## Real-world Success Cases
 
@@ -85,21 +93,23 @@ Student (small model):
 
 ## Distillation vs. Quantization vs. PEFT
 
-| | Distillation | Quantization | PEFT |
-|--|------|-------|------|
-| **Purpose** | Create smaller model | Compress existing model | Specialize existing model |
-| **Output** | New model | Same-architecture model | Adapter |
+|                        | Distillation                         | Quantization                            | PEFT                                      |
+| ---------------------- | ------------------------------------ | --------------------------------------- | ----------------------------------------- |
+| **Purpose**            | Create smaller model                 | Compress existing model                 | Specialize existing model                 |
+| **Output**             | New model                            | Same-architecture model                 | Adapter                                   |
 | **Performance change** | Depends on teacher, student and task | Depends on quantization format and task | Depends on adapter configuration and task |
-| **Deployment form** | Independent model | Compressed model | Base + Adapter |
+| **Deployment form**    | Independent model                    | Compressed model                        | Base + Adapter                            |
 
 ## Role in AI Engineering
 
 Distillation satisfies the need to "reduce API costs while maintaining performance." It's a key technology for serving GPT-4-level capable small models on your own infrastructure, or embedding LLM capabilities in edge devices (mobile, IoT).
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]]
 
 ## Sources
+
 - Hinton et al. (2015) "Distilling the Knowledge in a Neural Network" — [arXiv:1503.02531](https://arxiv.org/abs/1503.02531)
 - Sanh et al. (2019) "DistilBERT" — [arXiv:1910.01108](https://arxiv.org/abs/1910.01108)
 - Agarwal et al. (ICLR 2024) "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes (GKD)" — [arXiv:2306.13649](https://arxiv.org/abs/2306.13649)

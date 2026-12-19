@@ -1,6 +1,7 @@
 ---
 order: 3
-aliases: ["en/ai/engineering/harness_engineering/alignment_and_governance/ai_governance_and_compliance"]
+aliases:
+  ["en/ai/engineering/harness_engineering/alignment_and_governance/ai_governance_and_compliance"]
 ---
 
 # AI Governance and Compliance
@@ -94,15 +95,15 @@ General-Purpose AI (GPAI) model separate regulation:
 
 The AI Act is phased in after its entry into force in August 2024. In 2026, the **Digital Omnibus on AI** (Regulation (EU) 2026/1744) postponed the application date for high-risk obligations. After a provisional agreement in May 2026, it was approved by the European Parliament (06-16) and the Council (06-29), published in the Official Journal on 07-24, and entered into force on 07-27.
 
-| Obligation | Application Date | Notes |
-|------|--------|------|
-| Prohibited practices (Art. 5), AI literacy (Art. 4) | 2025-02-02 | Omnibus eases literacy from "guaranteeing a certain level" to a "support" obligation |
-| GPAI model obligations | 2025-08-02 | No change. Clarification of enforcement authority for the AI Office |
-| Transparency obligations (Art. 50, notifying interaction with AI, etc.) | 2026-08-02 | Not postponed. Only the requirement for machine-readable labeling (watermarking, Art. 50(2)) for systems launched before 2026-08-02 is deferred until 2026-12-02 |
-| New prohibitions: AI generating non-consensual sexual images/CSAM | 2026-12-02 | Added to Art. 5 by the Omnibus. Deferral period for technical safeguards |
-| High-risk — Standalone systems (Annex III: recruitment, credit scoring, education, etc.) | **2027-12-02** | Postponed from 2026-08-02 |
-| Member-state AI regulatory sandboxes established | 2027-08-02 | Postponed from 2026-08-02 |
-| High-risk — Embedded in regulated products (Annex I: medical devices, machinery, vehicles, etc.) | **2028-08-02** | Postponed from 2027-08-02 |
+| Obligation                                                                                       | Application Date | Notes                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prohibited practices (Art. 5), AI literacy (Art. 4)                                              | 2025-02-02       | Omnibus eases literacy from "guaranteeing a certain level" to a "support" obligation                                                                             |
+| GPAI model obligations                                                                           | 2025-08-02       | No change. Clarification of enforcement authority for the AI Office                                                                                              |
+| Transparency obligations (Art. 50, notifying interaction with AI, etc.)                          | 2026-08-02       | Not postponed. Only the requirement for machine-readable labeling (watermarking, Art. 50(2)) for systems launched before 2026-08-02 is deferred until 2026-12-02 |
+| New prohibitions: AI generating non-consensual sexual images/CSAM                                | 2026-12-02       | Added to Art. 5 by the Omnibus. Deferral period for technical safeguards                                                                                         |
+| High-risk — Standalone systems (Annex III: recruitment, credit scoring, education, etc.)         | **2027-12-02**   | Postponed from 2026-08-02                                                                                                                                        |
+| Member-state AI regulatory sandboxes established                                                 | 2027-08-02       | Postponed from 2026-08-02                                                                                                                                        |
+| High-risk — Embedded in regulated products (Annex I: medical devices, machinery, vehicles, etc.) | **2028-08-02**   | Postponed from 2027-08-02                                                                                                                                        |
 
 Practical implications: Although high-risk obligations have been delayed, they have **not been cancelled**. If you provide chatbots or generative functions to the EU, the transparency obligation under Art. 50 is already in effect.
 
@@ -197,11 +198,11 @@ RSP and Preparedness Framework CBRN risk assessments practically use this benchm
 
 Some regulatory requirements are met not by output filters but by separate technical mechanisms.
 
-| Mechanism | Question it addresses | Representative techniques |
-|---|---|---|
-| **Watermarking / provenance** | Was this content made by AI? | SynthID (Google DeepMind, inserts statistical patterns into token selection probabilities), Stable Signature (Meta, embedded in image model weights), C2PA (cryptographically signed provenance metadata) |
-| **Differential privacy** | Does the model leak a specific individual's training data? | Adding controlled noise during training (DP-SGD) — guarantees via ε that the output distribution is nearly the same whether or not one individual's data is included |
-| **Fairness evaluation** | Are groups or individuals systematically treated differently? | Group / Individual / Counterfactual Fairness metrics |
+| Mechanism                     | Question it addresses                                         | Representative techniques                                                                                                                                                                                 |
+| ----------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Watermarking / provenance** | Was this content made by AI?                                  | SynthID (Google DeepMind, inserts statistical patterns into token selection probabilities), Stable Signature (Meta, embedded in image model weights), C2PA (cryptographically signed provenance metadata) |
+| **Differential privacy**      | Does the model leak a specific individual's training data?    | Adding controlled noise during training (DP-SGD) — guarantees via ε that the output distribution is nearly the same whether or not one individual's data is included                                      |
+| **Fairness evaluation**       | Are groups or individuals systematically treated differently? | Group / Individual / Counterfactual Fairness metrics                                                                                                                                                      |
 
 Because the EU AI Act's transparency obligations (Art. 50) require machine-readable marking of generated content, watermarking and C2PA are also regulatory compliance tools. Fairness criteria often cannot all be satisfied at once (the impossibility theorem of Kleinberg et al., 2016), so document which criterion takes priority given the domain and legal requirements. Unlike output filtering, differential privacy reduces the possibility of leakage at **training time**, which makes it especially important when fine-tuning on medical or financial data.
 
@@ -222,9 +223,11 @@ Governance checks before production deployment:
 AI Governance and Compliance bridges the gap between technical safety measures ([[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]], [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]]) and organizational and legal accountability. If frontier labs' voluntary pledges (RSP/Preparedness/FSF) establish the principle of "safety measures proportional to capabilities," legal regulations like the EU AI Act enforce this across the industry. For practitioners, both layers are real constraints — one through the policies of the frontier model used, the other through direct regulation of their own applications.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology (per-node governance)]]
 
 ## Sources
+
 - WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)

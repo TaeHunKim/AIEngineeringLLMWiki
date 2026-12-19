@@ -83,13 +83,13 @@ Select the error type in the following response:
 
 ## Annotation Platforms
 
-| Platform | Features | Best for |
-|----------|---------|---------|
-| **Scale AI** | Professional annotation team, high quality | Large-scale enterprise |
-| **Labelbox** | Multipurpose ML data platform | Mixed image+text |
-| **Argilla** | Open-source, LLM-specialized | Prefer self-hosting |
-| **Label Studio** | Open-source, flexible configuration | Internal team annotation |
-| **Prolific / MTurk** | Crowdsourcing | Fast large-scale collection |
+| Platform             | Features                                   | Best for                    |
+| -------------------- | ------------------------------------------ | --------------------------- |
+| **Scale AI**         | Professional annotation team, high quality | Large-scale enterprise      |
+| **Labelbox**         | Multipurpose ML data platform              | Mixed image+text            |
+| **Argilla**          | Open-source, LLM-specialized               | Prefer self-hosting         |
+| **Label Studio**     | Open-source, flexible configuration        | Internal team annotation    |
+| **Prolific / MTurk** | Crowdsourcing                              | Fast large-scale collection |
 
 ## Annotator Quality Control
 
@@ -99,6 +99,7 @@ Select the error type in the following response:
 # Annotator guidelines example
 
 ## Accuracy evaluation criteria
+
 5 (perfect): All facts accurate and verifiable
 4 (good): Mostly accurate, minor omissions
 3 (adequate): Core is correct but some errors
@@ -106,6 +107,7 @@ Select the error type in the following response:
 1 (very poor): Mostly wrong or completely irrelevant
 
 ## Handling ambiguous cases
+
 - When in doubt, give lower score
 - Consider cultural context (apply Korean cultural standards for Korean evaluation)
 - Use "skip" option when difficult to evaluate
@@ -138,6 +140,7 @@ if kappa < 0.4:
 ### Gold Standard Items
 
 Insert "trap questions" with known answers in the middle of evaluation:
+
 ```python
 def create_evaluation_batch(real_samples: list, gold_items: list) -> list:
     """Mix 90% real samples + 10% gold items with known answers"""
@@ -159,6 +162,7 @@ def check_annotator_quality(results: list, gold_positions: list) -> float:
 ## Chatbot Arena
 
 Large-scale human preference collection platform operated by LMSYS:
+
 - Compare two model responses → user selects
 - Millions voluntarily participate (crowdsourcing)
 - ELO score for model ranking
@@ -191,9 +195,11 @@ Step 4: PPO fine-tuning of LLM
 Human Evaluation is the **final quality gate for AI systems**. A cycle of rapid iteration with automated evaluation, regularly validated with human evaluation, is recommended. Human preference data collected through RLHF is the most direct input for model improvement, and the quality of this data determines final model quality.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]]
 
 ## Sources
+
 - Ouyang et al. (2022) "InstructGPT (RLHF)" — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
 - LMSYS Chatbot Arena — [chat.lmsys.org](https://chat.lmsys.org)
 - Argilla docs — [docs.argilla.io](https://docs.argilla.io)

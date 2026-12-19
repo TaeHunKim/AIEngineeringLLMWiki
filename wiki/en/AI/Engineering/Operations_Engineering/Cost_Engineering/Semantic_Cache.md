@@ -84,12 +84,12 @@ class SemanticCache:
 
 Research results (GPT Semantic Cache, 2024) [2]:
 
-| Metric | Value |
-|------|------|
-| Cache hit rate | 61.6 ~ 68.8% |
-| Hit accuracy | 97%+ |
-| Latency reduction | Instant response without API call |
-| Cost reduction | 60~70% fewer API calls for same traffic |
+| Metric            | Value                                   |
+| ----------------- | --------------------------------------- |
+| Cache hit rate    | 61.6 ~ 68.8%                            |
+| Hit accuracy      | 97%+                                    |
+| Latency reduction | Instant response without API call       |
+| Cost reduction    | 60~70% fewer API calls for same traffic |
 
 ---
 
@@ -112,12 +112,12 @@ thresholds = {
 
 Semantic caching improves speed and cost, but misconfigured similarity thresholds or cache keys can return wrong answers.
 
-| Risk | Cause | Mitigation |
-| :--- | :--- | :--- |
-| **False Positive** | Different intent with similar wording ("How to cancel order" vs "How to track order") | Raise threshold ($\ge 0.92$) + verify key entities/intent |
-| **Cross-Tenant Leakage** | Sharing cache across users/permissions | Partition cache keys by `tenant_id` / `role` |
-| **Stale Answers** | Underlying docs or DB updated while cached response persists | Set TTL + invalidate cache on document re-indexing |
-| **Time-Sensitive Queries** | Queries like "today's weather" or "current stock price" | Bypass cache via classifier or regex before lookup |
+| Risk                       | Cause                                                                                 | Mitigation                                                |
+| :------------------------- | :------------------------------------------------------------------------------------ | :-------------------------------------------------------- |
+| **False Positive**         | Different intent with similar wording ("How to cancel order" vs "How to track order") | Raise threshold ($\ge 0.92$) + verify key entities/intent |
+| **Cross-Tenant Leakage**   | Sharing cache across users/permissions                                                | Partition cache keys by `tenant_id` / `role`              |
+| **Stale Answers**          | Underlying docs or DB updated while cached response persists                          | Set TTL + invalidate cache on document re-indexing        |
+| **Time-Sensitive Queries** | Queries like "today's weather" or "current stock price"                               | Bypass cache via classifier or regex before lookup        |
 
 ---
 
@@ -126,8 +126,10 @@ Semantic caching improves speed and cost, but misconfigured similarity threshold
 Semantic Cache plays a key role in the **Runtime Optimization** layer of Loop Engineering (→ [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]). It dramatically reduces API costs in customer support, internal tools, and education platforms with many repeated questions.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]
 
 ## Sources
+
 1. GPTCache GitHub — [github.com/zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
 2. "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching" (2024) — [arXiv:2411.05276](https://arxiv.org/abs/2411.05276)

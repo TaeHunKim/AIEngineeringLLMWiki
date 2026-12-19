@@ -11,13 +11,13 @@ aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agentops"]
 
 ## 에이전트 특화 운영 과제
 
-| 과제 | 운영상 확인할 점 |
-|---|---|
+| 과제                    | 운영상 확인할 점                                     |
+| ----------------------- | ---------------------------------------------------- |
 | 동적 tool orchestration | 각 호출의 권한·버전, 인자와 결과, 실패와 재시도 기록 |
-| 상태와 memory | thread 및 tenant 격리, checkpoint 복구, 보존과 삭제 |
-| 실행 궤적 | 최종 응답뿐 아니라 tool 선택·순서와 중간 상태 추적 |
-| 비용과 지연 | 반복 호출·장기 실행 예산, timeout과 중단 조건 |
-| 외부 부작용 | 승인, idempotency, 보상 동작과 감사 추적 |
+| 상태와 memory           | thread 및 tenant 격리, checkpoint 복구, 보존과 삭제  |
+| 실행 궤적               | 최종 응답뿐 아니라 tool 선택·순서와 중간 상태 추적   |
+| 비용과 지연             | 반복 호출·장기 실행 예산, timeout과 중단 조건        |
+| 외부 부작용             | 승인, idempotency, 보상 동작과 감사 추적             |
 
 Trajectory 평가는 exact match, in-order 또는 any-order match, precision·recall 같은 지표를 사용할 수 있다. 하나의 고정 순서만 정답인 작업이 아니라면 정상적인 대안 경로가 감점되지 않는지 살펴야 한다. 계측 표준과 도구 비교는 [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability and Tracing]], 일반적인 배포·SRE·FinOps는 [[AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]]를 참고한다.
 
@@ -40,12 +40,12 @@ Trajectory 평가는 exact match, in-order 또는 any-order match, precision·re
 
 ## 경계 정리
 
-| 영역 | 담당 내용 |
-|---|---|
-| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]] | 배포 전략, gateway, SRE와 조직 차원의 비용 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability and Tracing]] | trace 계측, 표준과 관측 플랫폼 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | 개발 중 평가와 회귀 gate |
-| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | 실행 플랫폼, identity와 deployment 인프라 |
+| 영역                                                                                                     | 담당 내용                                  |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]]                   | 배포 전략, gateway, SRE와 조직 차원의 비용 |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability and Tracing]] | trace 계측, 표준과 관측 플랫폼             |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]]     | 개발 중 평가와 회귀 gate                   |
+| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]]                             | 실행 플랫폼, identity와 deployment 인프라  |
 
 ## 관련 개념
 

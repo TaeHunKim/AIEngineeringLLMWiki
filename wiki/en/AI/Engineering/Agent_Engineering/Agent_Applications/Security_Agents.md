@@ -16,12 +16,12 @@ Where [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]
 
 The final results announced on 2025-08-08 showed that a "Cyber Reasoning System (CRS)" can find vulnerabilities in open-source code and automatically generate patches [1].
 
-| Item | Result |
-|------|------|
-| Synthetic vulnerabilities | 54 of 63 found (86%), 43 patched |
-| Real (non-synthetic) vulnerabilities | 18 found, 11 patched |
-| Average cost and time | About $152 per task, 45 minutes average per patch |
-| Ranking | Team Atlanta (Georgia Tech, Samsung Research, KAIST, POSTECH) 1st, Trail of Bits 2nd, Theori 3rd |
+| Item                                 | Result                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Synthetic vulnerabilities            | 54 of 63 found (86%), 43 patched                                                                 |
+| Real (non-synthetic) vulnerabilities | 18 found, 11 patched                                                                             |
+| Average cost and time                | About $152 per task, 45 minutes average per patch                                                |
+| Ranking                              | Team Atlanta (Georgia Tech, Samsung Research, KAIST, POSTECH) 1st, Trail of Bits 2nd, Theori 3rd |
 
 All seven finalist CRSs were committed to open-source release under OSI-approved licenses. Most use a **fuzzer + LLM** hybrid structure: the fuzzer finds crashes, while the LLM writes harnesses, analyzes root causes, and generates patches.
 
@@ -58,11 +58,11 @@ The Cloud Security Alliance framed this as a "patch-to-exploit pipeline" and rec
 
 ### What This Means for Defenders
 
-| Change | Response |
-|------|------|
-| Shrinking gap between patch release and exploit | Shorter patch SLAs, pre-tested emergency change processes |
-| Mass, parallel exploration | Use SBOMs to identify impact immediately, reduce exposed surface |
-| Attackers use the same tools | Make AI-assisted code review and variant analysis a standing part of the SDLC on the defensive side too |
+| Change                                          | Response                                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Shrinking gap between patch release and exploit | Shorter patch SLAs, pre-tested emergency change processes                                               |
+| Mass, parallel exploration                      | Use SBOMs to identify impact immediately, reduce exposed surface                                        |
+| Attackers use the same tools                    | Make AI-assisted code review and variant analysis a standing part of the SDLC on the defensive side too |
 
 ## Dual-Use Governance
 
@@ -82,9 +82,11 @@ Offensive and defensive capabilities are the same technology. arXiv 2602.02595 a
 - **Regulation**: For high-risk uses and cyber-capability evaluation requirements for general-purpose models, see [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]].
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
 
 ## Sources
+
 - [1] DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)
 - [2] Google Project Zero (2024-11-01) "From Naptime to Big Sleep" — [projectzero.google](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)
 - [3] Google (2025-07-15) "A summer of security: empowering cyber defenders with AI" — [blog.google](https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/)

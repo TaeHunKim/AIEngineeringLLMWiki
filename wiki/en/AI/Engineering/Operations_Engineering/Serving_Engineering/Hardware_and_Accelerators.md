@@ -10,11 +10,11 @@ Hardware selection for LLM serving balances not only compute performance but als
 
 ## GPUs and Memory
 
-| Family | Architectural characteristics |
-|---|---|
-| NVIDIA Hopper | Architecture used by H100 and H200 with FP8 and FP16 computation in its Transformer Engine. |
-| NVIDIA Blackwell | Provides fine-grained scaling and FP4 support in its Transformer Engine. |
-| NVIDIA Vera Rubin | Combines GPUs with rack-scale interconnect and supports NVFP4 inference. |
+| Family            | Architectural characteristics                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| NVIDIA Hopper     | Architecture used by H100 and H200 with FP8 and FP16 computation in its Transformer Engine. |
+| NVIDIA Blackwell  | Provides fine-grained scaling and FP4 support in its Transformer Engine.                    |
+| NVIDIA Vera Rubin | Combines GPUs with rack-scale interconnect and supports NVFP4 inference.                    |
 
 HBM capacity affects how many weights and KV caches can be stored, while bandwidth affects how quickly data reaches the compute units. Estimate usable capacity after accounting for runtime, activations and memory required by concurrent requests. See [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] for numerical formats and their accuracy impact.
 
@@ -34,11 +34,11 @@ Placing prefill and decode on separate resources can allocate capacity to each p
 
 ## Boundaries
 
-| Adjacent area | Distinction |
-|---|---|
-| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | Covers numerical formats and accuracy-memory trade-offs. |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | Covers memory and scheduling inside a single serving pool. |
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Covers multi-device placement and KV transfer. |
+| Adjacent area                                                                                             | Distinction                                                 |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]]            | Covers numerical formats and accuracy-memory trade-offs.    |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | Covers memory and scheduling inside a single serving pool.  |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Covers multi-device placement and KV transfer.              |
 | [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On-Device Inference]] | Covers resource and thermal constraints on mobile and edge. |
 
 ## Related Concepts

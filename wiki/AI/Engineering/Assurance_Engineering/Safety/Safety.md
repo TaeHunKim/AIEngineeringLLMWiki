@@ -11,12 +11,13 @@ aliases: ["ai/engineering/harness_engineering/harness_safety/harness_safety"]
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | NeMo Guardrails, Guardrails AI, LlamaGuard |
-| [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]] | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting |
-| [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | HarmBench, PAIR, Jailbreaking 탐지, OWASP LLM Top 10, Garak/PyRIT |
-| [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding\|Hallucination_and_Grounding]] | 환각 탐지·근거 검증, Semantic Entropy, claim 단위 groundedness |
+| 문서                                                                                                     | 내용                                                              |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]             | NeMo Guardrails, Guardrails AI, LlamaGuard                        |
+| [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]       | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting       |
+| [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]]                                 | HarmBench, PAIR, Jailbreaking 탐지, OWASP LLM Top 10, Garak/PyRIT |
+| [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding\|Hallucination_and_Grounding]] | 환각 탐지·근거 검증, Semantic Entropy, claim 단위 groundedness    |
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Evaluation|Evaluation]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance|Alignment and Governance]]

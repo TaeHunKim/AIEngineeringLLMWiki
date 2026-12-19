@@ -1,6 +1,9 @@
 ---
 order: 0
-aliases: ["ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/knowledge_graph"]
+aliases:
+  [
+    "ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/knowledge_graph",
+  ]
 ---
 
 # Knowledge Graph (지식 그래프)
@@ -21,22 +24,22 @@ aliases: ["ai/engineering/context_engineering/retrieval_strategies/graphrag/know
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | 두 가지 KG 표준 — Property Graph(Neo4j) vs RDF(SPARQL) |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | 도메인 지식의 형식적 명세 — OWL, 추론 엔진 |
+| 문서                                                                                                                         | 내용                                                                                  |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]]                           | 두 가지 KG 표준 — Property Graph(Neo4j) vs RDF(SPARQL)                                |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]]                               | 도메인 지식의 형식적 명세 — OWL, 추론 엔진                                            |
 | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | 멀티에이전트가 원본 데이터로부터 KG를 자동 구축 — DeepLearning.AI, Google ADK + Neo4j |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] | Microsoft 2024 — KG + RAG 결합으로 전역 검색 실현 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]]                                               | Microsoft 2024 — KG + RAG 결합으로 전역 검색 실현                                     |
 
 ## 벡터 DB vs Knowledge Graph
 
-| 비교 | 벡터 DB | Knowledge Graph |
-|------|--------|----------------|
-| 검색 방식 | 의미적 유사도 | 관계 탐색 |
-| 강점 | 비정형 텍스트 | 구조화된 관계 |
-| 다단계 추론 | 어려움 | 자연스러움 |
-| 업데이트 | 인덱스 재구축 | 노드/엣지 추가 |
-| 최적 활용 | 문서 검색 | 엔티티 관계 질의 |
+| 비교        | 벡터 DB       | Knowledge Graph  |
+| ----------- | ------------- | ---------------- |
+| 검색 방식   | 의미적 유사도 | 관계 탐색        |
+| 강점        | 비정형 텍스트 | 구조화된 관계    |
+| 다단계 추론 | 어려움        | 자연스러움       |
+| 업데이트    | 인덱스 재구축 | 노드/엣지 추가   |
+| 최적 활용   | 문서 검색     | 엔티티 관계 질의 |
 
 ## LLM + Knowledge Graph 패턴
 
@@ -52,8 +55,10 @@ aliases: ["ai/engineering/context_engineering/retrieval_strategies/graphrag/know
 Knowledge Graph는 **LLM이 구조적 지식을 다루어야 할 때** 핵심 구성요소다. 기업 데이터(제품-카테고리-브랜드 관계), 의료 온톨로지(질병-증상-치료 관계), 법률 체계(법령-조항-판례 관계) 등에서 RAG만으로는 불가능한 정밀한 다단계 추론을 가능하게 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]
 
 ## 출처
+
 - Google "Introducing the Knowledge Graph" (2012) — [google.com/intl/es419/insidesearch](https://www.google.com/intl/es419/insidesearch/features/search/knowledge.html)
 - Hogan et al. (2021) "Knowledge Graphs" — [arxiv.org/abs/2003.02320](https://arxiv.org/abs/2003.02320)

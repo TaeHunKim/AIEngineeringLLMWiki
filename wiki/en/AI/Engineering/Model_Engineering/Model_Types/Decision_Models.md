@@ -14,24 +14,24 @@ Where [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output
 
 ## Generative vs Discriminative
 
-| Aspect | Generative LLM (System Two style) | Decision Model (System One style) |
-|--------|-----------------------------------|-----------------------------------|
-| Output | Free text → parsing | Per-option probabilities / scores / true-probability |
-| Inference | Sequential token decoding (incl. CoT) | One prefill pass, no decoding |
-| Latency / cost | Scales with output token count | Typically billed on input tokens only |
-| Format errors | Possible (retries needed) | Values outside the options are structurally impossible |
-| Explanation | Can provide reasoning | No rationale — probabilities only |
-| Best suited for | Complex reasoning, generation, explanation | Routing, classification, moderation, scoring |
+| Aspect          | Generative LLM (System Two style)          | Decision Model (System One style)                      |
+| --------------- | ------------------------------------------ | ------------------------------------------------------ |
+| Output          | Free text → parsing                        | Per-option probabilities / scores / true-probability   |
+| Inference       | Sequential token decoding (incl. CoT)      | One prefill pass, no decoding                          |
+| Latency / cost  | Scales with output token count             | Typically billed on input tokens only                  |
+| Format errors   | Possible (retries needed)                  | Values outside the options are structurally impossible |
+| Explanation     | Can provide reasoning                      | No rationale — probabilities only                      |
+| Best suited for | Complex reasoning, generation, explanation | Routing, classification, moderation, scoring           |
 
 ## Jev
 
 TypeSafe AI's Jev (early access released 2026-09-15) exposes **three question primitives** for text judgments (see below for the image-oriented Box).
 
-| Primitive | Input | Returns |
-|-----------|-------|---------|
-| **Choice** | State + list of options | Probability per option |
-| **Score** | State + ordered scale | Probability/score per scale level |
-| **Noul** | State + true/false statement | Probability that the statement is true (0–1) |
+| Primitive  | Input                        | Returns                                      |
+| ---------- | ---------------------------- | -------------------------------------------- |
+| **Choice** | State + list of options      | Probability per option                       |
+| **Score**  | State + ordered scale        | Probability/score per scale level            |
+| **Noul**   | State + true/false statement | Probability that the statement is true (0–1) |
 
 Multiple questions can be sent in parallel in one request, and responses are schema-constrained so **values outside the options cannot occur**. Training is reported to use synthetic data and **RLCD** (Reinforcement Learning for Calibrated Decisions), which optimizes **the accuracy of stated probabilities against outcomes** (a higher stated probability should mean a higher hit rate) rather than human preference. The architecture and a technical report have not been published.
 
@@ -43,15 +43,15 @@ TypeSafe's self-reported figures are 70–500ms responses, $0.042 per million in
 
 Within two weeks of Jev's release, OpenAI and Microsoft shipped APIs of the same shape. The question primitives of all three products have converged on essentially the same three kinds (true/false · choice · scale).
 
-| Aspect | Jev (TypeSafe AI) | OpenAI Decisions API | Microsoft-Decision-1 |
-|------|-------------------|----------------------|----------------------|
-| Release | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA | 2026-10-09 Microsoft Foundry |
-| Model | Undisclosed | `gpt-6-luna` only | Qwen3.5-9B post-training |
-| Primitives | Noul / Choice / Score | `predicate` / `choice` / `score` | Yes/no / multiple choice / scoring |
-| Returns | Probability per option | Per-option `probabilities` + separate `confidence`; `refusal` possible | Probability per option |
-| Input | Text (images opt-in) | Text + images (up to 128) | Text |
-| Price (1M input) | $0.042, output free | $0.10 (cached $0.01), output free | $0.042, output free |
-| Weights | Closed (hosted API) | Closed | Closed (API only) |
+| Aspect           | Jev (TypeSafe AI)       | OpenAI Decisions API                                                   | Microsoft-Decision-1               |
+| ---------------- | ----------------------- | ---------------------------------------------------------------------- | ---------------------------------- |
+| Release          | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA    | 2026-10-09 Microsoft Foundry       |
+| Model            | Undisclosed             | `gpt-6-luna` only                                                      | Qwen3.5-9B post-training           |
+| Primitives       | Noul / Choice / Score   | `predicate` / `choice` / `score`                                       | Yes/no / multiple choice / scoring |
+| Returns          | Probability per option  | Per-option `probabilities` + separate `confidence`; `refusal` possible | Probability per option             |
+| Input            | Text (images opt-in)    | Text + images (up to 128)                                              | Text                               |
+| Price (1M input) | $0.042, output free     | $0.10 (cached $0.01), output free                                      | $0.042, output free                |
+| Weights          | Closed (hosted API)     | Closed                                                                 | Closed (API only)                  |
 
 ### OpenAI Decisions API
 
@@ -69,12 +69,12 @@ As in-house case studies, Microsoft reports classifying 10,000+ pieces of Xbox f
 
 One developer compared OpenAI Decisions (beta) and Jev (v1.13.0) under identical conditions on BANKING77 77-way intent classification (770 items).
 
-| API | Guidance | Accuracy | ECE ↓ | Brier ↓ | Mean latency |
-|-----|------|--------|-------|---------|-----------|
-| Decisions | Label definitions only | 78.96% | 4.35% | 0.3163 | 144ms |
-| Jev | Label definitions only | 81.17% | 9.33% | 0.3078 | 298ms |
-| Decisions | Definitions + 2 examples per label | 84.16% | 4.63% | 0.2472 | 194ms |
-| Jev | Definitions + 2 examples per label | 85.32% | 6.50% | 0.2206 | 520ms |
+| API       | Guidance                           | Accuracy | ECE ↓ | Brier ↓ | Mean latency |
+| --------- | ---------------------------------- | -------- | ----- | ------- | ------------ |
+| Decisions | Label definitions only             | 78.96%   | 4.35% | 0.3163  | 144ms        |
+| Jev       | Label definitions only             | 81.17%   | 9.33% | 0.3078  | 298ms        |
+| Decisions | Definitions + 2 examples per label | 84.16%   | 4.63% | 0.2472  | 194ms        |
+| Jev       | Definitions + 2 examples per label | 85.32%   | 6.50% | 0.2206  | 520ms        |
 
 - **The calibration metrics disagree**: Decisions is better on ECE, Jev on Brier score. This is why a vendor's "calibrated" claim should not be judged on a single metric.
 - **With labels, trained classifiers still lead**: a MiniLM classifier fine-tuned on the same data reached 89.87%, beating both APIs.
@@ -94,12 +94,12 @@ flowchart LR
 
 ## Four Implementation Approaches
 
-| Approach | Method | Examples | Calibration | Notes |
-|----------|--------|----------|-------------|-------|
-| **Trained Decision Model** | Attach a decision head to an encoder/LLM, LoRA-tune it, or train from scratch | Laya (ModernBERT-based), Kev (Qwen3.5 LoRA + pointer head), NanoJev (0.6B scratch), pplx-decider / Clef (27B class), Microsoft-Decision-1 (Qwen3.5-9B post-training, API only) | Some report post-hoc calibration such as temperature scaling | Whether training code and data are released varies by project |
-| **Logprob wrapper** | Model stays frozen. List options in the prompt and softmax the option-token logits | mini-jev (Qwen3-4B), SemIf, openjev-sglang (prefill-only server), AnyJev (Nokia) | Most **make no calibration claim** (AnyJev is an exception — see below) | No retraining needed; can be sensitive to option order |
-| **Classic zero-shot classifier** | An NLI model or label-aware encoder takes labels at runtime | NLI-head models, GLiClass, SetFit (few-shot) | Scores are often not calibrated probabilities | Runs on CPU; suited to short-input classification |
-| **Structured output library** | Constrain any LLM's output to a schema or grammar | Outlines, Instructor, DSPy | Not applicable (no probabilities) | Types are guaranteed, but no calibrated confidence |
+| Approach                         | Method                                                                             | Examples                                                                                                                                                                       | Calibration                                                             | Notes                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Trained Decision Model**       | Attach a decision head to an encoder/LLM, LoRA-tune it, or train from scratch      | Laya (ModernBERT-based), Kev (Qwen3.5 LoRA + pointer head), NanoJev (0.6B scratch), pplx-decider / Clef (27B class), Microsoft-Decision-1 (Qwen3.5-9B post-training, API only) | Some report post-hoc calibration such as temperature scaling            | Whether training code and data are released varies by project |
+| **Logprob wrapper**              | Model stays frozen. List options in the prompt and softmax the option-token logits | mini-jev (Qwen3-4B), SemIf, openjev-sglang (prefill-only server), AnyJev (Nokia)                                                                                               | Most **make no calibration claim** (AnyJev is an exception — see below) | No retraining needed; can be sensitive to option order        |
+| **Classic zero-shot classifier** | An NLI model or label-aware encoder takes labels at runtime                        | NLI-head models, GLiClass, SetFit (few-shot)                                                                                                                                   | Scores are often not calibrated probabilities                           | Runs on CPU; suited to short-input classification             |
+| **Structured output library**    | Constrain any LLM's output to a schema or grammar                                  | Outlines, Instructor, DSPy                                                                                                                                                     | Not applicable (no probabilities)                                       | Types are guaranteed, but no calibrated confidence            |
 
 The project list above is a snapshot as of October 2026, and most are newly created projects only a few weeks old. Performance and license claims for individual projects should be verified directly before adoption.
 
@@ -156,14 +156,14 @@ This problem shares a root with the score inconsistency of LLM rerankers ([[en/A
 
 A University of Bonn team evaluated Jev v1.13.0 on 37 public datasets (sentiment, intent/topic, NLI, reading comprehension, commonsense reasoning, safety/moderation, rubric scoring). The baselines were the open-weight Qwen3.8-27B and Gemma-4-E4B, using **their next-token probabilities read directly** (i.e. the logprob wrapper approach).
 
-| Item | Result |
-|------|--------|
-| Accuracy | Ahead of Qwen on 27 of 37 datasets, ahead of Gemma on all |
-| Choice probability calibration | Pooled ECE 0.028 across 22 datasets — good |
-| Noul (true/false) probability | Slightly under-confident → lower recall, ranking metric (AUROC) still good |
-| Multi-label | Over-predicts positives (mean probability 0.209 vs actual 0.041). Tuning thresholds on 1,000 training examples improves F₁ substantially |
-| Weaknesses | Low-resource languages, noisy labels, fine-grained 5-class sentiment, legal judgments needing domain knowledge, rubric scoring of generated text |
-| Caveat | Anomalous pattern on MMLU calculation subjects → the authors could not rule out data contamination |
+| Item                           | Result                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accuracy                       | Ahead of Qwen on 27 of 37 datasets, ahead of Gemma on all                                                                                        |
+| Choice probability calibration | Pooled ECE 0.028 across 22 datasets — good                                                                                                       |
+| Noul (true/false) probability  | Slightly under-confident → lower recall, ranking metric (AUROC) still good                                                                       |
+| Multi-label                    | Over-predicts positives (mean probability 0.209 vs actual 0.041). Tuning thresholds on 1,000 training examples improves F₁ substantially         |
+| Weaknesses                     | Low-resource languages, noisy labels, fine-grained 5-class sentiment, legal judgments needing domain knowledge, rubric scoring of generated text |
+| Caveat                         | Anomalous pattern on MMLU calculation subjects → the authors could not rule out data contamination                                               |
 
 The authors state as limitations that the open models were scored in a single pass without reasoning, so their performance may be understated, and that the results are specific to one version (1.13.0).
 
@@ -183,28 +183,30 @@ flowchart TD
 
 ## Boundary Definitions
 
-| Document | Scope |
-|------|-----------|
-| **This Document (Decision_Models)** | Model classes and implementation methods that **return calibrated probabilities** without generating text |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | Defining the types of generative LLMs themselves (base/instruct/reasoning) — Decision Model is an alternative that does not use that generation path |
-| [[en/AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]] | Distinguishing between JSON/Schema/semantic validation, provider contracts, and failure handling |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | Evaluating generative LLMs with evidence — Slow and expensive, but explainable |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | Pair scoring models like Cross-encoder — Discriminative models specialized in retrieval relevance |
-| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | Model selection strategies based on difficulty — Decision Model can be used as such a router itself |
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | Designing input/output safety mechanisms — Decision Model is a candidate for that adjudicator |
+| Document                                                                                                                     | Scope                                                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **This Document (Decision_Models)**                                                                                          | Model classes and implementation methods that **return calibrated probabilities** without generating text                                            |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]]                             | Defining the types of generative LLMs themselves (base/instruct/reasoning) — Decision Model is an alternative that does not use that generation path |
+| [[en/AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]]                                                | Distinguishing between JSON/Schema/semantic validation, provider contracts, and failure handling                                                     |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                                        | Evaluating generative LLMs with evidence — Slow and expensive, but explainable                                                                       |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]]                                       | Pair scoring models like Cross-encoder — Discriminative models specialized in retrieval relevance                                                    |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | Model selection strategies based on difficulty — Decision Model can be used as such a router itself                                                  |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]                              | Designing input/output safety mechanisms — Decision Model is a candidate for that adjudicator                                                        |
 
 ## Role in AI Engineering
 
 A Decision Model is a component that replaces the "short judgment" calls scattered through agent and RAG pipelines (routing, relevance checks, policy checks, evaluation scoring) with **low-latency, low-cost, calibrated probabilities**. However, it cannot replace the reasoning and explanation abilities of a generative LLM, so it must be designed together with a structure that hands uncertain cases outside the threshold to a larger model or a human. Before adoption, it is essential to **measure calibration (ECE) and threshold performance yourself on your own domain data**.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]]
 
 ## Sources
+
 - Deußer, Sparrenberg, Sifa (2026) "Evaluating and Benchmarking the System One Model Jev" — [arXiv:2609.37647](https://arxiv.org/html/2609.37647v1)
 - Arize, "TypeSafe Jev: Can Decision Models Replace LLM Judges?" — [arize.com](https://arize.com/blog/typesafe-jev-llm-judge/)
 - Glean, "Jev and the return of the zero-shot classifier" — [glean.com](https://www.glean.com/blog/jev-zero-shot-classifier)
-- "Jev (AI model)" — [Wikipedia](https://en.wikipedia.org/wiki/Jev_(AI_model))
+- "Jev (AI model)" — [Wikipedia](<https://en.wikipedia.org/wiki/Jev_(AI_model)>)
 - TechCrunch, "OpenAI's Jev clone could help the frontier lab stop its swarming agents" (2026-09-30) — [techcrunch.com](https://techcrunch.com/2026/09/30/openais-jev-clone-could-help-the-frontier-lab-stop-its-swarming-agents/)
 - Evalgent, "OpenAI Decisions API vs Jev: Pricing, Probabilities, Voice" (summary of OpenAI's official guides as of 2026-10-07) — [evalgent.com](https://www.evalgent.com/blog/openai-decisions-api-vs-jev-voice-agents)
 - "OpenAI Decisions API: How Does Jev's Big-Lab Competitor Fare?" (2026-10-08, BANKING77 comparison — single sample, beta) — [stacktoheap.com](https://stacktoheap.com/blog/2026/10/08/jev-the-decisions-strike-back/)

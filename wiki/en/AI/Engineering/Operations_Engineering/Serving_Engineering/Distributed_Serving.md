@@ -60,6 +60,7 @@ Check first:
 ```
 
 The reported figures (based on the 2026-09 vLLM blog, all under specific hardware/workload conditions) are as follows:
+
 - 2× L40S, 8k prompts: at 0.4 req/s, collocated p99 ITL jumped from 23 to 169 ms, while P/D disaggregation stayed at 25–52 ms. In exchange, P/D median TTFT was worse at 2.2 s versus 0.7 s collocated.
 - AMD MoRI-IO (Qwen3-235B-A22B-FP8, 8× MI300X, 8 req/s): 73 out of 100 requests met both TTFT of 1 second and ITL of 50 ms, representing about 2.4 times the goodput versus 30 collocated.
 - llm-d (gpt-oss-120b, 16× H200): Average end-to-end latency decreased by about 59%, and P95 decreased by about 67% compared with aggregated replicas on the same GPUs.
@@ -122,20 +123,22 @@ Multi-region deployment:
 
 ## Boundaries
 
-| Document | Covers |
-|------|-----------|
-| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | Optimizing memory/batching **within the same GPU (pool)** |
-| **This document (Distributed_Serving)** | Physically separating and scaling resources **across multiple GPUs and multiple regions** |
+| Document                                                                                                  | Covers                                                                                    |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference Internals]] | Optimizing memory/batching **within the same GPU (pool)**                                 |
+| **This document (Distributed_Serving)**                                                                   | Physically separating and scaling resources **across multiple GPUs and multiple regions** |
 
 ## Role in AI Engineering
 
 Disaggregated Serving and TP/PP/EP are the next tier of optimization that emerges at a scale single-GPU optimization ([[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]]) alone can't handle — extremely large models, extremely high-throughput services. For organizations that reach this tier, the infrastructure configuration itself becomes as important an architectural decision as model performance.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]
 [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]]
 
 ## Sources
+
 - NVIDIA "Dynamo: Disaggregated Serving" — [developer.nvidia.com](https://developer.nvidia.com/blog/introducing-nvidia-dynamo/)
 - The llm-d project — [llm-d.ai](https://llm-d.ai)
 - vLLM Blog "Taking vLLM Apart: A Practical Guide to Disaggregated Serving" (2026-09-29) — [vllm.ai](https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide)

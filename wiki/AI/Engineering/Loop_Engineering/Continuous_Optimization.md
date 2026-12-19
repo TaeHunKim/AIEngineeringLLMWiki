@@ -98,12 +98,12 @@ print(runner.analyze()["winner"])  # b: 첫 원소가 아니라 평균으로 비
 
 ## 변경 단위와 Rollback
 
-| 변경 대상 | 함께 기록할 것 | 실패 시 대응 |
-|---|---|---|
-| Prompt / DSPy artifact | 모델 ID, prompt hash, data split, metric | 이전 artifact 복원 |
-| Retrieval | embedding model, index version, chunking/filter | index와 query 측 설정을 함께 복원 |
-| Fine-tuning | base model, dataset, objective, checkpoint | baseline으로 traffic 복원 |
-| Tool / Memory | schema, policy, data migration | 외부 side effect와 데이터 호환성 별도 확인 |
+| 변경 대상              | 함께 기록할 것                                  | 실패 시 대응                               |
+| ---------------------- | ----------------------------------------------- | ------------------------------------------ |
+| Prompt / DSPy artifact | 모델 ID, prompt hash, data split, metric        | 이전 artifact 복원                         |
+| Retrieval              | embedding model, index version, chunking/filter | index와 query 측 설정을 함께 복원          |
+| Fine-tuning            | base model, dataset, objective, checkpoint      | baseline으로 traffic 복원                  |
+| Tool / Memory          | schema, policy, data migration                  | 외부 side effect와 데이터 호환성 별도 확인 |
 
 ## RLVR과 Test-Time Compute의 위치
 
@@ -116,9 +116,11 @@ Test-Time Compute는 추론 시 후보 생성·탐색·검증에 계산을 배�
 Continuous Optimization은 개선 아이디어를 검증 가능한 배포 변경으로 연결한다. 후보의 최고 점수보다 재현성, held-out 성능, rollback 가능성을 우선한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop_Engineering/Loop_Networks_and_Anchors]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
 
 ## 출처
+
 - SciPy, [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) — Welch 검정과 독립 표본 가정
 - Khattab et al. (2023), [DSPy](https://arxiv.org/abs/2310.03714)
 - Shao et al. (2024), [DeepSeekMath](https://arxiv.org/abs/2402.03300)

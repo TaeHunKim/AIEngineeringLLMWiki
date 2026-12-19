@@ -21,12 +21,12 @@ flowchart LR
     METHOD --> UNI["Unigram<br/>큰 어휘에서 시작해 확률 기반으로 축소"]
 ```
 
-| 방식 | 병합 기준 | 대표 사용처 |
-|------|-----------|-----------|
-| **BPE** | 가장 빈번한 인접 문자/바이트 쌍을 반복적으로 병합 | GPT 계열(tiktoken), 대다수 오픈소스 LLM |
-| **WordPiece** | 병합 시 언어모델 가능도가 최대가 되는 쌍 선택 | BERT 계열 |
-| **SentencePiece** | 공백을 포함한 원문을 언어 비의존적으로 처리(unigram 또는 BPE 알고리즘 위에 구축) | 다국어 모델, T5, LLaMA |
-| **Byte-level fallback** | 어휘에 없는 문자는 UTF-8 바이트 단위로 분해 | 대다수 최신 토크나이저의 안전망 — "토크나이즈 불가능한 문자열"을 없앰 |
+| 방식                    | 병합 기준                                                                        | 대표 사용처                                                           |
+| ----------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **BPE**                 | 가장 빈번한 인접 문자/바이트 쌍을 반복적으로 병합                                | GPT 계열(tiktoken), 대다수 오픈소스 LLM                               |
+| **WordPiece**           | 병합 시 언어모델 가능도가 최대가 되는 쌍 선택                                    | BERT 계열                                                             |
+| **SentencePiece**       | 공백을 포함한 원문을 언어 비의존적으로 처리(unigram 또는 BPE 알고리즘 위에 구축) | 다국어 모델, T5, LLaMA                                                |
+| **Byte-level fallback** | 어휘에 없는 문자는 UTF-8 바이트 단위로 분해                                      | 대다수 최신 토크나이저의 안전망 — "토크나이즈 불가능한 문자열"을 없앰 |
 
 ## 어휘 크기의 트레이드오프
 
@@ -92,20 +92,22 @@ flowchart LR
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Tokenization)** | 토크나이저 **자체**의 알고리즘, 어휘 크기 트레이드오프, 언어별 효율 |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 토큰 단위 **비용을 최적화**하는 라우팅·캐싱·감사 전략 |
-| [[AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt_Caching]] | 토큰 **경계**를 이용해 캐시 브레이크포인트를 설계하는 방법 |
+| 문서                                                                                          | 다루는 것                                                           |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **본 문서 (Tokenization)**                                                                    | 토크나이저 **자체**의 알고리즘, 어휘 크기 트레이드오프, 언어별 효율 |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 토큰 단위 **비용을 최적화**하는 라우팅·캐싱·감사 전략               |
+| [[AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt_Caching]]                         | 토큰 **경계**를 이용해 캐시 브레이크포인트를 설계하는 방법          |
 
 ## AI Engineering에서의 역할
 
 토크나이저는 프롬프트를 쓰는 순간부터 API 비용이 청구되는 순간까지 보이지 않게 개입하는 계층이다. 다국어 서비스, 특히 한국어 서비스를 설계할 때 토큰 효율 불이익을 무시하면 영어 기준으로 추정한 비용·컨텍스트 예산이 실제 운영에서 크게 벗어난다. 모델 선택·라우팅 전략을 짤 때 "이 모델의 토크나이저가 우리 서비스 언어에서 얼마나 효율적인가"는 벤치마크 점수 못지않게 실질적인 선택 기준이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]]
 
 ## 출처
+
 - Sennrich et al. (2016) "Neural Machine Translation of Rare Words with Subword Units (BPE)" — [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)
 - Kudo & Richardson (2018) "SentencePiece: A simple and language independent subword tokenizer" — [arXiv:1808.06226](https://arxiv.org/abs/1808.06226)
 - Kudo (2018) "Subword Regularization (Unigram)" — [arXiv:1804.10959](https://arxiv.org/abs/1804.10959)

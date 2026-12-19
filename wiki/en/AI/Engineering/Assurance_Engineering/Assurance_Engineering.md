@@ -3,7 +3,6 @@ order: 0
 nav_order: 60
 ---
 
-
 # Assurance Engineering
 
 ## Overview
@@ -20,34 +19,34 @@ The documents fall into three groups. **Safety** is the defense layer that block
 
 ### Safety
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Safety\|Safety]] | Category Overview |
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | NeMo Guardrails, Guardrails AI, LlamaGuard |
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]] | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting |
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | HarmBench, PAIR, Jailbreaking Detection, OWASP LLM Top 10, Garak/PyRIT |
+| Document                                                                                                    | Content                                                                                                         |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Safety\|Safety]]                                           | Category Overview                                                                                               |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]             | NeMo Guardrails, Guardrails AI, LlamaGuard                                                                      |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]       | Lethal Trifecta, Rule of Two, CaMeL, Dual-LLM, Spotlighting                                                     |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]]                                 | HarmBench, PAIR, Jailbreaking Detection, OWASP LLM Top 10, Garak/PyRIT                                          |
 | [[en/AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding\|Hallucination_and_Grounding]] | Hallucination Detection/Groundedness Verification, Semantic Entropy, claim-level groundedness, Production Stack |
 
 ### Evaluation & Observability
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Evaluation\|Evaluation]] | Category Overview |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | Automated Quality Evaluation — MT-Bench, RAGAS, G-Eval, Prometheus |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]] | Agent Execution Trajectory Evaluation, Critic Agent, Agent Simulation |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | MMLU/HumanEval/SWE-bench, pass@k |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | Writing evals inside the development loop, three evaluation layers, merge gates |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]] | Preference Annotation, IAA, Chatbot Arena |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix |
+| Document                                                                                                    | Content                                                                         |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Evaluation\|Evaluation]]                               | Category Overview                                                               |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                       | Automated Quality Evaluation — MT-Bench, RAGAS, G-Eval, Prometheus              |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]]                   | Agent Execution Trajectory Evaluation, Critic Agent, Agent Simulation           |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                           | MMLU/HumanEval/SWE-bench, pass@k                                                |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]]     | Writing evals inside the development loop, three evaluation layers, merge gates |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]]                   | Preference Annotation, IAA, Chatbot Arena                                       |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix                                                |
 
 ### Alignment & Governance
 
-| Document | Content |
-|------|------|
-| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance\|Alignment_and_Governance]] | Category Overview |
-| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]] | Reward Hacking, Sleeper Agents, Agentic Misalignment, Alignment Faking, AI Control |
-| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability\|Mechanistic_Interpretability]] | Sparse Autoencoders, Circuit Tracing, Model Internal Circuit Analysis |
-| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance\|AI_Governance_and_Compliance]] | RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, Model Card |
+| Document                                                                                                                        | Content                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance\|Alignment_and_Governance]]         | Category Overview                                                                  |
+| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research\|Alignment_Research]]                     | Reward Hacking, Sleeper Agents, Agentic Misalignment, Alignment Faking, AI Control |
+| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability\|Mechanistic_Interpretability]] | Sparse Autoencoders, Circuit Tracing, Model Internal Circuit Analysis              |
+| [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance\|AI_Governance_and_Compliance]] | RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, Model Card                |
 
 ## Terminology Note
 
@@ -88,9 +87,11 @@ No red teaming    → malicious users can abuse the system
 Assurance Engineering is **the gate that moves an AI system from experiment to production**. In regulated industries (finance, healthcare, legal) it is central to compliance requirements, and in B2C services it is the basis of brand trust.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]]
 
 ## Sources
+
 - NIST "AI Risk Management Framework — AI Risks and Trustworthiness" — [airc.nist.gov](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/)
 - UK DSIT "Introduction to AI assurance" (2024-02-12) — [gov.uk](https://www.gov.uk/government/publications/introduction-to-ai-assurance/introduction-to-ai-assurance)
 - Anthropic "Effective harnesses for long-running agents" (2025-11-26) — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)

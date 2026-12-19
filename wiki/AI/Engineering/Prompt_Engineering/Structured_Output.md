@@ -10,10 +10,10 @@ order: 5
 
 ## 세 가지 보장 구분
 
-| 수준 | 확인하는 것 | 보장하지 않는 것 |
-|---|---|---|
-| 유효한 JSON | JSON parser가 읽을 수 있음 | 필수 key·타입·정답 여부 |
-| Schema 준수 | 지원되는 schema 제약에 부합 | 값의 사실성·업무 규칙·실행 권한 |
+| 수준        | 확인하는 것                        | 보장하지 않는 것                  |
+| ----------- | ---------------------------------- | --------------------------------- |
+| 유효한 JSON | JSON parser가 읽을 수 있음         | 필수 key·타입·정답 여부           |
+| Schema 준수 | 지원되는 schema 제약에 부합        | 값의 사실성·업무 규칙·실행 권한   |
 | 의미적 검증 | source와 일치, 업무 invariant 만족 | 별도 검증 없이 자동 확보되지 않음 |
 
 Prompt만으로 JSON을 요청하는 것과 API의 constrained generation은 다르다. JSON Mode도 JSON Schema 준수와 동일하지 않다. 모델이 만든 `confidence` 숫자는 calibration을 검증하기 전까지 정답 확률이 아니다.
@@ -22,11 +22,11 @@ Prompt만으로 JSON을 요청하는 것과 API의 constrained generation은 다
 
 2026-11-01 공식 문서 확인 기준이다. 모델·endpoint·SDK 버전별 지원 조건을 고정하고, 요청을 보내기 전에 해당 모델의 지원 여부를 확인한다.
 
-| Provider / API | 구조화 응답 | 별도로 처리할 것 |
-|---|---|---|
-| OpenAI Responses | `text.format`의 JSON Schema 또는 SDK `responses.parse(text_format=...)` | refusal, incomplete, schema subset |
-| OpenAI Chat Completions | `response_format` | Responses와 request/response shape가 다름 |
-| Anthropic Messages | `output_config.format` | stop reason, refusal, max tokens, 지원 schema 제약 |
+| Provider / API          | 구조화 응답                                                             | 별도로 처리할 것                                   |
+| ----------------------- | ----------------------------------------------------------------------- | -------------------------------------------------- |
+| OpenAI Responses        | `text.format`의 JSON Schema 또는 SDK `responses.parse(text_format=...)` | refusal, incomplete, schema subset                 |
+| OpenAI Chat Completions | `response_format`                                                       | Responses와 request/response shape가 다름          |
+| Anthropic Messages      | `output_config.format`                                                  | stop reason, refusal, max tokens, 지원 schema 제약 |
 
 Anthropic의 assistant prefilling은 schema 보장이 아니며 JSON structured outputs와 함께 사용할 수 없다. 예전 `output_format` beta 예제를 새 API에 그대로 적용하지 않는다. Strict tool input은 구조화된 최종 답변과 별개 기능이며, tool 호출은 [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]]에서 다룬다.
 
@@ -94,14 +94,14 @@ Pydantic의 local validator가 provider의 JSON Schema subset에 그대로 대�
 
 ## 실패 처리와 Retry
 
-| 실패 | 처리 원칙 |
-|---|---|
-| Refusal | 별도 상태로 반환; schema 오류로 숨기거나 무조건 재시도하지 않음 |
-| Incomplete / token limit | 원인과 budget을 확인; 부분 JSON을 완성본으로 취급하지 않음 |
-| Unsupported schema / parameter | schema·SDK·모델 호환성 수정 |
-| 429 / 일시적 네트워크 오류 | 제한된 retry·backoff·deadline; 비용도 추적 |
-| Local validation 실패 | 오류 종류를 제한해 repair 또는 사용자 확인; 전체 retry 횟수 제한 |
-| Schema는 맞지만 사실이 틀림 | source 대조·업무 규칙 검증; 형식 retry만으로 해결하지 않음 |
+| 실패                           | 처리 원칙                                                        |
+| ------------------------------ | ---------------------------------------------------------------- |
+| Refusal                        | 별도 상태로 반환; schema 오류로 숨기거나 무조건 재시도하지 않음  |
+| Incomplete / token limit       | 원인과 budget을 확인; 부분 JSON을 완성본으로 취급하지 않음       |
+| Unsupported schema / parameter | schema·SDK·모델 호환성 수정                                      |
+| 429 / 일시적 네트워크 오류     | 제한된 retry·backoff·deadline; 비용도 추적                       |
+| Local validation 실패          | 오류 종류를 제한해 repair 또는 사용자 확인; 전체 retry 횟수 제한 |
+| Schema는 맞지만 사실이 틀림    | source 대조·업무 규칙 검증; 형식 retry만으로 해결하지 않음       |
 
 Streaming 중에는 완성되지 않은 object를 최종 결과로 확정하지 않는다. Instructor 같은 wrapper는 validation·retry를 편하게 만들지만 provider 지원 범위나 사실성 검증 책임을 없애지는 않는다.
 
@@ -116,9 +116,11 @@ Tool Use는 **실행 요청**이고 Structured Output은 **출력 계약**이다
 구조화 출력은 모델 결과와 소프트웨어 사이의 인터페이스를 명확하게 한다. Schema validation, 의미 검증, 실패 상태 처리를 함께 설계해야 신뢰할 수 있는 데이터 흐름이 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling_Controls]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained_Decoding]]
 
 ## 출처
+
 - OpenAI, [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - Anthropic, [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - Pydantic, [Models](https://docs.pydantic.dev/latest/concepts/models/)

@@ -69,14 +69,14 @@ Measure per-request cost and budget burn, then adjust policies against quality a
 
 ## Optimization Strategy Summary (Application Layer)
 
-| Strategy | What it reduces | Most effective when | Caveat |
-|------|----------|-------------|-----------|
-| Prompt Caching | Input price, TTFT | Long fixed prefixes (system prompt, tools, documents) | Changing the prefix invalidates the cache |
-| Semantic Cache | Number of calls | FAQ-like traffic with many repeated questions | False positives; never reuse personalized responses |
-| Model Routing | Price | Traffic with a wide difficulty distribution | Quality drops on routing errors |
-| Batch API | Price | Latency-tolerant bulk work | Unsuitable for real-time paths |
-| Context Compression | Input tokens | Long retrieval results and conversation history | Loss of key information |
-| Streaming | Perceived latency | Long responses | Cost unchanged |
+| Strategy            | What it reduces   | Most effective when                                   | Caveat                                              |
+| ------------------- | ----------------- | ----------------------------------------------------- | --------------------------------------------------- |
+| Prompt Caching      | Input price, TTFT | Long fixed prefixes (system prompt, tools, documents) | Changing the prefix invalidates the cache           |
+| Semantic Cache      | Number of calls   | FAQ-like traffic with many repeated questions         | False positives; never reuse personalized responses |
+| Model Routing       | Price             | Traffic with a wide difficulty distribution           | Quality drops on routing errors                     |
+| Batch API           | Price             | Latency-tolerant bulk work                            | Unsuitable for real-time paths                      |
+| Context Compression | Input tokens      | Long retrieval results and conversation history       | Loss of key information                             |
+| Streaming           | Perceived latency | Long responses                                        | Cost unchanged                                      |
 
 Effect sizes vary greatly with traffic characteristics, so measure per-request cost, p95 latency and quality metrics before and after adoption. Optimizations inside the serving engine (PagedAttention, RadixAttention, Speculative Decoding, Disaggregated Serving) are covered in [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]].
 
@@ -85,9 +85,11 @@ Effect sizes vary greatly with traffic characteristics, so measure per-request c
 Runtime Optimization is the engineering that **makes AI services economically sustainable**. API-side optimizations (caching, routing, batching) and self-hosting serving engine internal optimizations ([[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]]) are different layers, and both must be considered together to minimize Total Cost of Ownership (TCO). For gateway and deployment strategy organizational-level production operations, see [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]].
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]]
 
 ## Sources
+
 - Ong et al. (ICLR 2025) "RouteLLM: Learning to Route LLMs with Preference Data" — [arxiv.org/abs/2406.18665](https://arxiv.org/abs/2406.18665)
 - LangChain Caching docs — [python.langchain.com](https://python.langchain.com/docs/how_to/llm_caching/)
 - Anthropic "Reducing LLM API Costs" — [anthropic.com/docs](https://docs.anthropic.com/en/docs/build-with-claude/caching)

@@ -80,9 +80,11 @@ NVIDIA's serving engine, which aggressively leverages the low-precision compute 
 PagedAttention, Continuous Batching, and RadixAttention are built into nearly every production serving engine today, so practitioners rarely implement them directly. Understanding these internals still matters, though, because of **matching engine choice to workload characteristics** — knowing that SGLang (with its strong RadixAttention) suits agent workloads with heavy prefix sharing, while vLLM (with mature PagedAttention) suits general-purpose workloads with mixed request lengths, requires understanding what's happening under the hood.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]
 
 ## Sources
+
 - Kwon et al. (2023) "Efficient Memory Management for LLM Serving with PagedAttention" — [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)
 - Zheng et al. (2024) "SGLang: Efficient Execution of Structured Language Model Programs" — [arXiv:2312.07104](https://arxiv.org/abs/2312.07104)
 - Dao et al. (2022) "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness" — [arXiv:2205.14135](https://arxiv.org/abs/2205.14135)

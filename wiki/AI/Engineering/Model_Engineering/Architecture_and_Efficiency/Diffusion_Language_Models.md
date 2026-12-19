@@ -43,25 +43,25 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 
 ## 2026 모델 지형
 
-| 모델 | 형태 | 핵심 사실 |
-|------|------|-----------|
-| **DiffusionGemma** (Google, 2026-06-10) | 오픈웨이트, Apache 2.0, 실험 모델 | Gemma 4 기반 26B MoE(활성 3.8B). 한 forward pass에 256 토큰 블록을 병렬 생성. 단일 H100에서 1000+ tok/s, RTX 5090에서 700+ tok/s, AR Gemma 4 대비 최대 4배. 양자화 시 18GB VRAM. vLLM·MLX·Transformers 지원 [4] |
-| **Gemini Diffusion** (Google DeepMind) | 실험 데모 | 샘플링 1479 tok/s(오버헤드 0.84초 별도). Gemini 2.0 Flash-Lite 대비 HumanEval 89.6% vs 90.2%로 비슷하나 GPQA Diamond 40.4% vs 56.5%로 낮음 [5] |
-| **Inception Mercury** (상용 API) | 비공개 가중치 | 2026-02-24 Mercury 2를 첫 diffusion 기반 reasoning 모델로 발표 [6]. OpenAI 호환 API, AWS Bedrock·Azure Foundry 제공. 에이전트 루프·실시간 음성·코드 편집을 주 용도로 제시 [7] |
-| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | 오픈웨이트 MoE dLLM | 35B 전체(활성 3B). 블록 단위 병렬 디퓨전 생성에 Gated Delta Networks와 양방향 블록 어텐션을 결합해 에이전트·코딩 워크로드와 빠른 추론을 목표로 함 [9] |
+| 모델                                             | 형태                              | 핵심 사실                                                                                                                                                                                                       |
+| ------------------------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DiffusionGemma** (Google, 2026-06-10)          | 오픈웨이트, Apache 2.0, 실험 모델 | Gemma 4 기반 26B MoE(활성 3.8B). 한 forward pass에 256 토큰 블록을 병렬 생성. 단일 H100에서 1000+ tok/s, RTX 5090에서 700+ tok/s, AR Gemma 4 대비 최대 4배. 양자화 시 18GB VRAM. vLLM·MLX·Transformers 지원 [4] |
+| **Gemini Diffusion** (Google DeepMind)           | 실험 데모                         | 샘플링 1479 tok/s(오버헤드 0.84초 별도). Gemini 2.0 Flash-Lite 대비 HumanEval 89.6% vs 90.2%로 비슷하나 GPQA Diamond 40.4% vs 56.5%로 낮음 [5]                                                                  |
+| **Inception Mercury** (상용 API)                 | 비공개 가중치                     | 2026-02-24 Mercury 2를 첫 diffusion 기반 reasoning 모델로 발표 [6]. OpenAI 호환 API, AWS Bedrock·Azure Foundry 제공. 에이전트 루프·실시간 음성·코드 편집을 주 용도로 제시 [7]                                   |
+| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | 오픈웨이트 MoE dLLM               | 35B 전체(활성 3B). 블록 단위 병렬 디퓨전 생성에 Gated Delta Networks와 양방향 블록 어텐션을 결합해 에이전트·코딩 워크로드와 빠른 추론을 목표로 함 [9]                                                           |
 
 별도로 dLLM을 직접 생성 모델이 아니라 **AR 모델의 병렬 draft 모델(dLLM-as-drafter)**로 활용하는 접근(예: DFlash)은 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]에서 다룬다.
 
 ## 트레이드오프
 
-| 축 | AR | dLLM |
-|----|----|------|
-| 지연시간 (단일 요청) | 토큰 수에 비례 | 디노이징 단계 수에 비례 — 짧음 |
-| 품질 (추론·지식) | 기준 | 같은 계열 AR보다 낮은 경우가 많음 (GPQA 격차, DiffusionGemma도 최고 품질 용도엔 AR Gemma 4 권장) |
-| 고동시성 서빙 | continuous batching으로 GPU 포화 | 이미 연산 포화 상태라 **배치가 커질수록 이득 감소** [4] |
-| KV cache | 표준 | 블록 단위 근사 필요 |
-| 길이 | 가변 | 블록 단위로 가변 |
-| 구조화 출력 | grammar 마스킹 성숙 | 비순차 생성과 grammar 제약의 결합은 아직 초기 |
+| 축                   | AR                               | dLLM                                                                                             |
+| -------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| 지연시간 (단일 요청) | 토큰 수에 비례                   | 디노이징 단계 수에 비례 — 짧음                                                                   |
+| 품질 (추론·지식)     | 기준                             | 같은 계열 AR보다 낮은 경우가 많음 (GPQA 격차, DiffusionGemma도 최고 품질 용도엔 AR Gemma 4 권장) |
+| 고동시성 서빙        | continuous batching으로 GPU 포화 | 이미 연산 포화 상태라 **배치가 커질수록 이득 감소** [4]                                          |
+| KV cache             | 표준                             | 블록 단위 근사 필요                                                                              |
+| 길이                 | 가변                             | 블록 단위로 가변                                                                                 |
+| 구조화 출력          | grammar 마스킹 성숙              | 비순차 생성과 grammar 제약의 결합은 아직 초기                                                    |
 
 핵심은 **dLLM의 이득은 "요청 하나를 빨리 끝내는 것"** 이라는 점이다. AR 서빙이 메모리 대역폭에 묶여 GPU 연산을 남기는 저동시성·로컬 환경에서 가장 크고, 이미 대규모 배치로 GPU를 꽉 채운 클라우드 서빙에서는 줄어든다.
 
@@ -79,9 +79,11 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 dLLM은 "더 똑똑한 모델"이 아니라 **지연시간-품질 곡선의 다른 점**을 제공한다. 에이전트 시스템 설계자는 모델 선택을 품질 하나로 하지 않고, 호출 유형별로 지연 예산을 정한 뒤 AR·dLLM·speculative decoding 중 어디에 둘지 결정하게 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## 출처
+
 - [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)
 - [2] Arriola et al. (2025) "Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models" (ICLR 2025 Oral) — [arXiv:2503.09573](https://arxiv.org/abs/2503.09573)
 - [3] Wu et al. (2025) "Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding" — [arXiv:2505.22618](https://arxiv.org/abs/2505.22618)

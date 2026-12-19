@@ -26,11 +26,11 @@ flowchart LR
 
 Robot control operates in high-frequency (10–50Hz), high-degree-of-freedom (DoF) continuous spaces rather than discrete text sequences.
 
-| Action Representation | Mechanism | Strengths | Limitations |
-|---|---|---|---|
-| **Discrete Action Tokenization** (early RT-2, base OpenVLA) | Quantize continuous coordinates into 256 bins generated autoregressively as VLM tokens | Reuses standard VLM training pipelines directly | Quantization error, weak multimodal action distributions, autoregressive latency |
-| **Action Chunking + Parallel L1 Regression** (OpenVLA-OFT [2]) | Predicts $K$-step action chunks in parallel via continuous regression heads | Large inference speedup and smoother trajectories | Limited expressiveness for multimodal dexterous distributions |
-| **Flow Matching / Diffusion Action Head** ($\pi_0$ [3]) | Conditions a flow-matching or diffusion head on VLM representations to denoise continuous action chunks | Smooth continuous control, captures multimodal bimanual dexterity | Requires careful denoising step latency budgeting |
+| Action Representation                                          | Mechanism                                                                                               | Strengths                                                         | Limitations                                                                      |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **Discrete Action Tokenization** (early RT-2, base OpenVLA)    | Quantize continuous coordinates into 256 bins generated autoregressively as VLM tokens                  | Reuses standard VLM training pipelines directly                   | Quantization error, weak multimodal action distributions, autoregressive latency |
+| **Action Chunking + Parallel L1 Regression** (OpenVLA-OFT [2]) | Predicts $K$-step action chunks in parallel via continuous regression heads                             | Large inference speedup and smoother trajectories                 | Limited expressiveness for multimodal dexterous distributions                    |
+| **Flow Matching / Diffusion Action Head** ($\pi_0$ [3])        | Conditions a flow-matching or diffusion head on VLM representations to denoise continuous action chunks | Smooth continuous control, captures multimodal bimanual dexterity | Requires careful denoising step latency budgeting                                |
 
 ## System 1 / System 2 Dual-Process Architectures
 
@@ -47,30 +47,32 @@ Real-time robotics simultaneously requires **long-horizon semantic reasoning (se
 
 ## Major Ecosystem Landscape
 
-| Family | Organization | Key Characteristics |
-|---|---|---|
-| **OpenVLA / OpenVLA-OFT** | Stanford / Open-Source | 7B open-weight VLA [1]; optimized fine-tuning recipe (OFT) combining parallel decoding, action chunking, and continuous regression [2] |
-| **$\pi_0$ / $\pi_{0.5}$ / $\pi_{0.7}$** | Physical Intelligence | VLM + Flow Matching action head [3]; heterogeneous co-training for open-world generalization [4] and steerable generalist control |
-| **Cosmos / GR00T** | NVIDIA | World Foundation Model platform for Physical AI (Cosmos [5], Cosmos-Reason1 [6], omnimodal Cosmos 3 [7]) and humanoid foundation models |
-| **Gemini Robotics** | Google DeepMind | Multimodal robotics suite combining embodied reasoning (System 2) with low-level execution policies (System 1) |
+| Family                                  | Organization           | Key Characteristics                                                                                                                     |
+| --------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **OpenVLA / OpenVLA-OFT**               | Stanford / Open-Source | 7B open-weight VLA [1]; optimized fine-tuning recipe (OFT) combining parallel decoding, action chunking, and continuous regression [2]  |
+| **$\pi_0$ / $\pi_{0.5}$ / $\pi_{0.7}$** | Physical Intelligence  | VLM + Flow Matching action head [3]; heterogeneous co-training for open-world generalization [4] and steerable generalist control       |
+| **Cosmos / GR00T**                      | NVIDIA                 | World Foundation Model platform for Physical AI (Cosmos [5], Cosmos-Reason1 [6], omnimodal Cosmos 3 [7]) and humanoid foundation models |
+| **Gemini Robotics**                     | Google DeepMind        | Multimodal robotics suite combining embodied reasoning (System 2) with low-level execution policies (System 1)                          |
 
 ## Boundary Clarification
 
-| Document | Scope |
-|---|---|
-| **This document (World Models & VLA)** | Physical dynamics forecasting (World Models) and continuous robotic control (VLA/WAM) architectures |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal Models]] | General VLMs and audio/video understanding and generation models |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] | Software agents operating digital screens and GUIs rather than physical hardware |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Verifiable reward environment design for reinforcement learning |
+| Document                                                                                            | Scope                                                                                               |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **This document (World Models & VLA)**                                                              | Physical dynamics forecasting (World Models) and continuous robotic control (VLA/WAM) architectures |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal Models]]            | General VLMs and audio/video understanding and generation models                                    |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] | Software agents operating digital screens and GUIs rather than physical hardware                    |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]]           | Verifiable reward environment design for reinforcement learning                                     |
 
 ## Role in AI Engineering
 
 World Models and VLAs extend the output space of AI Engineering from "tokens and API calls" to **spatiotemporal physical simulation and continuous motor control**. Techniques proven in digital agent engineering—multimodal pre-training, synthetic data curation, System 1/2 layering, and simulation-based verification ([[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]])—transfer directly into physical systems here.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
+
 - [1] Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)
 - [2] Kim, Finn & Liang (2025) "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success (OpenVLA-OFT)" — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645)
 - [3] Black et al. (Physical Intelligence, 2024) "π₀: A Vision-Language-Action Flow Model for General Robot Control" — [arXiv:2410.24164](https://arxiv.org/abs/2410.24164)

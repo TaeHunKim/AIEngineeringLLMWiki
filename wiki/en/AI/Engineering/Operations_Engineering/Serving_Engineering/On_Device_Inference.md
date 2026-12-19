@@ -13,12 +13,12 @@ Where [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_I
 
 ## Constraints
 
-| Constraint | Datacenter | On-device |
-|------|-----------|-----------|
-| Memory | 80–192GB HBM | 8–32GB shared memory (shared with OS and apps) |
-| Memory bandwidth | Several TB/s | Tens to ~a hundred-plus GB/s — the ceiling on decode speed |
-| Power / thermal | Rack cooling | A few W, passive cooling — **thermal throttling under sustained load** |
-| Concurrency | Batches of hundreds of requests | Usually 1 |
+| Constraint       | Datacenter                      | On-device                                                              |
+| ---------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| Memory           | 80–192GB HBM                    | 8–32GB shared memory (shared with OS and apps)                         |
+| Memory bandwidth | Several TB/s                    | Tens to ~a hundred-plus GB/s — the ceiling on decode speed             |
+| Power / thermal  | Rack cooling                    | A few W, passive cooling — **thermal throttling under sustained load** |
+| Concurrency      | Batches of hundreds of requests | Usually 1                                                              |
 
 Decode reads all weights for every token, so **tok/s ≈ memory bandwidth / model size (bytes)**. On-device, therefore, **quantized size in bytes** rather than parameter count determines speed.
 
@@ -33,10 +33,10 @@ Decode reads all weights for every token, so **tok/s ≈ memory bandwidth / mode
 
 The assumption that NPUs are always faster can be wrong. Research shows that **the answer differs by workload stage and metric**.
 
-| Study | Setup | Findings |
-|------|------|------|
-| Prieto & Abad (2025) [1] | Intel/ARM CPU, NVIDIA GPU, RaiderChip NPU, SLMs | Specialized backends beat general-purpose CPUs, and NPUs lead on both performance and EDP (energy-delay product). Low-power ARM CPUs are competitive on energy |
-| Li et al. (2026) [2] | Snapdragon 8 Gen 3, llama.cpp, Q4_0 3–8B | **CPU beats the NPU in prefill by up to 1.6×**. In decode, the NPU's matrix ops are 1.55–1.67× faster but the end-to-end gain is only 1.05–1.2×. Full NPU offload raises energy use by up to 51% |
+| Study                          | Setup                                                                               | Findings                                                                                                                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prieto & Abad (2025) [1]       | Intel/ARM CPU, NVIDIA GPU, RaiderChip NPU, SLMs                                     | Specialized backends beat general-purpose CPUs, and NPUs lead on both performance and EDP (energy-delay product). Low-power ARM CPUs are competitive on energy                                              |
+| Li et al. (2026) [2]           | Snapdragon 8 Gen 3, llama.cpp, Q4_0 3–8B                                            | **CPU beats the NPU in prefill by up to 1.6×**. In decode, the NPU's matrix ops are 1.55–1.67× faster but the end-to-end gain is only 1.05–1.2×. Full NPU offload raises energy use by up to 51%            |
 | Edge sustained load (2026) [3] | Qwen 2.5 1.5B 4-bit, iPhone 16 Pro / Galaxy S24 Ultra / Pi 5 + Hailo-10H / RTX 4050 | iPhone loses nearly half its throughput within two iterations; on the S24 Ultra the OS pins a GPU frequency floor that terminates inference. Hailo-10H sustains 6.9 tok/s under 2 W with near-zero variance |
 
 Practical implications:
@@ -49,11 +49,11 @@ Practical implications:
 
 Runtimes provided by mobile OSes and chip vendors take over model distribution and hardware acceleration.
 
-| Stack | Target | Characteristics |
-|---|---|---|
-| **LiteRT-LM** (Google AI Edge) | Android, Linux, macOS, Raspberry Pi, NPUs | Runs Gemma 4 E2B/E4B and others. 2- and 4-bit weights and memory-mapped per-layer embeddings run E2B in under 1.5GB on some devices. CLI and Python bindings with tool calling |
-| **Apple Foundation Models framework** | iOS / iPadOS / macOS 26+ | Calls the ~3B on-device model built into the OS via a Swift API. Guided generation via `@Generable` types, plus tool calling. Apps don't need to bundle a model |
-| **Android AICore / Gemini Nano** | Supported Android devices | A system model managed by the OS, shared by apps |
+| Stack                                 | Target                                    | Characteristics                                                                                                                                                                |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **LiteRT-LM** (Google AI Edge)        | Android, Linux, macOS, Raspberry Pi, NPUs | Runs Gemma 4 E2B/E4B and others. 2- and 4-bit weights and memory-mapped per-layer embeddings run E2B in under 1.5GB on some devices. CLI and Python bindings with tool calling |
+| **Apple Foundation Models framework** | iOS / iPadOS / macOS 26+                  | Calls the ~3B on-device model built into the OS via a Swift API. Guided generation via `@Generable` types, plus tool calling. Apps don't need to bundle a model                |
+| **Android AICore / Gemini Nano**      | Supported Android devices                 | A system model managed by the OS, shared by apps                                                                                                                               |
 
 LiteRT-LM reported Gemma 4 E2B at 133 prefill / 7.6 decode tok/s on a Raspberry Pi 5 CPU and 3,700 prefill / 31 decode tok/s on a Qualcomm Dragonwing IQ8 NPU — the same shape as the research above: prefill speeds up greatly on the NPU while decode stays bandwidth-bound and differs little.
 
@@ -85,9 +85,11 @@ A low-concurrency environment is the classic case where AR decode is bound by me
 - **Security**: Assume weights on the device can be extracted. Do not put secrets in system prompts or tool permissions.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]
 
 ## Sources
+
 - [1] Prieto & Abad (2025) "Edge Deployment of Small Language Models, a comprehensive comparison of CPU, GPU and NPU backends" — [arXiv:2511.22334](https://arxiv.org/abs/2511.22334)
 - [2] Li, Qi & Chen (2026) "When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference" — [arXiv:2605.27435](https://arxiv.org/abs/2605.27435)
 - [3] (2026) "LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load" — [arXiv:2603.23640](https://arxiv.org/abs/2603.23640)

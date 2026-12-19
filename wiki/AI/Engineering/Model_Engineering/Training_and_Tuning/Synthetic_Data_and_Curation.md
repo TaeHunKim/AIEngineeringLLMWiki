@@ -18,14 +18,14 @@ flowchart LR
     S4 --> S5["학습 데이터셋"]
 ```
 
-| 기법 | 방식 | 특징 |
-|------|------|------|
-| **Self-Instruct** | 소수 시드 태스크 → LLM이 스스로 새 instruction·response 생성 | 최초의 합성 instruction tuning 데이터 생성법 (Wang et al., 2022) |
-| **Evol-Instruct** | 기존 instruction을 LLM으로 "진화"(복잡도 증가·제약 추가·심화) | WizardLM 계열, 난이도 분포를 인위적으로 넓힘 |
-| **프론티어 모델 distillation** | GPT-5/Claude/Gemini 같은 최상위 모델의 응답을 그대로 SFT 데이터로 사용 | 2025~2026년 실무에서 가장 흔한 경로 — 사람이 쓰는 것보다 품질·비용 모두 유리 |
-| **Function-calling trace 생성** | 에이전트가 도구를 호출하는 궤적을 합성 태스크로 생성 | 에이전트 SFT/RLVR용 데이터의 핵심 소스, [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]]와 연결 |
-| **RAG QA 페어 생성** | 문서 코퍼스에서 (질문, 근거 문단, 답변) 삼중항을 LLM으로 자동 생성 | retrieval-grounded 파인튜닝 데이터 |
-| **Constitutional AI 데이터** | 모델이 스스로 유해 응답을 비판·수정한 기록을 학습 데이터로 사용 | 안전 정렬 데이터 생성, [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] 참고 |
+| 기법                            | 방식                                                                   | 특징                                                                                                                                  |
+| ------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Self-Instruct**               | 소수 시드 태스크 → LLM이 스스로 새 instruction·response 생성           | 최초의 합성 instruction tuning 데이터 생성법 (Wang et al., 2022)                                                                      |
+| **Evol-Instruct**               | 기존 instruction을 LLM으로 "진화"(복잡도 증가·제약 추가·심화)          | WizardLM 계열, 난이도 분포를 인위적으로 넓힘                                                                                          |
+| **프론티어 모델 distillation**  | GPT-5/Claude/Gemini 같은 최상위 모델의 응답을 그대로 SFT 데이터로 사용 | 2025~2026년 실무에서 가장 흔한 경로 — 사람이 쓰는 것보다 품질·비용 모두 유리                                                          |
+| **Function-calling trace 생성** | 에이전트가 도구를 호출하는 궤적을 합성 태스크로 생성                   | 에이전트 SFT/RLVR용 데이터의 핵심 소스, [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]]와 연결 |
+| **RAG QA 페어 생성**            | 문서 코퍼스에서 (질문, 근거 문단, 답변) 삼중항을 LLM으로 자동 생성     | retrieval-grounded 파인튜닝 데이터                                                                                                    |
+| **Constitutional AI 데이터**    | 모델이 스스로 유해 응답을 비판·수정한 기록을 학습 데이터로 사용        | 안전 정렬 데이터 생성, [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] 참고              |
 
 ## Judge 필터링 — 가장 큰 레버
 
@@ -74,20 +74,22 @@ Judge는 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Synthetic_Data_and_Curation)** | **학습 데이터셋 자체를 생성·정제**하는 방법 — Self-Instruct, judge 필터링, dedup, decontamination |
-| [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] | **프로덕션 운영 중 발생하는 피드백 데이터**를 다시 학습에 순환시키는 루프 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | 데이터가 아니라 **가중치 수준**에서 Teacher→Student 지식을 옮기는 기법 |
+| 문서                                                                                            | 다루는 것                                                                                         |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **본 문서 (Synthetic_Data_and_Curation)**                                                       | **학습 데이터셋 자체를 생성·정제**하는 방법 — Self-Instruct, judge 필터링, dedup, decontamination |
+| [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]]                                | **프로덕션 운영 중 발생하는 피드백 데이터**를 다시 학습에 순환시키는 루프                         |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | 데이터가 아니라 **가중치 수준**에서 Teacher→Student 지식을 옮기는 기법                            |
 
 ## AI Engineering에서의 역할
 
 파인튜닝·RLVR·증류 모두 "좋은 학습 데이터"를 전제로 한다. 모델 아키텍처나 학습 알고리즘을 아무리 정교하게 골라도, 입력 데이터의 품질이 낮으면 그 상한을 넘어설 수 없다("garbage in, garbage out"). 2025~2026년 데이터 큐레이션이 별도 전문 영역으로 분화된 이유가 여기에 있다 — 데이터 생성·필터링 파이프라인 자체가 모델 성능을 좌우하는 독립 변수가 되었기 때문이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]
 
 ## 출처
+
 - Wang et al. (2022) "Self-Instruct: Aligning Language Models with Self-Generated Instructions" — [arXiv:2212.10560](https://arxiv.org/abs/2212.10560)
 - Xu et al. (2023) "WizardLM: Empowering Large Language Models to Follow Complex Instructions (Evol-Instruct)" — [arXiv:2304.12244](https://arxiv.org/abs/2304.12244)
 - Bai et al. (2022) "Constitutional AI: Harmlessness from AI Feedback" — [arXiv:2212.08073](https://arxiv.org/abs/2212.08073)

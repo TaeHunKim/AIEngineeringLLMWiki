@@ -32,17 +32,18 @@ flowchart TD
 ### 빈 결과의 신뢰 원칙 (Trust in Empty Results)
 
 에이전트 검색에서 결정적인 설계 속성은 **도구가 빈 결과를 돌려줬을 때 이를 신뢰할 수 있는가**다.
+
 - **Vector RAG의 모호성**: 검색 점수가 낮거나 원하는 결과가 안 나왔을 때, 해당 내용이 코퍼스에 진짜 없는 것인지 임베딩 모델·청킹이 놓친 것인지 에이전트가 판별할 수 없다.
 - **결정론적 `grep`/LSP의 확실성**: 현재 작업 트리에서 특정 심볼에 대해 `ripgrep`이 0건을 반환하면 해당 문자열이 실제로 없음을 확신하고 즉시 다른 가설(별칭, 동적 생성, 설정 파일)로 전략을 전환할 수 있다.
 
 ## 도구 계층별 역할
 
-| 탐색 도구 | 대상 | 강점 | 한계 |
-|---|---|---|---|
-| **`glob` / 파일 트리** | 경로·파일명 구조 | 프로젝트 레이아웃·테스트 위치 즉시 파악 | 파일 내부 내용 미확인 |
-| **`grep` / `ripgrep`** | 전체 텍스트·정규식 | 실시간 작업 트리 반영, 밀리초 단위 정확 매칭, 빈 결과 신뢰 | 의미적 동의어·추상 개념 질의("결제 로직 어디?")에 취약 |
-| **AST (`tree-sitter`) / LSP** | 구문 트리·심볼 정의·참조 | 정확한 정의 점프, 호출 그래프·타입 시그니처 추적 | 언어별 파서·언어 서버 기동 비용 |
-| **경량 시맨틱 인덱스 (선택)** | 개념·자연어 설명 | 추상 질의의 초기 진입점 후보 탐색 | 동기화 비용, 식별자 정밀도 한계 |
+| 탐색 도구                     | 대상                     | 강점                                                       | 한계                                                   |
+| ----------------------------- | ------------------------ | ---------------------------------------------------------- | ------------------------------------------------------ |
+| **`glob` / 파일 트리**        | 경로·파일명 구조         | 프로젝트 레이아웃·테스트 위치 즉시 파악                    | 파일 내부 내용 미확인                                  |
+| **`grep` / `ripgrep`**        | 전체 텍스트·정규식       | 실시간 작업 트리 반영, 밀리초 단위 정확 매칭, 빈 결과 신뢰 | 의미적 동의어·추상 개념 질의("결제 로직 어디?")에 취약 |
+| **AST (`tree-sitter`) / LSP** | 구문 트리·심볼 정의·참조 | 정확한 정의 점프, 호출 그래프·타입 시그니처 추적           | 언어별 파서·언어 서버 기동 비용                        |
+| **경량 시맨틱 인덱스 (선택)** | 개념·자연어 설명         | 추상 질의의 초기 진입점 후보 탐색                          | 동기화 비용, 식별자 정밀도 한계                        |
 
 실무 코딩 에이전트(Claude Code, Codex, Cursor Agent 등)는 **경량 저장소 안내 파일(`AGENTS.md`) + 결정론적 `grep`/`glob`/LSP 탐색**을 주축으로 삼고, 대규모 모노레포의 추상적 개념 질의에만 선택적으로 시맨틱 검색을 보조 결합하는 하이브리드 구성을 채택한다.
 
@@ -50,13 +51,13 @@ flowchart TD
 
 컨텍스트를 외부에서 공급하는 방식은 세 축으로 비교할 수 있다.
 
-| 구분 | Traditional / Vector RAG | Agentic Filesystem Search | Compiled Knowledge (LLM Wiki / OKF) |
-|---|---|---|---|
-| **지식 준비 시점** | 사전 청킹·임베딩 인덱싱 | **인덱싱 없음** (실시간 파일 직접 탐색) | 사전 요약·교차참조로 마크다운 지식 베이스 컴파일 |
-| **탐색 방식** | 질의당 1회 Top-K 유사도 조회 | 에이전트의 다단계 도구 루프 (`grep`·`read`·LSP) | 인덱스(`index.md`)·상호 링크를 따라 구조적 탐색 |
-| **최신성** | 재인덱싱 주기에 종속 | **항상 최신** (라이브 작업 트리) | 소스 인제스트·업데이트 주기에 종속 |
-| **강점 도메인** | 대규모 비정형 PDF·문서 코퍼스 | 코드베이스, 설정, 로그, 빠르게 변하는 로컬 파일 | 반복 참조되는 도메인 지식, 연구 노트, 조직 Runbook |
-| **주요 비용** | 임베딩·벡터 DB 인프라 유지 | 다회전 도구 호출에 따른 입력 토큰·지연 | 초기 컴파일 및 유지보수 파이프라인 |
+| 구분               | Traditional / Vector RAG      | Agentic Filesystem Search                       | Compiled Knowledge (LLM Wiki / OKF)                |
+| ------------------ | ----------------------------- | ----------------------------------------------- | -------------------------------------------------- |
+| **지식 준비 시점** | 사전 청킹·임베딩 인덱싱       | **인덱싱 없음** (실시간 파일 직접 탐색)         | 사전 요약·교차참조로 마크다운 지식 베이스 컴파일   |
+| **탐색 방식**      | 질의당 1회 Top-K 유사도 조회  | 에이전트의 다단계 도구 루프 (`grep`·`read`·LSP) | 인덱스(`index.md`)·상호 링크를 따라 구조적 탐색    |
+| **최신성**         | 재인덱싱 주기에 종속          | **항상 최신** (라이브 작업 트리)                | 소스 인제스트·업데이트 주기에 종속                 |
+| **강점 도메인**    | 대규모 비정형 PDF·문서 코퍼스 | 코드베이스, 설정, 로그, 빠르게 변하는 로컬 파일 | 반복 참조되는 도메인 지식, 연구 노트, 조직 Runbook |
+| **주요 비용**      | 임베딩·벡터 DB 인프라 유지    | 다회전 도구 호출에 따른 입력 토큰·지연          | 초기 컴파일 및 유지보수 파이프라인                 |
 
 ## 실무 최적화 주의사항
 
@@ -66,21 +67,23 @@ flowchart TD
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|---|---|
-| **본 문서 (Agentic_Search_and_Code_Retrieval)** | 비인덱싱 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic_RAG]] | 벡터 인덱스 위에서의 자기성찰(Self-RAG, CRAG) 및 쿼리 라우팅 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] | Spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬화 등 코딩 에이전트 전반 |
-| [[AI/Engineering/Context_Engineering/Open_Knowledge_Format\|Open_Knowledge_Format]] | 마크다운+YAML 기반 사전 컴파일 조직 지식 번들 표준 |
+| 문서                                                                                     | 다루는 것                                                                               |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **본 문서 (Agentic_Search_and_Code_Retrieval)**                                          | 비인덱싱 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic_RAG]] | 벡터 인덱스 위에서의 자기성찰(Self-RAG, CRAG) 및 쿼리 라우팅                            |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]]     | Spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬화 등 코딩 에이전트 전반          |
+| [[AI/Engineering/Context_Engineering/Open_Knowledge_Format\|Open_Knowledge_Format]]      | 마크다운+YAML 기반 사전 컴파일 조직 지식 번들 표준                                      |
 
 ## AI Engineering에서의 역할
 
 Agentic Search는 "모든 외부 데이터는 먼저 벡터 DB에 넣어야 한다"는 초기 RAG 통념을 깨고, **데이터의 구조·변경 빈도·정확성 요구에 맞춰 검색 메커니즘을 선택해야 함**을 보여준다. 코드와 파일시스템 중심 워크로드에서는 복잡한 임베딩 파이프라인을 제거하고 단순·결정론적 검색 도구를 모델의 추론 루프에 결합하는 편이 더 높은 정확도와 유지보수성을 제공한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open_Knowledge_Format]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]
 
 ## 출처
+
 - Anthropic Engineering (2025) "Effective context engineering for AI agents" — [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - Yang et al. (2024) "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering" — [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
 - LlamaIndex Blog "Agentic Document Workflows & Search" — [llamaindex.ai](https://www.llamaindex.ai/blog)

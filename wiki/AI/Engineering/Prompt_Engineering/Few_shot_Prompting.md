@@ -17,14 +17,18 @@ order: 2
 ## 유형
 
 ### Zero-shot
+
 예시 없이 태스크 설명만으로 수행:
+
 ```
 Q: "다음 리뷰의 감성을 분류하세요: '이 영화는 최고였어요!'"
 A: 긍정
 ```
 
 ### One-shot
+
 예시 1개 제공:
+
 ```
 예시:
   입력: "배송이 너무 느렸어요"
@@ -36,7 +40,9 @@ A: 긍정
 ```
 
 ### Few-shot
+
 예시 3~10개 제공:
+
 ```
 예시들:
   입력: "배송이 느렸어요" → 부정
@@ -49,6 +55,7 @@ A: 긍정
 ## 효과적인 Few-shot 예시 선정
 
 ### 예시 품질 기준
+
 1. **다양성**: 다양한 패턴·엣지 케이스 커버
 2. **관련성**: 실제 추론 태스크와 유사
 3. **균형**: 클래스별 균등 분포
@@ -57,6 +64,7 @@ A: 긍정
 ### 예시 수와 성능
 
 일반적으로 예시 수 증가 → 성능 향상, 단 수확 체감:
+
 ```
 0-shot: 기준
 1-shot: +10~20% 향상
@@ -66,6 +74,7 @@ A: 긍정
 ```
 
 ### 예시 순서의 영향
+
 최근 연구(2022~)에서 예시 순서가 성능에 영향을 줌이 밝혀짐 (Recency Bias). 중요한 예시를 마지막에 배치하면 효과적.
 
 ## 포맷 제어에서의 활용
@@ -88,17 +97,18 @@ Few-shot은 특정 출력 형식을 강제하는 데 매우 효과적:
 
 ## Zero-shot vs Few-shot 선택
 
-| 상황 | 추천 |
-|------|------|
-| 일반적인 태스크 | Zero-shot |
-| 특수 형식 출력 필요 | Few-shot |
-| 도메인 특화 판단 기준 | Few-shot |
-| 모델이 태스크를 이해 못함 | Few-shot |
-| 컨텍스트 창이 짧음 | Zero-shot |
+| 상황                      | 추천      |
+| ------------------------- | --------- |
+| 일반적인 태스크           | Zero-shot |
+| 특수 형식 출력 필요       | Few-shot  |
+| 도메인 특화 판단 기준     | Few-shot  |
+| 모델이 태스크를 이해 못함 | Few-shot  |
+| 컨텍스트 창이 짧음        | Zero-shot |
 
 ## Few-shot + CoT 조합
 
 복잡한 추론이 필요한 태스크에서 특히 강력:
+
 ```
 예시 (CoT 포함):
   Q: "John은 5개, Mary는 3개 사과가 있다. 둘이 합치면?"
@@ -116,9 +126,11 @@ Few-shot은 특정 출력 형식을 강제하는 데 매우 효과적:
 Few-shot Prompting은 Fine-tuning 전 빠른 프로토타이핑의 핵심 기법이다. "이 예시들처럼 해줘"는 가장 직관적인 모델 제어 방법이며, 새로운 도메인에 빠르게 적응시킬 때 Fine-tuning보다 훨씬 저렴하다. 단, 컨텍스트 창 비용과 Prompt Injection 위험도 고려해야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System_and_Role_Prompting]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]
 
 ## 출처
+
 - Brown et al. (2020) "Language Models are Few-Shot Learners" — [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
 - Min et al. (2022) "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?" — [arXiv:2202.12837](https://arxiv.org/abs/2202.12837)
 - Anthropic Prompt Engineering Guide — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)

@@ -7,6 +7,7 @@ wiki 문서 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agenti
 ## 핵심 논문
 
 ### Agentic RAG Survey (2025)
+
 - **제목**: Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG
 - **저자**: Aditi Singh, Abul Ehtesham, Saket Kumar, Tala Talaei Khoei
 - **발표**: arXiv, 2025년 1월
@@ -14,6 +15,7 @@ wiki 문서 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agenti
 - **요약**: Agentic RAG의 포괄적 분류 체계(Taxonomy)를 제시. 에이전트 수(cardinality), 제어 구조, 자율성, 지식 표현 기준으로 아키텍처를 분류. 의료·금융·교육 등 응용 분야와 평가·거버넌스 등 오픈 챌린지를 정리.
 
 ### Self-RAG (2023)
+
 - **제목**: Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection
 - **저자**: Asai et al. (University of Washington)
 - **발표**: NeurIPS 2023
@@ -21,6 +23,7 @@ wiki 문서 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agenti
 - **요약**: `[Retrieve]`, `[IsRel]`, `[IsSup]`, `[IsUse]` 등 특수 reflection token을 도입해 LLM이 스스로 검색 필요성 및 결과 품질을 판단. 임상 QA 기준 환각률 5.8%로 12개 RAG 변형 중 최저.
 
 ### CRAG — Corrective RAG (2024)
+
 - **제목**: Corrective Retrieval Augmented Generation
 - **저자**: Yan et al.
 - **발표**: arXiv, 2024년 1월

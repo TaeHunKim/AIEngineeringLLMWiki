@@ -153,8 +153,7 @@ function hasUnclosedDestination(line, start) {
   return true
 }
 
-const normalizeTarget = (inner) =>
-  inner.replace(/\\\|/g, "|").split("|")[0].split("#")[0].trim()
+const normalizeTarget = (inner) => inner.replace(/\\\|/g, "|").split("|")[0].split("#")[0].trim()
 
 for (const file of files) {
   const raw = await readFile(file, "utf8")
@@ -264,7 +263,13 @@ for (const file of files) {
 
       // L1 — inside a table an unescaped | ends the cell and truncates the link
       if (isTableRow && /(?<!\\)\|/.test(inner) && !skip.has("L1")) {
-        report("L1", file, lineNo, "표 셀 안 wikilink의 파이프를 \\| 로 이스케이프해야 합니다", link)
+        report(
+          "L1",
+          file,
+          lineNo,
+          "표 셀 안 wikilink의 파이프를 \\| 로 이스케이프해야 합니다",
+          link,
+        )
       }
 
       const target = normalizeTarget(inner)
@@ -297,7 +302,13 @@ for (const file of files) {
       for (const m of line.matchAll(/\]\(/g)) {
         const start = m.index + 2
         if (hasUnclosedDestination(line, start)) {
-          report("L11", file, lineNo, "링크 대상의 괄호가 닫히지 않았습니다", line.slice(m.index, m.index + 100).trim())
+          report(
+            "L11",
+            file,
+            lineNo,
+            "링크 대상의 괄호가 닫히지 않았습니다",
+            line.slice(m.index, m.index + 100).trim(),
+          )
         }
       }
     }
@@ -334,7 +345,14 @@ const enFiles = new Set(
 
 for (const f of koFiles) {
   if (META_FILES.has(f.split("/").pop()) && !f.includes("/")) continue
-  if (!enFiles.has(f)) report("L3", `${KO_ROOT}/${f}`, 0, "대응하는 EN 문서가 없습니다 (npm run translate:wiki -- <KO 파일> 로 생성 가능)", "")
+  if (!enFiles.has(f))
+    report(
+      "L3",
+      `${KO_ROOT}/${f}`,
+      0,
+      "대응하는 EN 문서가 없습니다 (npm run translate:wiki -- <KO 파일> 로 생성 가능)",
+      "",
+    )
 }
 for (const f of enFiles) {
   if (!koFiles.has(f)) report("L3", `${EN_ROOT}/${f}`, 0, "대응하는 KO 문서가 없습니다", "")
@@ -408,7 +426,13 @@ for (const f of koFiles) {
       const parts = []
       if (onlyKo.length) parts.push(`KO에만: ${onlyKo.join(", ")}`)
       if (onlyEn.length) parts.push(`EN에만: ${onlyEn.join(", ")}`)
-      report("L10", koPath, 0, "외부 링크 URL 집합이 KO/EN 간 다릅니다 (번역 중 URL이 바뀌었거나 깨졌을 수 있음)", parts.join("  |  "))
+      report(
+        "L10",
+        koPath,
+        0,
+        "외부 링크 URL 집합이 KO/EN 간 다릅니다 (번역 중 URL이 바뀌었거나 깨졌을 수 있음)",
+        parts.join("  |  "),
+      )
     }
   }
 }

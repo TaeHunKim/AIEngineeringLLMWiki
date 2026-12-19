@@ -27,22 +27,22 @@ from langsmith import Client
 
 class AgentInTheLoop:
     """Agent that simultaneously generates training data while executing"""
-    
+
     def __init__(self, agent, evaluator, data_store):
         self.agent = agent
         self.evaluator = evaluator
         self.data_store = data_store
-    
+
     def run_and_collect(self, user_query: str) -> dict:
         # 1. Execute agent
         response = self.agent.run(user_query)
-        
+
         # 2. Automatic quality evaluation
         quality_score = self.evaluator.score(
             query=user_query,
             response=response
         )
-        
+
         # 3. Add only high-quality responses to dataset
         if quality_score >= 0.8:
             self.data_store.add({
@@ -51,9 +51,9 @@ class AgentInTheLoop:
                 "quality_score": quality_score,
                 "timestamp": datetime.now().isoformat()
             })
-        
+
         return {"response": response, "score": quality_score}
-    
+
     def trigger_finetuning_if_ready(self, threshold=1000):
         """Trigger fine-tuning when enough data accumulates"""
         if len(self.data_store) >= threshold:
@@ -104,7 +104,7 @@ from ragas.metrics import faithfulness, answer_relevancy
 def auto_filter_high_quality(samples: list) -> list:
     """Select only high-quality samples using LLM judge"""
     results = evaluate(dataset=samples, metrics=[faithfulness, answer_relevancy])
-    
+
     high_quality = [
         sample for sample, score in zip(samples, results.scores)
         if score["answer_relevancy"] > 0.8 and score["faithfulness"] > 0.9
@@ -146,6 +146,7 @@ flowchart LR
 ```
 
 4 core elements:
+
 1. Data collection pipeline (automation essential)
 2. Quality filtering (LLM-as-a-Judge or human)
 3. Training trigger (when data threshold is reached)
@@ -159,20 +160,20 @@ class DataQualityPipeline:
         # 1. Basic filter
         if len(raw_sample["output"]) < 50:  # remove too-short responses
             return None
-        
+
         # 2. Deduplication
         if self.is_duplicate(raw_sample):
             return None
-        
+
         # 3. Toxicity filter
         if self.toxicity_score(raw_sample["output"]) > 0.3:
             return None
-        
+
         # 4. Quality score
         quality = self.llm_judge(raw_sample)
         if quality < 0.7:
             return None
-        
+
         return {**raw_sample, "quality_score": quality}
 ```
 
@@ -198,13 +199,13 @@ Agent Quality Flywheel:
   Agent execution → execution trace → Critic Agent evaluation
   → Failure pattern identification → improvement → Agent Simulation validation
   → Deploy → repeat
-  
+
   Key difference: data is "execution traces" not text
 ```
 
 Infrastructure for the agent flywheel to work: Agent Observability Suite (instrumentation) + Critic Agent (evaluation) + Agent Simulation (validation) + Agent Registry (version management). Details → [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 
-## Self-Evolving Data Flywheel *(2025-2026)*
+## Self-Evolving Data Flywheel _(2025-2026)_
 
 Synthetic candidates and execution traces can be verified and reused as training data. In a dual flywheel combining production traces with simulated traces, track their provenance, quality and distribution separately. Automatic verification does not guarantee correctness or improvement. See [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] and [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models and Verifiers]] for RL environments and verifiable rewards.
 
@@ -213,9 +214,11 @@ Synthetic candidates and execution traces can be verified and reused as training
 The Data Flywheel connects production signals to evaluation and improvement. Agent systems require collection, validation and privacy protection for execution traces as well as independent regression evaluation.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human Evaluation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]]
 
 ## Sources
+
 - Lilian Weng (2023) "LLM-powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
 - "Self-Evolving Data Flywheel" — [emergentmind.com](https://www.emergentmind.com/topics/self-evolving-data-flywheel-d6bab9fb-b333-4f84-a20a-5dcf55ee8dbd)
 - "AgenticQwen: Training Small Agentic LMs with Dual Data Flywheels" (2025) — [arxiv.org/abs/2604.21590](https://arxiv.org/abs/2604.21590)

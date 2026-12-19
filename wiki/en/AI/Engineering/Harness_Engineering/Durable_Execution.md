@@ -36,12 +36,12 @@ flowchart LR
 
 ## Major Engines Comparison
 
-| Engine | Architectural Model | State Backend | Strengths | Trade-offs |
-|---|---|---|---|---|
-| **Temporal** | Central server + worker pools (Event History Replay) | Dedicated cluster (PostgreSQL / Cassandra, etc.) | Battle-tested scale, multi-language SDKs, integrations with LangGraph, OpenAI Agents SDK, and Pydantic AI | Dedicated cluster operational overhead; strict determinism rules |
-| **Restate** | Single Rust binary + **Virtual Objects** | Built-in distributed log | Per-key serialized state (maps naturally to agent threads), serverless suspension | Source-available BSL 1.1 license; smaller ecosystem than Temporal |
-| **DBOS** | Embedded library (Zero-Server) | Existing **PostgreSQL / SQLite** | Checkpoints code directly via DB transactions with no extra orchestrator cluster | Less tailored to massive multi-node queuing than dedicated engines |
-| **Inngest / Hatchet** | Event- and queue-driven step functions | Managed cloud / self-hosted | Smooth TypeScript/Python web backend integration, built-in concurrency and rate limiting | Optimized for event-driven pipelines over complex distributed state machines |
+| Engine                | Architectural Model                                  | State Backend                                    | Strengths                                                                                                 | Trade-offs                                                                   |
+| --------------------- | ---------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Temporal**          | Central server + worker pools (Event History Replay) | Dedicated cluster (PostgreSQL / Cassandra, etc.) | Battle-tested scale, multi-language SDKs, integrations with LangGraph, OpenAI Agents SDK, and Pydantic AI | Dedicated cluster operational overhead; strict determinism rules             |
+| **Restate**           | Single Rust binary + **Virtual Objects**             | Built-in distributed log                         | Per-key serialized state (maps naturally to agent threads), serverless suspension                         | Source-available BSL 1.1 license; smaller ecosystem than Temporal            |
+| **DBOS**              | Embedded library (Zero-Server)                       | Existing **PostgreSQL / SQLite**                 | Checkpoints code directly via DB transactions with no extra orchestrator cluster                          | Less tailored to massive multi-node queuing than dedicated engines           |
+| **Inngest / Hatchet** | Event- and queue-driven step functions               | Managed cloud / self-hosted                      | Smooth TypeScript/Python web backend integration, built-in concurrency and rate limiting                  | Optimized for event-driven pipelines over complex distributed state machines |
 
 ## Layer Separation: Combining with Agent Frameworks
 
@@ -98,22 +98,24 @@ For single-node or short interactive sessions, [[en/AI/Engineering/Agent_Enginee
 
 ## Boundary Clarification
 
-| Document | Scope |
-|---|---|
-| **This document (Durable Execution)** | Journaling, replay, memoization mechanics and selecting Temporal, Restate, or DBOS |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | Application-level state graphs, checkpointers, and `interrupt()` control flow |
-| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | Enterprise deployment platform pillars (Runtime, Gateway, Registry, Identity) |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background Agents]] | Async, parallel, and proactive agent UX (triggers, approval gates, notifications) |
-| [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] | Human oversight patterns (Breakpoints, Edit & Continue, Time Travel) |
+| Document                                                                                        | Scope                                                                              |
+| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **This document (Durable Execution)**                                                           | Journaling, replay, memoization mechanics and selecting Temporal, Restate, or DBOS |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]]                   | Application-level state graphs, checkpointers, and `interrupt()` control flow      |
+| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]]                 | Enterprise deployment platform pillars (Runtime, Gateway, Registry, Identity)      |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents\|Background Agents]] | Async, parallel, and proactive agent UX (triggers, approval gates, notifications)  |
+| [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]                  | Human oversight patterns (Breakpoints, Edit & Continue, Time Travel)               |
 
 ## Role in AI Engineering
 
 Durable Execution elevates agents from fragile scripts that restart from step one on error into **fault-tolerant distributed systems**. By shifting token-cost protection, side-effect safety, and multi-day HITL waits from ad-hoc application code into an infrastructure contract, it underpins production [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] and [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
+
 - Temporal Documentation "Durable Execution & AI Agents" — [docs.temporal.io](https://docs.temporal.io)
 - Restate Documentation "Virtual Objects & Durable AI Workflows" — [docs.restate.dev](https://docs.restate.dev)
 - DBOS Documentation "Lightweight Durable Execution on Postgres" — [docs.dbos.dev](https://docs.dbos.dev)

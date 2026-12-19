@@ -61,21 +61,23 @@ Checkpoint는 thread의 실행 상태를 저장한다. 같은 thread의 이전 �
 
 ## 선택 기준과 실패 사례
 
-| 필요 | 적용 | 주의점 |
-|---|---|---|
-| 조건부 실행·순환 | Conditional edge | 종료 조건 누락으로 무한 반복 |
-| 사람 승인 후 계속 실행 | Interrupt + checkpoint | 재개 시 node 일부 재실행 가능 |
-| 중간 상태 검사·복구 | State snapshot | 민감 데이터 retention과 접근 통제 |
-| 단순 고정 pipeline | LCEL도 비교 | 불필요한 state·checkpoint 복잡도 |
+| 필요                   | 적용                   | 주의점                            |
+| ---------------------- | ---------------------- | --------------------------------- |
+| 조건부 실행·순환       | Conditional edge       | 종료 조건 누락으로 무한 반복      |
+| 사람 승인 후 계속 실행 | Interrupt + checkpoint | 재개 시 node 일부 재실행 가능     |
+| 중간 상태 검사·복구    | State snapshot         | 민감 데이터 retention과 접근 통제 |
+| 단순 고정 pipeline     | LCEL도 비교            | 불필요한 state·checkpoint 복잡도  |
 
 ## AI Engineering에서의 역할
 
 LangGraph는 상태 기반 실행 메커니즘이다. 조직 수준의 Agent 권한·예산 설계나 검색용 Knowledge Graph와는 다른 문제를 해결한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]]
 
 ## 출처
+
 - LangGraph, [Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart)
 - LangChain, [v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) (2026-11-01 확인)
 - LangGraph, [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)

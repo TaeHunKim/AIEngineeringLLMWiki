@@ -67,14 +67,14 @@ Clearly outperforms text RAG for documents with frequent OCR failures — equati
 
 ### Approach Comparison
 
-| | CLIP Shared Embedding | ColPali Late Interaction |
-|---|---|---|
-| OCR required | Varies by approach | Not needed |
-| Embeddings per item | 1 vector per image | N vectors per image (patch count) |
-| Storage | Small | Large (patches × vectors) |
-| Retrieval accuracy | Medium | High (layout preserved) |
-| Speed | Fast | Slow (MaxSim operation) |
-| Best use case | General image search | Document page search |
+|                     | CLIP Shared Embedding | ColPali Late Interaction          |
+| ------------------- | --------------------- | --------------------------------- |
+| OCR required        | Varies by approach    | Not needed                        |
+| Embeddings per item | 1 vector per image    | N vectors per image (patch count) |
+| Storage             | Small                 | Large (patches × vectors)         |
+| Retrieval accuracy  | Medium                | High (layout preserved)           |
+| Speed               | Fast                  | Slow (MaxSim operation)           |
+| Best use case       | General image search  | Document page search              |
 
 ## Generation Stage
 
@@ -90,24 +90,26 @@ Key Multimodal LLMs: vision-capable models from the GPT (OpenAI), Gemini (Google
 ## Pros and Cons
 
 **Pros**
+
 - Preserves original visual information without OCR failures or format conversion loss
 - Can handle questions mixing text and images
 - Immediately applicable to slide/PDF-centric knowledge bases
 
 **Cons**
+
 - Increased image embedding cost and storage (especially ColPali)
 - Multimodal LLM call cost higher than text-only
 - Precise evaluation metrics still being established (UNIDOC-BENCH, etc.)
 
 ## Suitable Use Cases
 
-| Use case | Relevant modalities |
-|----------|-------------------|
-| Enterprise PDF/slide QA | Page images, tables, charts |
-| Medical image reading assistance | X-ray, MRI + text reports |
-| E-commerce product search | Product images + description text |
-| Map/drawing search | Geographic images + metadata |
-| Academic paper search | Equation images + text |
+| Use case                         | Relevant modalities               |
+| -------------------------------- | --------------------------------- |
+| Enterprise PDF/slide QA          | Page images, tables, charts       |
+| Medical image reading assistance | X-ray, MRI + text reports         |
+| E-commerce product search        | Product images + description text |
+| Map/drawing search               | Geographic images + metadata      |
+| Academic paper search            | Equation images + text            |
 
 ## Implementation Stack (2025~2026)
 

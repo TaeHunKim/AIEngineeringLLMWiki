@@ -54,14 +54,14 @@ GRPO는 policy optimization 알고리즘이고 RLVR은 검증 가능한 reward�
 
 ## Full FT vs PEFT 비교
 
-| 기준 | Full Fine-Tuning | PEFT (LoRA 등) |
-|------|-----------------|---------------|
-| **학습 파라미터** | 전체 파라미터 | 일부 adapter 등; 비율은 rank·target module에 의존 |
-| **GPU 메모리** | 전체 gradient·optimizer 상태 필요 | 학습 상태는 줄지만 base model·activation 메모리는 필요 |
-| **성능** | 더 넓은 파라미터 변경 가능; 항상 우수하지는 않음 | 데이터·rank·태스크에 따라 Full FT와 비교 필요 |
-| **학습 시간** | 모델·병렬화·sequence length에 의존 | optimizer 부담은 작지만 forward/backward 비용은 남음 |
-| **Catastrophic Forgetting** | 발생 가능; 원래 능력 회귀 평가 필요 | PEFT에서도 발생 가능; 별도 평가 필요 |
-| **적합 케이스** | 전체 업데이트의 이득이 비용을 정당화하는 task | 제한된 학습 자원에서 adapter 효과를 검증할 task |
+| 기준                        | Full Fine-Tuning                                 | PEFT (LoRA 등)                                         |
+| --------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| **학습 파라미터**           | 전체 파라미터                                    | 일부 adapter 등; 비율은 rank·target module에 의존      |
+| **GPU 메모리**              | 전체 gradient·optimizer 상태 필요                | 학습 상태는 줄지만 base model·activation 메모리는 필요 |
+| **성능**                    | 더 넓은 파라미터 변경 가능; 항상 우수하지는 않음 | 데이터·rank·태스크에 따라 Full FT와 비교 필요          |
+| **학습 시간**               | 모델·병렬화·sequence length에 의존               | optimizer 부담은 작지만 forward/backward 비용은 남음   |
+| **Catastrophic Forgetting** | 발생 가능; 원래 능력 회귀 평가 필요              | PEFT에서도 발생 가능; 별도 평가 필요                   |
+| **적합 케이스**             | 전체 업데이트의 이득이 비용을 정당화하는 task    | 제한된 학습 자원에서 adapter 효과를 검증할 task        |
 
 ## 적합한 상황
 
@@ -89,9 +89,11 @@ Activation·임시 buffer·통신·allocator overhead는 별도
 Full FT와 LoRA/QLoRA(→ [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]])를 동일 데이터·평가 조건에서 비교해 선택한다. Full FT는 adapter만으로 목표를 달성하기 어렵고 전체 업데이트 비용을 감당할 수 있을 때 후보가 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training_and_Continual_Learning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]
 
 ## 출처
+
 - Ouyang et al. (2022) "Training language models to follow instructions with human feedback" (InstructGPT) — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
 - Rafailov et al. (2023) "Direct Preference Optimization" — [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
 - Karpathy, A. "Let's reproduce GPT-2" — [YouTube](https://www.youtube.com/watch?v=l8pRSuU81PU)

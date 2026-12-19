@@ -1,6 +1,9 @@
 ---
 order: 0
-aliases: ["en/ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/knowledge_graph"]
+aliases:
+  [
+    "en/ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/knowledge_graph",
+  ]
 ---
 
 # Knowledge Graph
@@ -21,22 +24,22 @@ Samsung Electronics → [partner] → TSMC → [CEO] → C.C. Wei
 
 ## Sub-documents
 
-| Document | Content |
-|----------|---------|
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | Two KG standards — Property Graph (Neo4j) vs RDF (SPARQL) |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | Formal specification of domain knowledge — OWL, inference engines |
+| Document                                                                                                                        | Content                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]]                           | Two KG standards — Property Graph (Neo4j) vs RDF (SPARQL)                                        |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]]                               | Formal specification of domain knowledge — OWL, inference engines                                |
 | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | Multi-agent system automatically builds a KG from raw data — DeepLearning.AI, Google ADK + Neo4j |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] | Microsoft 2024 — realizing global search by combining KG + RAG |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]]                                               | Microsoft 2024 — realizing global search by combining KG + RAG                                   |
 
 ## Vector DB vs Knowledge Graph
 
-| Comparison | Vector DB | Knowledge Graph |
-|------------|----------|----------------|
-| Search method | Semantic similarity | Relationship traversal |
-| Strength | Unstructured text | Structured relationships |
-| Multi-step reasoning | Difficult | Natural |
-| Updates | Index rebuild | Add nodes/edges |
-| Best use | Document search | Entity relationship queries |
+| Comparison           | Vector DB           | Knowledge Graph             |
+| -------------------- | ------------------- | --------------------------- |
+| Search method        | Semantic similarity | Relationship traversal      |
+| Strength             | Unstructured text   | Structured relationships    |
+| Multi-step reasoning | Difficult           | Natural                     |
+| Updates              | Index rebuild       | Add nodes/edges             |
+| Best use             | Document search     | Entity relationship queries |
 
 ## LLM + Knowledge Graph Patterns
 
@@ -52,8 +55,10 @@ Samsung Electronics → [partner] → TSMC → [CEO] → C.C. Wei
 Knowledge Graph is a core component **when LLMs need to handle structural knowledge**. It enables precise multi-step reasoning that RAG alone cannot achieve in enterprise data (product-category-brand relationships), medical ontologies (disease-symptom-treatment relationships), legal systems (law-clause-precedent relationships), and similar domains.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]
 
 ## Sources
+
 - Google "Introducing the Knowledge Graph" (2012) — [google.com/intl/es419/insidesearch](https://www.google.com/intl/es419/insidesearch/features/search/knowledge.html)
 - Hogan et al. (2021) "Knowledge Graphs" — [arxiv.org/abs/2003.02320](https://arxiv.org/abs/2003.02320)

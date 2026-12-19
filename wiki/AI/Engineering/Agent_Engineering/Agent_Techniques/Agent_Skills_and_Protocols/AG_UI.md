@@ -56,16 +56,16 @@ AG-UI는 에이전트→UI 단방향 스트리밍이 아니라 **양방향 프�
 
 Python SDK 기준 30여 개 표준 이벤트가 정의돼 있으며, 대부분 `Start → Content/Args → End` 스트리밍 3단 구조를 따른다. `*Chunk` 이벤트는 이 3단을 자동 확장하는 편의 이벤트다.
 
-| 범주 | 이벤트 | 용도 |
-|---|---|---|
-| Lifecycle | `RunStarted` · `RunFinished` · `RunError` · `StepStarted` · `StepFinished` | 실행·하위 단계의 시작/종료. `RunFinished`의 outcome으로 정상 완료와 interrupt 구분 |
-| Text Message | `TextMessageStart` · `TextMessageContent` · `TextMessageEnd` · `TextMessageChunk` | LLM 텍스트를 `delta`로 스트리밍 |
-| Tool Call | `ToolCallStart` · `ToolCallArgs` · `ToolCallEnd` · `ToolCallResult` · `ToolCallChunk` | 도구 호출 인자(JSON 조각)와 결과 스트리밍 |
-| State | `StateSnapshot` · `StateDelta` · `MessagesSnapshot` | 공유 상태 동기화 — 전체 스냅샷 후 RFC 6902 JSON Patch로 변경분만 전송, 주기적으로 재동기화 |
-| Activity | `ActivitySnapshot` · `ActivityDelta` | 계획·검색 등 진행 중 활동의 구조화된 표시 |
-| Reasoning | `ReasoningStart` · `ReasoningMessage*` · `ReasoningEnd` · `ReasoningEncryptedValue` | 사용자에게 보여 줄 추론 요약 + 클라이언트가 불투명하게 보관·전달하는 암호화된 추론 |
-| Sub-agent | `SubagentStarted` · `SubagentFinished` · `SubagentError` | 하위 에이전트 실행 경계 |
-| Special | `Raw` · `Custom` | 외부 시스템 이벤트 패스스루, 앱별 확장 |
+| 범주         | 이벤트                                                                                | 용도                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Lifecycle    | `RunStarted` · `RunFinished` · `RunError` · `StepStarted` · `StepFinished`            | 실행·하위 단계의 시작/종료. `RunFinished`의 outcome으로 정상 완료와 interrupt 구분         |
+| Text Message | `TextMessageStart` · `TextMessageContent` · `TextMessageEnd` · `TextMessageChunk`     | LLM 텍스트를 `delta`로 스트리밍                                                            |
+| Tool Call    | `ToolCallStart` · `ToolCallArgs` · `ToolCallEnd` · `ToolCallResult` · `ToolCallChunk` | 도구 호출 인자(JSON 조각)와 결과 스트리밍                                                  |
+| State        | `StateSnapshot` · `StateDelta` · `MessagesSnapshot`                                   | 공유 상태 동기화 — 전체 스냅샷 후 RFC 6902 JSON Patch로 변경분만 전송, 주기적으로 재동기화 |
+| Activity     | `ActivitySnapshot` · `ActivityDelta`                                                  | 계획·검색 등 진행 중 활동의 구조화된 표시                                                  |
+| Reasoning    | `ReasoningStart` · `ReasoningMessage*` · `ReasoningEnd` · `ReasoningEncryptedValue`   | 사용자에게 보여 줄 추론 요약 + 클라이언트가 불투명하게 보관·전달하는 암호화된 추론         |
+| Sub-agent    | `SubagentStarted` · `SubagentFinished` · `SubagentError`                              | 하위 에이전트 실행 경계                                                                    |
+| Special      | `Raw` · `Custom`                                                                      | 외부 시스템 이벤트 패스스루, 앱별 확장                                                     |
 
 ---
 
@@ -120,9 +120,11 @@ MCP·A2A와는 연결 대상이 다르다(도구 / 에이전트 / 사람) — �
 AG-UI는 **에이전트 생태계의 프레젠테이션 레이어**다. MCP가 에이전트와 도구를, A2A가 에이전트와 에이전트를 연결한다면, AG-UI는 에이전트와 사람을 연결한다. 사용자가 에이전트의 동작을 실시간으로 관찰하고 개입할 수 있는 Human-in-the-Loop 인터페이스를 표준화함으로써, 에이전트를 불투명한 블랙박스에서 사용자와 협력하는 파트너로 바꾼다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Agent_Skills_and_Protocols/A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## 출처
+
 - CopilotKit Blog (2025) "AG-UI Protocol: Bridging Agents to Any Front End" — [copilotkit.ai](https://www.copilotkit.ai/blog/ag-ui-protocol-bridging-agents-to-any-front-end)
 - AG-UI 공식 문서 "Introduction" — [docs.ag-ui.com](https://docs.ag-ui.com/introduction)
 - AG-UI 공식 문서 "Events" — [docs.ag-ui.com](https://docs.ag-ui.com/concepts/events)

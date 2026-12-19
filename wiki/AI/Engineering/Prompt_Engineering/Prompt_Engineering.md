@@ -11,14 +11,14 @@ nav_order: 20
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting\|System_and_Role_Prompting]] | System Prompt 구조 설계, 역할 부여, Constitutional AI |
-| [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting\|Few_shot_Prompting]] | 예시로 가르치기 — Zero/One/Few-shot (Brown 2020) |
-| [[AI/Engineering/Prompt_Engineering/Chain_of_Thought\|Chain_of_Thought]] | 단계적 추론 유도 — CoT/ToT/Self-Consistency |
-| [[AI/Engineering/Prompt_Engineering/Sampling_Controls\|Sampling_Controls]] | Temperature/Top-K/Top-P/Min-P로 출력 다양성 제어 |
-| [[AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]] | JSON·Schema·의미 검증 구분, provider 계약과 실패 처리 |
-| [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] | APE/OPRO/TextGrad·GEPA, DSPy 선택·컴파일·독립 평가 |
+| 문서                                                                                               | 내용                                                  |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting\|System_and_Role_Prompting]]         | System Prompt 구조 설계, 역할 부여, Constitutional AI |
+| [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting\|Few_shot_Prompting]]                       | 예시로 가르치기 — Zero/One/Few-shot (Brown 2020)      |
+| [[AI/Engineering/Prompt_Engineering/Chain_of_Thought\|Chain_of_Thought]]                           | 단계적 추론 유도 — CoT/ToT/Self-Consistency           |
+| [[AI/Engineering/Prompt_Engineering/Sampling_Controls\|Sampling_Controls]]                         | Temperature/Top-K/Top-P/Min-P로 출력 다양성 제어      |
+| [[AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]]                         | JSON·Schema·의미 검증 구분, provider 계약과 실패 처리 |
+| [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] | APE/OPRO/TextGrad·GEPA, DSPy 선택·컴파일·독립 평가    |
 
 정적 prefix를 재사용하는 방법은 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]], 추론 시점 연산을 늘리는 방법은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test_Time_Compute_Scaling]]에서 다룬다.
 
@@ -53,8 +53,10 @@ o1/o3, Claude Extended Thinking, Gemini Deep Think 같은 reasoning 모델은 Co
 Prompt Engineering은 가중치 변경 없이 동작을 조정하는 수단이다. 개선 효과는 task와 실패 원인에 따라 다르며, retrieval·tool·학습 데이터 문제와 구분해 평가한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]]
 
 ## 출처
+
 - Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
 - OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

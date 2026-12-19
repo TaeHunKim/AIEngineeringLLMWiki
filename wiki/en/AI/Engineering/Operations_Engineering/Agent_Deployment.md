@@ -29,27 +29,27 @@ flowchart LR
 
 Managed platforms such as Google Gemini Enterprise Agent Platform, AWS Bedrock AgentCore and Azure AI Foundry Agent Service use different names but provide the same functional axes. When comparing platforms or building your own, use these axes rather than vendor APIs as the reference.
 
-| Component | Role | Build-it-yourself alternative |
-|---|---|---|
-| **Agent Runtime** | Long-running execution, state checkpoints, automatic resume after waiting on events | LangGraph checkpointer + durable workflow engine (Temporal, etc.) |
-| **Memory** | User and task memory across session boundaries | Vector DB/KV store + memory policy ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent Memory]]) |
-| **Agent Gateway** | Single entry point for all agent traffic (UI, MCP, A2A, LLM calls); authentication, rate limiting, guardrails, audit logs | API Gateway + MCP Gateway (LiteLLM, Kong, etc.) |
-| **Agent Registry** | Catalog of approved agents, tools and MCP Servers; versioning and per-team access control | Internal catalog + CI approval process |
-| **Agent Identity** | Verifiable per-agent identity, delegation relationships, audit trail | SPIFFE/SPIRE, OAuth token exchange |
-| **Observability** | Execution traces, cost and quality metrics | OpenTelemetry GenAI + observability backend ([[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability & Tracing]]) |
-| **Simulation / Optimizer** | Pre-deployment synthetic-scenario validation; post-deployment failure clustering and prompt improvement | Evaluation harness + automatic prompt optimization |
+| Component                  | Role                                                                                                                      | Build-it-yourself alternative                                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Agent Runtime**          | Long-running execution, state checkpoints, automatic resume after waiting on events                                       | LangGraph checkpointer + durable workflow engine (Temporal, etc.)                                                                                       |
+| **Memory**                 | User and task memory across session boundaries                                                                            | Vector DB/KV store + memory policy ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent Memory]])                                |
+| **Agent Gateway**          | Single entry point for all agent traffic (UI, MCP, A2A, LLM calls); authentication, rate limiting, guardrails, audit logs | API Gateway + MCP Gateway (LiteLLM, Kong, etc.)                                                                                                         |
+| **Agent Registry**         | Catalog of approved agents, tools and MCP Servers; versioning and per-team access control                                 | Internal catalog + CI approval process                                                                                                                  |
+| **Agent Identity**         | Verifiable per-agent identity, delegation relationships, audit trail                                                      | SPIFFE/SPIRE, OAuth token exchange                                                                                                                      |
+| **Observability**          | Execution traces, cost and quality metrics                                                                                | OpenTelemetry GenAI + observability backend ([[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability & Tracing]]) |
+| **Simulation / Optimizer** | Pre-deployment synthetic-scenario validation; post-deployment failure clustering and prompt improvement                   | Evaluation harness + automatic prompt optimization                                                                                                      |
 
 ## Agent Runtime
 
 Conventional serverless (Lambda, etc.) assumes short request–response cycles, but agents run for hours to days and wait on human approval or external events along the way. The Agent Runtime is the execution environment that bridges this gap.
 
-| Property | Serverless functions | Self-managed containers | Managed Agent Runtime |
-|------|------|------|------|
-| Cold start | 1–10 s | Several seconds | Sub-second range |
-| Max execution time | 15 min–1 h | Unlimited (self-managed) | Hours to days (platform-specific cap) |
-| State checkpoints | Build yourself | Build yourself | Built in |
-| Automatic resume after waiting on events | Build yourself | Build yourself | Built in |
-| Session isolation | Per function | Build yourself | Per-session microVM/sandbox |
+| Property                                 | Serverless functions | Self-managed containers  | Managed Agent Runtime                 |
+| ---------------------------------------- | -------------------- | ------------------------ | ------------------------------------- |
+| Cold start                               | 1–10 s               | Several seconds          | Sub-second range                      |
+| Max execution time                       | 15 min–1 h           | Unlimited (self-managed) | Hours to days (platform-specific cap) |
+| State checkpoints                        | Build yourself       | Build yourself           | Built in                              |
+| Automatic resume after waiting on events | Build yourself       | Build yourself           | Built in                              |
+| Session isolation                        | Per function         | Build yourself           | Per-session microVM/sandbox           |
 
 The key is **auto-resume** — while the agent waits on a webhook, human approval or API response, it pauses without consuming resources, then restores context and state and continues when the event arrives. If you build it yourself, LangGraph's checkpointer and `interrupt()`, or a durable execution engine, produce the same behavior. Code execution isolation is covered in [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]].
 
@@ -119,11 +119,11 @@ Authorization design principles:
 
 Work is converging on **composing existing identity standards for agents** rather than inventing new protocols.
 
-| Body | Output | Content |
-|---|---|---|
-| NIST NCCoE | Concept paper (2026-02-05) | Demonstration project applying OAuth, OpenID Connect, SCIM and SPIFFE to agents; raises credential lifecycle, real-time context-based authorization, and audit/non-repudiation as open questions |
+| Body          | Output                                                  | Content                                                                                                                                                                                                                                                                    |
+| ------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NIST NCCoE    | Concept paper (2026-02-05)                              | Demonstration project applying OAuth, OpenID Connect, SCIM and SPIFFE to agents; raises credential lifecycle, real-time context-based authorization, and audit/non-repudiation as open questions                                                                           |
 | IETF WIMSE WG | `draft-ietf-wimse-aims` (AI Identity Management System) | An individual draft (`draft-klrc-aiagent-auth`) adopted as a WG document. Best practices composing WIMSE identifiers, SPIFFE credentials, OAuth token exchange (RFC 8693), transaction tokens and more for agent authentication and authorization. Still an Internet-Draft |
-| FIDO Alliance | Agentic Authentication TWG (2026-04~) | Phishing-resistant authentication when users delegate actions to agents |
+| FIDO Alliance | Agentic Authentication TWG (2026-04~)                   | Phishing-resistant authentication when users delegate actions to agents                                                                                                                                                                                                    |
 
 Current OAuth alone struggles to express **multi-hop delegation chains** (user → agent A → sub-agent B → tool), and scopes don't map 1:1 to an agent's actual capabilities. In practice this is compensated by issuing a new, narrower-scoped token at each hop via token exchange and recording the delegation path in audit logs. When the delegated intent itself must be proven, as in payments, see the Mandate approach in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]].
 
@@ -147,12 +147,12 @@ This loop is an agent-specific implementation of [[en/AI/Engineering/Loop_Engine
 
 ## Comparing Managed Cloud Platforms
 
-| Criterion | Google Gemini Enterprise Agent Platform | AWS Bedrock AgentCore | Azure AI Foundry Agent Service |
-|------|--------------------------|------------------------|----------------------------------|
-| GA | 2026-05 | 2025-10 | GA |
-| Framework lock-in | Centered on Google ADK | Framework- and model-agnostic (most open) | Centered on the Azure AI ecosystem |
-| Strength | Feature completeness through Memory, Identity, Simulation and Optimizer | Hosts agents built with any framework | Microsoft 365/Teams deployment integration |
-| Best fit | Google Cloud–based orgs, new agent designs | Orgs using multiple frameworks and models | Enterprises in the Microsoft ecosystem |
+| Criterion         | Google Gemini Enterprise Agent Platform                                 | AWS Bedrock AgentCore                     | Azure AI Foundry Agent Service             |
+| ----------------- | ----------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------ |
+| GA                | 2026-05                                                                 | 2025-10                                   | GA                                         |
+| Framework lock-in | Centered on Google ADK                                                  | Framework- and model-agnostic (most open) | Centered on the Azure AI ecosystem         |
+| Strength          | Feature completeness through Memory, Identity, Simulation and Optimizer | Hosts agents built with any framework     | Microsoft 365/Teams deployment integration |
+| Best fit          | Google Cloud–based orgs, new agent designs                              | Orgs using multiple frameworks and models | Enterprises in the Microsoft ecosystem     |
 
 All three platforms are converging on the same functional axes (Runtime/Memory/Gateway/Registry·Governance/Observability), so comparing them along these axes is more useful in practice than comparing vendor-specific APIs.
 
@@ -182,9 +182,11 @@ Continuous improvement loop:
 Agent Deployment is **the layer that elevates an agent from prototype to enterprise system**. No matter how good an agent's Planning, Memory and Tools, without proper Deployment infrastructure, long-running operation, security, auditing and scaling are impossible. Especially in regulated industries (finance, healthcare, legal), the combination of Identity + Gateway + Registry is becoming a prerequisite for adopting AI automation.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]] · [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]
 
 ## Sources
+
 - [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (existing wiki source, first published Nov 2025 → updated May 2026)
 - [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]] (existing wiki source, first published Nov 2025 → updated May 2026)
 - [[en/AI/sources/Agent_Quality|Agent_Quality]] (existing wiki source, first published Nov 2025 → updated May 2026)

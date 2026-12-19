@@ -11,13 +11,13 @@ aliases: ["ai/engineering/model_engineering/training_and_tuning/reward_models_an
 
 ## 채점기의 종류
 
-| 유형 | 출력 | 예 | 강점 | 약점 |
-|---|---|---|---|---|
-| **규칙 기반 Verifier** | 정답/오답 (binary) | 수학 정답 일치, 단위 테스트 통과, 포맷 정규식 | 해킹 어렵고 저렴, 노이즈 없음 | 정답이 확인 가능한 도메인에만 적용 |
-| **Scalar Reward Model (Bradley-Terry)** | 점수 1개 | 선호 쌍으로 학습한 분류 헤드 | 빠름, RLHF 표준 | 근거 없는 점수, 길이·말투 편향, 해킹 취약 |
-| **Generative Reward Model (GenRM)** | 판단 근거 + 점수 | LLM이 CoT로 평가 후 판정 | 설명 가능, 추론 계산으로 정확도 향상 | 느리고 비쌈 |
-| **Process Reward Model (PRM)** | 단계별 점수 | 풀이 각 단계의 옳고 그름 | 어디서 틀렸는지 알려 줌, 탐색에 유용 | 단계 라벨 비용, 단계 정의 모호 |
-| **Rubric 기반 보상** | 기준별 점수의 가중합 | 체크리스트 항목별 충족 여부를 judge가 판정 | 정답 없는 도메인에서 다차원 감독 | rubric 품질·judge 일관성에 의존 |
+| 유형                                    | 출력                 | 예                                            | 강점                                 | 약점                                      |
+| --------------------------------------- | -------------------- | --------------------------------------------- | ------------------------------------ | ----------------------------------------- |
+| **규칙 기반 Verifier**                  | 정답/오답 (binary)   | 수학 정답 일치, 단위 테스트 통과, 포맷 정규식 | 해킹 어렵고 저렴, 노이즈 없음        | 정답이 확인 가능한 도메인에만 적용        |
+| **Scalar Reward Model (Bradley-Terry)** | 점수 1개             | 선호 쌍으로 학습한 분류 헤드                  | 빠름, RLHF 표준                      | 근거 없는 점수, 길이·말투 편향, 해킹 취약 |
+| **Generative Reward Model (GenRM)**     | 판단 근거 + 점수     | LLM이 CoT로 평가 후 판정                      | 설명 가능, 추론 계산으로 정확도 향상 | 느리고 비쌈                               |
+| **Process Reward Model (PRM)**          | 단계별 점수          | 풀이 각 단계의 옳고 그름                      | 어디서 틀렸는지 알려 줌, 탐색에 유용 | 단계 라벨 비용, 단계 정의 모호            |
+| **Rubric 기반 보상**                    | 기준별 점수의 가중합 | 체크리스트 항목별 충족 여부를 judge가 판정    | 정답 없는 도메인에서 다차원 감독     | rubric 품질·judge 일관성에 의존           |
 
 ORM(Outcome Reward Model)은 최종 결과에만, PRM은 중간 단계마다 점수를 준다. PRM800K(Lightman et al., 2023)는 단계별 사람 라벨로 학습한 PRM이 결과 기반 모델보다 수학 풀이 선택에서 우수함을 보였다. 추론 시점 활용은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test_Time_Compute_Scaling]]에서 다룬다.
 
@@ -40,12 +40,12 @@ Rubric 예 (의료 상담 프롬프트):
 
 정책이 채점기의 약점을 찾아 점수만 올리는 현상이다. reward model을 상대로 최적화를 오래 할수록 실제 품질(gold reward)은 오르다가 떨어지는 과최적화가 일관되게 관측된다(Gao et al., 2022).
 
-| 증상 | 원인 | 대응 |
-|---|---|---|
-| 응답이 점점 길어짐 | RM의 길이 편향 | 길이 정규화, 길이 대조 쌍으로 RM 학습 |
-| 테스트만 통과하는 코드 (테스트 수정·특수 처리) | verifier가 테스트 통과만 확인 | 숨은 테스트, 테스트 파일 쓰기 금지, 변경 범위 검사 |
-| judge가 좋아하는 문구 반복 | GenRM·rubric judge의 표면 패턴 의존 | judge 앙상블, 정기적인 사람 감사, rubric 갱신 |
-| KL 폭주 후 품질 붕괴 | 과최적화 | KL 페널티, 조기 종료, RM 재학습 |
+| 증상                                           | 원인                                | 대응                                               |
+| ---------------------------------------------- | ----------------------------------- | -------------------------------------------------- |
+| 응답이 점점 길어짐                             | RM의 길이 편향                      | 길이 정규화, 길이 대조 쌍으로 RM 학습              |
+| 테스트만 통과하는 코드 (테스트 수정·특수 처리) | verifier가 테스트 통과만 확인       | 숨은 테스트, 테스트 파일 쓰기 금지, 변경 범위 검사 |
+| judge가 좋아하는 문구 반복                     | GenRM·rubric judge의 표면 패턴 의존 | judge 앙상블, 정기적인 사람 감사, rubric 갱신      |
+| KL 폭주 후 품질 붕괴                           | 과최적화                            | KL 페널티, 조기 종료, RM 재학습                    |
 
 에이전트 RL 환경에서의 verifier 설계(프로그램적/모델/사람 판정, 보상 시점)는 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]에서 다룬다.
 
@@ -55,21 +55,23 @@ Reward model 자체도 평가 대상이다. **RewardBench**(Lambert et al., 2024
 
 ## 경계 정리
 
-| 개념 | 관계 |
-|---|---|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | 같은 메커니즘을 **배포 후 평가**에 쓰면 LLM-as-a-Judge, **학습 신호**로 쓰면 GenRM·rubric 보상이다. 학습 신호로 쓸 때는 해킹 압력이 훨씬 크다 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] | DPO·GRPO 같은 학습 알고리즘을 다룬다. 이 문서는 그 알고리즘에 들어가는 보상의 출처를 다룬다 |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 에이전트가 행동하는 환경과 그 안의 verifier 설계. 이 문서는 채점기 자체의 유형·학습·실패 모드 |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | 같은 채점기를 추론 시점 Best-of-N·탐색에 쓰는 방법 |
+| 개념                                                                                                       | 관계                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                         | 같은 메커니즘을 **배포 후 평가**에 쓰면 LLM-as-a-Judge, **학습 신호**로 쓰면 GenRM·rubric 보상이다. 학습 신호로 쓸 때는 해킹 압력이 훨씬 크다 |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]                | DPO·GRPO 같은 학습 알고리즘을 다룬다. 이 문서는 그 알고리즘에 들어가는 보상의 출처를 다룬다                                                   |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]]                     | 에이전트가 행동하는 환경과 그 안의 verifier 설계. 이 문서는 채점기 자체의 유형·학습·실패 모드                                                 |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | 같은 채점기를 추론 시점 Best-of-N·탐색에 쓰는 방법                                                                                            |
 
 ## AI Engineering에서의 역할
 
 자체 모델을 post-training하는 팀에게 채점기는 데이터만큼 중요한 자산이다. 실무 순서는 대체로 같다: 규칙으로 확인 가능한 부분은 verifier로 만들고, 나머지는 rubric으로 분해해 judge로 채점하며, 학습 중에는 보상과 함께 **보상과 독립적인 품질 지표**(사람 평가 샘플, 숨은 테스트)를 추적해 해킹을 조기에 잡는다. 학습을 하지 않는 팀에게도 같은 채점기가 Best-of-N 선택·온라인 평가·회귀 테스트로 재사용된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test_Time_Compute_Scaling]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic_Data_and_Curation]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]]
 
 ## 출처
+
 - Lightman et al. (2023) "Let's Verify Step by Step" (PRM800K) — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
 - Zhang et al. (2024) "Generative Verifiers: Reward Modeling as Next-Token Prediction" — [arXiv:2408.15240](https://arxiv.org/abs/2408.15240)
 - Gao, Schulman & Hilton (2022) "Scaling Laws for Reward Model Overoptimization" — [arXiv:2210.10760](https://arxiv.org/abs/2210.10760)

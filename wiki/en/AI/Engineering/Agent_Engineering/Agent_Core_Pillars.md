@@ -25,11 +25,13 @@ Characteristics:
 The agent's ability to decompose complex goals into achievable sub-tasks and determine their order.
 
 ### Task Decomposition Techniques
+
 - **CoT (Chain of Thought)**: Step-by-step reasoning
 - **ToT (Tree of Thoughts)**: Exploring multiple paths
 - **ReAct**: Reasoning + action interleaving
 
 ### Subgoal Decomposition
+
 ```
 Goal: "Write 2024 annual report"
   → Sub-task 1: Collect financial data
@@ -40,6 +42,7 @@ Goal: "Write 2024 annual report"
 ```
 
 ### Plan-and-Execute Pattern
+
 ```python
 # Step 1: Create plan (Planner)
 plan = planner_llm.invoke(f"Create a detailed execution plan for the following goal: {goal}")
@@ -47,7 +50,7 @@ plan = planner_llm.invoke(f"Create a detailed execution plan for the following g
 # Step 2: Execute plan (Executor)
 for step in plan.steps:
     result = executor_agent.invoke(step)
-    
+
 # Step 3: Update plan (Replanner)
 if result.needs_replan:
     plan = replanner_llm.invoke(remaining_steps + new_context)
@@ -63,29 +66,30 @@ The interface through which agents interact with the external world. Extends LLM
 
 ### Tool Categories
 
-| Category | Examples | Function |
-|----------|---------|---------|
-| **Search** | Tavily, Brave Search | Latest information retrieval |
-| **Code execution** | Python REPL, E2B | Calculation, data processing |
-| **File I/O** | Read/Write, PDF | Document access |
-| **API integration** | REST, GraphQL | External services |
-| **Databases** | SQL, NoSQL | Structured data |
-| **Communication** | Email, Slack | Message sending |
-| **Browser** | Playwright, Selenium | Web automation |
+| Category            | Examples             | Function                     |
+| ------------------- | -------------------- | ---------------------------- |
+| **Search**          | Tavily, Brave Search | Latest information retrieval |
+| **Code execution**  | Python REPL, E2B     | Calculation, data processing |
+| **File I/O**        | Read/Write, PDF      | Document access              |
+| **API integration** | REST, GraphQL        | External services            |
+| **Databases**       | SQL, NoSQL           | Structured data              |
+| **Communication**   | Email, Slack         | Message sending              |
+| **Browser**         | Playwright, Selenium | Web automation               |
 
 ### MCP (Model Context Protocol)
+
 Tool integration standard proposed by Anthropic. Details → [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]
 
 ## Pillar 4: Deployment
 
 The runtime and infrastructure layer that lets agents operate reliably in real production environments. No matter how good an agent's Planning, Memory and Tools, it cannot work at enterprise level without proper Deployment.
 
-| Functional axis | Problem it solves |
-|---|---|
-| Runtime | Execution over hours to days; automatic resume after waiting on events |
-| Memory | Persisting context and state across session boundaries |
-| Gateway · Registry | Central traffic control, guardrails, catalog of approved agents and tools |
-| Identity | Verifiable per-agent identity and delegation relationships, audit trail |
+| Functional axis            | Problem it solves                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| Runtime                    | Execution over hours to days; automatic resume after waiting on events             |
+| Memory                     | Persisting context and state across session boundaries                             |
+| Gateway · Registry         | Central traffic control, guardrails, catalog of approved agents and tools          |
+| Identity                   | Verifiable per-agent identity and delegation relationships, audit trail            |
 | Observability · Simulation | Execution tracing, pre-deployment stress testing, post-deployment improvement loop |
 
 Managed platforms such as Google Gemini Enterprise Agent Platform, AWS Bedrock AgentCore and Azure AI Foundry Agent Service bundle these axes; component details and a platform comparison are covered in [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]].
@@ -121,9 +125,11 @@ Result: Completed report (enterprise-level security and operations guaranteed)
 The 4 Core Pillars are the **conceptual framework** for agent system design. When an agent isn't working, they serve as the diagnostic criteria: "Is Planning insufficient, is Memory lacking, are there no appropriate Tools, or is the Deployment infrastructure adequate?" Deployment in particular is the key layer that separates local prototypes from enterprise production.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
 
 ## Sources
+
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)
 - [[en/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]] (existing wiki source)
 - [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (existing wiki source, first published Nov 2025 → updated May 2026)

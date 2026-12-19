@@ -29,27 +29,27 @@ flowchart LR
 
 Google Gemini Enterprise Agent Platform, AWS Bedrock AgentCore, Azure AI Foundry Agent Service 같은 관리형 플랫폼은 이름은 달라도 같은 기능 축을 제공한다. 플랫폼을 비교하거나 직접 구축할 때는 벤더 API보다 이 축을 기준으로 삼는다.
 
-| 구성요소 | 역할 | 직접 구축 시 대안 |
-|---|---|---|
-| **Agent Runtime** | 장기 실행, 상태 checkpoint, 이벤트 대기 후 자동 재개 | LangGraph checkpointer + durable workflow 엔진(Temporal 등) |
-| **Memory** | 세션 경계를 넘는 사용자·작업 기억 | Vector DB/KV 저장소 + 메모리 정책 ([[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]]) |
-| **Agent Gateway** | 모든 에이전트 트래픽(UI·MCP·A2A·LLM 호출)의 단일 진입점, 인증·rate limit·가드레일·감사 로그 | API Gateway + MCP Gateway(LiteLLM, Kong 등) |
-| **Agent Registry** | 승인된 에이전트·도구·MCP Server 카탈로그, 버전·팀별 접근 제어 | 내부 카탈로그 + CI 승인 절차 |
-| **Agent Identity** | 에이전트별 검증 가능한 신원, 위임 관계, 감사 추적 | SPIFFE/SPIRE, OAuth token exchange |
-| **Observability** | 실행 trace, 비용·품질 지표 | OpenTelemetry GenAI + 관측 백엔드 ([[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]]) |
-| **Simulation / Optimizer** | 배포 전 합성 시나리오 검증, 배포 후 실패 클러스터링·프롬프트 개선 | 평가 harness + 자동 프롬프트 최적화 |
+| 구성요소                   | 역할                                                                                        | 직접 구축 시 대안                                                                                                                            |
+| -------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Agent Runtime**          | 장기 실행, 상태 checkpoint, 이벤트 대기 후 자동 재개                                        | LangGraph checkpointer + durable workflow 엔진(Temporal 등)                                                                                  |
+| **Memory**                 | 세션 경계를 넘는 사용자·작업 기억                                                           | Vector DB/KV 저장소 + 메모리 정책 ([[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]])                         |
+| **Agent Gateway**          | 모든 에이전트 트래픽(UI·MCP·A2A·LLM 호출)의 단일 진입점, 인증·rate limit·가드레일·감사 로그 | API Gateway + MCP Gateway(LiteLLM, Kong 등)                                                                                                  |
+| **Agent Registry**         | 승인된 에이전트·도구·MCP Server 카탈로그, 버전·팀별 접근 제어                               | 내부 카탈로그 + CI 승인 절차                                                                                                                 |
+| **Agent Identity**         | 에이전트별 검증 가능한 신원, 위임 관계, 감사 추적                                           | SPIFFE/SPIRE, OAuth token exchange                                                                                                           |
+| **Observability**          | 실행 trace, 비용·품질 지표                                                                  | OpenTelemetry GenAI + 관측 백엔드 ([[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]]) |
+| **Simulation / Optimizer** | 배포 전 합성 시나리오 검증, 배포 후 실패 클러스터링·프롬프트 개선                           | 평가 harness + 자동 프롬프트 최적화                                                                                                          |
 
 ## Agent Runtime
 
 기존 서버리스(Lambda 등)는 짧은 요청-응답을 전제로 하지만, 에이전트는 수 시간~수 일 실행되고 중간에 사람 승인이나 외부 이벤트를 기다린다. Agent Runtime은 이 차이를 메우는 실행 환경이다.
 
-| 특성 | 서버리스 함수 | 컨테이너 직접 운영 | 관리형 Agent Runtime |
-|------|------|------|------|
-| Cold start | 1~10초 | 수 초 | sub-second 수준 |
-| 최대 실행 시간 | 15분~1시간 | 무제한 (직접 관리) | 수 시간~수 일 (플랫폼별 상한) |
-| 상태 checkpoint | 직접 구현 | 직접 구현 | 내장 |
-| 이벤트 대기 후 자동 재개 | 직접 구현 | 직접 구현 | 내장 |
-| 세션 격리 | 함수 단위 | 직접 구현 | 세션별 microVM·sandbox |
+| 특성                     | 서버리스 함수 | 컨테이너 직접 운영 | 관리형 Agent Runtime          |
+| ------------------------ | ------------- | ------------------ | ----------------------------- |
+| Cold start               | 1~10초        | 수 초              | sub-second 수준               |
+| 최대 실행 시간           | 15분~1시간    | 무제한 (직접 관리) | 수 시간~수 일 (플랫폼별 상한) |
+| 상태 checkpoint          | 직접 구현     | 직접 구현          | 내장                          |
+| 이벤트 대기 후 자동 재개 | 직접 구현     | 직접 구현          | 내장                          |
+| 세션 격리                | 함수 단위     | 직접 구현          | 세션별 microVM·sandbox        |
 
 핵심은 **auto-resume**이다 — 에이전트가 웹훅·사람 승인·API 응답을 기다리는 동안 자원을 쓰지 않고 멈췄다가, 이벤트가 오면 컨텍스트와 상태를 복원해 이어 간다. 직접 구축한다면 LangGraph의 checkpointer와 `interrupt()`, 또는 durable execution 엔진으로 같은 동작을 만든다. 코드 실행 격리는 [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]에서 다룬다.
 
@@ -118,11 +118,11 @@ Agent Identity (예: SPIFFE 기반):
 
 새 프로토콜을 만들기보다 **기존 ID 표준을 에이전트에 조합하는 방법**을 정리하는 방향으로 수렴하고 있다.
 
-| 주체 | 산출물 | 내용 |
-|---|---|---|
-| NIST NCCoE | concept paper (2026-02-05) | OAuth·OpenID Connect·SCIM·SPIFFE를 에이전트에 적용하는 실증 프로젝트. 자격 증명 수명 주기, 실시간 맥락 기반 인가, 감사·부인 방지를 열린 질문으로 제시 |
+| 주체          | 산출물                                                  | 내용                                                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NIST NCCoE    | concept paper (2026-02-05)                              | OAuth·OpenID Connect·SCIM·SPIFFE를 에이전트에 적용하는 실증 프로젝트. 자격 증명 수명 주기, 실시간 맥락 기반 인가, 감사·부인 방지를 열린 질문으로 제시                                                               |
 | IETF WIMSE WG | `draft-ietf-wimse-aims` (AI Identity Management System) | 개인 draft(`draft-klrc-aiagent-auth`)가 WG 문서로 채택됨. WIMSE 식별자·SPIFFE 자격 증명·OAuth token exchange(RFC 8693)·transaction token 등을 에이전트 인증·인가에 조합하는 best practice. 아직 Internet-Draft 단계 |
-| FIDO Alliance | Agentic Authentication TWG (2026-04~) | 사용자가 에이전트에 행동을 위임할 때의 피싱 저항형 인증 |
+| FIDO Alliance | Agentic Authentication TWG (2026-04~)                   | 사용자가 에이전트에 행동을 위임할 때의 피싱 저항형 인증                                                                                                                                                             |
 
 현행 OAuth만으로는 **다단계 위임 체인**(사용자 → 에이전트 A → 하위 에이전트 B → 도구)을 표현하기 어렵고, scope가 에이전트의 실제 능력과 1:1로 대응하지 않는다는 한계가 지적된다. 실무에서는 token exchange로 단계마다 scope를 좁힌 토큰을 새로 발급하고, 위임 경로를 감사 로그에 남기는 방식으로 보완한다. 결제처럼 위임 의도 자체를 증명해야 하는 경우는 [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]의 Mandate 방식을 참고한다.
 
@@ -146,12 +146,12 @@ flowchart TD
 
 ## 클라우드 관리형 플랫폼 비교
 
-| 기준 | Google Gemini Enterprise Agent Platform | AWS Bedrock AgentCore | Azure AI Foundry Agent Service |
-|------|--------------------------|------------------------|----------------------------------|
-| GA | 2026-05 | 2025-10 | GA |
-| 프레임워크 종속성 | Google ADK 중심 | 프레임워크·모델 애그노스틱 (가장 개방적) | Azure AI 생태계 중심 |
-| 강점 | Memory·Identity·Simulation·Optimizer까지 기능 완결성 | 어떤 프레임워크로 만든 에이전트든 호스팅 | Microsoft 365/Teams 배포 통합 |
-| 적합한 조직 | Google Cloud 기반, 신규 에이전트 설계 | 멀티 프레임워크·멀티 모델 조직 | Microsoft 생태계 기업 |
+| 기준              | Google Gemini Enterprise Agent Platform              | AWS Bedrock AgentCore                    | Azure AI Foundry Agent Service |
+| ----------------- | ---------------------------------------------------- | ---------------------------------------- | ------------------------------ |
+| GA                | 2026-05                                              | 2025-10                                  | GA                             |
+| 프레임워크 종속성 | Google ADK 중심                                      | 프레임워크·모델 애그노스틱 (가장 개방적) | Azure AI 생태계 중심           |
+| 강점              | Memory·Identity·Simulation·Optimizer까지 기능 완결성 | 어떤 프레임워크로 만든 에이전트든 호스팅 | Microsoft 365/Teams 배포 통합  |
+| 적합한 조직       | Google Cloud 기반, 신규 에이전트 설계                | 멀티 프레임워크·멀티 모델 조직           | Microsoft 생태계 기업          |
 
 세 플랫폼 모두 같은 기능 축(Runtime/Memory/Gateway/Registry·Governance/Observability)으로 수렴하고 있으므로, 특정 벤더의 세부 API보다 이 축을 기준으로 비교하는 편이 실무적으로 유용하다.
 
@@ -181,9 +181,11 @@ flowchart TD
 Agent Deployment는 **에이전트를 프로토타입에서 엔터프라이즈 시스템으로 격상시키는 레이어**다. 아무리 뛰어난 Planning·Memory·Tools를 갖춘 에이전트도 적절한 Deployment 인프라 없이는 장기 운영·보안·감사·규모 확장이 불가능하다. 특히 규제 산업(금융, 의료, 법률)에서 Identity + Gateway + Registry의 조합은 AI 자동화 도입의 전제 조건이 되고 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent_as_a_Judge]] · [[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]
 
 ## 출처
+
 - [[AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
 - [[AI/sources/Prototype_to_Production|Prototype_to_Production]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
 - [[AI/sources/Agent_Quality|Agent_Quality]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)

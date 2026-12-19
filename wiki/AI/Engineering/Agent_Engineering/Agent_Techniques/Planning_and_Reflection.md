@@ -11,6 +11,7 @@ order: 3
 ## Planning 기법
 
 ### Plan-and-Solve (Wang et al., 2023)
+
 문제 해결 전 명시적 계획 수립:
 
 ```
@@ -144,7 +145,7 @@ reflection_prompt = ChatPromptTemplate.from_messages([
     목표: {goal}
     실행한 행동들: {actions}
     최종 결과: {result}
-    
+
     이 시도에서 무엇이 잘못되었는지 분석하고,
     다음 시도에서 어떻게 개선할지 구체적으로 서술하세요.
     """)
@@ -210,33 +211,35 @@ def critic_loop(task: str, llm, tools: dict, max_iterations: int = 3) -> str:
 
 ## Planning vs Reflection 비교
 
-| | Planning | Reflection |
-|--|---------|-----------|
-| **시점** | 실행 전 | 실행 후 |
-| **목적** | 효율적 실행 경로 설계 | 실패로부터 학습 |
+|                 | Planning                | Reflection              |
+| --------------- | ----------------------- | ----------------------- |
+| **시점**        | 실행 전                 | 실행 후                 |
+| **목적**        | 효율적 실행 경로 설계   | 실패로부터 학습         |
 | **메모리 활용** | 장기 기억에서 전략 참조 | 반성을 장기 기억에 저장 |
-| **LLM 호출** | 1~2회 추가 | 1회 추가 |
+| **LLM 호출**    | 1~2회 추가              | 1회 추가                |
 
 ## 계획·추론 기법 비교
 
-| 기법 | LLM 호출 비용 | 강점 | 약점 |
-|------|-------------|------|------|
-| Plan-and-Solve | 낮음 | 단순, 빠름 | 재계획 어려움 |
-| ReWOO | 낮음 (계획 1회 + 해결 1회) | 도구 호출 병렬화, 토큰 절감 | 관찰 기반 동적 재계획 불가 |
-| ReAct | 중간 (단계마다 호출) | 관찰에 따른 유연한 대응 | 단계 수에 비례해 비용 증가 |
-| Tree of Thoughts | 높음 | 다중 경로 탐색, 복잡 문제에 강함 | 단순 태스크엔 과도한 비용 |
-| LATS | 매우 높음 | ToT + 환경 피드백, 최고 성능대 | 구현 복잡, 비용 최대 |
-| Self-Refine | 중간 (반복 횟수만큼) | 외부 도구 불필요 | 환각을 스스로 못 잡을 수 있음 |
-| CRITIC | 중간~높음 | 도구 기반 검증으로 환각 억제 | 검증 도구가 필요한 도메인에 한정 |
+| 기법             | LLM 호출 비용              | 강점                             | 약점                             |
+| ---------------- | -------------------------- | -------------------------------- | -------------------------------- |
+| Plan-and-Solve   | 낮음                       | 단순, 빠름                       | 재계획 어려움                    |
+| ReWOO            | 낮음 (계획 1회 + 해결 1회) | 도구 호출 병렬화, 토큰 절감      | 관찰 기반 동적 재계획 불가       |
+| ReAct            | 중간 (단계마다 호출)       | 관찰에 따른 유연한 대응          | 단계 수에 비례해 비용 증가       |
+| Tree of Thoughts | 높음                       | 다중 경로 탐색, 복잡 문제에 강함 | 단순 태스크엔 과도한 비용        |
+| LATS             | 매우 높음                  | ToT + 환경 피드백, 최고 성능대   | 구현 복잡, 비용 최대             |
+| Self-Refine      | 중간 (반복 횟수만큼)       | 외부 도구 불필요                 | 환각을 스스로 못 잡을 수 있음    |
+| CRITIC           | 중간~높음                  | 도구 기반 검증으로 환각 억제     | 검증 도구가 필요한 도메인에 한정 |
 
 ## AI Engineering에서의 역할
 
 Planning & Reflection은 에이전트를 "실행기"에서 "자기 개선 시스템"으로 격상시킨다. 특히 반복적인 태스크(코드 디버깅, 리서치, 콘텐츠 생성)에서 Reflexion 패턴은 인간 감독 없이도 품질이 지속적으로 향상되는 효과를 낸다. ReWOO·ToT·LATS는 "얼마나 넓게 탐색할 것인가"의 스펙트럼을, Self-Refine·CRITIC은 "무엇을 근거로 스스로를 고칠 것인가"의 스펙트럼을 이루며, 태스크의 난이도와 비용 허용치에 따라 선택한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]
 
 ## 출처
+
 - Shinn et al. (2023) "Reflexion: Language Agents with Verbal Reinforcement Learning" — [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)
 - Wang et al. (2023) "Plan-and-Solve Prompting" — [arXiv:2305.04091](https://arxiv.org/abs/2305.04091)
 - Xu et al. (2023) "ReWOO: Decoupling Reasoning from Observations" — [arXiv:2305.18323](https://arxiv.org/abs/2305.18323)

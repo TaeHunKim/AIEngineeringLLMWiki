@@ -12,6 +12,7 @@ aliases: ["en/ai/engineering/flow_engineering/graph_flow/human_in_the_loop"]
 ## Why It's Needed
 
 Fully automated agents are dangerous in the following situations:
+
 ```
 Dangerous scenario:
   Agent: "I will delete specific records from the customer DB"
@@ -28,6 +29,7 @@ Business regulations:
 ### 1. Breakpoints (Static Interrupts)
 
 Always interrupt at predefined nodes:
+
 ```python
 # LangGraph static breakpoints
 graph = builder.compile(
@@ -42,12 +44,13 @@ result = graph.invoke(initial_state, config)
 ### 2. Dynamic Interrupts
 
 Interrupt dynamically based on conditions during execution:
+
 ```python
 from langgraph.types import interrupt
 
 def action_node(state: AgentState):
     action = state["planned_action"]
-    
+
     # Only interrupt for dangerous operations
     if action.is_destructive or action.cost > 100_000:
         # Request human review
@@ -56,10 +59,10 @@ def action_node(state: AgentState):
             "estimated_cost": action.cost,
             "question": "Do you approve this action?"
         })
-        
+
         if not approval["approved"]:
             return {"status": "rejected", "reason": approval.get("reason")}
-    
+
     # Execute after approval
     result = execute_action(action)
     return {"action_result": result}
@@ -68,6 +71,7 @@ def action_node(state: AgentState):
 ### 3. Edit & Continue
 
 Human modifies agent state then resumes:
+
 ```python
 # Run graph (stops at breakpoint)
 thread_config = {"configurable": {"thread_id": "task_123"}}
@@ -90,6 +94,7 @@ final_result = graph.invoke(None, thread_config)
 ### 4. Time Travel
 
 Roll back to a previous checkpoint:
+
 ```python
 # Check all checkpoint history
 history = graph.get_state_history(thread_config)
@@ -106,6 +111,7 @@ result = graph.invoke(None, old_config)
 ### Interrupt-on-Action (Recommended)
 
 Apply interrupt only to destructive actions:
+
 ```python
 DESTRUCTIVE_ACTIONS = ["delete", "send", "publish", "transfer_money"]
 
@@ -117,6 +123,7 @@ def should_interrupt(state: AgentState) -> bool:
 ### Approval Workflow
 
 Multi-stage approval process:
+
 ```python
 def approval_node(state: AgentState):
     # Level 1: Team lead approval (over $10,000)
@@ -124,19 +131,20 @@ def approval_node(state: AgentState):
         team_lead_approval = interrupt({"approver": "team_lead", "amount": state["cost"]})
         if not team_lead_approval["approved"]:
             return {"status": "rejected"}
-    
+
     # Level 2: CFO approval (over $500,000)
     if state["cost"] > 500_000:
         cfo_approval = interrupt({"approver": "cfo", "amount": state["cost"]})
         if not cfo_approval["approved"]:
             return {"status": "rejected"}
-    
+
     return {"status": "approved"}
 ```
 
 ## HITL + Async Execution
 
 Prevent server resource waste waiting for human responses in long-running tasks:
+
 ```python
 # 1. Start task → pause at interrupt
 task_id = start_async_task(initial_state)
@@ -225,9 +233,11 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 HITL is the **safety valve of agent systems**. It balances full automation with safety, enabling AI automation adoption in regulated industries (finance, medical, legal). Anthropic's agent safety guidelines also strongly recommend human review before risky operations.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
 
 ## Sources
+
 - LangChain Official "Making it easier to build HITL agents with interrupt" — [langchain.com](https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt)
 - LangGraph HITL How-to — [langchain-ai.github.io](https://langchain-ai.github.io/langgraph/cloud/how-tos/human_in_the_loop_breakpoint/)
 - "Architecting Human-in-the-Loop Agents" — [Medium](https://medium.com/data-science-collective/architecting-human-in-the-loop-agents-interrupts-persistence-and-state-management-in-langgraph-fa36c9663d6f)

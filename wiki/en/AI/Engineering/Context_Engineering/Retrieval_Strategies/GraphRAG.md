@@ -49,7 +49,9 @@ flowchart TD
 ### Phase 2: Query Processing (Two Modes)
 
 #### Local Search
+
 Specific questions about particular entities:
+
 ```
 Question: "Who is Apple's CEO and what is their career?"
 
@@ -60,7 +62,9 @@ Question: "Who is Apple's CEO and what is their career?"
 ```
 
 #### Global Search
+
 Summary/analysis questions spanning the entire dataset:
+
 ```
 Question: "What are the main themes covered in this report?"
 
@@ -71,7 +75,9 @@ Question: "What are the main themes covered in this report?"
 ```
 
 #### DRIFT Search (Hybrid Search)
+
 A third mode Microsoft added to compensate for the weaknesses of Local and Global Search — local search misses global context, global search misses fine-grained facts:
+
 ```
 DRIFT = Dynamic Reasoning and Inference with Flexible Traversal
 
@@ -79,6 +85,7 @@ DRIFT = Dynamic Reasoning and Inference with Flexible Traversal
 2. Use the seed to generate follow-up questions, exploring down to specific entities via Local Search
 3. Flexibly traverse the graph as needed to refine the answer
 ```
+
 Reported to outperform vector RAG, DRIFT aims to capture the strengths of both Local and Global search.
 
 ## Implementation Example (Microsoft GraphRAG)
@@ -144,6 +151,7 @@ asyncio.run(main())
 ## Performance Characteristics
 
 Microsoft's evaluation (Podcast transcript, News article):
+
 - **Comprehensiveness**: GraphRAG +16.3% (vs Vector RAG)
 - **Diversity**: GraphRAG +62.9%
 - **Empowerment**: GraphRAG +35.5%
@@ -162,6 +170,7 @@ A low-cost version of GraphRAG released by Microsoft Research in November 2024, 
 ## Neo4j GraphRAG
 
 Neo4j also provides LPG-based GraphRAG implementation:
+
 ```python
 from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.retrievers import VectorCypherRetriever
@@ -188,14 +197,14 @@ A widely-used open-source alternative to Microsoft GraphRAG. Guo et al. (2024, E
 
 ## Graph RAG vs Vector RAG
 
-| Criterion | Vector RAG | Graph RAG |
-|-----------|-----------|-----------|
-| **Search method** | Semantic similarity | Graph traversal + similarity |
-| **Multi-hop** | Difficult | Natural |
-| **Global summarization** | Not possible | Possible |
-| **Build cost** | Low | High (LLM entity extraction)¹ |
-| **Query speed** | Fast | Slow |
-| **Best case** | Specific fact retrieval | Complex analysis, topic discovery |
+| Criterion                | Vector RAG              | Graph RAG                         |
+| ------------------------ | ----------------------- | --------------------------------- |
+| **Search method**        | Semantic similarity     | Graph traversal + similarity      |
+| **Multi-hop**            | Difficult               | Natural                           |
+| **Global summarization** | Not possible            | Possible                          |
+| **Build cost**           | Low                     | High (LLM entity extraction)¹     |
+| **Query speed**          | Fast                    | Slow                              |
+| **Best case**            | Specific fact retrieval | Complex analysis, topic discovery |
 
 ¹ Recent variants such as LazyGraphRAG and LightRAG substantially mitigate this build-cost problem.
 
@@ -213,18 +222,20 @@ Graph RAG is powerful for **extracting insights** from large-scale unstructured 
 
 GraphRAG is based on Knowledge Graph concepts. Related sub-documents:
 
-| Document | Content |
-|----------|---------|
+| Document                                                                                                        | Content                                                       |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Knowledge graph overview — triples, entity-relationship model |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | Labeled Property Graph (Neo4j) vs RDF (SPARQL) |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | OWL ontology, domain ontology, inference engines |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]]           | Labeled Property Graph (Neo4j) vs RDF (SPARQL)                |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]]               | OWL ontology, domain ontology, inference engines              |
 
 Graph RAG's Phase 1 (knowledge graph construction) is an LLM-automated version of the traditional Knowledge Graph concepts above. Unlike the traditional approach of manually constructing Knowledge Graphs, LLMs automatically extract entities and relationships from documents.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF|LPG & RDF]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]]
 
 ## Sources
+
 - Microsoft Research "GraphRAG: Unlocking LLM discovery on narrative private data" — [microsoft.com](https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/)
 - Edge et al. (2024) "From Local to Global: A Graph RAG Approach" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - Neo4j "The GraphRAG Manifesto" — [neo4j.com](https://neo4j.com/blog/genai/graphrag-manifesto/)

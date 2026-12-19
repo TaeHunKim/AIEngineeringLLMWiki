@@ -13,10 +13,10 @@ Where [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as
 
 ## Taxonomy
 
-| Type | Definition | Example |
-|------|------------|---------|
-| **Intrinsic (faithfulness violation)** | Output that **contradicts** the given source | Document says "2023"; summary says "2021" |
-| **Extrinsic (factuality violation)** | Output that **cannot be verified** from the source or conflicts with world knowledge | Citing a nonexistent paper or API |
+| Type                                   | Definition                                                                           | Example                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------- |
+| **Intrinsic (faithfulness violation)** | Output that **contradicts** the given source                                         | Document says "2023"; summary says "2021" |
+| **Extrinsic (factuality violation)**   | Output that **cannot be verified** from the source or conflicts with world knowledge | Citing a nonexistent paper or API         |
 
 In RAG systems the measured target is mainly **faithfulness** (does the answer stay true to the retrieved context); for open-ended queries with no context it is **factuality**. The detection techniques differ: the former checks against the source, the latter uses the model's own signals (consistency, uncertainty) or external knowledge.
 
@@ -64,17 +64,19 @@ Running step 3 on every response blows up cost, so the point is to **filter with
 
 ## Boundaries
 
-| Document | Covers |
-|----------|--------|
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM-as-a-Judge]] | General quality evaluation (relevance, tone, accuracy), judge bias |
+| Document                                                                                        | Covers                                                                                |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM-as-a-Judge]]           | General quality evaluation (relevance, tone, accuracy), judge bias                    |
 | [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]] | Input/output blocking infrastructure (NeMo, LlamaGuard), safety and policy violations |
-| [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision Models]] | Decision-style models and probability calibration |
-| **This document** | "Is the claim supported by evidence?" — detection, prevention, policy |
+| [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision Models]]            | Decision-style models and probability calibration                                     |
+| **This document**                                                                               | "Is the claim supported by evidence?" — detection, prevention, policy                 |
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]]
 
 ## Sources
+
 - [1] Farquhar et al. (2024) "Detecting hallucinations in large language models using semantic entropy" — Nature 630, 625–630, [nature.com](https://www.nature.com/articles/s41586-024-07421-0)
 - [2] Manakul et al. (2023) "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection" — [arXiv:2303.08896](https://arxiv.org/abs/2303.08896)
 - [3] Min et al. (2023) "FActScore: Fine-grained Atomic Evaluation of Factual Precision" — [arXiv:2305.14251](https://arxiv.org/abs/2305.14251)

@@ -34,14 +34,14 @@ Agentic workloads typically generate a very large number of short responses (one
 
 This information ages fast, so only representative examples are noted — useful for getting a feel for typical Total/Active ratios, not as a comprehensive catalog.
 
-| Model | Total Params | Active Params | Note |
-|---|---|---|---|
-| Kimi K3 (2026-07) | 2.8T | 104B | 1M context, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653)) |
-| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | — | Lower prefill cost and global KV cache compression ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969)) |
-| DeepSeek-V3 / R1 line | 671B | 37B | Routing + RLVR combined (see the GRPO discussion in [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]) |
-| MiniMax M3 (2026-06) | 229.9B | 9.8B | 256 fine-grained experts |
-| NVIDIA Nemotron 3.5 Lightning | 30B | 3B | Low-latency design for long-running agents, built-in speculative decoding |
-| Cohere North Mini Code | 30B | 3B | Specialized for agentic coding |
+| Model                         | Total Params                 | Active Params | Note                                                                                                                                                |
+| ----------------------------- | ---------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kimi K3 (2026-07)             | 2.8T                         | 104B          | 1M context, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653))                                           |
+| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | —             | Lower prefill cost and global KV cache compression ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969))                                           |
+| DeepSeek-V3 / R1 line         | 671B                         | 37B           | Routing + RLVR combined (see the GRPO discussion in [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]) |
+| MiniMax M3 (2026-06)          | 229.9B                       | 9.8B          | 256 fine-grained experts                                                                                                                            |
+| NVIDIA Nemotron 3.5 Lightning | 30B                          | 3B            | Low-latency design for long-running agents, built-in speculative decoding                                                                           |
+| Cohere North Mini Code        | 30B                          | 3B            | Specialized for agentic coding                                                                                                                      |
 
 ## Long-Context Architecture
 
@@ -74,12 +74,12 @@ Standard Softmax Attention incurs $O(N^2)$ compute and $O(N)$ KV Cache memory gr
 
 The bottleneck in long-context serving is less compute than **KV cache memory** and the cost of attention over long sequences. Where Hybrid SSMs move some layers out of attention, the approaches below make attention itself lighter.
 
-| Technique | Idea | What it reduces | Representative models |
-|---|---|---|---|
-| **GQA** (Grouped-Query Attention) | Several query heads share K/V heads | KV cache size (in proportion to head count) | Most open models, e.g., the Llama family |
-| **MLA** (Multi-head Latent Attention) | Compress per-token K/V into a low-dimensional latent vector, cache only the latent, and reconstruct at compute time | KV cache size — DeepSeek-V2 reported a 93.3% KV cache reduction vs. its earlier 67B dense model | DeepSeek-V2/V3 family, Kimi K2, etc. |
-| **NSA** (Native Sparse Attention) | Combines compressed coarse blocks + selected fine-grained blocks + a sliding window, sparse from training onward | Attention compute over long sequences | DeepSeek research (ACL 2025) |
-| **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | A light lightning indexer selects top-k tokens or pairs compressed token streams with sliding windows | Attention compute $O(L^2) \to O(L\cdot k)$ and 1M-context KV footprint | DeepSeek-V3.2 / V4 family |
+| Technique                                              | Idea                                                                                                                | What it reduces                                                                                 | Representative models                    |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| **GQA** (Grouped-Query Attention)                      | Several query heads share K/V heads                                                                                 | KV cache size (in proportion to head count)                                                     | Most open models, e.g., the Llama family |
+| **MLA** (Multi-head Latent Attention)                  | Compress per-token K/V into a low-dimensional latent vector, cache only the latent, and reconstruct at compute time | KV cache size — DeepSeek-V2 reported a 93.3% KV cache reduction vs. its earlier 67B dense model | DeepSeek-V2/V3 family, Kimi K2, etc.     |
+| **NSA** (Native Sparse Attention)                      | Combines compressed coarse blocks + selected fine-grained blocks + a sliding window, sparse from training onward    | Attention compute over long sequences                                                           | DeepSeek research (ACL 2025)             |
+| **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | A light lightning indexer selects top-k tokens or pairs compressed token streams with sliding windows               | Attention compute $O(L^2) \to O(L\cdot k)$ and 1M-context KV footprint                          | DeepSeek-V3.2 / V4 family                |
 
 Serving caveats: MLA's latent reconstruction path differs from standard attention, so the gain materializes only with **dedicated kernel support in the serving engine** (supported in vLLM and SGLang). Token-selecting sparse attention such as DSA cuts compute but still stores the full KV that candidates are selected from, so memory savings must come from combining it with MLA or quantization (FP8 KV cache). KV cache management itself is covered in [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]].
 
@@ -102,9 +102,11 @@ This page covers **how a model is architecturally designed**. How that architect
 Model architecture is an invisible decision for most application teams — they consume a model via API without touching its internal structure. But when designing self-hosted, on-premise, or extremely cost-sensitive large-scale agentic workloads, this choice becomes a direct cost and latency determinant — the Total/Active parameter ratio directly sets memory requirements and per-token cost, and context-length architecture sets the ceiling on everything [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] as a whole can work with.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural Memory & Test-Time Training]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Operations_Engineering/Distributed_Serving]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Operations_Engineering/Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
 
 ## Sources
+
 - Turing Post "10 Small Language Models to Know in 2026" — [turingpost.com](https://www.turingpost.com/p/slmslist)
 - Belcak et al. (NVIDIA, 2025) "Small Language Models are the Future of Agentic AI" — [arXiv:2506.02153](https://arxiv.org/abs/2506.02153)
 - Dao & Gu (2024) "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2)" — [arXiv:2405.21060](https://arxiv.org/abs/2405.21060)

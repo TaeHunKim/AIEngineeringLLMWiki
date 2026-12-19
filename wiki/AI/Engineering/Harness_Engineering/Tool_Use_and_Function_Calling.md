@@ -101,13 +101,13 @@ Anthropic Messages에서는 tool 정의에 `name`, `description`, `input_schema`
 
 ## 실행 계약과 실패 처리
 
-| 단계 | 확인할 계약 | 실패 처리 |
-|---|---|---|
-| 도구 선택 | allow-list, 지원되는 tool version | 알 수 없는 tool을 실행하지 않음 |
-| 인자 검증 | schema + 업무 invariant | 형식 오류와 업무 거부를 구분 |
-| 권한·승인 | 인증된 principal, resource ACL, 필요한 승인 | 모델이 만든 user ID나 승인 문구를 신뢰하지 않음 |
-| 실행 | timeout, retry budget, idempotency | 성공 여부 불명확한 write를 곧바로 반복하지 않음 |
-| 결과 반환 | 모든 call ID와 result 대응, 크기 제한 | 오류를 구조화해 반환; 민감한 내부 exception은 제거 |
+| 단계      | 확인할 계약                                 | 실패 처리                                          |
+| --------- | ------------------------------------------- | -------------------------------------------------- |
+| 도구 선택 | allow-list, 지원되는 tool version           | 알 수 없는 tool을 실행하지 않음                    |
+| 인자 검증 | schema + 업무 invariant                     | 형식 오류와 업무 거부를 구분                       |
+| 권한·승인 | 인증된 principal, resource ACL, 필요한 승인 | 모델이 만든 user ID나 승인 문구를 신뢰하지 않음    |
+| 실행      | timeout, retry budget, idempotency          | 성공 여부 불명확한 write를 곧바로 반복하지 않음    |
+| 결과 반환 | 모든 call ID와 result 대응, 크기 제한       | 오류를 구조화해 반환; 민감한 내부 exception은 제거 |
 
 쓰기 작업은 application이 만든 operation ID와 인자 hash, 처리 상태·결과를 영속 저장한다. 동일 operation ID가 다른 인자로 재사용되면 거부한다. 외부 서비스가 idempotency key를 지원하면 같은 업무 작업의 retry에 같은 key를 사용한다. 지원하지 않으면 timeout 후 조회·reconciliation으로 결과를 확인하며, 중복 실행 방지 없이 exactly-once를 약속하지 않는다.
 
@@ -116,6 +116,7 @@ Anthropic Messages에서는 tool 정의에 `name`, `description`, `input_schema`
 ## Parallel Tool Calling
 
 일부 모델은 한 turn에서 여러 tool call을 요청할 수 있다. 요청 목록을 실제로 병렬 실행할지는 애플리케이션이 결정한다. 의존 관계나 충돌하는 쓰기가 있으면 순차 실행하고, 독립적인 읽기에도 concurrency·timeout 한도를 둔다:
+
 ```python
 # LLM이 여러 도구 동시 호출 결정
 tool_calls = [
@@ -154,20 +155,20 @@ tool_calls = [
 
 도구는 **정의 주체와 실행 방식**에 따라 세 가지로 나뉜다 [1].
 
-| 유형 | 실행 주체 | 예시 | 특징 |
-|---|---|---|---|
-| **Built-in Tools** | 모델 공급사 플랫폼 | Gemini(Google Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses(Web/File Search, Code Interpreter, Remote MCP) · Claude(Web Search/Fetch, Code Execution, Bash, Text Editor) | 별도 구현 불필요, 플랫폼 종속적 |
-| **Function Tools** | 애플리케이션 코드 | JSON Schema로 정의한 커스텀 함수 (위 Responses API 예제) | 완전한 커스터마이징, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]로 표준화 가능 |
-| **Agent Tools / Sub-Agent** | 하위 전문 에이전트 | Orchestrator가 Sub-Agent를 함수처럼 호출 ([[AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent_Architectures]], [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | 책임 분리·재귀 위임 가능 |
+| 유형                        | 실행 주체          | 예시                                                                                                                                                                                                                | 특징                                                                                                                         |
+| --------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Built-in Tools**          | 모델 공급사 플랫폼 | Gemini(Google Search Grounding, Code Execution, URL Context, Computer Use) · OpenAI Responses(Web/File Search, Code Interpreter, Remote MCP) · Claude(Web Search/Fetch, Code Execution, Bash, Text Editor)          | 별도 구현 불필요, 플랫폼 종속적                                                                                              |
+| **Function Tools**          | 애플리케이션 코드  | JSON Schema로 정의한 커스텀 함수 (위 Responses API 예제)                                                                                                                                                            | 완전한 커스터마이징, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]]로 표준화 가능 |
+| **Agent Tools / Sub-Agent** | 하위 전문 에이전트 | Orchestrator가 Sub-Agent를 함수처럼 호출 ([[AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent_Architectures]], [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A\|A2A]]) | 책임 분리·재귀 위임 가능                                                                                                     |
 
 기능 관점에서는 네 가지 범주로 쓰인다 [1][2]:
 
-| 범주 | 대표 예시 | 설계 주의사항 |
-|---|---|---|
-| **정보 검색** | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 읽기 중심이나 권한·freshness·데이터 유출 통제 필요 |
-| **API 연결** | 날씨·시세·결제·GitHub REST API | OAuth/API Key 격리, timeout·idempotency 설계 |
-| **시스템 통합** | Gmail, Drive, Slack, Jira, Salesforce | 영구적 부작용(발송·수정·삭제) → 최소 권한·승인 게이트 필수 |
-| **Human-in-the-Loop** | 비가역 액션 전 확인·입력 요청 ([[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]) | 자율성과 안전의 균형, MCP Elicitation으로 서버 측도 표준화 |
+| 범주                  | 대표 예시                                                                                                                                                                                                                                                                                                                                                             | 설계 주의사항                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **정보 검색**         | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP\|MCP]] Toolbox, [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]], [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 읽기 중심이나 권한·freshness·데이터 유출 통제 필요         |
+| **API 연결**          | 날씨·시세·결제·GitHub REST API                                                                                                                                                                                                                                                                                                                                        | OAuth/API Key 격리, timeout·idempotency 설계               |
+| **시스템 통합**       | Gmail, Drive, Slack, Jira, Salesforce                                                                                                                                                                                                                                                                                                                                 | 영구적 부작용(발송·수정·삭제) → 최소 권한·승인 게이트 필수 |
+| **Human-in-the-Loop** | 비가역 액션 전 확인·입력 요청 ([[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]])                                                                                                                                                                                                                                                           | 자율성과 안전의 균형, MCP Elicitation으로 서버 측도 표준화 |
 
 ---
 
@@ -222,10 +223,12 @@ send_email(to="team@company.com", body=f"조사 결과: {top_result}")
 Function Calling은 LLM을 "텍스트 생성기"에서 "실제 행동 실행자"로 전환시키는 핵심 기술이다. 검색, DB 조회, API 호출, 코드 실행 등 많은 외부 상호작용을 구조화된 요청과 결과로 연결한다. Structured Output([[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]])과 schema 제약을 공유하지만, 실행 권한·side effect 관리는 별도의 계약이다. MCP는 도구 discovery와 통신을 표준화하며 모델별 API adapter를 대체하지 않는다.
 
 ## 관련 개념
+
 [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]
 [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## 출처
+
 - OpenAI Function Calling 문서 — [platform.openai.com](https://platform.openai.com/docs/guides/function-calling)
 - Anthropic Tool Use 문서 — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)

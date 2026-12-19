@@ -1,6 +1,9 @@
 ---
 order: 6
-aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench"]
+aliases:
+  [
+    "en/ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench",
+  ]
 ---
 
 # Agent Workbench
@@ -17,15 +20,15 @@ Ask a frontier model to add input validation code in a real repository — it wr
 
 ### 7 Workbench Surfaces
 
-| Surface | What it holds | Failure without it |
-|---------|--------------|-------------------|
+| Surface          | What it holds                                            | Failure without it                   |
+| ---------------- | -------------------------------------------------------- | ------------------------------------ |
 | **Instructions** | Starting rules, prohibited actions, definition of "done" | Agent guesses what "shippable" means |
-| **State** | Current task, touched files, blockers, next action | Every session restarts from zero |
-| **Scope** | Allowed/forbidden files, acceptance criteria | Changes leak into unrelated code |
-| **Feedback** | Actual command output captured in the loop | Declares "success" on a 400 error |
-| **Verification** | Tests, lint, smoke runs, scope checks | "Looks fine" goes straight to main |
-| **Review** | Secondary review from a different role | Builder grades their own homework |
-| **Handoff** | What changed, why, what remains | Next session re-discovers everything |
+| **State**        | Current task, touched files, blockers, next action       | Every session restarts from zero     |
+| **Scope**        | Allowed/forbidden files, acceptance criteria             | Changes leak into unrelated code     |
+| **Feedback**     | Actual command output captured in the loop               | Declares "success" on a 400 error    |
+| **Verification** | Tests, lint, smoke runs, scope checks                    | "Looks fine" goes straight to main   |
+| **Review**       | Secondary review from a different role                   | Builder grades their own homework    |
+| **Handoff**      | What changed, why, what remains                          | Next session re-discovers everything |
 
 ```mermaid
 flowchart LR
@@ -43,21 +46,21 @@ The loop **closes on a state file, not on conversation history.** Conversation i
 
 **Workbench vs Prompt Engineering**: Prompting tells "what you want this turn." Workbench tells "how to work across multiple turns and sessions." Most agent failure cases are workbench failures wearing the clothes of prompt engineering.
 
-**Workbench vs Framework**: Frameworks ([[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]]) provide the runtime (LangGraph, AutoGen, Agents SDK). Workbench provides the space for agents to work *inside* that runtime. Both are needed.
+**Workbench vs Framework**: Frameworks ([[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]]) provide the runtime (LangGraph, AutoGen, Agents SDK). Workbench provides the space for agents to work _inside_ that runtime. Both are needed.
 
 ### Reduction to Distributed System Primitives
 
 Multiple vendors (LangChain, OpenAI, Anthropic, Martin Fowler) are describing the same thing in different vocabularies under the label "harness engineering." But the 7 surfaces reduce to 8 primitives that distributed backend systems have needed for years:
 
-| Primitive | Identity | Corresponding agent element |
-|-----------|----------|----------------------------|
-| Function | Typed handler | Tool call, rule check, verification step, model call |
-| Worker | Long-running process | Builder, reviewer, verifier, MCP server |
-| Trigger | Event source that calls a function | Agent loop tick, HTTP request, queue message, cron, hook |
-| Runtime | Boundary deciding what runs where | Claude Code process, LangGraph runtime |
-| HTTP/RPC | Communication line between caller-worker | Tool call protocol, MCP request |
-| Queue | Durable buffer between trigger-worker | Task board, feedback log, review inbox |
-| Session Persistence | State surviving crash/restart | `agent_state.json`, checkpoints, the repository itself |
+| Primitive            | Identity                                 | Corresponding agent element                                       |
+| -------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| Function             | Typed handler                            | Tool call, rule check, verification step, model call              |
+| Worker               | Long-running process                     | Builder, reviewer, verifier, MCP server                           |
+| Trigger              | Event source that calls a function       | Agent loop tick, HTTP request, queue message, cron, hook          |
+| Runtime              | Boundary deciding what runs where        | Claude Code process, LangGraph runtime                            |
+| HTTP/RPC             | Communication line between caller-worker | Tool call protocol, MCP request                                   |
+| Queue                | Durable buffer between trigger-worker    | Task board, feedback log, review inbox                            |
+| Session Persistence  | State surviving crash/restart            | `agent_state.json`, checkpoints, the repository itself            |
 | Authorization Policy | Who can call what function in what scope | Allowed/forbidden files, approval boundaries, MCP capability list |
 
 With this reduction, the "Ralph Loop" (re-injecting original intent into new context when an agent tries to stop early) is simply a requeue trigger with session persistence, and "Plan/Execute/Verify" is just 3 workers communicating via state and a queue. The vocabulary differs by vendor; the engineering is identical.
@@ -107,9 +110,11 @@ The two methodologies are complementary. [[en/AI/Engineering/Assurance_Engineeri
 Agent Workbench represents the 2026 shift from "how smart is the model" to "how reliable is the system." As the Terminal Bench/Vercel/Harvey cases demonstrate, the same model's success rate changes dramatically based solely on harness (workbench) design. The 7 surfaces in this document are also concrete engineering countermeasures that prevent the failure modes (MASFT/MAST) from [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] — for example, Verification Gate structurally reduces "Verification Gap" failures, and Handoff reduces "Coordination Failure."
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]
 
 ## Sources
+
 - LangChain "The Anatomy of an Agent Harness" — [blog.langchain.com](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 - MongoDB "The Agent Harness: Why the LLM Is the Smallest Part of Your Agent System" — [mongodb.com](https://www.mongodb.com/company/blog/technical/agent-harness-why-llm-is-smallest-part-of-your-agent-system)
 - Anthropic "Effective harnesses for long-running agents" — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)

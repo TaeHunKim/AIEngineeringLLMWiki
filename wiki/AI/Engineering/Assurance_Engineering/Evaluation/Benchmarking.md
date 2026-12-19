@@ -12,6 +12,7 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/benchmarking"]
 ## 주요 벤치마크
 
 ### MMLU (Massive Multitask Language Understanding)
+
 - **저자**: Hendrycks et al. (2021)
 - **내용**: 57개 과목 × 15,000+ 객관식 문제 (초등수학 ~ 전문 법률·의학)
 - **측정**: 일반 세계 지식 + 문제 해결 능력
@@ -25,6 +26,7 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/benchmarking"]
 ```
 
 ### HumanEval
+
 - **저자**: Chen et al., OpenAI (2021)
 - **내용**: 164개 Python 함수 작성 문제 (독스트링 → 코드 생성)
 - **측정**: 코딩 능력 (통과율 = pass@k)
@@ -35,7 +37,7 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/benchmarking"]
 def has_close_elements(numbers: List[float], threshold: float) -> bool:
     """Check if in given list of numbers, are any two numbers closer to each other
     than given threshold.
-    
+
     >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
     False
     >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
@@ -47,6 +49,7 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 **pass@k 메트릭**: k개 생성 중 하나라도 테스트 통과할 확률
 
 ### HellaSwag
+
 - **저자**: Zellers et al. (2019)
 - **내용**: 일상 상황 다음 문장 선택 (4지선다)
 - **측정**: 상식 추론
@@ -59,42 +62,48 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 ```
 
 ### GSM8K
+
 - 초등~중학교 수학 단어 문제 8,500개
 - Chain-of-Thought 평가에 자주 사용됐으나 프론티어 모델 기준 사실상 포화
 
 ### MATH
+
 - 고등~대학 수학 경시대회 문제
 - 미적분, 선형대수, 확률 등 포함 (추론 모델 도입 이후 AIME·FrontierMath 등으로 난이도 상향 이동)
 
 ### GPQA (Graduate-level Google-Proof Q&A)
+
 - 박사급 전문가도 어려운 문제 (생물학, 화학, 물리)
 - "Google로도 쉽게 못 찾는" 깊은 전문 지식 측정
 
 ### SWE-bench
+
 - 실제 GitHub 이슈 해결 벤치마크
 - LLM이 실제 코드 버그를 고치고 단위 테스트를 통과하는 능력 측정
 
 #### SWE-bench Verified (2024)
+
 - **제작**: OpenAI가 원본 SWE-bench 중 이슈 설명이 불충분하거나 애초에 풀 수 없는 문제를 제거하고, 사람이 직접 검증한 **500개 문제 서브셋**으로 재구성
 - **의의**: 원본 SWE-bench는 "실제로는 풀 수 없는 문제"가 섞여 있어 모델 간 비교가 왜곡된다는 지적이 있었는데, 이를 해소한 버전. 한동안 프론티어 모델 발표의 대표 지표로 인용됐다
 - **현재 상태**: OpenAI는 2026-02에 Verified 점수 보고를 중단했다. 자체 audit에서 모델이 자주 실패한 문제 138개 중 59.4%가 테스트·문제 설명 결함을 가졌고, 학습 데이터 contamination 증거도 확인됐다(vendor 자체 분석)
 
 #### SWE-bench Pro (Scale AI, 2025-09)
+
 Verified보다 더 어려운 문제 셋 — 여러 파일에 걸친 변경과 더 긴 시간 지평의 작업을 요구한다. 다만 OpenAI는 2026-07 audit에서 Pro task의 약 30%가 broken(과도하게 엄격한 테스트, 불충분한 spec 등)이라고 추정하고, Pro 채택 권고를 철회했다(vendor 자체 분석). 코딩 벤치마크 점수는 task 품질까지 확인하고 해석해야 한다.
 
 ## 에이전트 전용 벤치마크
 
-| 벤치마크 | 측정 대상 |
-|---------|---------|
-| **BFCL** | Function Calling 정확도 |
-| **τ-bench / τ²-bench** | 실제 업무 자동화 태스크 — 사용자 시뮬레이터와의 멀티턴 상호작용까지 포함해 τ-bench를 확장 |
-| **WebArena** | 웹 브라우저 자동화 |
-| **OSWorld** | 운영체제 수준 태스크 실행 |
-| **Terminal-Bench 2.0** | 터미널 환경에서의 복합 작업 수행 — 파일 조작·빌드·디버깅이 섞인 실무형 셸 태스크 |
-| **ARC-AGI-2** | 순수 패턴 추론 — 사전 학습 데이터 암기로는 풀 수 없도록 설계되어 에이전트 도구 사용 능력과 별도로 "새로운 문제에 대한 추론"만 격리해 측정 |
-| **GAIA** | 범용 어시스턴트 능력 (아래 상세) |
-| **AgentBench** | 다중 환경 에이전트 능력 (아래 상세) |
-| **RULER / NoLiMa** | 단순 문자열 매칭(NIAH)을 넘어 다중 홉 추적·잠재 의미 추론 기반 실질 컨텍스트 크기 측정 (→ [[AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]]) |
+| 벤치마크               | 측정 대상                                                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **BFCL**               | Function Calling 정확도                                                                                                                                                  |
+| **τ-bench / τ²-bench** | 실제 업무 자동화 태스크 — 사용자 시뮬레이터와의 멀티턴 상호작용까지 포함해 τ-bench를 확장                                                                                |
+| **WebArena**           | 웹 브라우저 자동화                                                                                                                                                       |
+| **OSWorld**            | 운영체제 수준 태스크 실행                                                                                                                                                |
+| **Terminal-Bench 2.0** | 터미널 환경에서의 복합 작업 수행 — 파일 조작·빌드·디버깅이 섞인 실무형 셸 태스크                                                                                         |
+| **ARC-AGI-2**          | 순수 패턴 추론 — 사전 학습 데이터 암기로는 풀 수 없도록 설계되어 에이전트 도구 사용 능력과 별도로 "새로운 문제에 대한 추론"만 격리해 측정                                |
+| **GAIA**               | 범용 어시스턴트 능력 (아래 상세)                                                                                                                                         |
+| **AgentBench**         | 다중 환경 에이전트 능력 (아래 상세)                                                                                                                                      |
+| **RULER / NoLiMa**     | 단순 문자열 매칭(NIAH)을 넘어 다중 홉 추적·잠재 의미 추론 기반 실질 컨텍스트 크기 측정 (→ [[AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]]) |
 
 ### GAIA (General AI Assistants)
 
@@ -136,7 +145,9 @@ GAIA·AgentBench 모두 [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_D
 ## 벤치마크의 한계
 
 ### 1. 데이터 오염 (Data Contamination)
+
 훈련 데이터에 테스트 문제가 포함될 경우 성능 과대 측정:
+
 ```
 LLM 학습 데이터: 2021년까지 웹 크롤링
 MMLU 출시: 2020년 → 일부 문제가 학습 데이터에 포함 가능
@@ -144,16 +155,21 @@ MMLU 출시: 2020년 → 일부 문제가 학습 데이터에 포함 가능
 ```
 
 ### 2. 단순 벤치마크 최적화 (Goodhart's Law)
+
 "측정치가 목표가 되면 좋은 측정치가 아니다":
+
 ```
 모델이 MMLU 특화 훈련 → MMLU 높지만 실제 능력과 괴리
 ```
 
 ### 3. 좁은 측정 범위
+
 멀티모달, 장기 맥락, 코드 실행 등 복합 능력은 단일 벤치마크로 측정 어려움.
 
 ### 4. 빠른 포화
+
 최신 모델들이 기존 벤치마크를 거의 포화(saturation)시킴:
+
 - MMLU: 상위 모델들이 85~90%대로 수렴
 - HellaSwag: 상위 모델들이 95%+ → 변별력 없어짐
 
@@ -161,9 +177,9 @@ MMLU 출시: 2020년 → 일부 문제가 학습 데이터에 포함 가능
 
 벤치마크 **데이터셋**과 이를 모델에 돌리는 **실행기**는 별개다. 같은 벤치마크도 프롬프트 형식·few-shot 수·채점 방식이 다르면 점수가 달라지므로, 실행기를 고정해 재현 가능하게 만드는 것이 비교의 전제다.
 
-| 프레임워크 | 특징 |
-|-----------|------|
-| **lm-evaluation-harness** (EleutherAI) | 수십 개 표준 벤치마크를 하나의 인터페이스로 실행. 오픈 모델 비교 리더보드의 기반 |
+| 프레임워크                                | 특징                                                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **lm-evaluation-harness** (EleutherAI)    | 수십 개 표준 벤치마크를 하나의 인터페이스로 실행. 오픈 모델 비교 리더보드의 기반                         |
 | **Inspect AI** (UK AI Security Institute) | Task·Solver·Scorer 구조의 오픈소스 프레임워크. 도구 사용·샌드박스 실행을 포함한 **에이전트 평가**를 지원 |
 
 자체 골든 셋 평가도 같은 구조(데이터셋 + 실행 로직 + 채점)로 작성해 두면 공개 벤치마크와 내부 평가를 한 파이프라인으로 돌릴 수 있다.
@@ -196,10 +212,12 @@ weekly_benchmark_run = schedule(
 Benchmarking은 **모델 선택, 프롬프트 최적화, 파인튜닝 효과 측정**의 객관적 기준을 제공한다. 커뮤니티 공인 벤치마크로 모델 간 비교를 하되, 실제 프로덕션 성능은 내부 도메인 특화 테스트로 측정하는 이중 전략이 권장된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing|Eval Validity and Benchmark Auditing]]
 [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human_Evaluation]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Model_Engineering/RL_Environments]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval_Driven_Development]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]
 
 ## 출처
+
 - Hendrycks et al. (2021) "MMLU" — [arXiv:2009.03300](https://arxiv.org/abs/2009.03300)
 - Chen et al. (2021) "HumanEval" — [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
 - IBM "What Are LLM Benchmarks?" — [ibm.com](https://www.ibm.com/think/topics/llm-benchmarks)

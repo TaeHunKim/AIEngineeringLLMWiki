@@ -12,12 +12,12 @@ Agent **permissions** determine which principals may perform which operations on
 
 Read-only exploration, restricted writes and execution after explicit approval are policy choices based on risk and scope. Define allow, ask and deny rules for paths, commands and tools, and combine least privilege with a sandbox. Automatic approval does not eliminate every risk; boundaries are still needed when an authorized tool processes external input.
 
-| Policy element | Question |
-|---|---|
-| Principal and resource | Which agent can access which files, networks and credentials? |
-| Operation and scope | Which reads, writes and commands are permitted, and where? |
-| Approval | Who approves costly or consequential actions? |
-| Audit | How are requests, decisions and outcomes recorded without exposing sensitive data? |
+| Policy element         | Question                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Principal and resource | Which agent can access which files, networks and credentials?                      |
+| Operation and scope    | Which reads, writes and commands are permitted, and where?                         |
+| Approval               | Who approves costly or consequential actions?                                      |
+| Audit                  | How are requests, decisions and outcomes recorded without exposing sensitive data? |
 
 ## Hooks and Policy Engines
 
@@ -27,20 +27,20 @@ One turn-end gate runs lint when files have changed and returns violations to th
 
 ## Implementation Comparison
 
-| Environment | Permission and hook features |
-|---|---|
-| Claude Code | Provides permission modes and allow, ask and deny rules, plus configurable PreToolUse, PostToolUse and Stop hooks. |
-| Codex | Uses sandbox and approval policies and supports trusted hooks including PreToolUse, PostToolUse and Stop. Non-managed hooks require review and trust. |
-| OpenCode | Supports permission configuration and plugin events. Check the installed version's documentation and API for implementation and event coverage. |
+| Environment | Permission and hook features                                                                                                                          |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | Provides permission modes and allow, ask and deny rules, plus configurable PreToolUse, PostToolUse and Stop hooks.                                    |
+| Codex       | Uses sandbox and approval policies and supports trusted hooks including PreToolUse, PostToolUse and Stop. Non-managed hooks require review and trust. |
+| OpenCode    | Supports permission configuration and plugin events. Check the installed version's documentation and API for implementation and event coverage.       |
 
 ## Boundaries
 
-| Adjacent area | Distinction |
-|---|---|
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]] | Safety checks on inputs and outputs complement execution permissions. |
-| [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]] | Defends against untrusted input changing permissions or instructions. |
-| [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] | Covers when a person decides and what information supports the approval UX. |
-| [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] | Restricts execution capabilities using operating-system or isolated environments. |
+| Adjacent area                                                                                         | Distinction                                                                       |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]]       | Safety checks on inputs and outputs complement execution permissions.             |
+| [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]] | Defends against untrusted input changing permissions or instructions.             |
+| [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]]                        | Covers when a person decides and what information supports the approval UX.       |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]]                            | Restricts execution capabilities using operating-system or isolated environments. |
 
 ## Related Concepts
 

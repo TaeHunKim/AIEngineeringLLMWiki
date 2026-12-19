@@ -34,6 +34,7 @@ flowchart LR
 ```
 
 **Problem: Undetectable from final output alone even if final answer is correct:**
+
 - Excessive tool calls wasting cost
 - Arrived at correct answer via wrong path (Process Failure)
 - Contains security policy-violating steps
@@ -41,27 +42,27 @@ flowchart LR
 
 ## Core Differences from LLM-as-a-Judge
 
-| Item | LLM-as-a-Judge | Agent-as-a-Judge |
-|------|---------------|-----------------|
-| What is evaluated | Final text output | Entire execution trajectory |
-| Evaluating entity | Single LLM call | Agent with tools and multi-step reasoning |
-| Intermediate feedback | ✗ Not possible | ✅ Per-step feedback |
-| Tool use | ✗ None | ✅ Information retrieval, code execution, etc. |
-| Hierarchical requirement validation | ✗ Not possible | ✅ Build requirement tree then validate |
-| Human alignment rate | 60–70% | **~90%** |
-| Cost | Low | High |
+| Item                                | LLM-as-a-Judge    | Agent-as-a-Judge                               |
+| ----------------------------------- | ----------------- | ---------------------------------------------- |
+| What is evaluated                   | Final text output | Entire execution trajectory                    |
+| Evaluating entity                   | Single LLM call   | Agent with tools and multi-step reasoning      |
+| Intermediate feedback               | ✗ Not possible    | ✅ Per-step feedback                           |
+| Tool use                            | ✗ None            | ✅ Information retrieval, code execution, etc. |
+| Hierarchical requirement validation | ✗ Not possible    | ✅ Build requirement tree then validate        |
+| Human alignment rate                | 60–70%            | **~90%**                                       |
+| Cost                                | Low               | High                                           |
 
 ## Agent Judge Structure (DevAI)
 
 Zhuge et al. refined from 8 initial Skills via ablation to 5 core Skills for code generation agent evaluation:
 
-| Skill | Role |
-|-------|------|
-| **Graph Building** | Build dependency graph of codebase and task relationships |
-| **File Location** | Locate files and code snippets to evaluate |
-| **Information Retrieval** | Retrieve supporting information from requirements and documentation |
-| **Requirement Validation** | Verify fulfillment of hierarchical user requirements |
-| **Interactive Querying** | Additional queries about agent outputs |
+| Skill                      | Role                                                                |
+| -------------------------- | ------------------------------------------------------------------- |
+| **Graph Building**         | Build dependency graph of codebase and task relationships           |
+| **File Location**          | Locate files and code snippets to evaluate                          |
+| **Information Retrieval**  | Retrieve supporting information from requirements and documentation |
+| **Requirement Validation** | Verify fulfillment of hierarchical user requirements                |
+| **Interactive Querying**   | Additional queries about agent outputs                              |
 
 ## DevAI Benchmark
 
@@ -170,6 +171,7 @@ flowchart TD
 ## Pros and Cons
 
 ### Advantages
+
 - Detects **Process Failures** undetectable from final output alone
 - Validates hierarchical requirements step by step → **granular evaluation**
 - Dramatically improves human alignment rate vs LLM-as-a-Judge (60-70% → ~90%)
@@ -177,6 +179,7 @@ flowchart TD
 - Large-scale pre-deployment validation when combined with Agent Simulation
 
 ### Disadvantages and Limitations
+
 - Increased **cost and complexity** vs LLM-as-a-Judge
 - Initial paper specialized in code generation domain → **domain generalization** unverified
 - **Gaming the Judge** problem: when Judge Agent's CoT is inaccurate, evaluation results can be distorted
@@ -211,12 +214,15 @@ calibrate_critic_agent(judge=critic, human_labels=golden_set)
 - **Gaming the Judge** (arXiv:2601.14691, 2026): formalizes the problem of Judge's CoT dishonesty distorting evaluation
 
 ## Related Concepts
+
 [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human Evaluation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Loop_Engineering/RL Environments]]
 
 ## Sources
+
 1. Zhuge et al. (2024) "Agent-as-a-Judge: Evaluate Agents with Agents" — [arXiv:2410.10934](https://arxiv.org/abs/2410.10934) (ICML 2025)
 2. Anthropic Engineering (2026) "Demystifying evals for AI agents" — [anthropic.com/engineering](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 3. "Multi-Agent-as-Judge" — [arXiv:2507.21028](https://arxiv.org/html/2507.21028v1)
 4. "Gaming the Judge: Unfaithful Chain-of-Thought Can Undermine Agent Evaluation" — [arXiv:2601.14691](https://arxiv.org/pdf/2601.14691)
 5. [[en/AI/sources/Agent_Quality|Agent_Quality]] (this wiki's source document, first published Nov 2025 → updated May 2026)
+
 - Arize AI (2024) "Agent-as-a-Judge: Evaluate Agents with Agents" — [arize.com/blog](https://arize.com/blog/agent-as-a-judge-evaluate-agents-with-agents/)

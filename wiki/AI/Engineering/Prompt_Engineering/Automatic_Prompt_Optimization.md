@@ -25,13 +25,13 @@ order: 6
 
 ## 자동 최적화 기법 지형
 
-| 기법 | 방식 | 특징 |
-|------|------|------|
-| **APE** (Automatic Prompt Engineer) | LLM에게 시연 예시로부터 후보 instruction을 역생성시킨 뒤 스코어링 | 최초 세대의 "LLM이 LLM 프롬프트를 쓴다" 접근 (Zhou et al., 2022) |
-| **OPRO** (Optimization by PROmpting) | LLM 자체를 메타 최적화 알고리즘처럼 사용 — 이전 시도-점수 기록을 프롬프트에 넣고 다음 후보를 생성시킴 | 그래디언트 없이 순수 자연어 피드백 루프만으로 최적화 |
-| **TextGrad** | "텍스트 기반 역전파" — 평가 피드백을 미분 가능한 손실처럼 취급해 파이프라인 각 노드의 프롬프트에 전파 | 멀티스텝 파이프라인 전체를 동시에 최적화 |
-| **벤더 Prompt Improver** | Anthropic/OpenAI 등이 콘솔에 내장한 1회성 프롬프트 개선 도구 | 별도 파이프라인 구축 없이 즉시 사용 가능하나 반복 최적화 루프는 아님 |
-| **DSPy 옵티마이저 계열** | 시그니처·모듈·메트릭을 선언하면 컴파일러가 프롬프트+예시를 탐색 | 아래 선택 가이드와 컴파일 예제 참고 |
+| 기법                                 | 방식                                                                                                  | 특징                                                                 |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **APE** (Automatic Prompt Engineer)  | LLM에게 시연 예시로부터 후보 instruction을 역생성시킨 뒤 스코어링                                     | 최초 세대의 "LLM이 LLM 프롬프트를 쓴다" 접근 (Zhou et al., 2022)     |
+| **OPRO** (Optimization by PROmpting) | LLM 자체를 메타 최적화 알고리즘처럼 사용 — 이전 시도-점수 기록을 프롬프트에 넣고 다음 후보를 생성시킴 | 그래디언트 없이 순수 자연어 피드백 루프만으로 최적화                 |
+| **TextGrad**                         | "텍스트 기반 역전파" — 평가 피드백을 미분 가능한 손실처럼 취급해 파이프라인 각 노드의 프롬프트에 전파 | 멀티스텝 파이프라인 전체를 동시에 최적화                             |
+| **벤더 Prompt Improver**             | Anthropic/OpenAI 등이 콘솔에 내장한 1회성 프롬프트 개선 도구                                          | 별도 파이프라인 구축 없이 즉시 사용 가능하나 반복 최적화 루프는 아님 |
+| **DSPy 옵티마이저 계열**             | 시그니처·모듈·메트릭을 선언하면 컴파일러가 프롬프트+예시를 탐색                                       | 아래 선택 가이드와 컴파일 예제 참고                                  |
 
 ## GEPA (ICLR 2026) — 반성 기반 진화 탐색
 
@@ -62,13 +62,13 @@ flowchart LR
     D["GEPA<br/>반성 기반 진화 탐색<br/>+ Pareto frontier"]
 ```
 
-| 상황 | 권장 옵티마이저 |
-|------|-----------------|
-| 예시 몇 개만 잘 고르면 충분한 단순 태스크 | BootstrapFewShot |
-| Instruction 문구 자체가 중요하고 예시는 불필요 | COPRO |
-| 예시·지시문을 함께 탐색해야 하는 일반적인 경우 | MIPROv2 |
-| 실행 궤적에서 유용한 자연어 feedback을 얻을 수 있는 경우 | GEPA |
-| 모델 가중치 자체를 변경해야 하는 경우 | Prompt optimizer와 별도로 학습 파이프라인 검토; GRPO 등은 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] 참조 |
+| 상황                                                     | 권장 옵티마이저                                                                                                                                            |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 예시 몇 개만 잘 고르면 충분한 단순 태스크                | BootstrapFewShot                                                                                                                                           |
+| Instruction 문구 자체가 중요하고 예시는 불필요           | COPRO                                                                                                                                                      |
+| 예시·지시문을 함께 탐색해야 하는 일반적인 경우           | MIPROv2                                                                                                                                                    |
+| 실행 궤적에서 유용한 자연어 feedback을 얻을 수 있는 경우 | GEPA                                                                                                                                                       |
+| 모델 가중치 자체를 변경해야 하는 경우                    | Prompt optimizer와 별도로 학습 파이프라인 검토; GRPO 등은 [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] 참조 |
 
 ## DSPy 컴파일 구성
 
@@ -114,9 +114,9 @@ optimized.save("sentiment-program.json")
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Automatic_Prompt_Optimization)** | Prompt 후보 탐색·optimizer 선택·DSPy 컴파일 구성 |
+| 문서                                                                                 | 다루는 것                                                         |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| **본 문서 (Automatic_Prompt_Optimization)**                                          | Prompt 후보 탐색·optimizer 선택·DSPy 컴파일 구성                  |
 | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 실패 수집·독립 평가·A/B·버전 관리·rollback을 포함한 **운영 루프** |
 
 ## AI Engineering에서의 역할
@@ -124,9 +124,11 @@ optimized.save("sentiment-program.json")
 자동 프롬프트 최적화는 Prompt Engineering과 Loop Engineering의 경계에 걸쳐 있는 기법이다 — 결과물은 여전히 "프롬프트"(Prompt Engineering의 대상)이지만, 그것을 만드는 과정은 반복적 평가·개선 루프(Loop Engineering의 방법론)를 따른다. 모델이 업그레이드될 때마다 프롬프트를 수작업으로 재튜닝하는 비용이 조직 규모에서 무시할 수 없어지면서, 자동 탐색의 비용을 회수할 만큼 반복 사용되는 pipeline에서 유용하다. 단순 task는 수작업 baseline과 먼저 비교한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few_shot_Prompting]] · [[AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System_and_Role_Prompting]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
 
 ## 출처
+
 - Zhou et al. (2022) "Large Language Models Are Human-Level Prompt Engineers (APE)" — [arXiv:2211.01910](https://arxiv.org/abs/2211.01910)
 - Yang et al. (2023) "Large Language Models as Optimizers (OPRO)" — [arXiv:2309.03409](https://arxiv.org/abs/2309.03409)
 - Yuksekgonul et al. (2024) "TextGrad: Automatic Differentiation via Text" — [arXiv:2406.07496](https://arxiv.org/abs/2406.07496)

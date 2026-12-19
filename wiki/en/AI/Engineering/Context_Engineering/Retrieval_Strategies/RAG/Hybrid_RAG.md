@@ -8,11 +8,11 @@ order: 6
 
 "Hybrid RAG" is a general name for configurations that combine different retrieval paths. The representative combinations are as follows.
 
-| Type | Combination | Primary Purpose |
-|------|-------------|-----------------|
-| **Hybrid Search RAG** | Dense (vector) + Sparse (BM25/SPLADE) | Improve retrieval Recall |
-| **Vector + Graph RAG** | Vector RAG + GraphRAG (Knowledge Graph) | Handle both local similarity + global structure |
-| **Vector + SQL RAG** | Vector RAG + SQL queries (NL2SQL) | Unstructured documents + exact figures and aggregates |
+| Type                   | Combination                             | Primary Purpose                                       |
+| ---------------------- | --------------------------------------- | ----------------------------------------------------- |
+| **Hybrid Search RAG**  | Dense (vector) + Sparse (BM25/SPLADE)   | Improve retrieval Recall                              |
+| **Vector + Graph RAG** | Vector RAG + GraphRAG (Knowledge Graph) | Handle both local similarity + global structure       |
+| **Vector + SQL RAG**   | Vector RAG + SQL queries (NL2SQL)       | Unstructured documents + exact figures and aggregates |
 
 These combinations are independent, and in practice a "Full Hybrid" configuration that uses them together is also possible.
 
@@ -28,13 +28,13 @@ Recall@10 improvements of 15~30% over single Dense search have been reported [1]
 
 ### Dense vs Sparse Comparison
 
-| Property | Dense (vector) | Sparse (BM25/SPLADE) |
-|----------|---------------|---------------------|
-| Representation | Continuous float vector (768~4096 dims) | High-dimensional sparse vector (vocab size) |
-| Good at | Semantic similarity, paraphrasing | Exact term matching, proper nouns, code |
-| Bad at | Rare terms, exact matching | Semantic inference, synonyms |
-| Representative models | text-embedding-3, BGE, E5 | BM25, SPLADE, BM42 |
-| Index structure | HNSW (ANN) | Inverted Index |
+| Property              | Dense (vector)                          | Sparse (BM25/SPLADE)                        |
+| --------------------- | --------------------------------------- | ------------------------------------------- |
+| Representation        | Continuous float vector (768~4096 dims) | High-dimensional sparse vector (vocab size) |
+| Good at               | Semantic similarity, paraphrasing       | Exact term matching, proper nouns, code     |
+| Bad at                | Rare terms, exact matching              | Semantic inference, synonyms                |
+| Representative models | text-embedding-3, BGE, E5               | BM25, SPLADE, BM42                          |
+| Index structure       | HNSW (ANN)                              | Inverted Index                              |
 
 **BM25 vs SPLADE**: BM25 operates on token frequency (TF-IDF family) without learning. SPLADE uses BERT-based Masked LM to perform implicit term expansion, automatically assigning "car", "vehicle" weights to an "automobile" document. Consistently outperforms BM25 on the BEIR benchmark, but incurs inference cost [3].
 
@@ -79,12 +79,12 @@ This is analogous to how Microsoft's GraphRAG paper (Edge et al., 2024) separate
 
 ### Role of Each Retriever
 
-| Question type | Suitable retriever | Example |
-|--------------|--------------------|---------|
-| Fact-checking within specific documents | Vector RAG | "What are the specs of product A?" |
-| Reasoning about entity relationships | Graph RAG | "What is the relationship between A and B?" |
-| Global summarization/pattern recognition | Graph RAG (community) | "What are the key topics in this domain?" |
-| Searching semantically similar documents | Vector RAG | "What are similar cases to this concept?" |
+| Question type                            | Suitable retriever    | Example                                     |
+| ---------------------------------------- | --------------------- | ------------------------------------------- |
+| Fact-checking within specific documents  | Vector RAG            | "What are the specs of product A?"          |
+| Reasoning about entity relationships     | Graph RAG             | "What is the relationship between A and B?" |
+| Global summarization/pattern recognition | Graph RAG (community) | "What are the key topics in this domain?"   |
+| Searching semantically similar documents | Vector RAG            | "What are similar cases to this concept?"   |
 
 ### Pipeline
 
@@ -109,11 +109,13 @@ flowchart TD
 ### Pros and Cons
 
 **Pros**
+
 - Handle factual queries (vector) and relationship/global queries (graph) in a single pipeline
 - Improved local fact retrieval quality vs. GraphRAG alone
 - Complex multi-hop reasoning possible vs. Vector RAG alone
 
 **Cons**
+
 - Knowledge Graph construction/maintenance cost (entity extraction, relationship linking)
 - Increased pipeline complexity (two indexes + router + merge logic)
 - Context length: combining both retriever results pressures LLM context window
@@ -124,23 +126,23 @@ flowchart TD
 
 A configuration combining three types of **storage backends**. Each store handles a different type of knowledge.
 
-| Store | Role | Suitable queries |
-|-------|------|-----------------|
-| **Vector Store** | Chunk embeddings → semantic similarity search | "What's similar to this concept?" |
-| **Graph DB** | Entities/relationships → structural traversal | "Relationship between A and B? Multi-hop reasoning" |
-| **Key-Value Store** | Entity attributes/community summaries → exact lookup | "Quickly get summary info for X" |
+| Store               | Role                                                 | Suitable queries                                    |
+| ------------------- | ---------------------------------------------------- | --------------------------------------------------- |
+| **Vector Store**    | Chunk embeddings → semantic similarity search        | "What's similar to this concept?"                   |
+| **Graph DB**        | Entities/relationships → structural traversal        | "Relationship between A and B? Multi-hop reasoning" |
+| **Key-Value Store** | Entity attributes/community summaries → exact lookup | "Quickly get summary info for X"                    |
 
 ### Representative Approaches
 
 **StructRAG** (2024) [6]: A **Hybrid Structure Router** dynamically selects the optimal structure based on query characteristics. A DPO-trained router selects one of 5 candidate structures, converts documents to that structure, then generates answers.
 
-| Structure type | Store type | Suitable task |
-|----------------|------------|---------------|
-| Table | Structured Key-Value | Statistics, comparison questions |
-| Graph | Graph DB | Multi-hop reasoning, relationship exploration |
-| Algorithm | Procedure representation | Planning, ordering questions |
-| Catalogue | Key-Value list | Global summaries, enumeration |
-| Chunk | Vector Store | Simple single-hop fact retrieval |
+| Structure type | Store type               | Suitable task                                 |
+| -------------- | ------------------------ | --------------------------------------------- |
+| Table          | Structured Key-Value     | Statistics, comparison questions              |
+| Graph          | Graph DB                 | Multi-hop reasoning, relationship exploration |
+| Algorithm      | Procedure representation | Planning, ordering questions                  |
+| Catalogue      | Key-Value list           | Global summaries, enumeration                 |
+| Chunk          | Vector Store             | Simple single-hop fact retrieval              |
 
 → Since the router selects one optimal structure per query, this is **dynamic routing** rather than simultaneous parallel execution.
 
@@ -171,13 +173,13 @@ flowchart TD
 
 Vector search is based on semantic similarity, so it is **weak at exact figures and aggregates.** For "total revenue in the Seoul region in Q4 2024", vector search only returns chunks of revenue reports and cannot sum them. Structured data is queried with SQL, unstructured documents are searched with vectors, and both results are answered from one context.
 
-| Property | Vector search | SQL query |
-|------|---------|---------|
-| Data type | Unstructured text | Structured tables |
-| Retrieval | Semantic similarity (ANN) | Query execution |
-| Aggregation | Not possible | Exact SUM, AVG, COUNT and so on |
-| Freshness | As of indexing | As of query |
-| Suited questions | "Explain ~" | "What is the total, average, or ranking of ~?" |
+| Property         | Vector search             | SQL query                                      |
+| ---------------- | ------------------------- | ---------------------------------------------- |
+| Data type        | Unstructured text         | Structured tables                              |
+| Retrieval        | Semantic similarity (ANN) | Query execution                                |
+| Aggregation      | Not possible              | Exact SUM, AVG, COUNT and so on                |
+| Freshness        | As of indexing            | As of query                                    |
+| Suited questions | "Explain ~"               | "What is the total, average, or ranking of ~?" |
 
 ### Routing
 

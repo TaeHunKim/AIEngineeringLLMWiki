@@ -17,14 +17,18 @@ order: 2
 ## Types
 
 ### Zero-shot
+
 Performs task with only task description, no examples:
+
 ```
 Q: "Classify the sentiment of the following review: 'This movie was amazing!'"
 A: Positive
 ```
 
 ### One-shot
+
 Provides 1 example:
+
 ```
 Example:
   Input: "The delivery was way too slow"
@@ -36,7 +40,9 @@ Question:
 ```
 
 ### Few-shot
+
 Provides 3~10 examples:
+
 ```
 Examples:
   Input: "Delivery was slow" → Negative
@@ -49,6 +55,7 @@ Question: "I'll buy again next month" → ?
 ## Selecting Effective Few-shot Examples
 
 ### Example Quality Criteria
+
 1. **Diversity**: Cover diverse patterns and edge cases
 2. **Relevance**: Similar to the actual inference task
 3. **Balance**: Uniform distribution across classes
@@ -57,6 +64,7 @@ Question: "I'll buy again next month" → ?
 ### Number of Examples vs. Performance
 
 Generally more examples → better performance, but with diminishing returns:
+
 ```
 0-shot: Baseline
 1-shot: +10~20% improvement
@@ -66,6 +74,7 @@ Generally more examples → better performance, but with diminishing returns:
 ```
 
 ### Impact of Example Order
+
 Recent research (2022~) shows example order affects performance (Recency Bias). Placing important examples last is effective.
 
 ## Use in Format Control
@@ -88,17 +97,18 @@ Question:
 
 ## Zero-shot vs Few-shot Selection
 
-| Situation | Recommendation |
-|------|------|
-| General tasks | Zero-shot |
-| Special format output needed | Few-shot |
-| Domain-specific judgment criteria | Few-shot |
-| Model doesn't understand the task | Few-shot |
-| Short context window | Zero-shot |
+| Situation                         | Recommendation |
+| --------------------------------- | -------------- |
+| General tasks                     | Zero-shot      |
+| Special format output needed      | Few-shot       |
+| Domain-specific judgment criteria | Few-shot       |
+| Model doesn't understand the task | Few-shot       |
+| Short context window              | Zero-shot      |
 
 ## Few-shot + CoT Combination
 
 Particularly powerful for tasks requiring complex reasoning:
+
 ```
 Example (with CoT):
   Q: "John has 5, Mary has 3 apples. How many together?"
@@ -116,9 +126,11 @@ Question:
 Few-shot Prompting is the core technique for rapid prototyping before fine-tuning. "Do it like these examples" is the most intuitive method of model control, and it's far cheaper than fine-tuning when quickly adapting to a new domain. However, context window costs and Prompt Injection risks must also be considered.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]]
 
 ## Sources
+
 - Brown et al. (2020) "Language Models are Few-Shot Learners" — [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
 - Min et al. (2022) "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?" — [arXiv:2202.12837](https://arxiv.org/abs/2202.12837)
 - Anthropic Prompt Engineering Guide — [docs.anthropic.com](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)

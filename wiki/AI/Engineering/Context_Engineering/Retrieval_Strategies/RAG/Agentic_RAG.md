@@ -31,14 +31,14 @@ flowchart TD
     end
 ```
 
-| 구분 | Naive RAG | Advanced RAG | Agentic RAG |
-|------|-----------|--------------|-------------|
-| 검색 횟수 | 1회 고정 | 1회(고도화) | 동적(필요시 반복) |
-| 검색 소스 | 단일 벡터 DB | 하이브리드 | 다중 도구/DB |
-| 자기 평가 | 없음 | 없음 | 있음 |
-| Multi-hop 추론 | 불가 | 부분 가능 | 가능 |
-| 비용 | 낮음 | 중간 | 높음(~10x) |
-| 복잡 쿼리 정확도 | ~34% | ~60% | ~89% |
+| 구분             | Naive RAG    | Advanced RAG | Agentic RAG       |
+| ---------------- | ------------ | ------------ | ----------------- |
+| 검색 횟수        | 1회 고정     | 1회(고도화)  | 동적(필요시 반복) |
+| 검색 소스        | 단일 벡터 DB | 하이브리드   | 다중 도구/DB      |
+| 자기 평가        | 없음         | 없음         | 있음              |
+| Multi-hop 추론   | 불가         | 부분 가능    | 가능              |
+| 비용             | 낮음         | 중간         | 높음(~10x)        |
+| 복잡 쿼리 정확도 | ~34%         | ~60%         | ~89%              |
 
 ## 핵심 아키텍처 패턴
 
@@ -133,6 +133,7 @@ flowchart TD
 ```
 
 복잡도 판별 신호:
+
 - 쿼리 길이 및 절의 수
 - "비교하면", "그리고 또한", "~와의 관계" 등 multi-hop 마커
 - 엔티티 수 (2개 이상이면 복잡)
@@ -164,12 +165,12 @@ flowchart TD
 
 ## 프레임워크 지원
 
-| 프레임워크 | 지원 패턴 |
-|-----------|----------|
-| **LangGraph** | 상태 그래프 기반 Agentic RAG, CRAG, Self-RAG 구현 |
-| **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG |
-| **LangChain** | `create_agent` + RAG tools |
-| **AutoGen** | Multi-Agent RAG, 에이전트 간 검색 협력 |
+| 프레임워크     | 지원 패턴                                         |
+| -------------- | ------------------------------------------------- |
+| **LangGraph**  | 상태 그래프 기반 Agentic RAG, CRAG, Self-RAG 구현 |
+| **LlamaIndex** | `AgentRunner`, `RouterRetriever`, Iterative RAG   |
+| **LangChain**  | `create_agent` + RAG tools                        |
+| **AutoGen**    | Multi-Agent RAG, 에이전트 간 검색 협력            |
 
 ## 성능 트레이드오프
 
@@ -189,12 +190,14 @@ Self-RAG 환각률:
 ## 언제 Agentic RAG를 써야 하는가
 
 **쓸 때:**
+
 - 답변이 여러 문서/DB를 교차해야 하는 multi-hop 질문
 - 단일 검색으로 충분하지 않고 추론-재검색 루프가 필요한 경우
 - 여러 이종 데이터 소스(SQL, API, 문서)를 통합해야 할 때
 - 결과의 정확성 보장이 비용보다 중요한 도메인 (의료, 법률, 금융)
 
 **쓰지 말아야 할 때:**
+
 - 단순 FAQ나 단일 문서 검색으로 충분한 쿼리
 - 지연(latency)이 극도로 중요한 실시간 서비스
 - 비용 제약이 있는 고빈도 단순 쿼리
@@ -213,7 +216,9 @@ Agentic RAG는 Context Engineering과 Agent Engineering의 **교차점**에 위�
 
 - Asai et al. (2025) "Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG" — [arXiv:2501.09136](https://arxiv.org/abs/2501.09136)
 - Asai et al. (2023) "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection" — [arXiv:2310.11511](https://arxiv.org/abs/2310.11511)
+
 5. Yan et al. (2024) "CRAG — Corrective Retrieval Augmented Generation" — [arXiv:2401.15884](https://arxiv.org/abs/2401.15884)
 6. Analytics Vidhya "Corrective RAG (CRAG) in Action" (2024) — [analyticsvidhya.com](https://www.analyticsvidhya.com/blog/2024/12/corrective-rag/)
+
 - Weaviate "What Is Agentic RAG?" — [weaviate.io/blog/what-is-agentic-rag](https://weaviate.io/blog/what-is-agentic-rag)
 - Neo4j "What is Agentic RAG?" — [neo4j.com/blog/agentic-ai/what-is-agentic-rag](https://neo4j.com/blog/agentic-ai/what-is-agentic-rag/)

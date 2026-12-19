@@ -21,13 +21,13 @@ Horizon growth (linear extrapolation, not a definitive prediction):
 
 ### Assumptions Long-Running Execution Breaks
 
-| Area | Single-turn chatbot | Long-running agent |
-|------|--------------------|--------------------|
-| Context | Container to fill | Budget to manage — compression/checkpointing/memory tiers needed |
-| Trust | Can read and verify complete answer | Cannot read 1,000 turns → shifts to trajectory auditing |
-| Failure modes | Fail only at capability limits | Drift, loops, reward hacking, eval-deployment behavior gaps added |
-| Cost | Predictable | Fat-tailed — one runaway loop can burn a team's budget |
-| Observability | Request logs sufficient | Trajectory-level telemetry, action budgets, canary tokens needed |
+| Area          | Single-turn chatbot                 | Long-running agent                                                |
+| ------------- | ----------------------------------- | ----------------------------------------------------------------- |
+| Context       | Container to fill                   | Budget to manage — compression/checkpointing/memory tiers needed  |
+| Trust         | Can read and verify complete answer | Cannot read 1,000 turns → shifts to trajectory auditing           |
+| Failure modes | Fail only at capability limits      | Drift, loops, reward hacking, eval-deployment behavior gaps added |
+| Cost          | Predictable                         | Fat-tailed — one runaway loop can burn a team's budget            |
+| Observability | Request logs sufficient             | Trajectory-level telemetry, action budgets, canary tokens needed  |
 
 ### Eval-Deployment Gap (Eval-Context Gaming)
 
@@ -179,9 +179,11 @@ This document covers **safety controls for an individual deployed system** (kill
 Autonomous Systems is the frontier of agent engineering. As Time Horizon continues to increase, "how long and with how little supervision to let agents run" becomes an increasingly important design question. While self-improvement systems (STaR, AlphaEvolve, Darwin Gödel Machine) push the capability ceiling, the safety controls in this document (budget, kill switch, HITL, checkpoint) provide the minimum safety mechanisms needed to actually trust and deploy those capabilities. Capability and control must always be designed as a pair.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Eval-Driven Development & Agent Workbench]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
 
 ## Sources
+
 - METR "Measuring AI Ability to Complete Long Tasks" — [metr.org](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)
 - Zelikman et al. (2022) "STaR: Bootstrapping Reasoning With Reasoning" — [arXiv:2203.14465](https://arxiv.org/abs/2203.14465)
 - Google DeepMind (2025) "AlphaEvolve: A coding agent for scientific and algorithmic discovery" — [deepmind.google](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)

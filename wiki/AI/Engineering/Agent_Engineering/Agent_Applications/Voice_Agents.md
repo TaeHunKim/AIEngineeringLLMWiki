@@ -32,13 +32,13 @@ flowchart LR
 
 음성 에이전트 아키텍처는 텍스트를 경유하는 **Cascaded(ASR → LLM → TTS)** 방식과 오디오 토큰을 직접 입출력하는 **Native Speech-to-Speech(S2S)** 방식(OpenAI Realtime API WebRTC, Gemini Live API, Kyutai Moshi 등)으로 나뉜다. 오디오 모델 내부 표현은 [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]]에서 다룬다.
 
-| 기준 | Cascaded (ASR → LLM → TTS) | Native Speech-to-Speech (S2S) |
-|---|---|---|
-| **지연시간 (TTFB)** | ~300~600ms (파이프라인 병렬 스트리밍 시) | **~200~350ms** (단일 엔드투엔드 모델) |
-| **운율·감정·끼어들기** | 텍스트 변환 과정에서 어조·억양 소실 | 억양·감정·자연스러운 full-duplex 끼어들기(barge-in) 보존 |
-| **도구 호출·지시 준수** | **높음** (텍스트 기반 추론·스키마 검증 안정적) | 복잡한 다중 도구 호출 시 상대적으로 불안정할 수 있음 |
-| **가드레일·감사(Audit)** | 중간 텍스트에 입출력 가드레일·로깅 즉시 적용 | 오디오 직접 출력으로 사후 전사(transcript) 감사 필요 |
-| **비용 최적화** | ASR/LLM/TTS 컴포넌트별 독립 교체·비용 절감 가능 | 오디오 토큰 과금 단가로 인해 상대적으로 고가 |
+| 기준                     | Cascaded (ASR → LLM → TTS)                      | Native Speech-to-Speech (S2S)                            |
+| ------------------------ | ----------------------------------------------- | -------------------------------------------------------- |
+| **지연시간 (TTFB)**      | ~300~600ms (파이프라인 병렬 스트리밍 시)        | **~200~350ms** (단일 엔드투엔드 모델)                    |
+| **운율·감정·끼어들기**   | 텍스트 변환 과정에서 어조·억양 소실             | 억양·감정·자연스러운 full-duplex 끼어들기(barge-in) 보존 |
+| **도구 호출·지시 준수**  | **높음** (텍스트 기반 추론·스키마 검증 안정적)  | 복잡한 다중 도구 호출 시 상대적으로 불안정할 수 있음     |
+| **가드레일·감사(Audit)** | 중간 텍스트에 입출력 가드레일·로깅 즉시 적용    | 오디오 직접 출력으로 사후 전사(transcript) 감사 필요     |
+| **비용 최적화**          | ASR/LLM/TTS 컴포넌트별 독립 교체·비용 절감 가능 | 오디오 토큰 과금 단가로 인해 상대적으로 고가             |
 
 실무에서는 **복잡한 도구 호출·규제 감사(금융·의료·고객센터)가 필요하면 Cascaded**를, **초저지연 구어체 상호작용(외국어 튜터링, 실시간 코칭)이 최우선이면 Native S2S**를 택하거나, S2S가 대화를 주도하고 무거운 추론·도구 실행만 텍스트 백엔드 에이전트에 위임하는 하이브리드 구조를 사용한다.
 
@@ -88,9 +88,11 @@ pipeline = Pipeline([
 Voice Agents는 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]]의 스트리밍·TTFT 최적화와 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|저지연 생성 모델]] 요구사항이 가장 엄격하게 적용되는 응용 계층이다. 모델 품질 자체보다 **트랜스포트(WebRTC)·Endpointing·끼어들기 상태 복구** 같은 실시간 시스템 엔지니어링이 사용자 체감 품질을 결정한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
+
 - Pipecat 공식 문서 — [docs.pipecat.ai](https://docs.pipecat.ai)
 - LiveKit Agents 공식 문서 — [docs.livekit.io/agents](https://docs.livekit.io/agents/)
 - OpenAI Realtime API 문서 — [platform.openai.com/docs/guides/realtime](https://platform.openai.com/docs/guides/realtime)

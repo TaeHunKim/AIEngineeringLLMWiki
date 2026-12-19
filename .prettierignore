@@ -1,3 +1,12 @@
 public
 node_modules
 .quartz-cache
+.agents
+.codex
+.claude/*
+!.claude/settings.json
+.gemini
+.taskmaster
+.quartz
+.obsidian
+raw

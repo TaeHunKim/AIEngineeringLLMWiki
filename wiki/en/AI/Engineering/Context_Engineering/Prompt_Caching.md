@@ -49,13 +49,13 @@ Cache-hostile structure (anti-pattern):
 
 Anthropic and OpenAI implement this differently.
 
-| Aspect | Anthropic (Claude) | OpenAI |
-|---|---|---|
-| **How the cache is set** | Explicit `cache_control` breakpoints (up to 4 per request) | Automatic — auto-detects the longest matching prefix for prefixes ≥1,024 tokens |
-| **TTL** | 5 minutes by default, 1-hour option (at a higher write cost) — TTL refreshes on every cache read | ~5–10 minutes, up to 1 hour during off-peak windows |
-| **Write cost** | 1.25× the base input rate (5-minute cache) | No additional cost |
-| **Read (hit) cost** | 10% of the base input rate (90% discount) | 50% of the base input rate (up to 90% depending on model) |
-| **Developer control** | Explicitly specify what gets cached | Applied automatically, no code changes needed |
+| Aspect                   | Anthropic (Claude)                                                                               | OpenAI                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| **How the cache is set** | Explicit `cache_control` breakpoints (up to 4 per request)                                       | Automatic — auto-detects the longest matching prefix for prefixes ≥1,024 tokens |
+| **TTL**                  | 5 minutes by default, 1-hour option (at a higher write cost) — TTL refreshes on every cache read | ~5–10 minutes, up to 1 hour during off-peak windows                             |
+| **Write cost**           | 1.25× the base input rate (5-minute cache)                                                       | No additional cost                                                              |
+| **Read (hit) cost**      | 10% of the base input rate (90% discount)                                                        | 50% of the base input rate (up to 90% depending on model)                       |
+| **Developer control**    | Explicitly specify what gets cached                                                              | Applied automatically, no code changes needed                                   |
 
 **What the write/read cost ratio means**: a cache write costs more than a normal input (1.25× for Anthropic), while a cache hit is much cheaper (10–50%). The gain only materializes in a **write-once, read-many** pattern — a production API called hundreds of times with the same system prompt, or a session that asks many questions against the same document. If a prefix is written once and never reused, caching is a net loss.
 
@@ -70,13 +70,13 @@ Anthropic and OpenAI implement this differently.
 
 Frequently confused with this wiki's [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]], but it operates at a completely different layer.
 
-| Aspect | Prompt Caching | Semantic Cache |
-|---|---|---|
-| **What's reused** | The model's internal computation state (KV Cache) | A previously generated **response itself** |
-| **Match criterion** | Exact prefix match | Semantic similarity via embeddings |
-| **Output** | **Generated fresh every time**, even on a hit (same prefix + different question → different answer) | On a hit, **the stored response is returned as-is** — nothing new is generated |
-| **Where it lives** | Model-provider infrastructure (Anthropic/OpenAI servers) | Application layer (self-built, GPTCache, etc.) |
-| **Cost-saving mechanism** | Reduces input-token processing cost | Skips input/output token processing entirely (no LLM call) |
+| Aspect                    | Prompt Caching                                                                                      | Semantic Cache                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **What's reused**         | The model's internal computation state (KV Cache)                                                   | A previously generated **response itself**                                     |
+| **Match criterion**       | Exact prefix match                                                                                  | Semantic similarity via embeddings                                             |
+| **Output**                | **Generated fresh every time**, even on a hit (same prefix + different question → different answer) | On a hit, **the stored response is returned as-is** — nothing new is generated |
+| **Where it lives**        | Model-provider infrastructure (Anthropic/OpenAI servers)                                            | Application layer (self-built, GPTCache, etc.)                                 |
+| **Cost-saving mechanism** | Reduces input-token processing cost                                                                 | Skips input/output token processing entirely (no LLM call)                     |
 
 Prompt Caching is "don't recompute the same prefix"; Semantic Cache is "don't call the model at all." The two aren't mutually exclusive and are commonly used together — when a Semantic Cache misses, the fallback is an LLM call that benefits from Prompt Caching.
 
@@ -89,9 +89,11 @@ In multi-turn agent loops, the entire prior conversation plus tool-call results 
 Prompt Caching is a perspective shift that turns a prompt from "this one request" into **a structure that gets called repeatedly**. Deliberately fixing the unchanging parts — system prompt, tool definitions, reference documents — at the front becomes part of prompt engineering itself. For the detailed cost-optimization loop angle, see the [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] chapter.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Operations_Engineering/Inference_Internals]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]]
 
 ## Sources
+
 1. "An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks" (2026) — [arXiv:2601.06007](https://arxiv.org/abs/2601.06007)
 2. Anthropic "Prompt caching" — [platform.claude.com/docs/en/build-with-claude/prompt-caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 3. OpenAI "Prompt Caching in the API" — [openai.com/index/api-prompt-caching](https://openai.com/index/api-prompt-caching/)

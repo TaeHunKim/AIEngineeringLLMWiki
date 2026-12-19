@@ -14,24 +14,24 @@ order: 5
 
 ## 생성형 vs 판정형
 
-| 구분 | 생성형 LLM (System Two 방식) | Decision Model (System One 방식) |
-|------|------------------------------|----------------------------------|
-| 출력 | 자유 텍스트 → 파싱 | 선택지별 확률 / 점수 / 참·거짓 확률 |
-| 추론 | 토큰을 순차 디코딩(CoT 포함) | 입력 prefill 1회, 디코딩 없음 |
-| 지연·비용 | 출력 토큰 수에 비례 | 입력 토큰만 과금되는 구조가 일반적 |
-| 포맷 오류 | 발생 가능 (재시도 필요) | 선택지 밖 값이 구조적으로 불가능 |
-| 설명 | 근거(reasoning) 제공 가능 | 근거 없음 — 확률만 |
-| 적합한 작업 | 복합 추론, 생성, 설명 | 라우팅, 분류, moderation, 스코어링 |
+| 구분        | 생성형 LLM (System Two 방식) | Decision Model (System One 방식)    |
+| ----------- | ---------------------------- | ----------------------------------- |
+| 출력        | 자유 텍스트 → 파싱           | 선택지별 확률 / 점수 / 참·거짓 확률 |
+| 추론        | 토큰을 순차 디코딩(CoT 포함) | 입력 prefill 1회, 디코딩 없음       |
+| 지연·비용   | 출력 토큰 수에 비례          | 입력 토큰만 과금되는 구조가 일반적  |
+| 포맷 오류   | 발생 가능 (재시도 필요)      | 선택지 밖 값이 구조적으로 불가능    |
+| 설명        | 근거(reasoning) 제공 가능    | 근거 없음 — 확률만                  |
+| 적합한 작업 | 복합 추론, 생성, 설명        | 라우팅, 분류, moderation, 스코어링  |
 
 ## Jev
 
 TypeSafe AI의 Jev(2026-09-15 early access 공개)는 텍스트 판정용 **세 가지 질문 프리미티브**를 가진다(이미지용 Box는 아래 참고).
 
-| 프리미티브 | 입력 | 반환 |
-|-----------|------|------|
-| **Choice** | 상태(state) + 선택지 목록 | 선택지별 확률 |
-| **Score** | 상태 + 순서가 있는 척도 | 척도 수준별 확률/점수 |
-| **Noul** | 상태 + 참/거짓 명제 | 명제가 참일 확률 (0–1) |
+| 프리미티브 | 입력                      | 반환                   |
+| ---------- | ------------------------- | ---------------------- |
+| **Choice** | 상태(state) + 선택지 목록 | 선택지별 확률          |
+| **Score**  | 상태 + 순서가 있는 척도   | 척도 수준별 확률/점수  |
+| **Noul**   | 상태 + 참/거짓 명제       | 명제가 참일 확률 (0–1) |
 
 여러 질문을 한 요청에 병렬로 실어 보낼 수 있고, 응답은 스키마로 제약되어 **선택지 밖 값이 나올 수 없다**. 학습은 합성 데이터와 **RLCD**(Reinforcement Learning for Calibrated Decisions)로 한다고 보고되며, 사람 선호가 아니라 **결과 대비 확률의 정확성**(높게 말한 확률이 실제로 높은 적중률)을 최적화 대상으로 삼는다. 아키텍처와 기술 보고서는 공개되지 않았다.
 
@@ -43,15 +43,15 @@ TypeSafe 자체 보고 수치는 응답 70–500ms, 입력 토큰 100만 개당 
 
 Jev 공개 2주 만에 OpenAI와 Microsoft가 같은 형태의 API를 내놓았다. 세 제품의 질문 프리미티브는 사실상 동일한 세 가지(참/거짓 · 선택 · 척도)로 수렴했다.
 
-| 항목 | Jev (TypeSafe AI) | OpenAI Decisions API | Microsoft-Decision-1 |
-|------|-------------------|----------------------|----------------------|
-| 공개 | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA | 2026-10-09 Microsoft Foundry |
-| 모델 | 비공개 | `gpt-6-luna` 단일 | Qwen3.5-9B post-training |
-| 프리미티브 | Noul / Choice / Score | `predicate` / `choice` / `score` | 예·아니오 / 다지선다 / 점수화 |
-| 반환 | 선택지별 확률 | 선택지별 `probabilities` + 별도 `confidence`, `refusal` 가능 | 선택지별 확률 |
-| 입력 | 텍스트 (이미지는 opt-in) | 텍스트 + 이미지(최대 128장) | 텍스트 |
-| 가격 (1M input) | $0.042, 출력 무료 | $0.10 (cached $0.01), 출력 무료 | $0.042, 출력 무료 |
-| 가중치 | 비공개 (hosted API) | 비공개 | 비공개 (API 전용) |
+| 항목            | Jev (TypeSafe AI)        | OpenAI Decisions API                                                | Microsoft-Decision-1          |
+| --------------- | ------------------------ | ------------------------------------------------------------------- | ----------------------------- |
+| 공개            | 2026-09-15 early access  | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA | 2026-10-09 Microsoft Foundry  |
+| 모델            | 비공개                   | `gpt-6-luna` 단일                                                   | Qwen3.5-9B post-training      |
+| 프리미티브      | Noul / Choice / Score    | `predicate` / `choice` / `score`                                    | 예·아니오 / 다지선다 / 점수화 |
+| 반환            | 선택지별 확률            | 선택지별 `probabilities` + 별도 `confidence`, `refusal` 가능        | 선택지별 확률                 |
+| 입력            | 텍스트 (이미지는 opt-in) | 텍스트 + 이미지(최대 128장)                                         | 텍스트                        |
+| 가격 (1M input) | $0.042, 출력 무료        | $0.10 (cached $0.01), 출력 무료                                     | $0.042, 출력 무료             |
+| 가중치          | 비공개 (hosted API)      | 비공개                                                              | 비공개 (API 전용)             |
 
 ### OpenAI Decisions API
 
@@ -69,12 +69,12 @@ Microsoft는 오픈웨이트 Qwen3.5-9B를 post-training해 Microsoft Foundry에
 
 한 개발자가 BANKING77 77-way 의도 분류(770건)로 OpenAI Decisions(beta)와 Jev(v1.13.0)를 같은 조건에서 비교했다.
 
-| API | 지침 | 정확도 | ECE ↓ | Brier ↓ | 평균 지연 |
-|-----|------|--------|-------|---------|-----------|
-| Decisions | 라벨 정의만 | 78.96% | 4.35% | 0.3163 | 144ms |
-| Jev | 라벨 정의만 | 81.17% | 9.33% | 0.3078 | 298ms |
-| Decisions | 정의 + 라벨당 예시 2개 | 84.16% | 4.63% | 0.2472 | 194ms |
-| Jev | 정의 + 라벨당 예시 2개 | 85.32% | 6.50% | 0.2206 | 520ms |
+| API       | 지침                   | 정확도 | ECE ↓ | Brier ↓ | 평균 지연 |
+| --------- | ---------------------- | ------ | ----- | ------- | --------- |
+| Decisions | 라벨 정의만            | 78.96% | 4.35% | 0.3163  | 144ms     |
+| Jev       | 라벨 정의만            | 81.17% | 9.33% | 0.3078  | 298ms     |
+| Decisions | 정의 + 라벨당 예시 2개 | 84.16% | 4.63% | 0.2472  | 194ms     |
+| Jev       | 정의 + 라벨당 예시 2개 | 85.32% | 6.50% | 0.2206  | 520ms     |
 
 - **보정 지표가 엇갈린다**: ECE는 Decisions가, Brier score는 Jev가 낫다. "calibrated"라는 벤더 주장을 지표 하나로 판단하면 안 되는 이유다.
 - **레이블이 있으면 학습형 분류기가 여전히 앞선다**: 같은 데이터에서 fine-tuning한 MiniLM 분류기가 89.87%로 두 API를 모두 넘었다.
@@ -94,12 +94,12 @@ flowchart LR
 
 ## 구현 접근 4가지
 
-| 접근 | 방식 | 예시 | 보정(calibration) | 비고 |
-|------|------|------|------------------|------|
-| **학습형 Decision Model** | 인코더·LLM에 decision head를 붙이거나 LoRA 튜닝, 혹은 scratch 학습 | Laya(ModernBERT 기반), Kev(Qwen3.5 LoRA + pointer head), NanoJev(0.6B scratch), pplx-decider·Clef(27B급), Microsoft-Decision-1(Qwen3.5-9B post-training, API 전용) | 일부는 temperature scaling 등 post-hoc 보정 보고 | 학습 코드·데이터 공개 여부가 프로젝트마다 다름 |
-| **Logprob wrapper** | 모델은 frozen. 프롬프트에 선택지를 나열하고 선택지 토큰의 logit을 softmax | mini-jev(Qwen3-4B), SemIf, openjev-sglang(prefill-only 서버), AnyJev(Nokia) | 대부분 **보정을 주장하지 않음** (AnyJev는 예외 — 아래 참고) | 재학습 불필요, 선택지 순서에 민감할 수 있음 |
-| **고전 zero-shot 분류기** | NLI 모델·라벨 인식 인코더가 런타임에 라벨을 받음 | NLI 헤드 모델, GLiClass, SetFit(few-shot) | 점수가 보정된 확률이 아닌 경우가 많음 | CPU 추론 가능, 입력이 짧은 분류에 적합 |
-| **Structured output 라이브러리** | 어떤 LLM이든 스키마·문법에 맞게 출력 제약 | Outlines, Instructor, DSPy | 해당 없음 (확률 미제공) | 타입은 보장되지만 보정된 confidence는 없음 |
+| 접근                             | 방식                                                                      | 예시                                                                                                                                                               | 보정(calibration)                                           | 비고                                           |
+| -------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------- |
+| **학습형 Decision Model**        | 인코더·LLM에 decision head를 붙이거나 LoRA 튜닝, 혹은 scratch 학습        | Laya(ModernBERT 기반), Kev(Qwen3.5 LoRA + pointer head), NanoJev(0.6B scratch), pplx-decider·Clef(27B급), Microsoft-Decision-1(Qwen3.5-9B post-training, API 전용) | 일부는 temperature scaling 등 post-hoc 보정 보고            | 학습 코드·데이터 공개 여부가 프로젝트마다 다름 |
+| **Logprob wrapper**              | 모델은 frozen. 프롬프트에 선택지를 나열하고 선택지 토큰의 logit을 softmax | mini-jev(Qwen3-4B), SemIf, openjev-sglang(prefill-only 서버), AnyJev(Nokia)                                                                                        | 대부분 **보정을 주장하지 않음** (AnyJev는 예외 — 아래 참고) | 재학습 불필요, 선택지 순서에 민감할 수 있음    |
+| **고전 zero-shot 분류기**        | NLI 모델·라벨 인식 인코더가 런타임에 라벨을 받음                          | NLI 헤드 모델, GLiClass, SetFit(few-shot)                                                                                                                          | 점수가 보정된 확률이 아닌 경우가 많음                       | CPU 추론 가능, 입력이 짧은 분류에 적합         |
+| **Structured output 라이브러리** | 어떤 LLM이든 스키마·문법에 맞게 출력 제약                                 | Outlines, Instructor, DSPy                                                                                                                                         | 해당 없음 (확률 미제공)                                     | 타입은 보장되지만 보정된 confidence는 없음     |
 
 위 프로젝트 목록은 2026년 10월 시점의 스냅샷이며, 대부분 수 주 내에 등장한 신생 프로젝트다. 개별 프로젝트의 성능·라이선스 주장은 도입 전에 직접 검증해야 한다.
 
@@ -156,14 +156,14 @@ Decision Model의 가치는 정확도보다 **확률을 믿고 임계값을 걸 
 
 Bonn 대학 연구팀이 Jev v1.13.0을 37개 공개 데이터셋(감성, 의도·토픽, NLI, 독해, 상식 추론, 안전·moderation, 루브릭 스코어링)에서 평가했다. 비교 기준은 오픈웨이트 Qwen3.8-27B와 Gemma-4-E4B의 **next-token 확률을 직접 읽은 값**(즉 logprob wrapper 방식)이다.
 
-| 항목 | 결과 |
-|------|------|
-| 정확도 | Qwen 대비 37개 중 27개에서 우위, Gemma 대비 전부 우위 |
-| Choice 확률 보정 | 22개 데이터셋 통합 ECE 0.028 — 양호 |
-| Noul(참/거짓) 확률 | 약간 under-confident → 재현율 저하, 순위 지표(AUROC)는 양호 |
-| Multi-label | 양성 과대예측(평균 확률 0.209 vs 실제 0.041). 학습 예시 1,000개로 threshold를 튜닝하면 F₁ 대폭 개선 |
-| 약점 | 저자원 언어, 노이즈 라벨, 5-class 세분 감성, 도메인 지식이 필요한 법률 판단, 생성문 품질 루브릭 |
-| 주의 | MMLU 계산 과목에서 비정상 패턴 → 데이터 오염 가능성을 저자들이 배제하지 못함 |
+| 항목               | 결과                                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| 정확도             | Qwen 대비 37개 중 27개에서 우위, Gemma 대비 전부 우위                                               |
+| Choice 확률 보정   | 22개 데이터셋 통합 ECE 0.028 — 양호                                                                 |
+| Noul(참/거짓) 확률 | 약간 under-confident → 재현율 저하, 순위 지표(AUROC)는 양호                                         |
+| Multi-label        | 양성 과대예측(평균 확률 0.209 vs 실제 0.041). 학습 예시 1,000개로 threshold를 튜닝하면 F₁ 대폭 개선 |
+| 약점               | 저자원 언어, 노이즈 라벨, 5-class 세분 감성, 도메인 지식이 필요한 법률 판단, 생성문 품질 루브릭     |
+| 주의               | MMLU 계산 과목에서 비정상 패턴 → 데이터 오염 가능성을 저자들이 배제하지 못함                        |
 
 이 평가는 오픈 모델을 단일 패스·추론 없이 채점했으므로 오픈 모델 성능이 과소평가되었을 수 있다는 한계를 저자들이 명시한다. 또한 특정 버전(1.13.0)에 한정된 결과다.
 
@@ -183,28 +183,30 @@ flowchart TD
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Decision_Models)** | 텍스트를 생성하지 않고 **보정된 확률을 반환**하는 모델 클래스와 구현 방식 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | 생성형 LLM 자체의 모델 종류 규정(base/instruct/reasoning) — Decision Model은 그 생성 경로를 쓰지 않는 대안 |
-| [[AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]] | JSON·Schema·의미 검증 구분, provider 계약과 실패 처리 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | 생성형 LLM이 근거와 함께 평가 — 느리고 비싸지만 설명 가능 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | Cross-encoder 등 쌍(pair) 점수화 모델 — 검색 관련도에 특화된 판정형 모델 |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | 난이도에 따른 모델 선택 전략 — Decision Model은 그 라우터 자체로 쓸 수 있음 |
-| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]] | 입출력 안전 장치 설계 — Decision Model은 그 판정기 후보 |
+| 문서                                                                                                                      | 다루는 것                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **본 문서 (Decision_Models)**                                                                                             | 텍스트를 생성하지 않고 **보정된 확률을 반환**하는 모델 클래스와 구현 방식                                  |
+| [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]]                             | 생성형 LLM 자체의 모델 종류 규정(base/instruct/reasoning) — Decision Model은 그 생성 경로를 쓰지 않는 대안 |
+| [[AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]]                                                | JSON·Schema·의미 검증 구분, provider 계약과 실패 처리                                                      |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                                        | 생성형 LLM이 근거와 함께 평가 — 느리고 비싸지만 설명 가능                                                  |
+| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]]                                       | Cross-encoder 등 쌍(pair) 점수화 모델 — 검색 관련도에 특화된 판정형 모델                                   |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | 난이도에 따른 모델 선택 전략 — Decision Model은 그 라우터 자체로 쓸 수 있음                                |
+| [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail_Engineering]]                              | 입출력 안전 장치 설계 — Decision Model은 그 판정기 후보                                                    |
 
 ## AI Engineering에서의 역할
 
 Decision Model은 에이전트·RAG 파이프라인 곳곳에 박힌 "짧은 판정" 호출(라우팅, 관련도 체크, 정책 검사, 평가 스코어링)을 **저지연·저비용·보정된 확률**로 대체하는 부품이다. 다만 생성형 LLM의 추론·설명 능력을 대체하지는 못하므로, 임계값 밖의 불확실한 케이스를 상위 모델이나 사람에게 넘기는 구조와 함께 설계해야 한다. 도입 전에는 자기 도메인 데이터로 **보정(ECE)과 임계값 성능을 직접 측정**하는 것이 필수다.
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]]
 
 ## 출처
+
 - Deußer, Sparrenberg, Sifa (2026) "Evaluating and Benchmarking the System One Model Jev" — [arXiv:2609.37647](https://arxiv.org/html/2609.37647v1)
 - Arize, "TypeSafe Jev: Can Decision Models Replace LLM Judges?" — [arize.com](https://arize.com/blog/typesafe-jev-llm-judge/)
 - Glean, "Jev and the return of the zero-shot classifier" — [glean.com](https://www.glean.com/blog/jev-zero-shot-classifier)
-- "Jev (AI model)" — [Wikipedia](https://en.wikipedia.org/wiki/Jev_(AI_model))
+- "Jev (AI model)" — [Wikipedia](<https://en.wikipedia.org/wiki/Jev_(AI_model)>)
 - TechCrunch, "OpenAI's Jev clone could help the frontier lab stop its swarming agents" (2026-09-30) — [techcrunch.com](https://techcrunch.com/2026/09/30/openais-jev-clone-could-help-the-frontier-lab-stop-its-swarming-agents/)
 - Evalgent, "OpenAI Decisions API vs Jev: Pricing, Probabilities, Voice" (2026-10-07 기준 OpenAI 공식 가이드 정리) — [evalgent.com](https://www.evalgent.com/blog/openai-decisions-api-vs-jev-voice-agents)
 - "OpenAI Decisions API: How Does Jev's Big-Lab Competitor Fare?" (2026-10-08, BANKING77 비교 — 단일 샘플·beta 기준) — [stacktoheap.com](https://stacktoheap.com/blog/2026/10/08/jev-the-decisions-strike-back/)

@@ -26,11 +26,11 @@ order: 1
 
 Piskala(2026)는 spec의 엄격도를 세 단계로 나눈다 [3] — **spec-first**(구현 전에 쓰고 이후엔 참고만), **spec-anchored**(spec을 코드와 함께 유지·갱신), **spec-as-source**(spec이 원본이고 코드는 생성물). 대부분의 팀은 spec-first 또는 spec-anchored에서 운영한다.
 
-| 도구 | 산출물 흐름 | 특징 |
-|------|-------------|------|
-| GitHub Spec Kit [4] | constitution → specify → plan → tasks → implement → converge | 프로젝트 원칙(constitution)을 한 번 정하고, implement/converge를 수렴할 때까지 반복. 에이전트 중립 오픈소스 |
-| Kiro (AWS) [5] | `requirements.md` → `design.md` → `tasks.md` | IDE에 내장. 작업을 의존성 단위 wave로 실행, `.kiro/hooks/`의 훅으로 저장·도구 호출 시점 자동화 |
-| OpenSpec [6] | 변경 단위 `proposal.md` · `specs/` · `design.md` · `tasks.md` → apply → archive | 기존 코드베이스(brownfield) 변경을 delta(`ADDED Requirements`, SHALL·WHEN/THEN)로 기술 |
+| 도구                | 산출물 흐름                                                                     | 특징                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| GitHub Spec Kit [4] | constitution → specify → plan → tasks → implement → converge                    | 프로젝트 원칙(constitution)을 한 번 정하고, implement/converge를 수렴할 때까지 반복. 에이전트 중립 오픈소스 |
+| Kiro (AWS) [5]      | `requirements.md` → `design.md` → `tasks.md`                                    | IDE에 내장. 작업을 의존성 단위 wave로 실행, `.kiro/hooks/`의 훅으로 저장·도구 호출 시점 자동화              |
+| OpenSpec [6]        | 변경 단위 `proposal.md` · `specs/` · `design.md` · `tasks.md` → apply → archive | 기존 코드베이스(brownfield) 변경을 delta(`ADDED Requirements`, SHALL·WHEN/THEN)로 기술                      |
 
 **한계**: spec 작성·검토 비용이 들므로 한 파일짜리 수정에는 과하다. spec이 코드와 어긋나면 오히려 잘못된 근거가 되므로, spec-anchored 운영이라면 spec 갱신을 PR 체크에 넣는다. spec은 "무엇을"을 고정할 뿐 정확성을 보장하지 않으므로, 결국 아래 verify 루프의 테스트가 최종 판정자다.
 
@@ -60,31 +60,33 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 
 ## 평가
 
-| 벤치마크 | 측정 |
-|----------|------|
+| 벤치마크                 | 측정                                    |
+| ------------------------ | --------------------------------------- |
 | SWE-bench Verified / Pro | 실제 GitHub 이슈 해결(테스트 통과 기준) |
-| Terminal-Bench | 터미널 환경의 복합 셸 작업 |
+| Terminal-Bench           | 터미널 환경의 복합 셸 작업              |
 
 세부와 한계(데이터 오염, 포화)는 [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]을 참고한다. 벤치마크 점수는 **하네스 구성에 따라 크게 달라지므로** 같은 모델도 스캐폴딩이 다르면 비교 불가하다. 자사 코드베이스 기준의 회귀 평가셋이 최종 판단 근거다.
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | 에이전트 SDK(Claude Agent SDK 등) 일반 |
-| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | Workbench 7가지 표면 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 평가 주도 개발 |
-| [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | 권한 모드, 안전 제어, 장기 실행 |
-| **본 문서** | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
+| 문서                                                                                                 | 다루는 것                                                                      |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]]             | 에이전트 SDK(Claude Agent SDK 등) 일반                                         |
+| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]                              | Workbench 7가지 표면                                                           |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 평가 주도 개발                                                                 |
+| [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]       | 권한 모드, 안전 제어, 장기 실행                                                |
+| **본 문서**                                                                                          | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 
 ## AI Engineering에서의 역할
 
 코딩 에이전트는 에이전트 엔지니어링의 **테스트베드**다. 객관적 verifier(테스트·컴파일러)가 있어 새로운 기법 — 컨텍스트 파일, Skills, 서브에이전트 위임, 샌드박스 권한 모델, 백그라운드 실행 — 이 가장 먼저 검증되고 다른 도메인으로 퍼진다. 같은 이유로 실패 모드도 먼저 드러난다: 테스트를 고치거나 특수 처리해 통과만 하는 코드는 학습·평가 양쪽의 reward hacking 사례이므로([[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 숨은 테스트·변경 범위 검사·사람 리뷰를 검증 루프에 포함한다. 팀 관점에서는 에이전트가 읽는 저장소 자체(지침 파일, 테스트, 린트 규칙)를 **에이전트 친화적으로 정비하는 일**이 모델 선택만큼 생산성을 좌우한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] · [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
 
 ## 출처
+
 - [1] Wang et al. (2024) "OpenHands: An Open Platform for AI Software Developers as Generalist Agents" — [arXiv:2407.16741](https://arxiv.org/abs/2407.16741)
 - [2] Yang et al. (2024) "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering" — [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
 - Jimenez et al. (2024) "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" — [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)

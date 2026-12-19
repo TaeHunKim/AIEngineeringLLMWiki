@@ -1,6 +1,7 @@
 ---
 order: 2
-aliases: ["ai/engineering/harness_engineering/alignment_and_governance/mechanistic_interpretability"]
+aliases:
+  ["ai/engineering/harness_engineering/alignment_and_governance/mechanistic_interpretability"]
 ---
 
 # Mechanistic Interpretability (기계적 해석가능성)
@@ -71,9 +72,11 @@ MIT Technology Review "2026 Breakthrough Technologies":
 Mechanistic Interpretability는 아직 프로덕션 파이프라인에 일상적으로 통합되는 도구라기보다는 **모델을 신뢰할 수 있는 근본적 방법을 찾는 기초 연구**에 가깝다. 하지만 Circuit Tracing 도구의 오픈소스화와 Activation Steering 같은 실용적 응용이 늘어나면서, 가드레일·평가처럼 행동을 관찰하는 계층만으로는 잡을 수 없는 오정렬을 보완하는 심층 방어의 한 축으로 자리잡고 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]
 
 ## 출처
+
 - Anthropic (2023) "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning" — [transformer-circuits.pub](https://transformer-circuits.pub/2023/monosemantic-features)
 - Anthropic (2024) "Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet" — [transformer-circuits.pub](https://transformer-circuits.pub/2024/scaling-monosemanticity/)
 - Anthropic (2025-03) "Circuit Tracing: Revealing Computational Graphs in Language Models" — [transformer-circuits.pub](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)

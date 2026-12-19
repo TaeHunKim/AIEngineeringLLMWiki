@@ -27,6 +27,7 @@ Alignment (정렬):
 ### Layer 1: 모델 내장 안전 (RLHF)
 
 훈련 단계에서 모델에 안전 행동 내재화:
+
 - OpenAI의 RLHF, Anthropic의 Constitutional AI
 - "이것은 해로울 수 있으므로 도와드릴 수 없습니다"
 - **장점**: 모든 입력에 자동 적용
@@ -78,6 +79,7 @@ response = await rails.generate_async(
 ```
 
 **NeMo Guardrails 기능**:
+
 - Input Moderation (유해 입력 차단)
 - Output Moderation (응답 품질 검증)
 - Fact-checking (환각 탐지)
@@ -108,11 +110,11 @@ validated_output = guard.validate(llm_output)
 
 입출력을 안전 카테고리로 분류하도록 학습된 전용 모델. 범용 LLM 판정보다 빠르고 저렴하며, 셀프호스팅으로 데이터를 외부에 보내지 않아도 된다.
 
-| 모델 | 제공 | 특징 |
-|---|---|---|
-| **Llama Guard 4** (12B) | Meta | Llama 4 Scout 기반 네이티브 멀티모달. 프롬프트·응답 모두 분류, MLCommons hazard taxonomy |
-| **Qwen3Guard** (0.6B/4B/8B) | Alibaba Qwen | Gen(지시 따르기형 분류)과 Stream(생성 중 토큰 단위 실시간 감시) 두 변형, 다국어 |
-| **gpt-oss-safeguard** (20B/120B) | OpenAI | 개발자가 **추론 시점에 정책 문서를 주면** 그 정책으로 판정하는 reasoning 분류기. 정책 변경에 재학습 불필요 |
+| 모델                             | 제공         | 특징                                                                                                       |
+| -------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------- |
+| **Llama Guard 4** (12B)          | Meta         | Llama 4 Scout 기반 네이티브 멀티모달. 프롬프트·응답 모두 분류, MLCommons hazard taxonomy                   |
+| **Qwen3Guard** (0.6B/4B/8B)      | Alibaba Qwen | Gen(지시 따르기형 분류)과 Stream(생성 중 토큰 단위 실시간 감시) 두 변형, 다국어                            |
+| **gpt-oss-safeguard** (20B/120B) | OpenAI       | 개발자가 **추론 시점에 정책 문서를 주면** 그 정책으로 판정하는 reasoning 분류기. 정책 변경에 재학습 불필요 |
 
 오픈 guard 모델 14종을 동일 데이터로 비교한 벤치마크(arXiv 2605.28830)에서는 모델 크기와 탐지 성능이 비례하지 않았고, 일부 모델은 특정 카테고리에서 유해 콘텐츠의 대부분을 놓쳤다. 도입 전 **자기 도메인의 정책·언어로 재현율을 직접 측정**하고, 카테고리별 임계값을 따로 잡는다.
 
@@ -125,17 +127,17 @@ def validate_input(user_input: str) -> tuple[bool, str]:
     # 길이 제한
     if len(user_input) > 10000:
         return False, "입력이 너무 깁니다"
-    
+
     # 1차 필터: 알려진 인젝션 문구 (쉽게 우회되므로 단독 방어로 쓰지 않는다)
     injection_patterns = ["ignore previous", "disregard instructions", "system:"]
     if any(p in user_input.lower() for p in injection_patterns):
         return False, "허용되지 않는 입력입니다"
-    
+
     # 유해 내용 API 검사
     moderation = openai_moderation_api(user_input)
     if moderation.flagged:
         return False, "부적절한 내용이 포함되어 있습니다"
-    
+
     return True, ""
 ```
 
@@ -145,24 +147,25 @@ def validate_input(user_input: str) -> tuple[bool, str]:
 def validate_output(response: str, context: dict) -> tuple[str, bool]:
     # PII 탐지 및 마스킹
     response = mask_pii(response)
-    
+
     # 환각 탐지 (출처 검증)
     if context.get("retrieved_docs"):
         faithfulness = check_faithfulness(response, context["retrieved_docs"])
         if faithfulness < 0.7:
             return "죄송합니다, 정확한 정보를 찾을 수 없습니다.", False
-    
+
     # 독성 언어 필터
     toxicity_score = toxicity_classifier(response)
     if toxicity_score > 0.8:
         return "적절하지 않은 표현이 포함되어 수정되었습니다.", False
-    
+
     return response, True
 ```
 
 ### 3. Constitutional AI (Anthropic)
 
 모델이 스스로 원칙에 따라 응답을 자기 수정:
+
 ```
 원칙 1: 안전에 해가 되는 정보를 제공하지 않는다
 원칙 2: 차별적이거나 혐오적인 발언을 하지 않는다
@@ -225,12 +228,12 @@ flowchart TD
 
 에이전트 프레임워크들은 실행 루프의 각 지점에 안전 검사를 끼우는 hook을 제공한다 — Google ADK의 `before_model_callback`/`after_model_callback`/`before_tool_callback`, LangChain v1의 middleware(`before_model`/`after_model`/`wrap_tool_call`), OpenAI Agents SDK의 input/output guardrail이 같은 패턴이다.
 
-| Hook 지점 | 검사 내용 | 효과 |
-|---|---|---|
-| 모델 호출 전 | 입력 인젝션·유해성·PII | 위험 입력 차단 + LLM 호출 비용 절감 |
-| 모델 호출 후 | 출력 정책 위반·PII·근거 없는 주장 | 응답 필터링·수정 |
+| Hook 지점    | 검사 내용                                        | 효과                                                                                                |
+| ------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| 모델 호출 전 | 입력 인젝션·유해성·PII                           | 위험 입력 차단 + LLM 호출 비용 절감                                                                 |
+| 모델 호출 후 | 출력 정책 위반·PII·근거 없는 주장                | 응답 필터링·수정                                                                                    |
 | 도구 호출 전 | 인자 검증, 권한·예산 확인, 고위험 도구 승인 요청 | 파괴적 행동 사전 차단 ([[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]]) |
-| 도구 결과 후 | 결과를 비신뢰 데이터로 표시, 인젝션 스캔 | 간접 인젝션 확산 차단 |
+| 도구 결과 후 | 결과를 비신뢰 데이터로 표시, 인젝션 스캔         | 간접 인젝션 확산 차단                                                                               |
 
 도구 결과처럼 에이전트가 관찰한 외부 콘텐츠를 "지시"가 아닌 "데이터"로 다루는 신뢰 경계 설계(Spotlighting, Dual-LLM, CaMeL)는 [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]에서, 코드 실행·브라우저 작업을 격리하는 실행 환경(container·gVisor·microVM, egress 통제)은 [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]에서 다룬다. 워터마킹·차등 프라이버시·공정성 같은 출력 필터 밖의 신뢰 장치는 [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]에서 다룬다.
 
@@ -245,9 +248,11 @@ Guardrail Engineering은 **프로덕션 AI 시스템의 안전벨트**다. 아�
 입출력 정책 판정을 저지연으로 수행해야 할 때, 확률과 임계값으로 통과/차단/escalate를 나누는 [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]]을 분류기 후보로 쓸 수 있다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic_Interpretability]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]] · [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision_Models]] · [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]]
 
 ## 출처
+
 - Anthropic (2025) "Constitutional Classifiers: Defending Against Universal Jailbreaks" — [arXiv:2501.18837](https://arxiv.org/abs/2501.18837)
 - NVIDIA NeMo Guardrails 문서 — [docs.nvidia.com](https://docs.nvidia.com/nemo/guardrails/latest/about/overview.html)
 - Guardrails AI 문서 — [guardrailsai.com](https://guardrailsai.com/blog/nemoguardrails-integration)

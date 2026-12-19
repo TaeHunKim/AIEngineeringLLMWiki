@@ -39,46 +39,46 @@ flowchart LR
 
 ### 모델 유형
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Model_Engineering/Model_Types/Model_Types\|Model_Types]] | 카테고리 개요 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | 디코더 전용 Transformer 기반 범용 생성 모델 — base/instruct/reasoning, open/closed weight |
-| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]] | VLM 아키텍처(어댑터 결합형 vs 네이티브), 이미지 토큰화, 오디오/비디오, MMMU/DocVQA |
-| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]] | 임베딩·리랭커 모델 자체 — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB |
-| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | 멀티모달 임베딩 모델 — 정렬 학습, modality gap, EmbeddingGemma 2 · Gemini Embedding 2 |
-| [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]] | Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) |
-| [[AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA\|World_Models_and_VLA]] | VLA → World Action Models(WAM), Diffusion/Flow Matching 액션 헤드, System 1/2 이중 구조, Cosmos·$\pi_0$·OpenVLA |
+| 문서                                                                                          | 내용                                                                                                                                         |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Model_Types/Model_Types\|Model_Types]]                     | 카테고리 개요                                                                                                                                |
+| [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models\|Large_Language_Models]] | 디코더 전용 Transformer 기반 범용 생성 모델 — base/instruct/reasoning, open/closed weight                                                    |
+| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]]         | VLM 아키텍처(어댑터 결합형 vs 네이티브), 이미지 토큰화, 오디오/비디오, MMMU/DocVQA                                                           |
+| [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models\|Embedding_Models]]           | 임베딩·리랭커 모델 자체 — Bi/Cross-encoder/Late Interaction, Matryoshka, MTEB                                                                |
+| [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings\|Multimodal_Embeddings]] | 멀티모달 임베딩 모델 — 정렬 학습, modality gap, EmbeddingGemma 2 · Gemini Embedding 2                                                        |
+| [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models\|Decision_Models]]             | Jev · OpenAI Decisions · Microsoft-Decision-1 등 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE) |
+| [[AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA\|World_Models_and_VLA]]   | VLA → World Action Models(WAM), Diffusion/Flow Matching 액션 헤드, System 1/2 이중 구조, Cosmos·$\pi_0$·OpenVLA                              |
 
 ### 학습·조정
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning\|Training_and_Tuning]] | 카테고리 개요 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning\|Pre-training_and_Continual_Learning]] | 대규모 사전 학습, Chinchilla 법칙, 재앙적 망각 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] | 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA\|PEFT_LoRA_QLoRA]] | 파라미터 효율적 파인튜닝, LoRA/QLoRA 수학 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi 계열 |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse |
-| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합 |
+| 문서                                                                                                                              | 내용                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning\|Training_and_Tuning]]                                 | 카테고리 개요                                                                           |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning\|Pre-training_and_Continual_Learning]] | 대규모 사전 학습, Chinchilla 법칙, 재앙적 망각                                          |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]                                       | 전체 파라미터 업데이트와 학습 objective·algorithm·reward 설계(SFT·DPO·GRPO·RLVR)의 구분 |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA\|PEFT_LoRA_QLoRA]]                                         | 파라미터 효율적 파인튜닝, LoRA/QLoRA 수학                                               |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]]                                   | Teacher-Student, DistilBERT/Phi 계열                                                    |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]]                 | Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse        |
+| [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]]                                             | Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합               |
 
 ### 추론·강화학습
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning_and_RL]] | 카테고리 개요 |
+| 문서                                                                                                           | 내용                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning_and_RL]]                       | 카테고리 개요                                                           |
 | [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 검증 가능 보상 환경, Gymnasium 계보, Verifier 설계 |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | Parallel/Sequential/Search 스케일링, Compute-Optimal 배분 |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]]                         | 검증 가능 보상 환경, Gymnasium 계보, Verifier 설계                      |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]]     | Parallel/Sequential/Search 스케일링, Compute-Optimal 배분               |
 
 ### 아키텍처·효율
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency\|Architecture_and_Efficiency]] | 카테고리 개요 |
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]] | BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율 |
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]] | Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents |
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]] | INT8/INT4 양자화, GPTQ/AWQ/GGUF |
-| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion_Language_Models]] | Masked/Block Diffusion, DiffusionGemma·Mercury, 지연-품질 트레이드오프 |
+| 문서                                                                                                                                        | 내용                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency\|Architecture_and_Efficiency]]                   | 카테고리 개요                                                                     |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization\|Tokenization]]                                                 | BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율      |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model_Architectures_and_MoE]]                   | Dense vs MoE, RoPE/YaRN 롱컨텍스트, SLM-for-Agents                                |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization\|Quantization]]                                                 | INT8/INT4 양자화, GPTQ/AWQ/GGUF                                                   |
+| [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models\|Diffusion_Language_Models]]                       | Masked/Block Diffusion, DiffusionGemma·Mercury, 지연-품질 트레이드오프            |
 | [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training\|Neural_Memory_and_Test_Time_Training]] | Test-Time Training(TTT·In-Place TTT), Titans/MIRAS, DeepSeek Engram 조건부 메모리 |
 
 ## 언제 어떤 기술을 선택하는가
@@ -109,4 +109,5 @@ flowchart TD
 Model Engineering은 **AI 시스템의 두뇌를 만드는 계층**이다. 대부분의 팀은 기반 모델(GPT-4, Claude, Llama)을 그대로 사용하거나 LoRA로 경량 튜닝하지만, 특수 도메인이나 엄격한 비용/레이턴시 요건이 있을 때는 이 계층 전체를 직접 다뤄야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Assurance_Engineering/Benchmarking]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]]

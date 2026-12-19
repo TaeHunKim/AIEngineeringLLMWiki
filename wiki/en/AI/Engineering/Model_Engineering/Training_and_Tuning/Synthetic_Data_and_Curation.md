@@ -18,14 +18,14 @@ flowchart LR
     S4 --> S5["Training dataset"]
 ```
 
-| Technique | Method | Notes |
-|------|------|------|
-| **Self-Instruct** | A handful of seed tasks → LLM generates new instructions/responses on its own | The original method for generating synthetic instruction-tuning data (Wang et al., 2022) |
-| **Evol-Instruct** | An LLM "evolves" existing instructions (increasing complexity, adding constraints, deepening) | WizardLM lineage, artificially widens the difficulty distribution |
-| **Frontier model distillation** | Using responses from a top-tier model (GPT-5/Claude/Gemini) directly as SFT data | The most common path in 2025–2026 practice — better on both quality and cost than human writers |
-| **Function-calling trace generation** | Synthesizing tool-call trajectories as training tasks | The core data source for agent SFT/RLVR, connects to [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] |
-| **RAG QA pair generation** | Auto-generating (question, evidence passage, answer) triples from a document corpus via LLM | Retrieval-grounded fine-tuning data |
-| **Constitutional AI data** | Using a model's own record of critiquing and revising harmful responses as training data | Generating safety-alignment data, see [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]] |
+| Technique                             | Method                                                                                        | Notes                                                                                                                                          |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Self-Instruct**                     | A handful of seed tasks → LLM generates new instructions/responses on its own                 | The original method for generating synthetic instruction-tuning data (Wang et al., 2022)                                                       |
+| **Evol-Instruct**                     | An LLM "evolves" existing instructions (increasing complexity, adding constraints, deepening) | WizardLM lineage, artificially widens the difficulty distribution                                                                              |
+| **Frontier model distillation**       | Using responses from a top-tier model (GPT-5/Claude/Gemini) directly as SFT data              | The most common path in 2025–2026 practice — better on both quality and cost than human writers                                                |
+| **Function-calling trace generation** | Synthesizing tool-call trajectories as training tasks                                         | The core data source for agent SFT/RLVR, connects to [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] |
+| **RAG QA pair generation**            | Auto-generating (question, evidence passage, answer) triples from a document corpus via LLM   | Retrieval-grounded fine-tuning data                                                                                                            |
+| **Constitutional AI data**            | Using a model's own record of critiquing and revising harmful responses as training data      | Generating safety-alignment data, see [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering\|Guardrail Engineering]]          |
 
 ## Judge Filtering — the Single Biggest Lever
 
@@ -74,20 +74,22 @@ Using a frontier model's outputs to train another model can be restricted by the
 
 ## Boundaries
 
-| Document | Covers |
-|------|-----------|
-| **This document (Synthetic_Data_and_Curation)** | **Generating and cleaning the training dataset itself** — Self-Instruct, judge filtering, dedup, decontamination |
-| [[en/AI/Engineering/Loop_Engineering/Data_Flywheel\|Data Flywheel]] | The loop that recycles **feedback data generated during production operation** back into training |
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model Distillation]] | Transferring Teacher→Student knowledge at the **weight level**, not the data level |
+| Document                                                                                           | Covers                                                                                                           |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **This document (Synthetic_Data_and_Curation)**                                                    | **Generating and cleaning the training dataset itself** — Self-Instruct, judge filtering, dedup, decontamination |
+| [[en/AI/Engineering/Loop_Engineering/Data_Flywheel\|Data Flywheel]]                                | The loop that recycles **feedback data generated during production operation** back into training                |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model Distillation]] | Transferring Teacher→Student knowledge at the **weight level**, not the data level                               |
 
 ## Role in AI Engineering
 
 Fine-tuning, RLVR, and distillation all presuppose "good training data." No matter how carefully the model architecture or training algorithm is chosen, quality can't exceed the ceiling set by the input data ("garbage in, garbage out"). This is why data curation split off into its own specialized area in 2025–2026 — the data generation/filtering pipeline itself has become an independent variable that determines model performance.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]]
 
 ## Sources
+
 - Wang et al. (2022) "Self-Instruct: Aligning Language Models with Self-Generated Instructions" — [arXiv:2212.10560](https://arxiv.org/abs/2212.10560)
 - Xu et al. (2023) "WizardLM: Empowering Large Language Models to Follow Complex Instructions (Evol-Instruct)" — [arXiv:2304.12244](https://arxiv.org/abs/2304.12244)
 - Bai et al. (2022) "Constitutional AI: Harmlessness from AI Feedback" — [arXiv:2212.08073](https://arxiv.org/abs/2212.08073)

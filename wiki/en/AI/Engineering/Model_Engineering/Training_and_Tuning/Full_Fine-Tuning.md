@@ -54,14 +54,14 @@ The process of creating candidates from operational data and subsequently verify
 
 ## Full FT vs PEFT Comparison
 
-| Criterion | Full Fine-Tuning | PEFT (LoRA, etc.) |
-|------|-----------------|---------------|
-| **Training Parameters** | All parameters | Some adapters, etc.; ratio depends on rank and target module |
-| **GPU Memory** | Requires full gradient and optimizer state | Training state is reduced, but base model and activation memory are required |
-| **Performance** | Allows for broader parameter changes; not always superior | Needs comparison with Full FT depending on data, rank, and task |
-| **Training Time** | Depends on model, parallelization, and sequence length | Optimizer burden is small, but forward/backward costs remain |
-| **Catastrophic Forgetting** | Possible; requires regression evaluation of previously acquired capabilities | Possible even with PEFT; requires separate evaluation |
-| **Suitable Cases** | Tasks where the benefit of full update justifies the cost | Tasks where the adapter effect is validated under limited training resources |
+| Criterion                   | Full Fine-Tuning                                                             | PEFT (LoRA, etc.)                                                            |
+| --------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Training Parameters**     | All parameters                                                               | Some adapters, etc.; ratio depends on rank and target module                 |
+| **GPU Memory**              | Requires full gradient and optimizer state                                   | Training state is reduced, but base model and activation memory are required |
+| **Performance**             | Allows for broader parameter changes; not always superior                    | Needs comparison with Full FT depending on data, rank, and task              |
+| **Training Time**           | Depends on model, parallelization, and sequence length                       | Optimizer burden is small, but forward/backward costs remain                 |
+| **Catastrophic Forgetting** | Possible; requires regression evaluation of previously acquired capabilities | Possible even with PEFT; requires separate evaluation                        |
+| **Suitable Cases**          | Tasks where the benefit of full update justifies the cost                    | Tasks where the adapter effect is validated under limited training resources |
 
 ## Appropriate Scenarios
 
@@ -89,9 +89,11 @@ Activation·Temporary buffer·Communication·allocator overhead is separate
 Compare and select between Full FT and LoRA/QLoRA (→ [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]]) under identical data and evaluation conditions. Full FT is a candidate when it is difficult to achieve the goal with only adapters and when the entire update cost can be managed.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models & Verifiers]]
 
 ## References
+
 - Ouyang et al. (2022) "Training language models to follow instructions with human feedback" (InstructGPT) — [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
 - Rafailov et al. (2023) "Direct Preference Optimization" — [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
 - Karpathy, A. "Let's reproduce GPT-2" — [YouTube](https://www.youtube.com/watch?v=l8pRSuU81PU)

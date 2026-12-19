@@ -24,12 +24,12 @@ Long-running agent: [System] + [tool call 1 result] + [tool call 2 result] + ...
 
 Context Rot is often conflated with [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]], but they are distinct phenomena.
 
-| Aspect | Lost in the Middle | Context Rot |
-|---|---|---|
-| **Cause** | **Position** of information (middle of context) | **Total volume** of input tokens itself |
-| **Mitigation** | Reposition key information to the front/back | Avoid putting unnecessary tokens in the window at all |
-| **Room left in the window** | Occurs even with room to spare | Occurs even with room to spare — "filling the window less" is itself the fix |
-| **Typically shows up in** | Multi-document RAG (document ordering) | Long-running agent loops (accumulated tool results) |
+| Aspect                      | Lost in the Middle                              | Context Rot                                                                  |
+| --------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Cause**                   | **Position** of information (middle of context) | **Total volume** of input tokens itself                                      |
+| **Mitigation**              | Reposition key information to the front/back    | Avoid putting unnecessary tokens in the window at all                        |
+| **Room left in the window** | Occurs even with room to spare                  | Occurs even with room to spare — "filling the window less" is itself the fix |
+| **Typically shows up in**   | Multi-document RAG (document ordering)          | Long-running agent loops (accumulated tool results)                          |
 
 In short, Lost in the Middle is a "where to put it" problem, while Context Rot is a "how much to put in at all" problem. In practice both occur simultaneously, so document-order optimization (for Lost in the Middle) and the four strategies below (for Context Rot) need to be applied together.
 
@@ -135,12 +135,15 @@ Compaction and other context-management strategies carry a known risk. **Governa
 Agentic Context Management is the higher-level design discipline for **how to combine individual component techniques — RAG, Memory, Compression — along an agent's time axis**. Problems that don't exist in one-shot Q&A — quality dropping even though the window isn't full (Context Rot), compaction eroding safety guardrails (Governance Decay), and where to draw information boundaries between sub-agents (Isolation) — are all addressed here. For the cost-reduction angle on managing context from a Loop Engineering perspective, see [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Context_Usage_Auditing]].
 
 ## Related Concepts
+
 [[en/AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## Sources
+
 - Anthropic, "Context editing" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - Anthropic, "Compaction overview" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - OpenAI, "Compaction" — [developers.openai.com](https://developers.openai.com/api/docs/guides/compaction)
+
 1. Hong, Troynikov & Huber (Chroma, 2025) "Context Rot: How Increasing Input Tokens Impacts LLM Performance" — [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)
 2. "Diagnosing and Mitigating Context Rot in Long-horizon Search" (2026) — [arXiv:2606.29718](https://arxiv.org/abs/2606.29718)
 3. Martin, L. (LangChain, 2025) "Context Engineering for Agents" — [rlancemartin.github.io/2025/06/23/context_engineering](https://rlancemartin.github.io/2025/06/23/context_engineering/)

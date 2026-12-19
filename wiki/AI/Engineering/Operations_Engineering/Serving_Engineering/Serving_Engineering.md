@@ -53,43 +53,45 @@ Goodput
 
 ## 셀프호스팅 서빙 옵션 비교
 
-| 엔진 | 강점 | 적합한 경우 |
-|------|------|------------|
-| **vLLM** | PagedAttention, 폭넓은 모델 지원, 성숙한 생태계 | 범용 프로덕션 서빙의 기본 선택지 |
-| **SGLang** | RadixAttention, 구조화 출력에 강함 | Prefix 공유가 많은 에이전트/멀티턴 워크로드 |
-| **TensorRT-LLM** | NVIDIA GPU 최적화, FP8/NVFP4 | 최신 NVIDIA 하드웨어에서 최대 처리량 필요 시 |
-| **llama.cpp** | CPU/엣지에서도 실행, 낮은 리소스 요구 | 로컬/엣지 배포, 소규모 모델 |
-| **Ollama** | llama.cpp 기반, 매우 쉬운 설치·관리 | 개발자 로컬 환경, 프로토타이핑 |
-| **TGI** (HuggingFace) | HuggingFace 생태계 통합 | HF Hub 모델을 빠르게 서빙 |
+| 엔진                  | 강점                                            | 적합한 경우                                  |
+| --------------------- | ----------------------------------------------- | -------------------------------------------- |
+| **vLLM**              | PagedAttention, 폭넓은 모델 지원, 성숙한 생태계 | 범용 프로덕션 서빙의 기본 선택지             |
+| **SGLang**            | RadixAttention, 구조화 출력에 강함              | Prefix 공유가 많은 에이전트/멀티턴 워크로드  |
+| **TensorRT-LLM**      | NVIDIA GPU 최적화, FP8/NVFP4                    | 최신 NVIDIA 하드웨어에서 최대 처리량 필요 시 |
+| **llama.cpp**         | CPU/엣지에서도 실행, 낮은 리소스 요구           | 로컬/엣지 배포, 소규모 모델                  |
+| **Ollama**            | llama.cpp 기반, 매우 쉬운 설치·관리             | 개발자 로컬 환경, 프로토타이핑               |
+| **TGI** (HuggingFace) | HuggingFace 생태계 통합                         | HF Hub 모델을 빠르게 서빙                    |
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | 단일 GPU(풀) 내부 최적화 — KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup, 수락률(acceptance rate) |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | 다중 GPU·다중 리전 — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP 병렬화, Goodput 스케줄링, 콜드 스타트 |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, XGrammar·Outlines·llguidance |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators\|Hardware and Accelerators]] | GPU·특화 가속기, 메모리와 이기종 배치 |
+| 문서                                                                                                               | 내용                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]]             | 단일 GPU(풀) 내부 최적화 — KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention    |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]]           | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup, 수락률(acceptance rate)                                        |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]]             | 다중 GPU·다중 리전 — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP 병렬화, Goodput 스케줄링, 콜드 스타트         |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]]           | FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, XGrammar·Outlines·llguidance                                                 |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]]             | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators\|Hardware and Accelerators]] | GPU·특화 가속기, 메모리와 이기종 배치                                                                                        |
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]] | **API 호출 측**에서 요청 수·토큰 수 자체를 줄이는 방법 — Semantic Cache, 모델 라우팅, 배칭, 스트리밍 |
-| **본 챕터 (Serving_Engineering)** | **서빙 엔진 내부**에서 이미 도착한 요청을 GPU 자원 관점에서 가장 효율적으로 처리하는 방법 |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 위 두 계층의 비용 지표를 **자율적으로 감시·조정**하는 워처 에이전트 |
-| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | 게이트웨이·배포 전략 등 **조직 차원**의 프로덕션 운영 |
+| 문서                                                                                          | 다루는 것                                                                                            |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]]          | **API 호출 측**에서 요청 수·토큰 수 자체를 줄이는 방법 — Semantic Cache, 모델 라우팅, 배칭, 스트리밍 |
+| **본 챕터 (Serving_Engineering)**                                                             | **서빙 엔진 내부**에서 이미 도착한 요청을 GPU 자원 관점에서 가장 효율적으로 처리하는 방법            |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 위 두 계층의 비용 지표를 **자율적으로 감시·조정**하는 워처 에이전트                                  |
+| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]]        | 게이트웨이·배포 전략 등 **조직 차원**의 프로덕션 운영                                                |
 
 ## AI Engineering에서의 역할
 
 셀프호스팅이 API 호출보다 유리해지는 임계 규모(요청량이 일정 수준을 넘어서면 자체 GPU 인프라 비용이 API 종량제보다 저렴해지는 지점)에 도달한 조직에게 이 계층의 최적화는 총소유비용(TCO)에 직접 반영된다. PagedAttention·RadixAttention 같은 기법이 서빙 엔진에 기본 내장되면서, 실무자가 직접 구현할 일은 줄었지만 "어떤 엔진을 왜 선택하는가"는 여전히 아키텍처 결정이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]]
 
 ## 출처
+
 - Kwon et al. (2023) "Efficient Memory Management for LLM Serving with PagedAttention" — [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)
 - Zheng et al. (2024) "SGLang: Efficient Execution of Structured Language Model Programs" — [arXiv:2312.07104](https://arxiv.org/abs/2312.07104)
 - NVIDIA "TensorRT-LLM" 문서 — [nvidia.github.io/TensorRT-LLM](https://nvidia.github.io/TensorRT-LLM/)

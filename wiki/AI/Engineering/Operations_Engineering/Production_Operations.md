@@ -29,12 +29,12 @@ aliases: ["ai/engineering/loop_engineering/production_operations"]
 
 여러 LLM Provider·내부 팀·MCP Server를 관통하는 트래픽의 **단일 제어점**. [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]]에서 다룬 MCP Gateway/Registry 생태계와 겹치지만, AI 게이트웨이는 MCP 트래픽뿐 아니라 모든 LLM API 호출을 포괄하는 더 넓은 개념이다.
 
-| 게이트웨이 | 특징 |
-|-----------|------|
+| 게이트웨이  | 특징                                                                  |
+| ----------- | --------------------------------------------------------------------- |
 | **LiteLLM** | 100+ LLM Provider를 OpenAI 호환 API로 통합, 오픈소스, 셀프호스팅 가능 |
-| **Portkey** | 관측성·캐싱·폴백(fallback) 정책에 특화, 프롬프트 버전 관리 내장 |
-| **Kong** | 범용 API Gateway 위에 AI 플러그인 — 기존 API 인프라와 통합 용이 |
-| **Bifrost** | 고성능 Go 기반 AI 게이트웨이, 낮은 오버헤드 지향 |
+| **Portkey** | 관측성·캐싱·폴백(fallback) 정책에 특화, 프롬프트 버전 관리 내장       |
+| **Kong**    | 범용 API Gateway 위에 AI 플러그인 — 기존 API 인프라와 통합 용이       |
+| **Bifrost** | 고성능 Go 기반 AI 게이트웨이, 낮은 오버헤드 지향                      |
 
 ```
 게이트웨이가 중앙에서 담당하는 것:
@@ -136,9 +136,11 @@ SOC 2, HIPAA, GDPR, EU AI Act, ISO 42001 등 규제 프레임워크가 LLM 프�
 Production Operations는 개별 최적화 기법([[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]])들을 조직 규모에서 안전하고 관측 가능하며 책임 추적 가능한 방식으로 운영하는 계층이다. 하나의 프롬프트 변경이나 모델 업그레이드가 수백만 사용자에게 영향을 미치는 규모에서는, 게이트웨이·점진적 배포·A/B 테스트·카오스 엔지니어링 없이 변경을 내보내는 것 자체가 리스크가 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]]
 
 ## 출처
+
 - LiteLLM 공식 문서 — [docs.litellm.ai](https://docs.litellm.ai)
 - Portkey 공식 문서 — [portkey.ai/docs](https://portkey.ai/docs)
 - GrowthBook 공식 문서 — [docs.growthbook.io](https://docs.growthbook.io)

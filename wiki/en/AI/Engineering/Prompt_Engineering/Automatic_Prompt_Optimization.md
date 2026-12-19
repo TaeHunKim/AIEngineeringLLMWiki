@@ -25,13 +25,13 @@ Structural problems with manual prompt engineering:
 
 ## Automatic Optimization Techniques Landscape
 
-| Technique | Method | Characteristics |
-|------|------|------|
-| **APE** (Automatic Prompt Engineer) | Reverse-generates candidate instructions from demonstration examples for the LLM and scores them | The initial generation of the "LLM writing LLM prompts" approach (Zhou et al., 2022) |
-| **OPRO** (Optimization by PROmpting) | Uses the LLM itself as a meta-optimization algorithm — feeds previous attempts and scores into the prompt to generate the next candidate | Optimizes using only a pure natural language feedback loop without gradients |
-| **TextGrad** | "Text-based Backpropagation" — treats evaluation feedback as a differentiable loss and propagates it to the prompts of each node in the pipeline | Optimizes the entire multi-step pipeline simultaneously |
-| **Vendor Prompt Improver** | One-time prompt improvement tools built into consoles by Anthropic/OpenAI | Instantly usable without building a separate pipeline, but not a repetitive optimization loop |
-| **DSPy Optimizer Series** | Compiler explores prompts + examples upon declaring signatures, modules, and metrics | Refer to the selection guide and compilation examples below |
+| Technique                            | Method                                                                                                                                           | Characteristics                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| **APE** (Automatic Prompt Engineer)  | Reverse-generates candidate instructions from demonstration examples for the LLM and scores them                                                 | The initial generation of the "LLM writing LLM prompts" approach (Zhou et al., 2022)          |
+| **OPRO** (Optimization by PROmpting) | Uses the LLM itself as a meta-optimization algorithm — feeds previous attempts and scores into the prompt to generate the next candidate         | Optimizes using only a pure natural language feedback loop without gradients                  |
+| **TextGrad**                         | "Text-based Backpropagation" — treats evaluation feedback as a differentiable loss and propagates it to the prompts of each node in the pipeline | Optimizes the entire multi-step pipeline simultaneously                                       |
+| **Vendor Prompt Improver**           | One-time prompt improvement tools built into consoles by Anthropic/OpenAI                                                                        | Instantly usable without building a separate pipeline, but not a repetitive optimization loop |
+| **DSPy Optimizer Series**            | Compiler explores prompts + examples upon declaring signatures, modules, and metrics                                                             | Refer to the selection guide and compilation examples below                                   |
 
 ## GEPA (ICLR 2026) — Reflection-based Evolutionary Search
 
@@ -62,13 +62,13 @@ flowchart LR
     D["GEPA<br/>Reflection-based evolutionary search<br/>+ Pareto frontier"]
 ```
 
-| Scenario | Recommended Optimizer |
-|------|-----------------|
-| Simple tasks where selecting a few good examples is sufficient | BootstrapFewShot |
-| When the instruction prompt itself is important and examples are unnecessary | COPRO |
-| General cases where examples and instructions need to be explored together | MIPROv2 |
-| When useful natural language feedback can be obtained from the execution trajectory | GEPA |
-| When the model weights themselves need to be changed | Review the training pipeline separately from the prompt optimizer; refer to [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] for GRPO, etc. |
+| Scenario                                                                            | Recommended Optimizer                                                                                                                                                                     |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Simple tasks where selecting a few good examples is sufficient                      | BootstrapFewShot                                                                                                                                                                          |
+| When the instruction prompt itself is important and examples are unnecessary        | COPRO                                                                                                                                                                                     |
+| General cases where examples and instructions need to be explored together          | MIPROv2                                                                                                                                                                                   |
+| When useful natural language feedback can be obtained from the execution trajectory | GEPA                                                                                                                                                                                      |
+| When the model weights themselves need to be changed                                | Review the training pipeline separately from the prompt optimizer; refer to [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]] for GRPO, etc. |
 
 ## DSPy Compilation Configuration
 
@@ -114,9 +114,9 @@ For practical application, sufficient representative examples and a separate hel
 
 ## Boundary Definition
 
-| Document | Covers |
-|------|-----------|
-| **This Document (Automatic_Prompt_Optimization)** | Prompt candidate search · optimizer selection · DSPy compilation configuration |
+| Document                                                                                | Covers                                                                                                           |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **This Document (Automatic_Prompt_Optimization)**                                       | Prompt candidate search · optimizer selection · DSPy compilation configuration                                   |
 | [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | **Operational loop** including failure collection · independent evaluation · A/B · version management · rollback |
 
 ## Role in AI Engineering
@@ -124,9 +124,11 @@ For practical application, sufficient representative examples and a separate hel
 Automatic prompt optimization is a technique that bridges Prompt Engineering and Loop Engineering — the output is still a "prompt" (the subject of Prompt Engineering), but the process of creating it follows an iterative evaluation and improvement loop (the methodology of Loop Engineering). As the cost of manually re-tuning prompts becomes non-negligible in large organizations whenever the model is upgraded, it is useful in pipelines that are reused enough to recoup the cost of automated exploration. Simple tasks are first compared against a manual baseline.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
 
 ## References
+
 - Zhou et al. (2022) "Large Language Models Are Human-Level Prompt Engineers (APE)" — [arXiv:2211.01910](https://arxiv.org/abs/2211.01910)
 - Yang et al. (2023) "Large Language Models as Optimizers (OPRO)" — [arXiv:2309.03409](https://arxiv.org/abs/2309.03409)
 - Yuksekgonul et al. (2024) "TextGrad: Automatic Differentiation via Text" — [arXiv:2406.07496](https://arxiv.org/abs/2406.07496)

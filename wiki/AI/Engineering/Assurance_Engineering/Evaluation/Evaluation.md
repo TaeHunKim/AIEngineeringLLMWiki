@@ -11,15 +11,16 @@ aliases: ["ai/engineering/harness_engineering/harness_evaluation/harness_evaluat
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]] | 자동 품질 평가 — MT-Bench, RAGAS, G-Eval, Prometheus |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]] | 에이전트 실행 궤적 평가, Critic Agent, Agent Simulation |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | MMLU/HumanEval/SWE-bench, pass@k |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 개발 루프 안의 eval 작성, 3단계 평가 레이어, 머지 게이트 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing\|Eval Validity and Benchmark Auditing]] | 타당성, 오염, 포화와 태스크 감사 |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]] | Preference Annotation, IAA, Chatbot Arena |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]] | LangSmith/Langfuse/Arize Phoenix |
+| 문서                                                                                                                           | 내용                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge\|LLM_as_a_Judge]]                                             | 자동 품질 평가 — MT-Bench, RAGAS, G-Eval, Prometheus     |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge\|Agent_as_a_Judge]]                                         | 에이전트 실행 궤적 평가, Critic Agent, Agent Simulation  |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                                                 | MMLU/HumanEval/SWE-bench, pass@k                         |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]]                           | 개발 루프 안의 eval 작성, 3단계 평가 레이어, 머지 게이트 |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Validity_and_Benchmark_Auditing\|Eval Validity and Benchmark Auditing]] | 타당성, 오염, 포화와 태스크 감사                         |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human_Evaluation]]                                         | Preference Annotation, IAA, Chatbot Arena                |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability_and_Tracing]]                       | LangSmith/Langfuse/Arize Phoenix                         |
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Safety|Safety]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_and_Governance|Alignment and Governance]]

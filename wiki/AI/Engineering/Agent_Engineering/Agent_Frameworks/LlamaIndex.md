@@ -20,6 +20,7 @@ aliases: ["ai/engineering/flow_engineering/linear_flow/llamaindex"]
 ### Data Layer (데이터 레이어)
 
 **Documents & Nodes**:
+
 ```python
 from llama_index.core import Document, VectorStoreIndex
 from llama_index.core.node_parser import SentenceSplitter
@@ -36,6 +37,7 @@ index = VectorStoreIndex(nodes)
 ```
 
 **SimpleDirectoryReader**: 폴더의 모든 문서 자동 로드
+
 ```python
 from llama_index.core import SimpleDirectoryReader
 
@@ -90,6 +92,7 @@ retriever = AutoMergingRetriever(
 ### Sub-Question Query Engine
 
 복잡한 질문을 서브 질문으로 분해:
+
 ```python
 from llama_index.core.query_engine import SubQuestionQueryEngine
 from llama_index.core.tools import QueryEngineTool
@@ -159,18 +162,19 @@ result = await workflow.run(query="LlamaIndex Workflows란?")
 
 ## LlamaIndex vs LangChain
 
-| 기준 | LlamaIndex | LangChain |
-|------|-----------|----------|
-| **주력** | 데이터 인덱싱 + RAG | 범용 LLM 파이프라인 |
-| **인덱스 유형** | 다양 (Vector, Tree, List, KG) | 주로 Vector |
-| **RAG 기능 깊이** | 더 깊음 | 기본적 |
-| **Agent 지원** | ReAct 등 기본 지원 | LangGraph 필요 |
-| **학습 곡선** | 중간 | 높음 |
-| **생태계 크기** | LangChain보다 작음 | 더 큼 |
+| 기준              | LlamaIndex                    | LangChain           |
+| ----------------- | ----------------------------- | ------------------- |
+| **주력**          | 데이터 인덱싱 + RAG           | 범용 LLM 파이프라인 |
+| **인덱스 유형**   | 다양 (Vector, Tree, List, KG) | 주로 Vector         |
+| **RAG 기능 깊이** | 더 깊음                       | 기본적              |
+| **Agent 지원**    | ReAct 등 기본 지원            | LangGraph 필요      |
+| **학습 곡선**     | 중간                          | 높음                |
+| **생태계 크기**   | LangChain보다 작음            | 더 큼               |
 
 ## LlamaCloud
 
 LlamaIndex의 관리형 클라우드 서비스:
+
 - 매니지드 인덱싱 파이프라인
 - 자동 재인덱싱 (문서 변경 시)
 - 엔터프라이즈 지원
@@ -180,10 +184,13 @@ LlamaIndex의 관리형 클라우드 서비스:
 LlamaIndex는 RAG 파이프라인의 "스위스 군용 칼"이다. 단순한 VectorStore 기반 RAG부터 Multi-hop RAG, 계층적 검색, 멀티 인덱스 등 복잡한 데이터-LLM 통합 패턴을 지원한다. 데이터가 복잡하거나 정교한 검색 전략이 필요할 때 LangChain보다 LlamaIndex가 더 적합하다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced_Retrieval]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector_Storage]]
 
 ## 출처
+
 - LlamaIndex 공식 문서 — [docs.llamaindex.ai](https://docs.llamaindex.ai)
 - LlamaIndex GitHub — [github.com/run-llama/llama_index](https://github.com/run-llama/llama_index)
 - Galileo AI "LlamaIndex Complete Guide" — [galileo.ai](https://galileo.ai/blog/llamaindex-complete-guide-rag-data-workflows-llms)
+
 1. LlamaIndex "Announcing Workflows 1.0" (2025-06-30) — [llamaindex.ai](https://www.llamaindex.ai/blog/announcing-workflows-1-0-a-lightweight-framework-for-agentic-systems)

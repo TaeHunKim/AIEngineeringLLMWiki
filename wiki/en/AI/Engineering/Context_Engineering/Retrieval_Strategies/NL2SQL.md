@@ -157,11 +157,11 @@ Exposing raw DB tables (hundreds of DDLs) directly to an LLM repeatedly causes t
 - SOTA accuracy: ~73% (as of 2025, GPT-4-class models)
 ```
 
-| Benchmark | DB count | Questions | Difficulty | Features |
-|-----------|----------|-----------|------------|---------|
-| Spider | 200 | 10K | Medium | Cross-domain generalization |
-| BIRD | 95 | 12.7K | High | Real-world complexity + implicit knowledge |
-| Spider 2.0 | 632 | Thousands | Very high | Enterprise-level complex queries |
+| Benchmark  | DB count | Questions | Difficulty | Features                                   |
+| ---------- | -------- | --------- | ---------- | ------------------------------------------ |
+| Spider     | 200      | 10K       | Medium     | Cross-domain generalization                |
+| BIRD       | 95       | 12.7K     | High       | Real-world complexity + implicit knowledge |
+| Spider 2.0 | 632      | Thousands | Very high  | Enterprise-level complex queries           |
 
 ## Limitations and Practical Considerations
 

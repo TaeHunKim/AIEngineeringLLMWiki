@@ -45,24 +45,24 @@ tags: ["ecommerce", "transactional"]
 
 ## RAG·Agent Skills와의 관계
 
-| | 다루는 것 | 관계 |
-|---|---|---|
-| OKF | 조직 지식을 **어떤 형식으로 표현할 것인가** | 지식 원천 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]] | 그 지식에서 **무엇을 찾아 넣을 것인가** | 소규모 번들(수십~수백 파일)은 통째로 컨텍스트에, 대규모 번들은 인덱싱 후 검색 |
-| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent Skills]] | 작업을 **어떻게 수행할 것인가** (절차) | 같은 "마크다운 + YAML frontmatter" 형식. OKF는 사실·정의, 스킬은 절차를 담는다 |
+|                                                                                                | 다루는 것                                   | 관계                                                                           |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------ |
+| OKF                                                                                            | 조직 지식을 **어떤 형식으로 표현할 것인가** | 지식 원천                                                                      |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]]                       | 그 지식에서 **무엇을 찾아 넣을 것인가**     | 소규모 번들(수십~수백 파일)은 통째로 컨텍스트에, 대규모 번들은 인덱싱 후 검색  |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent Skills]] | 작업을 **어떻게 수행할 것인가** (절차)      | 같은 "마크다운 + YAML frontmatter" 형식. OKF는 사실·정의, 스킬은 절차를 담는다 |
 
 번들은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] Server의 Resources로 서빙해 여러 에이전트가 공유할 수도 있다.
 
 ## JSON-LD / RDF와의 차이
 
-| | OKF | JSON-LD | RDF/OWL |
-|---|---|---|---|
-| 작성 난이도 | 매우 낮음 (마크다운) | 중간 | 높음 |
-| 필수 전문 지식 | 없음 | JSON + 컨텍스트 | 시맨틱 웹 전문가 |
-| AI 가독성 | 자연어 기반, 높음 | 구조화 데이터 | 추론 엔진 필요 |
-| 사람 가독성 | 높음 | 중간 | 낮음 |
-| 런타임/DB 필요 | 없음 | 없음 | 트리플스토어 필요 |
-| 표현력 | 자유로운 마크다운 | 엄격한 스키마 | 형식 논리 기반 |
+|                | OKF                  | JSON-LD         | RDF/OWL           |
+| -------------- | -------------------- | --------------- | ----------------- |
+| 작성 난이도    | 매우 낮음 (마크다운) | 중간            | 높음              |
+| 필수 전문 지식 | 없음                 | JSON + 컨텍스트 | 시맨틱 웹 전문가  |
+| AI 가독성      | 자연어 기반, 높음    | 구조화 데이터   | 추론 엔진 필요    |
+| 사람 가독성    | 높음                 | 중간            | 낮음              |
+| 런타임/DB 필요 | 없음                 | 없음            | 트리플스토어 필요 |
+| 표현력         | 자유로운 마크다운    | 엄격한 스키마   | 형식 논리 기반    |
 
 OKF는 엄밀한 추론 대신 "엔지니어가 쉽게 쓰고 에이전트가 읽을 수 있는" 실용성을 택했다. 형식 추론이 필요한 지식은 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]]의 영역이다.
 
@@ -71,9 +71,11 @@ OKF는 엄밀한 추론 대신 "엔지니어가 쉽게 쓰고 에이전트가 �
 OKF는 Context Engineering의 **"조직 지식 계층"**을 표준화한다. AI 프로젝트마다 같은 컨텍스트 조립 코드를 다시 쓰는 중복을 없애고, 데이터 팀·백엔드 팀 같은 도메인 전문가가 AI 인프라 없이 지식을 기여할 수 있게 하며, 여러 에이전트가 같은 조직 지식을 공유하게 한다. 단일 벤더가 제안한 초기 표준이므로, 채택 시에는 형식 자체보다 "개념당 파일 하나, 필수 메타데이터, 상호 링크"라는 구조 원칙을 가져가는 것이 핵심이다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Context_Engineering|Context_Engineering]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]
 
 ## 출처
+
 - Google Cloud (2026-06-12) "How the Open Knowledge Format can improve data sharing" — [cloud.google.com/blog](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/)
 - Google Cloud Platform "knowledge-catalog" GitHub — [github.com/GoogleCloudPlatform/knowledge-catalog](https://github.com/GoogleCloudPlatform/knowledge-catalog)
 - OKF 공식 Spec — [github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)

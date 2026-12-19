@@ -34,6 +34,7 @@ flowchart LR
 ```
 
 **문제: 최종 답변이 올바르더라도 최종 출력만으로 탐지 불가:**
+
 - 과도한 도구 호출로 비용 낭비
 - 잘못된 경로로 우연히 도달 (Process Failure)
 - 보안 정책 위반 단계 포함
@@ -41,27 +42,27 @@ flowchart LR
 
 ## LLM-as-a-Judge와의 핵심 차이점
 
-| 항목 | LLM-as-a-Judge | Agent-as-a-Judge |
-|------|---------------|-----------------|
-| 평가 대상 | 최종 텍스트 출력 | 전체 실행 궤적 (trajectory) |
-| 평가 주체 | 단일 LLM 호출 | 도구·멀티스텝 추론을 갖춘 Agent |
-| 중간 피드백 | ✗ 불가 | ✅ 각 단계별 피드백 제공 |
-| 도구 사용 | ✗ 없음 | ✅ 정보 검색·코드 실행 등 |
-| 계층적 요건 검증 | ✗ 불가 | ✅ 요건 트리 구성 후 검증 |
-| 인간 정렬률 | 60–70% | **~90%** |
-| 비용 | 낮음 | 높음 |
+| 항목             | LLM-as-a-Judge   | Agent-as-a-Judge                |
+| ---------------- | ---------------- | ------------------------------- |
+| 평가 대상        | 최종 텍스트 출력 | 전체 실행 궤적 (trajectory)     |
+| 평가 주체        | 단일 LLM 호출    | 도구·멀티스텝 추론을 갖춘 Agent |
+| 중간 피드백      | ✗ 불가           | ✅ 각 단계별 피드백 제공        |
+| 도구 사용        | ✗ 없음           | ✅ 정보 검색·코드 실행 등       |
+| 계층적 요건 검증 | ✗ 불가           | ✅ 요건 트리 구성 후 검증       |
+| 인간 정렬률      | 60–70%           | **~90%**                        |
+| 비용             | 낮음             | 높음                            |
 
 ## Agent Judge의 구조 (DevAI 기준)
 
 Zhuge et al.은 코드 생성 Agent 평가용으로 초기 8개 Skills에서 ablation을 거쳐 5개 핵심 Skills로 정제했다:
 
-| Skill | 역할 |
-|-------|------|
-| **Graph Building** | 코드베이스·태스크 관계 그래프 구성 |
-| **File Location** | 평가 대상 파일·코드 스니펫 탐색 |
-| **Information Retrieval** | 요건·문서에서 근거 정보 검색 |
-| **Requirement Validation** | 계층적 사용자 요건 충족 여부 검증 |
-| **Interactive Querying** | 에이전트 출력에 대한 추가 질의 |
+| Skill                      | 역할                               |
+| -------------------------- | ---------------------------------- |
+| **Graph Building**         | 코드베이스·태스크 관계 그래프 구성 |
+| **File Location**          | 평가 대상 파일·코드 스니펫 탐색    |
+| **Information Retrieval**  | 요건·문서에서 근거 정보 검색       |
+| **Requirement Validation** | 계층적 사용자 요건 충족 여부 검증  |
+| **Interactive Querying**   | 에이전트 출력에 대한 추가 질의     |
 
 이 Skills의 조합으로 Judge Agent는 단순 텍스트 비교를 넘어 **작업 완료의 맥락과 과정**을 이해한다.
 
@@ -175,6 +176,7 @@ flowchart TD
 ## 장단점
 
 ### 장점
+
 - 최종 출력만으로 탐지 불가능한 **Process Failure** 감지
 - 계층적 요건을 단계별로 검증 → **세밀한 평가**
 - LLM-as-a-Judge 대비 인간 정렬률 대폭 향상 (60-70% → ~90%)
@@ -182,6 +184,7 @@ flowchart TD
 - Agent Simulation과 결합 시 배포 전 대규모 검증 가능
 
 ### 단점 및 한계
+
 - LLM-as-a-Judge 대비 **비용과 복잡도** 증가
 - 초기 논문은 코드 생성 도메인에 특화 → **도메인 일반화** 미검증
 - **Gaming the Judge** 문제: 판사 Agent의 CoT가 부정확할 때 평가 결과가 왜곡될 수 있음 [4]
@@ -226,5 +229,6 @@ calibrate_critic_agent(judge=critic, human_labels=golden_set)
 2. Anthropic Engineering (2026) "Demystifying evals for AI agents" — [anthropic.com/engineering](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 3. "Multi-Agent-as-Judge: Aligning LLM-Agent-Based Automated Evaluation with Multi-Dimensional Human Evaluation" — [arXiv:2507.21028](https://arxiv.org/html/2507.21028v1)
 4. "Gaming the Judge: Unfaithful Chain-of-Thought Can Undermine Agent Evaluation" — [arXiv:2601.14691](https://arxiv.org/pdf/2601.14691)
+
 - [[AI/sources/Agent_Quality|Agent_Quality]] (이 위키의 소스 문서, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
 - Arize AI (2024) "Agent-as-a-Judge: Evaluate Agents with Agents" — [arize.com/blog](https://arize.com/blog/agent-as-a-judge-evaluate-agents-with-agents/)

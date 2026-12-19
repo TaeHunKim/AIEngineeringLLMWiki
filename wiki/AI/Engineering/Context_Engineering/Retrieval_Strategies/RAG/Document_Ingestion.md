@@ -40,12 +40,12 @@ flowchart TD
 
 ## 도구 지형
 
-| 도구 | 방식 | 특징 |
-|------|------|------|
-| **Unstructured.io** | 레이아웃 감지 + OCR 통합 | 다양한 파일 포맷(PDF/HTML/DOCX/PPTX 등) 폭넓게 지원, 오픈소스 |
-| **LlamaParse** | LLM 기반 파싱 (LlamaIndex 생태계) | 복잡한 표·중첩 레이아웃에 강함, 관리형 API |
-| **Docling** (IBM) | 레이아웃 모델 + 표 구조 인식 | 오픈소스, 표·수식 구조 보존에 특화 |
-| **Marker** | PDF → Markdown 변환 | 빠른 처리 속도, 학술 논문 등 정형 레이아웃에 강함 |
+| 도구                | 방식                              | 특징                                                          |
+| ------------------- | --------------------------------- | ------------------------------------------------------------- |
+| **Unstructured.io** | 레이아웃 감지 + OCR 통합          | 다양한 파일 포맷(PDF/HTML/DOCX/PPTX 등) 폭넓게 지원, 오픈소스 |
+| **LlamaParse**      | LLM 기반 파싱 (LlamaIndex 생태계) | 복잡한 표·중첩 레이아웃에 강함, 관리형 API                    |
+| **Docling** (IBM)   | 레이아웃 모델 + 표 구조 인식      | 오픈소스, 표·수식 구조 보존에 특화                            |
+| **Marker**          | PDF → Markdown 변환               | 빠른 처리 속도, 학술 논문 등 정형 레이아웃에 강함             |
 
 ## 메타데이터 추출과 구조 보존
 
@@ -76,20 +76,22 @@ flowchart TD
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| **본 문서 (Document_Ingestion)** | 원본 파일에서 **청킹 가능한 텍스트/구조를 추출**하는 단계 — 파싱, OCR, 메타데이터 보존 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking_Strategies]] | 추출된 텍스트를 **의미 단위로 분할**하는 단계 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]] | OCR-free 경로를 포함해 **이미지·텍스트 혼합 검색**을 다루는 단계 |
+| 문서                                                                                                     | 다루는 것                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **본 문서 (Document_Ingestion)**                                                                         | 원본 파일에서 **청킹 가능한 텍스트/구조를 추출**하는 단계 — 파싱, OCR, 메타데이터 보존 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking_Strategies]] | 추출된 텍스트를 **의미 단위로 분할**하는 단계                                          |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal_RAG]]           | OCR-free 경로를 포함해 **이미지·텍스트 혼합 검색**을 다루는 단계                       |
 
 ## AI Engineering에서의 역할
 
 RAG 파이프라인 품질 저하의 상당수는 리랭킹이나 임베딩 모델이 아니라 **이 첫 단계**에서 이미 결정된다 — 표가 깨진 채로 청킹되거나, 페이지 순서가 뒤섞인 채로 임베딩되면 그 뒤의 모든 최적화는 손상된 입력 위에서 이루어진다. RAG 프로젝트 트러블슈팅 시 검색 알고리즘을 의심하기 전에 이 단계의 출력을 먼저 육안으로 검사하는 것이 실무에서 가장 빠른 디버깅 경로인 경우가 많다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies|Chunking_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Multimodal_RAG]] · [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]
 
 ## 출처
+
 - Unstructured.io 공식 문서 — [docs.unstructured.io](https://docs.unstructured.io)
 - LlamaParse 공식 문서 — [docs.llamaindex.ai](https://docs.llamaindex.ai/en/stable/llama_cloud/llama_parse/)
 - Docling (IBM) — [github.com/docling-project/docling](https://github.com/docling-project/docling)

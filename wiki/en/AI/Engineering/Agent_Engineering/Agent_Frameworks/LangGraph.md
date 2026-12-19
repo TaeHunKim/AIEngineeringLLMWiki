@@ -61,21 +61,23 @@ A checkpoint saves the execution state of a thread. It is necessary to distingui
 
 ## Selection Criteria and Failure Cases
 
-| Need | Application | Caution |
-|---|---|---|
-| Conditional execution/looping | Conditional edge | Infinite loop due to missing termination condition |
+| Need                                    | Application            | Caution                                             |
+| --------------------------------------- | ---------------------- | --------------------------------------------------- |
+| Conditional execution/looping           | Conditional edge       | Infinite loop due to missing termination condition  |
 | Continue execution after human approval | Interrupt + checkpoint | Possible re-execution of some nodes upon resumption |
-| Intermediate state checking/recovery | State snapshot | Retention of sensitive data and access control |
-| Simple fixed pipeline | LCEL comparison | Unnecessary complexity of state/checkpoint |
+| Intermediate state checking/recovery    | State snapshot         | Retention of sensitive data and access control      |
+| Simple fixed pipeline                   | LCEL comparison        | Unnecessary complexity of state/checkpoint          |
 
 ## Role in AI Engineering
 
 LangGraph is a state-based execution mechanism. It solves problems different from organizational-level Agent authority/budget design or knowledge graphs for retrieval.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]
 
 ## Sources
+
 - LangGraph, [Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart)
 - LangChain, [v1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1) (checked 2026-11-01)
 - LangGraph, [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)

@@ -23,20 +23,20 @@ flowchart TD
 
 "loop"는 두 가지를 가리킨다.
 
-| 구분 | 의미 | 주기 | 다루는 곳 |
-|---|---|---|---|
+| 구분                   | 의미                                                 | 주기    | 다루는 곳                                                                                                                                                            |
+| ---------------------- | ---------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **에이전트 실행 루프** | 한 작업 안에서 모델이 추론 → tool 호출 → 관찰을 반복 | 초~시간 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|ReAct_Pattern]] · [[AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]] |
-| **개선 루프** | 여러 작업의 결과를 모아 시스템 자체를 바꿈 | 일~주 | 이 챕터 |
+| **개선 루프**          | 여러 작업의 결과를 모아 시스템 자체를 바꿈           | 일~주   | 이 챕터                                                                                                                                                              |
 
 업계 글에서 "loop engineering"은 실행 루프를 가리키기도 하므로 문맥으로 구분해야 한다. 여기서는 개선 루프를 뜻한다.
 
 ## 하위 문서
 
-| 문서 | 내용 |
-|------|------|
-| [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] | 자기 강화 데이터 사이클, Self-Evolving Flywheel, RLVR + 합성 데이터 |
-| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프 |
-| [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]] | 가중치 고정 harness 진화 루프 — AHE, HarnessEvolve, RRSI, MOSS, 과적합·held-out 검증 |
+| 문서                                                                                     | 내용                                                                                  |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]]                         | 자기 강화 데이터 사이클, Self-Evolving Flywheel, RLVR + 합성 데이터                   |
+| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]]     | 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프                                   |
+| [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]]     | 가중치 고정 harness 진화 루프 — AHE, HarnessEvolve, RRSI, MOSS, 과적합·held-out 검증  |
 | [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors\|Loop_Networks_and_Anchors]] | 여러 개선 루프의 네트워크 — Work Graph vs Improvement Graph, 구조적 실패 모드, Anchor |
 
 개선 루프의 목표 지표를 비용으로 둔 자율 워처 패턴은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]]에 있다.
@@ -60,4 +60,5 @@ Loop Engineering이 있으면:
 Loop Engineering은 **AI 시스템에 진화 능력을 부여하는 최상위 계층**이다. 데이터 플라이휠이 돌면 사용자 기반이 클수록 더 빠르게 개선되는 네트워크 효과가 발생한다. 이것이 AI 스타트업과 대형 플랫폼의 경쟁에서 핵심 해자(moat)가 된다.
 
 ## 관련 개념
+
 [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Assurance_Engineering/Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|Assurance_Engineering/LLM_as_a_Judge]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Model_Engineering/RL_Environments]]

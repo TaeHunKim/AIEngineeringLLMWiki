@@ -34,11 +34,11 @@ Citation verifier      각 주장 ↔ 출처 대조
 
 ## 정보 획득 방식
 
-| 방식 | 장점 | 한계 |
-|------|------|------|
-| **검색 API** | 빠르고 저렴, 구조화된 결과 | 색인된 상위 결과에 편향, 심층 페이지 접근 약함 |
-| **브라우저 탐색** | 동적 페이지·로그인 뒤 콘텐츠 접근 | 느림, 비쌈, **간접 프롬프트 인젝션** 노출 |
-| **사내 소스(MCP)** | 비공개 문서·DB 포함 | 권한·신원 관리 필요 |
+| 방식               | 장점                              | 한계                                           |
+| ------------------ | --------------------------------- | ---------------------------------------------- |
+| **검색 API**       | 빠르고 저렴, 구조화된 결과        | 색인된 상위 결과에 편향, 심층 페이지 접근 약함 |
+| **브라우저 탐색**  | 동적 페이지·로그인 뒤 콘텐츠 접근 | 느림, 비쌈, **간접 프롬프트 인젝션** 노출      |
+| **사내 소스(MCP)** | 비공개 문서·DB 포함               | 권한·신원 관리 필요                            |
 
 브라우저·웹 콘텐츠는 모두 비신뢰 입력이므로 방어는 [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]를 따른다. 도구 연결 표준은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], 브라우저 조작은 [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]].
 
@@ -54,20 +54,22 @@ Citation verifier      각 주장 ↔ 출처 대조
 
 ## 경계 정리
 
-| 문서 | 다루는 것 |
-|------|-----------|
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic_RAG]] | 검색 단계의 자율 교정(Self-RAG, CRAG) |
-| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | 멀티에이전트 조정 패턴·실패 모드 일반 |
-| **본 문서** | 리서치 수명주기 전체와 인용 검증, 비용 대비 가치 판단 |
+| 문서                                                                                                     | 다루는 것                                             |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic_RAG]]                 | 검색 단계의 자율 교정(Self-RAG, CRAG)                 |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | 멀티에이전트 조정 패턴·실패 모드 일반                 |
+| **본 문서**                                                                                              | 리서치 수명주기 전체와 인용 검증, 비용 대비 가치 판단 |
 
 ## AI Engineering에서의 역할
 
 딥 리서치는 "긴 작업을 맡기고 결과물만 받는" 에이전트 사용 형태의 대표 사례다. 엔지니어링 과제는 세 가지로 모인다 — 수백 단계 동안 컨텍스트를 관리하는 것([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]]), 병렬 하위 에이전트로 탐색 폭을 넓히면서 토큰 비용을 통제하는 것, 그리고 최종 보고서의 인용을 기계적으로 검증하는 것이다. 정답이 하나가 아닌 산출물이므로 평가와 학습 모두 rubric 기반 채점에 의존하며([[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 사내 문서·DB까지 탐색 범위를 넓힐 때는 권한 경계와 인젝션 방어가 함께 설계돼야 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
+
 - [1] Huang et al. (2025) "Deep Research Agents: A Systematic Examination and Roadmap" — [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)
 - [2] Wei et al. (2025) "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents" — [arXiv:2504.12516](https://arxiv.org/abs/2504.12516)
 - [3] Du et al. (2025) "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents" — [arXiv:2506.11763](https://arxiv.org/abs/2506.11763)

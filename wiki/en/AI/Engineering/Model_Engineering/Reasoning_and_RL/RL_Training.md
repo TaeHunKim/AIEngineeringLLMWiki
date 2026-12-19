@@ -22,11 +22,11 @@ A tool-using agent's rollout includes observations and termination conditions as
 
 ## GRPO, DAPO, GSPO
 
-| Method | Core idea | Caveat |
-|---|---|---|
-| GRPO | Estimates advantage by comparing rewards of responses to the same prompt, eliminating a separate value model. | Group diversity and reward reliability matter. |
-| DAPO | Separates clipping bounds and uses dynamic sampling, token-level loss and reward adjustments for long outputs. | Results depend on the technique combination and training configuration. |
-| GSPO | Uses a sequence-likelihood importance ratio and sequence-level clipping. | The authors report improved MoE training stability, not a universal performance guarantee. |
+| Method | Core idea                                                                                                      | Caveat                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| GRPO   | Estimates advantage by comparing rewards of responses to the same prompt, eliminating a separate value model.  | Group diversity and reward reliability matter.                                             |
+| DAPO   | Separates clipping bounds and uses dynamic sampling, token-level loss and reward adjustments for long outputs. | Results depend on the technique combination and training configuration.                    |
+| GSPO   | Uses a sequence-likelihood importance ratio and sequence-level clipping.                                       | The authors report improved MoE training stability, not a universal performance guarantee. |
 
 ## Asynchronous Rollouts and Policy Staleness
 
@@ -38,12 +38,12 @@ On-policy distillation provides teacher training signals on rollouts generated b
 
 ## Boundaries
 
-| Adjacent area | Distinction |
-|---|---|
-| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full Fine-Tuning]] | Covers the distinction between trainable parameter scope and objective. |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward Models and Verifiers]] | Covers design of training signals and verifiers. |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Covers environments where agents act and receive feedback. |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]] | Covers inference-time computation without updating model weights. |
+| Adjacent area                                                                                                     | Distinction                                                             |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full Fine-Tuning]]                    | Covers the distinction between trainable parameter scope and objective. |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward Models and Verifiers]] | Covers design of training signals and verifiers.                        |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]]                         | Covers environments where agents act and receive feedback.              |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]]     | Covers inference-time computation without updating model weights.       |
 
 ## Related Concepts
 

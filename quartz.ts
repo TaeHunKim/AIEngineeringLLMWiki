@@ -52,11 +52,19 @@ componentRegistry.setOptionOverrides("explorer", {
     // 내부 named 함수를 쓰면 esbuild가 __name() 헬퍼를 주입해 브라우저 eval에서 오류 발생
     // → 순서 계산 로직을 직접 인라인으로 작성
     const ao = a.isFolder
-      ? (FOLDER_ORDER[a.slugSegment] !== undefined ? FOLDER_ORDER[a.slugSegment] : 99)
-      : (typeof a.data?.order === "number" ? a.data.order : 99)
+      ? FOLDER_ORDER[a.slugSegment] !== undefined
+        ? FOLDER_ORDER[a.slugSegment]
+        : 99
+      : typeof a.data?.order === "number"
+        ? a.data.order
+        : 99
     const bo = b.isFolder
-      ? (FOLDER_ORDER[b.slugSegment] !== undefined ? FOLDER_ORDER[b.slugSegment] : 99)
-      : (typeof b.data?.order === "number" ? b.data.order : 99)
+      ? FOLDER_ORDER[b.slugSegment] !== undefined
+        ? FOLDER_ORDER[b.slugSegment]
+        : 99
+      : typeof b.data?.order === "number"
+        ? b.data.order
+        : 99
     if (ao !== bo) return ao - bo
 
     // 같은 order라면 폴더 → 파일 순, 그 다음 알파벳

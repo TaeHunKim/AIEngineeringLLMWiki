@@ -56,16 +56,16 @@ AG-UI is not one-way agent→UI streaming but a **bidirectional protocol**. Mid-
 
 The Python SDK defines about 30 standard events, most following a three-part streaming structure of `Start → Content/Args → End`. `*Chunk` events are convenience events that expand into those three parts automatically.
 
-| Category | Events | Purpose |
-|---|---|---|
-| Lifecycle | `RunStarted` · `RunFinished` · `RunError` · `StepStarted` · `StepFinished` | Start/end of runs and sub-steps; `RunFinished`'s outcome distinguishes normal completion from an interrupt |
-| Text Message | `TextMessageStart` · `TextMessageContent` · `TextMessageEnd` · `TextMessageChunk` | Streams LLM text as `delta`s |
-| Tool Call | `ToolCallStart` · `ToolCallArgs` · `ToolCallEnd` · `ToolCallResult` · `ToolCallChunk` | Streams tool-call arguments (JSON fragments) and results |
-| State | `StateSnapshot` · `StateDelta` · `MessagesSnapshot` | Shared state sync — a full snapshot, then only changes as RFC 6902 JSON Patch, with periodic resync |
-| Activity | `ActivitySnapshot` · `ActivityDelta` | Structured display of in-progress activities such as planning and searching |
-| Reasoning | `ReasoningStart` · `ReasoningMessage*` · `ReasoningEnd` · `ReasoningEncryptedValue` | A reasoning summary to show the user + encrypted reasoning the client stores and forwards opaquely |
-| Sub-agent | `SubagentStarted` · `SubagentFinished` · `SubagentError` | Sub-agent execution boundaries |
-| Special | `Raw` · `Custom` | Passthrough of external system events; app-specific extensions |
+| Category     | Events                                                                                | Purpose                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Lifecycle    | `RunStarted` · `RunFinished` · `RunError` · `StepStarted` · `StepFinished`            | Start/end of runs and sub-steps; `RunFinished`'s outcome distinguishes normal completion from an interrupt |
+| Text Message | `TextMessageStart` · `TextMessageContent` · `TextMessageEnd` · `TextMessageChunk`     | Streams LLM text as `delta`s                                                                               |
+| Tool Call    | `ToolCallStart` · `ToolCallArgs` · `ToolCallEnd` · `ToolCallResult` · `ToolCallChunk` | Streams tool-call arguments (JSON fragments) and results                                                   |
+| State        | `StateSnapshot` · `StateDelta` · `MessagesSnapshot`                                   | Shared state sync — a full snapshot, then only changes as RFC 6902 JSON Patch, with periodic resync        |
+| Activity     | `ActivitySnapshot` · `ActivityDelta`                                                  | Structured display of in-progress activities such as planning and searching                                |
+| Reasoning    | `ReasoningStart` · `ReasoningMessage*` · `ReasoningEnd` · `ReasoningEncryptedValue`   | A reasoning summary to show the user + encrypted reasoning the client stores and forwards opaquely         |
+| Sub-agent    | `SubagentStarted` · `SubagentFinished` · `SubagentError`                              | Sub-agent execution boundaries                                                                             |
+| Special      | `Raw` · `Custom`                                                                      | Passthrough of external system events; app-specific extensions                                             |
 
 ---
 
@@ -120,9 +120,11 @@ MCP and A2A connect different things (tools / agents / people) — see the proto
 AG-UI is **the presentation layer of the agent ecosystem**. Where MCP connects agents to tools and A2A connects agents to agents, AG-UI connects agents to people. By standardizing the Human-in-the-Loop interface through which users observe and intervene in agent behavior in real time, it turns agents from opaque black boxes into partners that collaborate with users.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]]
 
 ## Sources
+
 - CopilotKit Blog (2025) "AG-UI Protocol: Bridging Agents to Any Front End" — [copilotkit.ai](https://www.copilotkit.ai/blog/ag-ui-protocol-bridging-agents-to-any-front-end)
 - AG-UI official docs "Introduction" — [docs.ag-ui.com](https://docs.ag-ui.com/introduction)
 - AG-UI official docs "Events" — [docs.ag-ui.com](https://docs.ag-ui.com/concepts/events)

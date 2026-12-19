@@ -1,6 +1,10 @@
 ---
 order: 0
-aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks", "en/ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure"]
+aliases:
+  [
+    "en/ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks",
+    "en/ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure",
+  ]
 ---
 
 # Agent Frameworks
@@ -11,11 +15,11 @@ While [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|W
 
 ## Documents
 
-| Document | Contents |
-|------|------|
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent and Middleware, legacy API distinction |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, conditional termination, checkpoint/resume and side effects |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | Indexing-query pipeline, event-driven Workflows |
+| Document                                                                        | Contents                                                                |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]]   | LCEL, v1 create_agent and Middleware, legacy API distinction            |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]]   | StateGraph, conditional termination, checkpoint/resume and side effects |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | Indexing-query pipeline, event-driven Workflows                         |
 
 ## LangGraph — State Graph
 
@@ -39,12 +43,12 @@ result = await agent.run("Migrate the entire src/ directory to async/await patte
 
 **4-layer architecture**:
 
-| Layer | Role | Key features |
-|-------|------|-------------|
-| Execution Environment | Tool execution environment | MCP server integration, sandboxed code execution, type-safe event streaming |
-| Context Management | Context optimization | Automatic summarization/offloading, AGENTS.md-based skill loading, prompt caching |
-| Delegation | Sub-delegation | Task planning with `write_todos`, subagent spawning (independent context window) |
-| Steering | Control/safety | Human-in-the-Loop interrupts, declarative filesystem access control |
+| Layer                 | Role                       | Key features                                                                      |
+| --------------------- | -------------------------- | --------------------------------------------------------------------------------- |
+| Execution Environment | Tool execution environment | MCP server integration, sandboxed code execution, type-safe event streaming       |
+| Context Management    | Context optimization       | Automatic summarization/offloading, AGENTS.md-based skill loading, prompt caching |
+| Delegation            | Sub-delegation             | Task planning with `write_todos`, subagent spawning (independent context window)  |
+| Steering              | Control/safety             | Human-in-the-Loop interrupts, declarative filesystem access control               |
 
 **Relationship with LangGraph**: LangGraph = low-level graph runtime (maximum control over custom workflows), Deep Agents = opinionated harness layer for production agents (provides defaults, fast startup). Both layers coexist in the stack.
 
@@ -98,6 +102,7 @@ result = Runner.run_sync(support_agent, "How do I get a refund?")
 ```
 
 **Core concepts**:
+
 - **Handoffs**: One agent transfers full conversation control to another (unlike CrewAI's role division, conversation context transfers intact)
 - **Guardrails**: Parallel check functions on inputs/outputs — stop execution when conditions are violated → [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]
 - **Tracing**: Built-in execution tracing — visualize directly in OpenAI dashboard
@@ -155,6 +160,7 @@ asyncio.run(main())
 ```
 
 **Features**:
+
 - **Subagents**: Sub-agents delegated with separated context — don't contaminate the main agent's context window
 - **Session**: the conversation transcript is saved locally automatically and continued with `resume`, `continue_conversation` or `fork_session`. To resume on another host, mirror it to external storage with a `session_store` adapter (→ same concern as durable execution in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]])
 - Reusable "harness" design validated in Claude Code's real-world usage
@@ -170,18 +176,18 @@ When production workloads require crash recovery and multi-day waits, layer a de
 
 ## Framework Selection Guide
 
-| Framework | Core metaphor | Strengths | Best fit |
-|-----------|--------------|---------|---------|
-| LangGraph | State graph | Checkpointers, cyclic flow, fine-grained state control | Complex conditional branching and HITL graphs |
-| Deep Agents | Agent harness | Long-task planning, subagent spawning, context offloading | Fast production agent building on LangGraph |
-| Microsoft Agent Framework | Unified enterprise SDK | .NET+Python, native MCP/A2A, Azure governance | Enterprise .NET/Azure and large-scale multi-agent systems |
-| CrewAI | Role crews + Flows | Fast prototyping, intuitive role division | Tasks clearly divisible (research→write→review) |
-| OpenAI Agents SDK | Handoff | Built-in Guardrails/Tracing | OpenAI ecosystem, customer support branching |
-| Claude Agent SDK | Subagent + Session | Reuse Claude Code harness | Coding agents, long session resumption |
-| Pydantic AI | Type-safe DI | Strict Pydantic validation, low abstraction overhead | Strongly typed Python backend services |
-| Agno | Lightweight runtime | Low overhead, multimodal | Latency-sensitive Python production deployments |
-| Vercel AI SDK / Mastra | TS streaming & workflow | JS/TS web ecosystem integration | Fullstack Node.js / Next.js teams |
-| Spring AI / Dapr Agents | Distributed microservices | JVM & sidecar state/pub-sub/identity integration | Existing Java/Kubernetes distributed backends |
+| Framework                 | Core metaphor             | Strengths                                                 | Best fit                                                  |
+| ------------------------- | ------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| LangGraph                 | State graph               | Checkpointers, cyclic flow, fine-grained state control    | Complex conditional branching and HITL graphs             |
+| Deep Agents               | Agent harness             | Long-task planning, subagent spawning, context offloading | Fast production agent building on LangGraph               |
+| Microsoft Agent Framework | Unified enterprise SDK    | .NET+Python, native MCP/A2A, Azure governance             | Enterprise .NET/Azure and large-scale multi-agent systems |
+| CrewAI                    | Role crews + Flows        | Fast prototyping, intuitive role division                 | Tasks clearly divisible (research→write→review)           |
+| OpenAI Agents SDK         | Handoff                   | Built-in Guardrails/Tracing                               | OpenAI ecosystem, customer support branching              |
+| Claude Agent SDK          | Subagent + Session        | Reuse Claude Code harness                                 | Coding agents, long session resumption                    |
+| Pydantic AI               | Type-safe DI              | Strict Pydantic validation, low abstraction overhead      | Strongly typed Python backend services                    |
+| Agno                      | Lightweight runtime       | Low overhead, multimodal                                  | Latency-sensitive Python production deployments           |
+| Vercel AI SDK / Mastra    | TS streaming & workflow   | JS/TS web ecosystem integration                           | Fullstack Node.js / Next.js teams                         |
+| Spring AI / Dapr Agents   | Distributed microservices | JVM & sidecar state/pub-sub/identity integration          | Existing Java/Kubernetes distributed backends             |
 
 ## Agent Framework Tradeoffs
 
@@ -206,9 +212,11 @@ Framework adoption benefits:
 Agent Frameworks represent the shift from "language of agent design" to "products." Framework selection should be an implementation detail made after architecture and workflow pattern decisions, not the other way around.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]
 
 ## Sources
+
 - Microsoft Research "AutoGen v0.4: A New Foundation" — [microsoft.com/research](https://www.microsoft.com/en-us/research/blog/autogen-v0-4-reimagining-the-foundation-agentic-ai-frameworks/)
 - Microsoft "Microsoft Agent Framework" 1.0 GA announcement (2026-04-03) — [microsoft.com](https://www.microsoft.com)
 - CrewAI official documentation — [docs.crewai.com](https://docs.crewai.com)

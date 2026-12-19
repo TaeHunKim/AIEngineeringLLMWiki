@@ -11,13 +11,13 @@ aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/agentops"]
 
 ## Agent-specific Operational Challenges
 
-| Challenge | Operational considerations |
-|---|---|
+| Challenge                  | Operational considerations                                                        |
+| -------------------------- | --------------------------------------------------------------------------------- |
 | Dynamic tool orchestration | Permissions and version of each call, arguments and results, failures and retries |
-| State and memory | Thread and tenant isolation, checkpoint recovery, retention and deletion |
-| Execution trajectory | Trace tool selection and order and intermediate state, not just the final answer |
-| Cost and latency | Budget for repeated calls and long runs, timeouts and termination conditions |
-| External side effects | Approval, idempotency, compensating actions and audit trails |
+| State and memory           | Thread and tenant isolation, checkpoint recovery, retention and deletion          |
+| Execution trajectory       | Trace tool selection and order and intermediate state, not just the final answer  |
+| Cost and latency           | Budget for repeated calls and long runs, timeouts and termination conditions      |
+| External side effects      | Approval, idempotency, compensating actions and audit trails                      |
 
 Trajectory evaluation can use exact match, in-order or any-order match, precision and recall. When there is more than one valid path, check that legitimate alternatives are not penalized. See [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability and Tracing]] for instrumentation standards and tool comparisons, and [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] for general deployment, SRE and FinOps.
 
@@ -40,12 +40,12 @@ Automatic evaluation alone cannot guarantee correctness; protect access and pers
 
 ## Boundaries
 
-| Area | Responsibilities |
-|---|---|
-| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]] | Deployment strategies, gateways, SRE and organizational cost |
+| Area                                                                                                        | Responsibilities                                             |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| [[en/AI/Engineering/Operations_Engineering/Production_Operations\|Production Operations]]                   | Deployment strategies, gateways, SRE and organizational cost |
 | [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing\|Observability and Tracing]] | Trace instrumentation, standards and observability platforms |
-| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | Development-time evaluations and regression gates |
-| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | Execution platforms, identity and deployment infrastructure |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]]     | Development-time evaluations and regression gates            |
+| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]]                             | Execution platforms, identity and deployment infrastructure  |
 
 ## Related Concepts
 

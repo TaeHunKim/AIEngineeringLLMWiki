@@ -13,12 +13,12 @@ aliases: ["ai/engineering/loop_engineering/serving_engineering/on_device_inferen
 
 ## 제약 조건
 
-| 제약 | 데이터센터 | 온디바이스 |
-|------|-----------|-----------|
-| 메모리 | 80~192GB HBM | 8~32GB 공유 메모리(OS·앱과 공유) |
-| 메모리 대역폭 | 수 TB/s | 수십~백수십 GB/s — decode 속도의 상한 |
-| 전력·열 | 랙 냉각 | 수 W, 수동 냉각 — **지속 부하 시 thermal throttling** |
-| 동시성 | 수백 요청 배치 | 대개 1 |
+| 제약          | 데이터센터     | 온디바이스                                            |
+| ------------- | -------------- | ----------------------------------------------------- |
+| 메모리        | 80~192GB HBM   | 8~32GB 공유 메모리(OS·앱과 공유)                      |
+| 메모리 대역폭 | 수 TB/s        | 수십~백수십 GB/s — decode 속도의 상한                 |
+| 전력·열       | 랙 냉각        | 수 W, 수동 냉각 — **지속 부하 시 thermal throttling** |
+| 동시성        | 수백 요청 배치 | 대개 1                                                |
 
 decode는 매 토큰마다 가중치 전체를 읽으므로 **tok/s ≈ 메모리 대역폭 / 모델 크기(바이트)** 에 가깝다. 그래서 온디바이스에서는 파라미터 수보다 **양자화된 바이트 크기**가 속도를 결정한다.
 
@@ -33,11 +33,11 @@ decode는 매 토큰마다 가중치 전체를 읽으므로 **tok/s ≈ 메모�
 
 NPU가 항상 빠르다는 가정은 틀릴 수 있다. 연구 결과는 **워크로드 단계와 측정 지표에 따라 답이 다르다**는 것을 보여준다.
 
-| 연구 | 설정 | 결과 |
-|------|------|------|
-| Prieto & Abad (2025) [1] | Intel/ARM CPU, NVIDIA GPU, RaiderChip NPU, SLM | 전용 백엔드가 범용 CPU를 앞서고 NPU가 성능·EDP(에너지-지연 곱) 모두 최상. 저전력 ARM CPU는 에너지 기준으로 경쟁력 있음 |
-| Li et al. (2026) [2] | Snapdragon 8 Gen 3, llama.cpp, Q4_0 3~8B | **Prefill은 CPU가 NPU보다 최대 1.6배 빠름**. Decode에서 NPU의 행렬 연산은 1.55~1.67배 빠르지만 end-to-end 이득은 1.05~1.2배. 전부 NPU로 오프로드하면 에너지 최대 51% 증가 |
-| Edge sustained load (2026) [3] | Qwen 2.5 1.5B 4-bit, iPhone 16 Pro / Galaxy S24 Ultra / Pi 5+Hailo-10H / RTX 4050 | iPhone은 2회 반복 만에 처리량이 절반 가까이 감소, S24 Ultra는 OS가 GPU 주파수 하한에 걸어 추론이 중단. Hailo-10H는 6.9 tok/s를 2W 미만으로 편차 없이 유지 |
+| 연구                           | 설정                                                                              | 결과                                                                                                                                                                      |
+| ------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prieto & Abad (2025) [1]       | Intel/ARM CPU, NVIDIA GPU, RaiderChip NPU, SLM                                    | 전용 백엔드가 범용 CPU를 앞서고 NPU가 성능·EDP(에너지-지연 곱) 모두 최상. 저전력 ARM CPU는 에너지 기준으로 경쟁력 있음                                                    |
+| Li et al. (2026) [2]           | Snapdragon 8 Gen 3, llama.cpp, Q4_0 3~8B                                          | **Prefill은 CPU가 NPU보다 최대 1.6배 빠름**. Decode에서 NPU의 행렬 연산은 1.55~1.67배 빠르지만 end-to-end 이득은 1.05~1.2배. 전부 NPU로 오프로드하면 에너지 최대 51% 증가 |
+| Edge sustained load (2026) [3] | Qwen 2.5 1.5B 4-bit, iPhone 16 Pro / Galaxy S24 Ultra / Pi 5+Hailo-10H / RTX 4050 | iPhone은 2회 반복 만에 처리량이 절반 가까이 감소, S24 Ultra는 OS가 GPU 주파수 하한에 걸어 추론이 중단. Hailo-10H는 6.9 tok/s를 2W 미만으로 편차 없이 유지                 |
 
 실무 함의:
 
@@ -49,11 +49,11 @@ NPU가 항상 빠르다는 가정은 틀릴 수 있다. 연구 결과는 **워�
 
 모바일 OS와 칩 벤더가 제공하는 런타임은 모델 배포·하드웨어 가속을 대신 처리한다.
 
-| 스택 | 대상 | 특징 |
-|---|---|---|
-| **LiteRT-LM** (Google AI Edge) | Android, Linux, macOS, Raspberry Pi, NPU | Gemma 4 E2B/E4B 등 실행. 2·4비트 가중치와 메모리 매핑 per-layer embedding으로 E2B를 일부 기기에서 1.5GB 미만에 구동. CLI·Python 바인딩과 도구 호출 지원 |
-| **Apple Foundation Models framework** | iOS·iPadOS·macOS 26+ | OS 내장 약 3B 온디바이스 모델을 Swift API로 호출. `@Generable` 타입으로 guided generation, 도구 호출 지원. 앱이 모델을 번들할 필요 없음 |
-| **Android AICore / Gemini Nano** | 지원 Android 기기 | OS가 관리하는 시스템 모델을 앱이 공유 |
+| 스택                                  | 대상                                     | 특징                                                                                                                                                    |
+| ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LiteRT-LM** (Google AI Edge)        | Android, Linux, macOS, Raspberry Pi, NPU | Gemma 4 E2B/E4B 등 실행. 2·4비트 가중치와 메모리 매핑 per-layer embedding으로 E2B를 일부 기기에서 1.5GB 미만에 구동. CLI·Python 바인딩과 도구 호출 지원 |
+| **Apple Foundation Models framework** | iOS·iPadOS·macOS 26+                     | OS 내장 약 3B 온디바이스 모델을 Swift API로 호출. `@Generable` 타입으로 guided generation, 도구 호출 지원. 앱이 모델을 번들할 필요 없음                 |
+| **Android AICore / Gemini Nano**      | 지원 Android 기기                        | OS가 관리하는 시스템 모델을 앱이 공유                                                                                                                   |
 
 LiteRT-LM은 Gemma 4 E2B에서 Raspberry Pi 5 CPU 기준 prefill 133·decode 7.6 tok/s, Qualcomm Dragonwing IQ8 NPU에서 prefill 3,700·decode 31 tok/s를 보고했다 — prefill은 NPU에서 크게 빨라지지만 decode는 대역폭에 묶여 차이가 작다는 위 연구 결과와 같은 모양이다.
 
@@ -85,9 +85,11 @@ Google은 2026-04 Gemma 4 E2B/E4B로 다단계 에이전트 워크플로를 기�
 - **보안**: 가중치가 기기에 있으므로 추출될 수 있다고 가정한다. 시스템 프롬프트·도구 권한에 비밀을 넣지 않는다.
 
 ## 관련 개념
+
 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]
 
 ## 출처
+
 - [1] Prieto & Abad (2025) "Edge Deployment of Small Language Models, a comprehensive comparison of CPU, GPU and NPU backends" — [arXiv:2511.22334](https://arxiv.org/abs/2511.22334)
 - [2] Li, Qi & Chen (2026) "When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference" — [arXiv:2605.27435](https://arxiv.org/abs/2605.27435)
 - [3] (2026) "LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load" — [arXiv:2603.23640](https://arxiv.org/abs/2603.23640)

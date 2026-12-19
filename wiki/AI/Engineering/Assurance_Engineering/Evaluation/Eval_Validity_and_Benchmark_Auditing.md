@@ -10,13 +10,13 @@ order: 7
 
 ## 대표적인 실패 원인
 
-| 문제 | 관찰할 신호 | 대응 |
-|---|---|---|
-| Contamination | 학습 또는 튜닝에 평가 문제·정답이 노출 | 데이터 출처 추적, 비공개 평가와 별도 probe |
-| Saturation | 점수가 상한에 몰려 모델 간 차이를 구분하기 어려움 | 난이도·범위가 다른 평가를 병행 |
-| Broken task | 정답 구현을 거부하거나 불완전한 답을 통과시키는 테스트 | 명세·참조 답안·테스트의 독립 검토 |
-| 환경 불일치 | 도구 버전·권한·시간 제한에 따라 결과가 달라짐 | 환경과 harness 버전 고정, 재현 및 민감도 분석 |
-| 채점 편향 | judge가 길이·형식·모델 계열에 치우침 | 사람 평가와 교차 검증, 오류 사례 감사 |
+| 문제          | 관찰할 신호                                            | 대응                                          |
+| ------------- | ------------------------------------------------------ | --------------------------------------------- |
+| Contamination | 학습 또는 튜닝에 평가 문제·정답이 노출                 | 데이터 출처 추적, 비공개 평가와 별도 probe    |
+| Saturation    | 점수가 상한에 몰려 모델 간 차이를 구분하기 어려움      | 난이도·범위가 다른 평가를 병행                |
+| Broken task   | 정답 구현을 거부하거나 불완전한 답을 통과시키는 테스트 | 명세·참조 답안·테스트의 독립 검토             |
+| 환경 불일치   | 도구 버전·권한·시간 제한에 따라 결과가 달라짐          | 환경과 harness 버전 고정, 재현 및 민감도 분석 |
+| 채점 편향     | judge가 길이·형식·모델 계열에 치우침                   | 사람 평가와 교차 검증, 오류 사례 감사         |
 
 ## SWE-bench 감사 사례
 
@@ -34,12 +34,12 @@ OpenAI의 2026년 감사는 SWE-bench Verified에서 모델이 자주 실패한 
 
 ## 경계 정리
 
-| 인접 영역 | 구분 |
-|---|---|
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]] | 어떤 공개 벤치마크가 무엇을 측정하는지 비교한다. |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | 개발 변경의 회귀를 탐지하는 평가 루프를 다룬다. |
-| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human Evaluation]] | 평가자 선정, 일치도와 사람의 판단을 다룬다. |
-| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous Optimization]] | 배포 후 신호를 개선으로 연결한다. |
+| 인접 영역                                                                                            | 구분                                             |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                       | 어떤 공개 벤치마크가 무엇을 측정하는지 비교한다. |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | 개발 변경의 회귀를 탐지하는 평가 루프를 다룬다.  |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation\|Human Evaluation]]               | 평가자 선정, 일치도와 사람의 판단을 다룬다.      |
+| [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous Optimization]]                 | 배포 후 신호를 개선으로 연결한다.                |
 
 ## 관련 개념
 

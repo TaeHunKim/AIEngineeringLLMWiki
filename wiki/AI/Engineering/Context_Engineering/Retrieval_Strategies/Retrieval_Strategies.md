@@ -85,15 +85,15 @@ Knowledge Graph의 구조적 관계와 커뮤니티 클러스터를 활용해 �
 
 ## "어떤 데이터에 어떤 전략을?" 판단 기준표
 
-| 데이터 형태 | 질문 유형 | 권장 전략 | 대안 |
-|------------|----------|----------|------|
-| 비정형 문서 (PDF, 텍스트) | 사실 검색, 설명 | **RAG** | GraphRAG |
-| 비정형 문서 | 전역 요약, 엔티티 관계 | **GraphRAG** | RAG |
-| 정형 DB (수치, 트랜잭션) | 집계, 필터, 랭킹 | **NL2SQL** | — |
-| 정형 DB | 단순 조회 | **NL2SQL** | — |
-| 정형 + 비정형 혼합 | 복합 분석 | **Hybrid (SQL + Vector)** | — |
-| 지식 그래프 / 온톨로지 | 관계 추론 | **GraphRAG** | RAG |
-| 코드베이스 · 라이브 파일 트리 | 심볼 추적, 정확한 참조 탐색 | **Agentic Search** | Hybrid (LSP + Vector) |
+| 데이터 형태                   | 질문 유형                   | 권장 전략                 | 대안                  |
+| ----------------------------- | --------------------------- | ------------------------- | --------------------- |
+| 비정형 문서 (PDF, 텍스트)     | 사실 검색, 설명             | **RAG**                   | GraphRAG              |
+| 비정형 문서                   | 전역 요약, 엔티티 관계      | **GraphRAG**              | RAG                   |
+| 정형 DB (수치, 트랜잭션)      | 집계, 필터, 랭킹            | **NL2SQL**                | —                     |
+| 정형 DB                       | 단순 조회                   | **NL2SQL**                | —                     |
+| 정형 + 비정형 혼합            | 복합 분석                   | **Hybrid (SQL + Vector)** | —                     |
+| 지식 그래프 / 온톨로지        | 관계 추론                   | **GraphRAG**              | RAG                   |
+| 코드베이스 · 라이브 파일 트리 | 심볼 추적, 정확한 참조 탐색 | **Agentic Search**        | Hybrid (LSP + Vector) |
 
 ### 비용-복잡도 트레이드오프
 
@@ -103,6 +103,7 @@ flowchart LR
     NL --> GR["GraphRAG<br/>고비용 인덱싱<br/>강력한 분석"]
     GR --> HY["Hybrid<br/>운영 복잡도 최고<br/>커버리지 최고"]
 ```
+
 낮은 비용·복잡도 → 높은 비용·복잡도
 
 ## 전략 간 결합 패턴
@@ -122,22 +123,22 @@ flowchart TD
 
 ## 하위 문서
 
-| 챕터 | 문서 | 내용 |
-|------|------|------|
-| **RAG** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]] | 벡터 기반 RAG 기초 |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion\|Document Ingestion]] | 문서 파싱·OCR, OCR 경유 vs OCR-free |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]] | 문서 분할 전략 5가지 |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector Storage]] | 벡터 DB, HNSW, FAISS |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced Retrieval]] | Reranking, Multi-Query, RAG Fusion |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic RAG]] | Self-RAG, CRAG, Multi-Agent RAG |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG\|Hybrid RAG]] | Dense+Sparse, Vector+Graph, Multi-Store 하이브리드 |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]] | 이미지·표를 포함한 검색·생성 |
-| **GraphRAG** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] | Microsoft GraphRAG, 커뮤니티 클러스터링, LazyGraphRAG/LightRAG |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 지식 그래프 개요 |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]] | Neo4j Cypher vs SPARQL |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | OWL, 도메인 온톨로지 |
-| | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | 에이전트 기반 지식 그래프 자동 구축 파이프라인 |
-| **NL2SQL** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]] | Text-to-SQL 파이프라인, 벤치마크, 최신 기법 |
+| 챕터               | 문서                                                                                                                           | 내용                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **RAG**            | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG\|RAG]]                                                       | 벡터 기반 RAG 기초                                                             |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Document_Ingestion\|Document Ingestion]]                         | 문서 파싱·OCR, OCR 경유 vs OCR-free                                            |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Chunking_Strategies\|Chunking Strategies]]                       | 문서 분할 전략 5가지                                                           |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage\|Vector Storage]]                                 | 벡터 DB, HNSW, FAISS                                                           |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval\|Advanced Retrieval]]                         | Reranking, Multi-Query, RAG Fusion                                             |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG\|Agentic RAG]]                                       | Self-RAG, CRAG, Multi-Agent RAG                                                |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG\|Hybrid RAG]]                                         | Dense+Sparse, Vector+Graph, Multi-Store 하이브리드                             |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG\|Multimodal RAG]]                                 | 이미지·표를 포함한 검색·생성                                                   |
+| **GraphRAG**       | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]]                                                 | Microsoft GraphRAG, 커뮤니티 클러스터링, LazyGraphRAG/LightRAG                 |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]]                   | 지식 그래프 개요                                                               |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF\|LPG & RDF]]                             | Neo4j Cypher vs SPARQL                                                         |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]]                                 | OWL, 도메인 온톨로지                                                           |
+|                    | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]]   | 에이전트 기반 지식 그래프 자동 구축 파이프라인                                 |
+| **NL2SQL**         | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]]                                                     | Text-to-SQL 파이프라인, 벤치마크, 최신 기법                                    |
 | **Agentic Search** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval\|Agentic Search & Code Retrieval]] | 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교 |
 
 벡터·그래프 검색 전략의 품질은 임베딩 모델의 표현력에 상한이 걸린다. 임베딩·리랭커 모델 자체의 아키텍처와 선택 기준은 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]·[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]]에서 다룬다.

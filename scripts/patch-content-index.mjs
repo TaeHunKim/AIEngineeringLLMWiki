@@ -30,10 +30,7 @@ function parseFrontmatter(text) {
 // Convert file path like wiki/AI/Engineering/Context_Engineering/Context_Compression.md
 // → slug like ai/engineering/context_engineering/context_compression  (Quartz convention)
 function filePathToSlug(filePath) {
-  return relative(WIKI_DIR, filePath)
-    .replace(/\.md$/, "")
-    .toLowerCase()
-    .replace(/\\/g, "/")
+  return relative(WIKI_DIR, filePath).replace(/\.md$/, "").toLowerCase().replace(/\\/g, "/")
 }
 
 const orderMap = {}

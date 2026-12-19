@@ -39,15 +39,19 @@ flowchart LR
   "name": "감성 분석 전문 에이전트",
   "description": "고객 리뷰의 감성을 분석한다",
   "supportedInterfaces": [
-    {"url": "https://api.example.com/a2a/v1", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+    {
+      "url": "https://api.example.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
   ],
-  "provider": {"organization": "Example Inc.", "url": "https://www.example.com"},
+  "provider": { "organization": "Example Inc.", "url": "https://www.example.com" },
   "version": "2.1.0",
-  "capabilities": {"streaming": true, "pushNotifications": false},
+  "capabilities": { "streaming": true, "pushNotifications": false },
   "securitySchemes": {
-    "bearer": {"httpAuthSecurityScheme": {"scheme": "Bearer"}}
+    "bearer": { "httpAuthSecurityScheme": { "scheme": "Bearer" } }
   },
-  "securityRequirements": [{"schemes": {"bearer": {"list": []}}}],
+  "securityRequirements": [{ "schemes": { "bearer": { "list": [] } } }],
   "defaultInputModes": ["text/plain", "application/json"],
   "defaultOutputModes": ["application/json"],
   "skills": [
@@ -127,17 +131,18 @@ flowchart TD
 
 ## MCP와의 관계 및 차이
 
-| | MCP | A2A |
-|--|-----|-----|
-| **대상** | LLM ↔ 도구/서비스 (stateless) | 에이전트 ↔ 에이전트 (autonomous) |
-| **통신 방향** | 단방향 호출 | 양방향 협력 |
-| **상태** | Stateless | Stateful (장기 태스크 지원) |
-| **메시지 성격** | "이 함수를 실행하라" | "이 복잡한 목표를 달성하라" |
-| **발표 주체** | Anthropic (2024년 11월) | Google (2025년 4월) |
-| **역할 (AAIF 2계층)** | **North-South** (에이전트 ↔ 수직 도구·데이터) | **East-West** (에이전트 ↔ 수평 협력·위임) |
-| **거버넌스** | Linux Foundation AAIF (2025년 12월~) | Linux Foundation AAIF (2025년 6월 기증 → 2026년 8월 AAIF 합류) |
+|                       | MCP                                           | A2A                                                            |
+| --------------------- | --------------------------------------------- | -------------------------------------------------------------- |
+| **대상**              | LLM ↔ 도구/서비스 (stateless)                 | 에이전트 ↔ 에이전트 (autonomous)                               |
+| **통신 방향**         | 단방향 호출                                   | 양방향 협력                                                    |
+| **상태**              | Stateless                                     | Stateful (장기 태스크 지원)                                    |
+| **메시지 성격**       | "이 함수를 실행하라"                          | "이 복잡한 목표를 달성하라"                                    |
+| **발표 주체**         | Anthropic (2024년 11월)                       | Google (2025년 4월)                                            |
+| **역할 (AAIF 2계층)** | **North-South** (에이전트 ↔ 수직 도구·데이터) | **East-West** (에이전트 ↔ 수평 협력·위임)                      |
+| **거버넌스**          | Linux Foundation AAIF (2025년 12월~)          | Linux Foundation AAIF (2025년 6월 기증 → 2026년 8월 AAIF 합류) |
 
 **자동차 수리점 비유**:
+
 - Shop Manager(A2A)가 Mechanic(A2A)에게 진단 태스크 위임
 - Mechanic은 진단 도구를 MCP로 호출 (스캐너, DB 조회 등)
 - → MCP와 A2A는 경쟁이 아닌 **상호 보완** 관계
@@ -149,9 +154,11 @@ flowchart TD
 A2A는 **에이전트 생태계의 상호운용성 레이어**다. 단일 에이전트 시스템을 넘어 여러 전문 에이전트가 협력하는 멀티에이전트 아키텍처가 보편화될수록, A2A 없이는 각 에이전트가 고립된 사일로로 남게 된다. MCP가 에이전트와 도구를 연결한다면, A2A는 에이전트와 에이전트를 연결하여 **진정한 에이전트 네트워크**를 가능하게 한다.
 
 ## 관련 개념
+
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic_Commerce]]
 
 ## 출처
+
 - Google Developers Blog (2025) "Announcing the Agent2Agent Protocol (A2A)" — [developers.googleblog.com](https://developers.googleblog.com/en/a2a-a2a-new-era-of-agent-interoperability/)
 - A2A Protocol 공식 스펙 — [a2a-protocol.org](https://a2a-protocol.org/latest/specification/)
 - A2A GitHub — [github.com/a2aproject/A2A](https://github.com/a2aproject/A2A)

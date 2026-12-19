@@ -43,25 +43,25 @@ Rather than pretraining a dLLM from scratch, **converting a trained AR model to 
 
 ## 2026 Model Landscape
 
-| Model | Form | Key facts |
-|------|------|-----------|
-| **DiffusionGemma** (Google, 2026-06-10) | Open weights, Apache 2.0, experimental | 26B MoE based on Gemma 4 (3.8B active). Generates a 256-token block in parallel per forward pass. 1000+ tok/s on a single H100, 700+ tok/s on an RTX 5090, up to 4× vs. AR Gemma 4. 18GB VRAM when quantized. Supported by vLLM, MLX, Transformers [4] |
-| **Gemini Diffusion** (Google DeepMind) | Experimental demo | 1479 tok/s sampling (plus 0.84 s overhead). Similar to Gemini 2.0 Flash-Lite on HumanEval (89.6% vs 90.2%) but lower on GPQA Diamond (40.4% vs 56.5%) [5] |
-| **Inception Mercury** (commercial API) | Closed weights | Announced Mercury 2 on 2026-02-24 as the first diffusion-based reasoning model [6]. OpenAI-compatible API, available on AWS Bedrock and Azure Foundry. Positioned for agent loops, real-time voice, and code editing [7] |
-| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | Open-weight MoE dLLM | 35B total (3B active). Combines block-level parallel diffusion generation with Gated Delta Networks and bidirectional block attention for agentic and coding workloads and fast inference [9] |
+| Model                                            | Form                                   | Key facts                                                                                                                                                                                                                                              |
+| ------------------------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **DiffusionGemma** (Google, 2026-06-10)          | Open weights, Apache 2.0, experimental | 26B MoE based on Gemma 4 (3.8B active). Generates a 256-token block in parallel per forward pass. 1000+ tok/s on a single H100, 700+ tok/s on an RTX 5090, up to 4× vs. AR Gemma 4. 18GB VRAM when quantized. Supported by vLLM, MLX, Transformers [4] |
+| **Gemini Diffusion** (Google DeepMind)           | Experimental demo                      | 1479 tok/s sampling (plus 0.84 s overhead). Similar to Gemini 2.0 Flash-Lite on HumanEval (89.6% vs 90.2%) but lower on GPQA Diamond (40.4% vs 56.5%) [5]                                                                                              |
+| **Inception Mercury** (commercial API)           | Closed weights                         | Announced Mercury 2 on 2026-02-24 as the first diffusion-based reasoning model [6]. OpenAI-compatible API, available on AWS Bedrock and Azure Foundry. Positioned for agent loops, real-time voice, and code editing [7]                               |
+| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | Open-weight MoE dLLM                   | 35B total (3B active). Combines block-level parallel diffusion generation with Gated Delta Networks and bidirectional block attention for agentic and coding workloads and fast inference [9]                                                          |
 
 A separate approach uses a dLLM not as the generator itself but as a **parallel draft model for AR models (dLLM-as-drafter)**, such as DFlash; see [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]].
 
 ## Tradeoffs
 
-| Axis | AR | dLLM |
-|----|----|------|
-| Latency (single request) | Proportional to token count | Proportional to denoising steps — short |
-| Quality (reasoning, knowledge) | Baseline | Often lower than same-family AR (GPQA gap; DiffusionGemma also recommends AR Gemma 4 for top-quality use) |
-| High-concurrency serving | Continuous batching saturates the GPU | Already compute-saturated, so **gains shrink as batches grow** [4] |
-| KV cache | Standard | Needs block-wise approximation |
-| Length | Variable | Variable in block units |
-| Structured output | Mature grammar masking | Combining non-sequential generation with grammar constraints is still early |
+| Axis                           | AR                                    | dLLM                                                                                                      |
+| ------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Latency (single request)       | Proportional to token count           | Proportional to denoising steps — short                                                                   |
+| Quality (reasoning, knowledge) | Baseline                              | Often lower than same-family AR (GPQA gap; DiffusionGemma also recommends AR Gemma 4 for top-quality use) |
+| High-concurrency serving       | Continuous batching saturates the GPU | Already compute-saturated, so **gains shrink as batches grow** [4]                                        |
+| KV cache                       | Standard                              | Needs block-wise approximation                                                                            |
+| Length                         | Variable                              | Variable in block units                                                                                   |
+| Structured output              | Mature grammar masking                | Combining non-sequential generation with grammar constraints is still early                               |
 
 The key point is that **a dLLM's gain is "finishing a single request fast."** It is largest in low-concurrency and local settings, where AR serving is bound by memory bandwidth and leaves GPU compute idle, and shrinks in cloud serving where large batches already saturate the GPU.
 
@@ -79,9 +79,11 @@ Complex reasoning and planning where quality comes first still default to AR rea
 A dLLM is not a "smarter model" but **a different point on the latency-quality curve**. Agent system designers no longer choose a model on quality alone; they set a latency budget per call type and decide where to place AR, dLLM, and speculative decoding.
 
 ## Related Concepts
+
 [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## Sources
+
 - [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)
 - [2] Arriola et al. (2025) "Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models" (ICLR 2025 Oral) — [arXiv:2503.09573](https://arxiv.org/abs/2503.09573)
 - [3] Wu et al. (2025) "Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding" — [arXiv:2505.22618](https://arxiv.org/abs/2505.22618)

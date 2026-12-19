@@ -1,6 +1,9 @@
 ---
 order: 3
-aliases: ["ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/agentic_kg_construction"]
+aliases:
+  [
+    "ai/engineering/context_engineering/retrieval_strategies/graphrag/knowledge_graph/agentic_kg_construction",
+  ]
 ---
 
 # Agentic Knowledge Graph Construction (에이전틱 지식 그래프 구축)
@@ -54,19 +57,21 @@ flowchart TD
 
 ## 수동 구축 방식과의 차이
 
-| | 수동 KG 구축 | Agentic KG Construction |
-|---|---|---|
-| 스키마 설계 | 도메인 전문가가 사전 설계 | Schema Proposal Agent가 데이터를 보고 반복 제안·정제 |
-| 대상 파일 선정 | 사람이 직접 지정 | File-Suggestion Agent가 목표 기반으로 탐색 |
-| 정형/비정형 처리 | 별도 파이프라인, 수동 통합 | 두 트랙을 병렬 처리 후 자동 병합 |
-| 반복 개선 | 재설계 시 처음부터 다시 | 승인된 목표·파일·스키마가 공유 상태에 누적, 재요청 시 이어서 정제 |
+|                  | 수동 KG 구축               | Agentic KG Construction                                           |
+| ---------------- | -------------------------- | ----------------------------------------------------------------- |
+| 스키마 설계      | 도메인 전문가가 사전 설계  | Schema Proposal Agent가 데이터를 보고 반복 제안·정제              |
+| 대상 파일 선정   | 사람이 직접 지정           | File-Suggestion Agent가 목표 기반으로 탐색                        |
+| 정형/비정형 처리 | 별도 파이프라인, 수동 통합 | 두 트랙을 병렬 처리 후 자동 병합                                  |
+| 반복 개선        | 재설계 시 처음부터 다시    | 승인된 목표·파일·스키마가 공유 상태에 누적, 재요청 시 이어서 정제 |
 
 ## AI Engineering에서의 역할
 
 Agentic KG Construction은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]에서 다루는 조정 패턴(역할 분담, 공유 메모리/Blackboard 패턴)을 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]]·[[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]] 구축이라는 구체적 도메인에 적용한 사례다. Context Engineering이 "LLM에게 어떤 구조적 지식을 줄 것인가"를 다뤘다면, 이 접근은 "그 구조적 지식 자체를 에이전트가 만들게 하려면 어떻게 조직해야 하는가"라는 질문에 답한다 — [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]]에서 다루는 노드 유형 구분(대화형 에이전트, 순차 워크플로, 반복 루프)이 그대로 적용되는 실제 사례이기도 하다.
 
 ## 관련 개념
+
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge_Graph]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF|LPG_and_RDF]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]]
 
 ## 출처
+
 - DeepLearning.AI, ["Agentic Knowledge Graph Construction"](https://www.deeplearning.ai/courses/agentic-knowledge-graph-construction) — Andreas Kollegger (Neo4j), 2026
