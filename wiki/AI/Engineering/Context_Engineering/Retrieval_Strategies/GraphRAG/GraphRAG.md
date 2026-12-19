@@ -15,6 +15,7 @@ nav_order: 20
 - **공개**: 2024년 2월 블로그 발표, 7월 GitHub 오픈소스 공개 (20,000+ stars)
 - **논문**: "From Local to Global: A Graph RAG Approach to Query-Focused Summarization" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - **구현**: [github.com/microsoft/graphrag](https://github.com/microsoft/graphrag)
+- **현재 상태**: 3.x(2026-12 기준 3.3.0)는 `graphrag`와 `graphrag-llm`·`graphrag-storage`·`graphrag-vectors`·`graphrag-chunking`·`graphrag-input`·`graphrag-cache`·`graphrag-common`으로 나뉜 multi-package 구조다. 저장소는 README에서 사실상 maintenance mode(신규 기능·PR 미수용, bug fix와 dependency update만)라고 밝힌다
 
 ## 기존 RAG의 한계
 
@@ -83,28 +84,61 @@ DRIFT = Dynamic Reasoning and Inference with Flexible Traversal
 ## 구현 예시 (Microsoft GraphRAG)
 
 ```python
-# 설치
-# pip install graphrag
+# 설치: pip install graphrag
+# 설정 생성 → 인덱싱 (그래프 구축)
+#   graphrag init --root ./myproject
+#   graphrag index --root ./myproject
+# CLI 쿼리 (--method: local | global | drift | basic)
+#   graphrag query --root ./myproject --method local "Tesla의 주요 제품은?"
+#   graphrag query --root ./myproject --method global "이 데이터셋의 주요 테마는?"
 
-# 인덱싱 (그래프 구축)
-# graphrag index --root ./myproject
+# Python API (graphrag 3.x)
+import asyncio
+from pathlib import Path
 
-# 쿼리
-from graphrag.query.api import global_search, local_search
+import pandas as pd
+import graphrag.api as api
+from graphrag.config.load_config import load_config
 
-# Local 검색
-result = local_search(
-    root_dir="./myproject",
-    query="Tesla의 주요 제품은?",
-    community_level=2
-)
+root = Path("./myproject")
+config = load_config(root_dir=root)
 
-# Global 검색
-result = global_search(
-    root_dir="./myproject",
-    query="이 데이터셋의 주요 테마는?",
-    response_type="Multiple Paragraphs"
-)
+
+def read(name):
+    return pd.read_parquet(root / "output" / f"{name}.parquet")
+
+
+async def main():
+    # Local 검색
+    response, context = await api.local_search(
+        config=config,
+        entities=read("entities"),
+        communities=read("communities"),
+        community_reports=read("community_reports"),
+        text_units=read("text_units"),
+        relationships=read("relationships"),
+        covariates=None,
+        community_level=2,
+        response_type="Multiple Paragraphs",
+        query="Tesla의 주요 제품은?",
+    )
+    print(response)
+
+    # Global 검색
+    response, context = await api.global_search(
+        config=config,
+        entities=read("entities"),
+        communities=read("communities"),
+        community_reports=read("community_reports"),
+        community_level=2,
+        dynamic_community_selection=False,
+        response_type="Multiple Paragraphs",
+        query="이 데이터셋의 주요 테마는?",
+    )
+    print(response)
+
+
+asyncio.run(main())
 ```
 
 ## 성능 특성
@@ -122,13 +156,14 @@ Microsoft의 평가(Podcast transcript, News article):
 Microsoft Research가 2024년 11월 공개한 GraphRAG의 저비용 버전. 기존 GraphRAG의 가장 큰 약점인 "높은 구축 비용"을 정면으로 해결한다.
 
 - **핵심 아이디어**: 인덱싱 단계에서 LLM으로 엔티티·관계를 미리 추출하지 않는다. 대신 그래프 순회와 요약을 **쿼리 시점에 필요한 만큼만** 지연 실행(lazy evaluation)한다.
-- **비용**: 인덱싱 비용이 일반 벡터 RAG와 거의 동일 — 풀 GraphRAG 대비 약 0.1% 수준. 쿼리 비용도 GraphRAG Global Search 대비 700배 이상 저렴하면서 답변 품질은 유사한 수준을 유지한다.
-- **적용**: 2025년 Microsoft Discovery(과학 연구용 에이전틱 플랫폼)와 Azure 서비스에 통합되었다.
+- **비용**: Microsoft 자체 보고 기준 인덱싱 비용은 vector RAG와 같고 풀 GraphRAG의 약 0.1% 수준이며, GraphRAG Global Search와 비슷한 답변 품질을 700배 이상 낮은 쿼리 비용으로 낸다.
+- **제공 형태**: 오픈소스 `graphrag` 패키지에는 LazyGraphRAG 검색 모드가 없다. Microsoft는 Microsoft Discovery와 Azure Local(public preview)에 통합했다고 안내한다(2025-06). 오픈소스에서 인덱싱 비용을 줄이려면 NLP 기반 추출을 쓰는 `graphrag index --method fast`가 있으며, 이는 LazyGraphRAG와 다른 방식이다.
 
 ## Neo4j GraphRAG
 
 Neo4j도 LPG 기반 GraphRAG 구현 제공:
 ```python
+from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.retrievers import VectorCypherRetriever
 
 retriever = VectorCypherRetriever(
@@ -194,6 +229,7 @@ Graph RAG의 Phase 1(지식 그래프 구축)은 위 Knowledge Graph 개념을 L
 - Edge et al. (2024) "From Local to Global: A Graph RAG Approach" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - Neo4j "The GraphRAG Manifesto" — [neo4j.com](https://neo4j.com/blog/genai/graphrag-manifesto/)
 - GitHub microsoft/graphrag — [github.com](https://github.com/microsoft/graphrag)
+- GraphRAG Docs "Indexing Methods" — [microsoft.github.io](https://microsoft.github.io/graphrag/index/methods/)
 - Microsoft Research "LazyGraphRAG: Setting a new standard for quality and cost" — [microsoft.com](https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/)
 - Guo et al. (2024) "LightRAG: Simple and Fast Retrieval-Augmented Generation" — [arXiv:2410.05779](https://arxiv.org/abs/2410.05779)
 - GitHub HKUDS/LightRAG — [github.com](https://github.com/HKUDS/LightRAG)

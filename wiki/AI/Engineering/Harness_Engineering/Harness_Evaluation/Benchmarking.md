@@ -75,10 +75,11 @@ def has_close_elements(numbers: List[float], threshold: float) -> bool:
 
 #### SWE-bench Verified (2024)
 - **제작**: OpenAI가 원본 SWE-bench 중 이슈 설명이 불충분하거나 애초에 풀 수 없는 문제를 제거하고, 사람이 직접 검증한 **500개 문제 서브셋**으로 재구성
-- **의의**: 원본 SWE-bench는 "실제로는 풀 수 없는 문제"가 섞여 있어 모델 간 비교가 왜곡된다는 지적이 있었는데, 이를 해소한 버전. 이후 프론티어 모델 발표마다 사실상 표준 지표로 인용되며 SWE-bench 자체를 대체하는 추세
+- **의의**: 원본 SWE-bench는 "실제로는 풀 수 없는 문제"가 섞여 있어 모델 간 비교가 왜곡된다는 지적이 있었는데, 이를 해소한 버전. 한동안 프론티어 모델 발표의 대표 지표로 인용됐다
+- **현재 상태**: OpenAI는 2026-02에 Verified 점수 보고를 중단했다. 자체 audit에서 모델이 자주 실패한 문제 138개 중 59.4%가 테스트·문제 설명 결함을 가졌고, 학습 데이터 contamination 증거도 확인됐다(vendor 자체 분석)
 
-#### SWE-bench Pro (2026)
-Verified보다 더 어려운 문제 셋 — 여러 파일에 걸친 변경, 더 긴 이슈 설명, 더 엄격한 테스트 스위트를 요구한다. Verified가 프론티어 모델 간 변별력을 잃어가면서(포화, 아래 "벤치마크의 한계" 참고) 그 다음 난이도 단계로 등장했다.
+#### SWE-bench Pro (Scale AI, 2025-09)
+Verified보다 더 어려운 문제 셋 — 여러 파일에 걸친 변경과 더 긴 시간 지평의 작업을 요구한다. 다만 OpenAI는 2026-07 audit에서 Pro task의 약 30%가 broken(과도하게 엄격한 테스트, 불충분한 spec 등)이라고 추정하고, Pro 채택 권고를 철회했다(vendor 자체 분석). 코딩 벤치마크 점수는 task 품질까지 확인하고 해석해야 한다.
 
 ## 에이전트 전용 벤치마크
 
@@ -202,6 +203,9 @@ Benchmarking은 **모델 선택, 프롬프트 최적화, 파인튜닝 효과 측
 - IBM "What Are LLM Benchmarks?" — [ibm.com](https://www.ibm.com/think/topics/llm-benchmarks)
 - DataCamp "LLM Benchmarks Explained" — [datacamp.com](https://www.datacamp.com/tutorial/llm-benchmarks)
 - OpenAI (2024) "Introducing SWE-bench Verified" — [openai.com](https://openai.com/index/introducing-swe-bench-verified/)
+- OpenAI (2026) "Why SWE-bench Verified no longer measures frontier coding capabilities" — [openai.com](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+- OpenAI (2026) "Separating signal from noise in coding evaluations" — [openai.com](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
+- Deng et al. (Scale AI, 2025) "SWE-Bench Pro" — [arXiv:2509.16941](https://arxiv.org/abs/2509.16941)
 - Mialon et al. (Meta/HuggingFace, 2023) "GAIA: A Benchmark for General AI Assistants" — [arXiv:2311.12983](https://arxiv.org/abs/2311.12983)
 - Liu et al. (Tsinghua, 2023) "AgentBench: Evaluating LLMs as Agents" — [arXiv:2308.03688](https://arxiv.org/abs/2308.03688)
 - Terminal-Bench 2.0 — [tbench.ai](https://www.tbench.ai)

@@ -35,14 +35,14 @@ Context Engineering = the art of filling this space most usefully
 ```
 1. What to include?     → Retrieval Strategies (RAG / GraphRAG / SQL RAG) for relevant info
 2. How to compress?    → Context Compression to save tokens
-3. How to remember?    → Memory & Semantic Cache
+3. How to remember?    → LLM_Memory · Semantic_Cache
 4. In what order?      → Avoid the "Lost in the Middle" problem (→ Lost in the Middle)
 5. Across the whole loop? → Handling Context Rot in long-running agents (→ Agentic Context Management)
 ```
 
 ## Role in AI Engineering
 
-Context Engineering is the **layer that determines LLM's immediate performance**. Correct context composition alone can improve performance 2-3x without fine-tuning. RAG architecture design is the core practice of this layer.
+Context Engineering is the **layer that determines LLM's immediate performance**. Correct context composition alone can improve performance without fine-tuning. RAG architecture design is the core practice of this layer.
 
 ## Related Concepts
 [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]] · [[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]

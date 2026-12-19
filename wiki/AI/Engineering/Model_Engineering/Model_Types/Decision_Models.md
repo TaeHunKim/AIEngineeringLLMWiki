@@ -25,7 +25,7 @@ order: 5
 
 ## Jev
 
-TypeSafe AI의 Jev(2026-09-15 early access 공개)는 **세 가지 질문 프리미티브**를 가진다.
+TypeSafe AI의 Jev(2026-09-15 early access 공개)는 텍스트 판정용 **세 가지 질문 프리미티브**를 가진다(이미지용 Box는 아래 참고).
 
 | 프리미티브 | 입력 | 반환 |
 |-----------|------|------|
@@ -37,25 +37,27 @@ TypeSafe AI의 Jev(2026-09-15 early access 공개)는 **세 가지 질문 프리
 
 TypeSafe 자체 보고 수치는 응답 70–500ms, 입력 토큰 100만 개당 $0.042(출력 무료), 프런티어 LLM 대비 40–400배 저렴·40–200배 빠름이다. 이 수치는 **자사 벤치마크 기반**이며 상한에 가까운 사례로 해석해야 한다.
 
+2026-12-16 출시된 **Jev 1.16**(`jev-1.16.0`)은 첫 **LTSafe**(long-term support) 모델로, 최소 2028-12-16까지 24개월 제공을 보장하고 retire 최소 12개월 전에 고지한다. context 기본 한도는 요청당 64k·질문당 32k이며, `TypeSafe-Danger-Zone-Long-Context: true` header를 보내면 262k가 된다. 이미지 속 대상의 bounding box를 반환하는 **Box** 프리미티브는 Jev 1.14 이상에서 쓸 수 있지만, 이미지 입력과 Box는 아직 production-ready가 아니라고 명시돼 있다. 2026-12-20 기준 `jev-latest` alias는 1.14를 가리키므로 1.16은 버전 ID로 pin해서 쓴다.
+
 ## 프런티어 랩의 진입
 
 Jev 공개 2주 만에 OpenAI와 Microsoft가 같은 형태의 API를 내놓았다. 세 제품의 질문 프리미티브는 사실상 동일한 세 가지(참/거짓 · 선택 · 척도)로 수렴했다.
 
 | 항목 | Jev (TypeSafe AI) | OpenAI Decisions API | Microsoft-Decision-1 |
 |------|-------------------|----------------------|----------------------|
-| 공개 | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta | 2026-10-09 Microsoft Foundry |
+| 공개 | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA | 2026-10-09 Microsoft Foundry |
 | 모델 | 비공개 | `gpt-6-luna` 단일 | Qwen3.5-9B post-training |
 | 프리미티브 | Noul / Choice / Score | `predicate` / `choice` / `score` | 예·아니오 / 다지선다 / 점수화 |
 | 반환 | 선택지별 확률 | 선택지별 `probabilities` + 별도 `confidence`, `refusal` 가능 | 선택지별 확률 |
-| 입력 | 텍스트 | 텍스트 + 이미지(최대 128장) | 텍스트 |
-| 가격 (1M input) | $0.042, 출력 무료 | $0.10, 출력 무료 | $0.042, 출력 무료 |
+| 입력 | 텍스트 (이미지는 opt-in) | 텍스트 + 이미지(최대 128장) | 텍스트 |
+| 가격 (1M input) | $0.042, 출력 무료 | $0.10 (cached $0.01), 출력 무료 | $0.042, 출력 무료 |
 | 가중치 | 비공개 (hosted API) | 비공개 | 비공개 (API 전용) |
 
 ### OpenAI Decisions API
 
-Sam Altman이 DevDay(2026-09-30)에서 "모델을 선택 하나에 집중시키면 극도로 빠르게 만들 수 있다"며 공개했고, 10월 6일 전체 개발자 대상 public beta로 열렸다(GA 일정 미정). `POST /v1/decisions` 한 요청에 독립된 질문 여러 개를 실을 수 있으며, 서로 의존하는 질문은 별도 요청으로 나눠야 한다. `score`는 level 인덱스의 확률 가중 평균을 반환한다.
+Sam Altman이 DevDay(2026-09-30)에서 "모델을 선택 하나에 집중시키면 극도로 빠르게 만들 수 있다"며 공개했고, 10월 6일 전체 개발자 대상 public beta를 거쳐 10월 22일 GA가 됐다. GA에서 prompt caching(cached input 100만 토큰당 $0.01)과 GPT-Live native 연동이 더해졌고, 요청당 질문 상한이 200개에서 400개로 늘었다. `POST /v1/decisions` 한 요청에 독립된 질문 여러 개를 실을 수 있으며, 서로 의존하는 질문은 별도 요청으로 나눠야 한다. `score`는 level 인덱스의 확률 가중 평균을 반환한다.
 
-확률 정의 중 **`confidence`가 어떻게 산출되는지, 선택지 분포를 어떻게 만드는지는 공개되지 않았다.** 속도는 "Responses API 대비 약 10배", 150ms(DevDay 슬라이드)라는 자사 수치만 있고 p50/p95·rate limit·최대 선택지 수는 미공개다. 질문 단위로 `refusal`이 나올 수 있다는 점은 Jev에 없는 동작이므로, 자동 처리 파이프라인에서는 refusal을 별도 분기로 다뤄야 한다. 텍스트 외에 이미지 입력을 받고, GPT-Live 음성 세션에서 Decisions를 호출하는 연동 가이드도 함께 나왔다.
+확률 정의 중 **`confidence`가 어떻게 산출되는지, 선택지 분포를 어떻게 만드는지는 공개되지 않았다.** 속도는 "Responses API 대비 약 10배", 150ms(DevDay 슬라이드)라는 자사 수치만 있고 p50/p95 지연과 `choice`의 최대 선택지 수는 공식 guide에 명시돼 있지 않다. 질문 단위로 `refusal`이 나올 수 있다는 점은 Jev에 없는 동작이므로, 자동 처리 파이프라인에서는 refusal을 별도 분기로 다뤄야 한다. 텍스트 외에 이미지 입력을 받고, GPT-Live 음성 세션에서 Decisions를 호출하는 연동 가이드도 함께 나왔다.
 
 ### Microsoft-Decision-1
 
@@ -210,3 +212,7 @@ Decision Model은 에이전트·RAG 파이프라인 곳곳에 박힌 "짧은 판
 - Digital Today, "Microsoft joins decision-focused AI model race with Microsoft-Decision-1" (2026-10-09, 성능 수치는 Microsoft 내부 측정) — [digitaltoday.co.kr](https://www.digitaltoday.co.kr/en/view/112711/microsoft-joins-decision-focused-ai-model-race-unveils-microsoft-decision-1)
 - systemonemodels.org, "Jev alternatives: open-source reproductions, local models and classifiers" — [systemonemodels.org](https://systemonemodels.org/examples/alternatives/) (커뮤니티 큐레이션 — 개별 프로젝트 수치는 각 repo에서 재확인 필요)
 - Zhang et al. (2026), AnyJev — [github.com/nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev) (수치는 저자 자체 측정, typed-decisions 벤치의 정답은 teacher LLM 출력)
+- OpenAI (2026) "Build more responsive apps with the Decisions API" — [openai.com](https://openai.com/index/decisions-api/)
+- OpenAI "Decisions" guide — [developers.openai.com](https://developers.openai.com/api/docs/guides/decisions)
+- TypeSafe "Models" — [docs.typesafe.ai](https://docs.typesafe.ai/models)
+- TypeSafe "Box" — [docs.typesafe.ai](https://docs.typesafe.ai/primitives/box.md)

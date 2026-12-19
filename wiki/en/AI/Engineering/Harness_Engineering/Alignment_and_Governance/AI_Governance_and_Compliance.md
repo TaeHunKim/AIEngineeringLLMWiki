@@ -12,18 +12,22 @@ While [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment
 
 Voluntary pledges adopted by major AI research labs that mandate additional safety measures when model capabilities cross specific risk thresholds.
 
-### Anthropic Responsible Scaling Policy (RSP) v3.0
+### Anthropic Responsible Scaling Policy (RSP) v3.x
 
 ```
-AI Safety Level (ASL) system:
-  ASL-1: Obviously low-risk systems (e.g., chess engines)
-  ASL-2: Current frontier model level — standard safety measures sufficient
-  ASL-3: Capability level where risk of catastrophic misuse becomes significant
-         → Enhanced security (prevent model weight leakage) + mandatory pre-deployment risk assessment
-  ASL-4+: Undefined higher risk levels — additional safety measures must be defined before reaching them
+Comprehensively rewritten in v3.0 (2026-02); current version is v3.4 (effective 2026-07-08)
 
-Core mechanism: Conduct capability evaluation before new model release
-               → If specific ASL threshold is crossed, deployment prohibited without that level's safety measures
+Industry-wide recommendations: mitigations the whole industry is considered to need at each capability threshold
+                               → kept separate from the company's own plans; not a unilateral commitment
+Frontier Safety Roadmap:       public goals for Security, Alignment, Safeguards and Policy
+                               → not hard commitments; progress is self-graded and published
+Risk Report:                   published every 3-6 months; states the models' risk level and the case
+                               for continuing development and deployment
+                               → external review mandatory when its conditions are met
+Governance:                    Responsible Scaling Officer, Long-Term Benefit Trust, noncompliance reporting
+
+ASL (AI Safety Level): still used for the protection level applied to current models (e.g., ASL-3 protections).
+                       For future capability levels, a safety argument is required instead of a fixed control list
 ```
 
 ### OpenAI Preparedness Framework and Google DeepMind FSF
@@ -223,7 +227,7 @@ AI Governance and Compliance bridges the gap between technical safety measures (
 - WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)
-- Anthropic "Responsible Scaling Policy" — [anthropic.com](https://www.anthropic.com/rsp)
+- Anthropic "Responsible Scaling Policy" (v3.4, 2026-07-08) — [anthropic.com](https://www.anthropic.com/responsible-scaling-policy) · [rsp-updates](https://www.anthropic.com/rsp-updates)
 - OpenAI "Preparedness Framework" — [openai.com](https://openai.com/safety/preparedness/)
 - Google DeepMind "Frontier Safety Framework" — [deepmind.google](https://deepmind.google/discover/blog/updating-the-frontier-safety-framework/)
 - METR "About" — [metr.org](https://metr.org/about)

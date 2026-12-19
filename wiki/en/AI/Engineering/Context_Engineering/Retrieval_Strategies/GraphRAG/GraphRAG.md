@@ -15,6 +15,7 @@ nav_order: 20
 - **Release**: Blog announcement February 2024, open-sourced on GitHub July 2024 (20,000+ stars)
 - **Paper**: "From Local to Global: A Graph RAG Approach to Query-Focused Summarization" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - **Implementation**: [github.com/microsoft/graphrag](https://github.com/microsoft/graphrag)
+- **Current status**: 3.x (3.3.0 as of 2026-12) is a multi-package layout: `graphrag` plus `graphrag-llm`, `graphrag-storage`, `graphrag-vectors`, `graphrag-chunking`, `graphrag-input`, `graphrag-cache` and `graphrag-common`. The repository README says it is largely in maintenance mode (no new features or PRs; only bug fixes and dependency updates)
 
 ## Limitations of Traditional RAG
 
@@ -83,28 +84,61 @@ Reported to outperform vector RAG, DRIFT aims to capture the strengths of both L
 ## Implementation Example (Microsoft GraphRAG)
 
 ```python
-# Install
-# pip install graphrag
+# Install: pip install graphrag
+# Generate config → index (graph construction)
+#   graphrag init --root ./myproject
+#   graphrag index --root ./myproject
+# CLI query (--method: local | global | drift | basic)
+#   graphrag query --root ./myproject --method local "What are Tesla's main products?"
+#   graphrag query --root ./myproject --method global "What are the main themes of this dataset?"
 
-# Indexing (graph construction)
-# graphrag index --root ./myproject
+# Python API (graphrag 3.x)
+import asyncio
+from pathlib import Path
 
-# Query
-from graphrag.query.api import global_search, local_search
+import pandas as pd
+import graphrag.api as api
+from graphrag.config.load_config import load_config
 
-# Local search
-result = local_search(
-    root_dir="./myproject",
-    query="What are Tesla's main products?",
-    community_level=2
-)
+root = Path("./myproject")
+config = load_config(root_dir=root)
 
-# Global search
-result = global_search(
-    root_dir="./myproject",
-    query="What are the main themes of this dataset?",
-    response_type="Multiple Paragraphs"
-)
+
+def read(name):
+    return pd.read_parquet(root / "output" / f"{name}.parquet")
+
+
+async def main():
+    # Local search
+    response, context = await api.local_search(
+        config=config,
+        entities=read("entities"),
+        communities=read("communities"),
+        community_reports=read("community_reports"),
+        text_units=read("text_units"),
+        relationships=read("relationships"),
+        covariates=None,
+        community_level=2,
+        response_type="Multiple Paragraphs",
+        query="What are Tesla's main products?",
+    )
+    print(response)
+
+    # Global search
+    response, context = await api.global_search(
+        config=config,
+        entities=read("entities"),
+        communities=read("communities"),
+        community_reports=read("community_reports"),
+        community_level=2,
+        dynamic_community_selection=False,
+        response_type="Multiple Paragraphs",
+        query="What are the main themes of this dataset?",
+    )
+    print(response)
+
+
+asyncio.run(main())
 ```
 
 ## Performance Characteristics
@@ -122,13 +156,14 @@ Microsoft's evaluation (Podcast transcript, News article):
 A low-cost version of GraphRAG released by Microsoft Research in November 2024, directly addressing GraphRAG's biggest weakness — high build cost.
 
 - **Core idea**: Skips LLM-based entity/relationship extraction at indexing time. Instead, graph traversal and summarization are performed lazily, **only as much as needed at query time**.
-- **Cost**: Indexing cost is nearly identical to plain vector RAG — about 0.1% of full GraphRAG's cost. Query cost is over 700x cheaper than GraphRAG Global Search while maintaining comparable answer quality.
-- **Adoption**: Integrated into Microsoft Discovery (an agentic platform for scientific research) and Azure services in 2025.
+- **Cost**: by Microsoft's own figures, indexing costs the same as vector RAG, about 0.1% of full GraphRAG, and it reaches answer quality comparable to GraphRAG Global Search at more than 700x lower query cost.
+- **Availability**: the open-source `graphrag` package has no LazyGraphRAG search mode. Microsoft states it is integrated into Microsoft Discovery and Azure Local (public preview) (2025-06). To cut indexing cost in the open-source package there is `graphrag index --method fast`, which uses NLP-based extraction and is not the same method as LazyGraphRAG.
 
 ## Neo4j GraphRAG
 
 Neo4j also provides LPG-based GraphRAG implementation:
 ```python
+from neo4j_graphrag.embeddings import OpenAIEmbeddings
 from neo4j_graphrag.retrievers import VectorCypherRetriever
 
 retriever = VectorCypherRetriever(
@@ -194,6 +229,7 @@ Graph RAG's Phase 1 (knowledge graph construction) is an LLM-automated version o
 - Edge et al. (2024) "From Local to Global: A Graph RAG Approach" — [arXiv:2404.16130](https://arxiv.org/abs/2404.16130)
 - Neo4j "The GraphRAG Manifesto" — [neo4j.com](https://neo4j.com/blog/genai/graphrag-manifesto/)
 - GitHub microsoft/graphrag — [github.com](https://github.com/microsoft/graphrag)
+- GraphRAG Docs "Indexing Methods" — [microsoft.github.io](https://microsoft.github.io/graphrag/index/methods/)
 - Microsoft Research "LazyGraphRAG: Setting a new standard for quality and cost" — [microsoft.com](https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/)
 - Guo et al. (2024) "LightRAG: Simple and Fast Retrieval-Augmented Generation" — [arXiv:2410.05779](https://arxiv.org/abs/2410.05779)
 - GitHub HKUDS/LightRAG — [github.com](https://github.com/HKUDS/LightRAG)

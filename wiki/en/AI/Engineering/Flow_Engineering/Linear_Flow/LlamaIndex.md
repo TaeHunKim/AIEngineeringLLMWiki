@@ -126,9 +126,9 @@ query_engine = index.as_query_engine(
 )
 ```
 
-## LlamaIndex Workflows 1.0 (2026-06)
+## LlamaIndex Workflows 1.0 (2025-06)
 
-**Workflows 1.0**, announced on June 22, 2026 [1], rebuilt LlamaIndex's orchestration layer around events. Where the earlier Query Engine was optimized for a "find data and answer" pipeline, Workflows is a lower-level framework for expressing arbitrary **agentic orchestration** — multi-step, branching, parallel execution — directly in code.
+**Workflows 1.0**, announced on June 30, 2025 [1], rebuilt LlamaIndex's orchestration layer around events. Where the earlier Query Engine was optimized for a "find data and answer" pipeline, Workflows is a lower-level framework for expressing arbitrary **agentic orchestration** — multi-step, branching, parallel execution — directly in code. As of 1.0 it ships as the standalone `llama-index-workflows` package, and the old `llama_index` import paths keep working through re-exports.
 
 ```python
 from llama_index.core.workflow import Workflow, step, Event, StartEvent, StopEvent
@@ -154,7 +154,7 @@ result = await workflow.run(query="What is LlamaIndex Workflows?")
 - **Event-driven**: data flow between steps is expressed as typed events — serving a similar purpose to LangGraph's State/Edge model, but modeling flow as an **event stream** rather than a single State object
 - **Python + TypeScript** support on both sides — a signal that LlamaIndex is starting to move beyond a Python-only ecosystem
 
-This announcement came with a positioning shift for LlamaIndex as a company. Beyond a RAG framework, it is increasingly moving toward being a **data infrastructure company** (LlamaCloud, LlamaParse, LlamaExtract and its document parsing/extraction product line), and the general industry consensus is that LangGraph and Microsoft Agent Framework are further ahead in the pure agent-orchestration race.
+LlamaIndex's positioning as a company has since shifted. Beyond a RAG framework, it is increasingly moving toward being a **data infrastructure company** (LlamaCloud, LlamaParse, LlamaExtract and its document parsing/extraction product line), and the general industry consensus is that LangGraph and Microsoft Agent Framework are further ahead in the pure agent-orchestration race.
 
 ## LlamaIndex vs LangChain
 
@@ -185,4 +185,4 @@ LlamaIndex is the "Swiss Army knife" of RAG pipelines. It supports complex data-
 - LlamaIndex Official Documentation — [docs.llamaindex.ai](https://docs.llamaindex.ai)
 - LlamaIndex GitHub — [github.com/run-llama/llama_index](https://github.com/run-llama/llama_index)
 - Galileo AI "LlamaIndex Complete Guide" — [galileo.ai](https://galileo.ai/blog/llamaindex-complete-guide-rag-data-workflows-llms)
-1. LlamaIndex "Workflows 1.0" announcement (2026-06-22) — [llamaindex.ai](https://www.llamaindex.ai)
+1. LlamaIndex "Announcing Workflows 1.0" (2025-06-30) — [llamaindex.ai](https://www.llamaindex.ai/blog/announcing-workflows-1-0-a-lightweight-framework-for-agentic-systems)

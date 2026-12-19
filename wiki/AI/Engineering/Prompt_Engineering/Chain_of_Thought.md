@@ -128,7 +128,9 @@ Reasoning 모델 (o1/o3, Claude Extended Thinking, Gemini Deep Think 등):
 
 **Reasoning 모델 프롬프팅에서 바뀌는 것:**
 - **Thinking budget / effort level 제어**: "얼마나 깊이 생각할지"를 CoT 문구가 아니라 API 파라미터(예: `thinking_budget`, `reasoning_effort`)로 직접 조절한다.
-- **Thinking block을 다음 턴에 되먹이지 않는다**: 모델의 내부 추론 내용을 대화 히스토리에 그대로 포함시켜 재사용하지 않는 것이 표준 관례다 — 이전 추론이 이후 응답의 품질을 오히려 낮출 수 있다.
+- **Preserved thinking — 받은 thinking/reasoning을 그대로 돌려준다**: 이전 턴의 내부 추론을 지우지 않고, API가 반환한 형태 그대로 대화 히스토리에 append-only로 쌓는 것이 원칙이다. 요구 수준은 provider·모델별로 다르다.
+  - **Claude**: tool use 중에는 thinking block 반환이 필요하다. preserved thinking 모델(Fable·Mythos 5.1/5.2, Opus·Sonnet·Haiku 5.5)은 thinking block을 `system`·`tools`·이전 메시지에 결속하므로, 앞부분(prefix)을 바꾸면 400 error가 날 수 있다 — 모델과 `prefix_mismatch_behavior` 설정에 따라 오류 대신 block이 drop되거나 통과되기도 한다.
+  - **OpenAI (Responses API)**: function calling에서는 함께 반환된 reasoning item을 tool output과 같이 돌려준다. `previous_response_id`를 쓰거나 직접 히스토리를 관리한다면 모든 output item을 원래 순서로 포함한다. 최신 모델은 앞선 히스토리가 바뀌면 해당 reasoning을 drop할 수 있다.
 - **적응형(adaptive) 모드 우선**: "무조건 깊게 생각하라"고 강제하기보다, 모델이 문제 난이도에 따라 스스로 추론 깊이를 조절하게 두는 편이 비용·품질 균형에 유리한 경우가 많다.
 
 **CoT 프롬프팅이 여전히 유효한 경우**: 이 흐름이 CoT를 완전히 대체한 것은 아니다. reasoning 기능이 없는 비추론 모델(저비용 티어, 경량 모델), 지연시간·비용에 민감해 reasoning 모드를 끄고 쓰는 상황, 그리고 모델의 사고 과정을 사용자에게 그대로 노출하고 싶은 설명 가능성(explainability) 요구가 있는 경우에는 명시적 CoT 프롬프팅이 여전히 유효하다.
@@ -150,3 +152,6 @@ Reasoning 모델의 CoT를 안전 감시에 활용하는 문제(CoT monitorabili
 - Press et al. (2022) "Measuring and Narrowing the Compositionality Gap in Language Models" — [arXiv:2210.03350](https://arxiv.org/abs/2210.03350)
 - Chen et al. (2022) "Program of Thoughts Prompting" — [arXiv:2211.12588](https://arxiv.org/abs/2211.12588)
 - learnprompting.org "Chain-of-Thought Prompting" — [learnprompting.org](https://learnprompting.org/docs/intermediate/chain_of_thought)
+- Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
+- Anthropic "Prefix checks on thinking blocks" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks)
+- OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

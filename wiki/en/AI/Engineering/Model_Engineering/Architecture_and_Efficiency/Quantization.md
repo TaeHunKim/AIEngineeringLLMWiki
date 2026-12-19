@@ -11,11 +11,11 @@ order: 3
 ## Why Is It Needed?
 
 ```
-Llama 3 70B parameters:
+70B-parameter model (Llama 3 family), weights only:
   FP32  : 70B × 4bytes = 280 GB  (infeasible)
   FP16  : 70B × 2bytes = 140 GB  (2 A100s)
   INT8  : 70B × 1byte  = 70 GB   (1 A100)
-  INT4  : 70B × 0.5byte = 35 GB  (RTX 4090 possible)
+  INT4  : 70B × 0.5byte = 35 GB  (does not fit on one 24GB RTX 4090)
 ```
 
 ## Quantization Types
@@ -125,3 +125,4 @@ Quantization is a core tool in the Compression & Optimization layer that **direc
 - Frantar et al. (2022) "GPTQ: Accurate Post-Training Quantization" — [arXiv:2210.17323](https://arxiv.org/abs/2210.17323)
 - Cast AI "LLM Quantization Methods: GPTQ, AWQ, GGUF" — [cast.ai](https://cast.ai/blog/demystifying-quantizations-llms/)
 - Microsoft "A practical guide to INT4 quantization for SLMs" — [Medium](https://medium.com/data-science-at-microsoft/a-practical-guide-to-int4-quantization-for-slms-gptq-vs-awq-olive-and-real-world-results-2f63d6963d1d)
+- NVIDIA "GeForce RTX 4090" specifications — [nvidia.com](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)

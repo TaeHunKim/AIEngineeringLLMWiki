@@ -75,10 +75,11 @@ Wrong: "He jumped out of the car." (statistically plausible but contextually wro
 
 #### SWE-bench Verified (2024)
 - **Created by**: OpenAI, which removed issues with insufficient descriptions or that were inherently unsolvable from the original SWE-bench, producing a human-validated **500-problem subset**
-- **Significance**: The original SWE-bench had been criticized for mixing in "actually unsolvable" problems that skewed model comparisons. Since its release, SWE-bench Verified has effectively become the de facto standard metric cited in nearly every frontier model announcement, largely superseding the original SWE-bench
+- **Significance**: The original SWE-bench had been criticized for mixing in "actually unsolvable" problems that skewed model comparisons. For a time it was the headline metric cited in frontier model announcements
+- **Current status**: OpenAI stopped reporting Verified scores in 2026-02. In its own audit, 59.4% of 138 problems that models often failed had flawed tests or problem descriptions, and it also found evidence of training-data contamination (vendor's own analysis)
 
-#### SWE-bench Pro (2026)
-A harder problem set than Verified — requiring changes spanning multiple files, longer issue descriptions, and stricter test suites. It emerged as the next difficulty tier as Verified began losing discriminative power between frontier models (saturation, see "Limits of Benchmarks" below).
+#### SWE-bench Pro (Scale AI, 2025-09)
+A harder problem set than Verified — requiring changes spanning multiple files and longer-horizon work. However, in a 2026-07 audit OpenAI estimated that about 30% of Pro tasks are broken (overly strict tests, underspecified prompts, etc.) and retracted its recommendation to adopt Pro (vendor's own analysis). Read coding benchmark scores only after checking task quality.
 
 ## Agent-Specific Benchmarks
 
@@ -200,6 +201,9 @@ Benchmarking provides **objective criteria for model selection, prompt optimizat
 - Hendrycks et al. (2021) "MMLU" — [arXiv:2009.03300](https://arxiv.org/abs/2009.03300)
 - Chen et al. (2021) "HumanEval" — [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
 - OpenAI (2024) "Introducing SWE-bench Verified" — [openai.com](https://openai.com/index/introducing-swe-bench-verified/)
+- OpenAI (2026) "Why SWE-bench Verified no longer measures frontier coding capabilities" — [openai.com](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+- OpenAI (2026) "Separating signal from noise in coding evaluations" — [openai.com](https://openai.com/index/separating-signal-from-noise-coding-evaluations/)
+- Deng et al. (Scale AI, 2025) "SWE-Bench Pro" — [arXiv:2509.16941](https://arxiv.org/abs/2509.16941)
 - Mialon et al. (Meta/HuggingFace, 2023) "GAIA: A Benchmark for General AI Assistants" — [arXiv:2311.12983](https://arxiv.org/abs/2311.12983)
 - Liu et al. (Tsinghua, 2023) "AgentBench: Evaluating LLMs as Agents" — [arXiv:2308.03688](https://arxiv.org/abs/2308.03688)
 - Terminal-Bench 2.0 — [tbench.ai](https://www.tbench.ai)

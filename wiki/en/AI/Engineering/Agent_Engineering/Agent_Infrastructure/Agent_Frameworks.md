@@ -98,21 +98,56 @@ result = Runner.run_sync(support_agent, "How do I get a refund?")
 A general-purpose SDK that exposes Claude Code's internal harness. Allows embedding the **same agent loop as Claude Code** (filesystem access, code execution, sub-agent delegation) into your own applications.
 
 ```python
-from claude_agent_sdk import ClaudeAgent, Subagent
+import asyncio
 
-agent = ClaudeAgent(
-    system_prompt="Agent performing code review",
-    subagents=[
-        Subagent(name="security-reviewer", description="Dedicated security vulnerability review"),
-        Subagent(name="style-reviewer", description="Dedicated code style review"),
-    ],
-    session_store="./sessions",
+from claude_agent_sdk import (
+    AgentDefinition,
+    ClaudeAgentOptions,
+    ClaudeSDKClient,
+    ResultMessage,
+    query,
 )
+
+options = ClaudeAgentOptions(
+    system_prompt="Agent performing code review",
+    allowed_tools=["Read", "Grep", "Glob", "Agent"],  # Agent: the subagent delegation tool
+    agents={
+        "security-reviewer": AgentDefinition(
+            description="Dedicated security vulnerability review",
+            prompt="Review for security vulnerabilities.",
+            tools=["Read", "Grep", "Glob"],
+        ),
+        "style-reviewer": AgentDefinition(
+            description="Dedicated code style review",
+            prompt="Review the code style.",
+            tools=["Read", "Grep", "Glob"],
+        ),
+    },
+)
+
+
+async def main():
+    # query(): one-shot task
+    async for message in query(prompt="Review the src/ directory", options=options):
+        if isinstance(message, ResultMessage):
+            print(message.result)
+
+    # ClaudeSDKClient: multi-turn
+    async with ClaudeSDKClient(options=options) as client:
+        await client.query("Review the src/ directory")
+        async for message in client.receive_response():
+            print(message)
+        await client.query("List the most severe issues first")
+        async for message in client.receive_response():
+            print(message)
+
+
+asyncio.run(main())
 ```
 
 **Features**:
 - **Subagents**: Sub-agents delegated with separated context — don't contaminate the main agent's context window
-- **Session Store**: File-based session storage — resume from exact point even if process dies (→ same concern as durable execution in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]])
+- **Session**: the conversation transcript is saved locally automatically and continued with `resume`, `continue_conversation` or `fork_session`. To resume on another host, mirror it to external storage with a `session_store` adapter (→ same concern as durable execution in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]])
 - Reusable "harness" design validated in Claude Code's real-world usage
 
 ## Lightweight, Type-Safe & Distributed Runtime Ecosystem
@@ -171,6 +206,8 @@ Agent Frameworks represent the shift from "language of agent design" to "product
 - OpenAI "New tools for building agents" — [openai.com](https://openai.com/index/new-tools-for-building-agents/)
 - OpenAI Agents SDK docs — [openai.github.io/openai-agents-python](https://openai.github.io/openai-agents-python/)
 - Anthropic "Claude Agent SDK" — [docs.claude.com](https://docs.claude.com/en/api/agent-sdk/overview)
+- Anthropic "Subagents in the SDK" — [code.claude.com](https://code.claude.com/docs/en/agent-sdk/subagents)
+- Anthropic "Work with sessions" — [code.claude.com](https://code.claude.com/docs/en/agent-sdk/sessions)
 - Pydantic AI official documentation — [ai.pydantic.dev](https://ai.pydantic.dev)
 - Agno official documentation — [docs.agno.com](https://docs.agno.com)
 - Mastra official documentation — [mastra.ai/docs](https://mastra.ai/docs)

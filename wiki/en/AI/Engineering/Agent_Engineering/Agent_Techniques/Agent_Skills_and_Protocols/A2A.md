@@ -24,31 +24,40 @@ flowchart LR
 
 - **April 2025**: Announced at Google Cloud Next. Google-led; Anthropic, AWS, Microsoft, SAP, and others support it
 - **June 2025**: Donated to Linux Foundation, achieving neutral governance under the Apache 2.0 license
-- **Late 2025**: IBM's Agent Communication Protocol (ACP) merged into A2A, and v1.0 stable spec (signed Agent Cards, multi-protocol support, enterprise multi-tenancy) released
-- **2026**: Accepted into the Linux Foundation's **Agentic AI Foundation (AAIF)** as a Growth Stage project alongside MCP. Reached GA support across Vertex AI Agent Builder, AWS Bedrock AgentCore, and Azure AI Foundry / Copilot Studio, with transactional extensions such as AP2
+- **August 2025**: IBM's Agent Communication Protocol (ACP) merged into A2A
+- **March 2026**: v1.0, the first stable specification, released — multi-protocol bindings and version negotiation, multi-tenancy, signed Agent Cards
+- **August 17, 2026**: Joined the Linux Foundation's **Agentic AI Foundation (AAIF)** as a hosted project alongside MCP. Reached GA support across Vertex AI Agent Builder, AWS Bedrock AgentCore, and Azure AI Foundry / Copilot Studio, with transactional extensions such as AP2
 
 ## Core Concepts
 
 ### Agent Card
 
-JSON document where an agent declares its capabilities — acts as a "business card":
+JSON document where an agent declares its capabilities — acts as a "business card". In v1.0 it is published at `https://{domain}/.well-known/agent-card.json`, declaring endpoints in `supportedInterfaces` and units of capability in `skills`:
 
 ```json
 {
-    "agent_id": "sentiment-analyzer-v2",
-    "name": "Sentiment Analysis Specialist Agent",
-    "version": "2.1.0",
-    "capabilities": [
-        "text_classification",
-        "sentiment_analysis",
-        "multilingual_support"
-    ],
-    "supported_languages": ["ko", "en", "ja"],
-    "input_formats": ["text/plain", "application/json"],
-    "output_formats": ["application/json"],
-    "pricing": {"per_request_usd": 0.001},
-    "endpoint": "https://api.example.com/agent/sentiment",
-    "auth": {"type": "bearer_token"}
+  "name": "Sentiment Analysis Specialist Agent",
+  "description": "Analyzes the sentiment of customer reviews",
+  "supportedInterfaces": [
+    {"url": "https://api.example.com/a2a/v1", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+  ],
+  "provider": {"organization": "Example Inc.", "url": "https://www.example.com"},
+  "version": "2.1.0",
+  "capabilities": {"streaming": true, "pushNotifications": false},
+  "securitySchemes": {
+    "bearer": {"httpAuthSecurityScheme": {"scheme": "Bearer"}}
+  },
+  "securityRequirements": [{"schemes": {"bearer": {"list": []}}}],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "sentiment-analysis",
+      "name": "Sentiment analysis",
+      "description": "Judges the sentiment of Korean, English, and Japanese text",
+      "tags": ["sentiment", "multilingual"]
+    }
+  ]
 }
 ```
 
@@ -126,7 +135,7 @@ flowchart TD
 | **Message nature** | "Execute this function" | "Achieve this complex goal" |
 | **Announced by** | Anthropic (November 2024) | Google (April 2025) |
 | **Role (AAIF 2-Tier)** | **North-South** (agent ↔ vertical tools/data) | **East-West** (agent ↔ horizontal peer delegation) |
-| **Governance** | Linux Foundation AAIF (December 2025~) | Linux Foundation AAIF (June 2025 donation → AAIF) |
+| **Governance** | Linux Foundation AAIF (December 2025~) | Linux Foundation AAIF (June 2025 donation → AAIF August 2026) |
 
 **Auto shop analogy**:
 - Shop Manager (A2A) delegates diagnosis task to Mechanic (A2A)
@@ -146,6 +155,8 @@ A2A is the **interoperability layer for the agent ecosystem**. As multi-agent ar
 - Google Developers Blog (2025) "Announcing the Agent2Agent Protocol (A2A)" — [developers.googleblog.com](https://developers.googleblog.com/en/a2a-a2a-new-era-of-agent-interoperability/)
 - A2A Protocol official spec — [a2a-protocol.org](https://a2a-protocol.org/latest/specification/)
 - A2A GitHub — [github.com/a2aproject/A2A](https://github.com/a2aproject/A2A)
+- Agentic AI Foundation (2026) "A2A joins AAIF's open agentic stack" — [aaif.io](https://aaif.io/blog/a2a-joins-aaif)
+- A2A v1.0.0 release (2026-03-12) — [github.com](https://github.com/a2aproject/A2A/releases/tag/v1.0.0)
 - Linux Foundation (2026) "A2A Protocol Surpasses 150 Organizations" — [linuxfoundation.org](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)
 - Wikipedia "Agent2Agent" — [en.wikipedia.org](https://en.wikipedia.org/wiki/Agent2Agent)
 - [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]] (existing wiki source — A2A vs MCP comparison)

@@ -12,18 +12,21 @@ order: 3
 
 주요 AI 연구소가 자율적으로 채택한, 모델 능력이 특정 위험 임계값(threshold)을 넘으면 추가 안전 조치를 의무화하는 자체 서약이다.
 
-### Anthropic Responsible Scaling Policy (RSP) v3.0
+### Anthropic Responsible Scaling Policy (RSP) v3.x
 
 ```
-AI Safety Level (ASL) 체계:
-  ASL-1: 명백히 위험이 낮은 시스템 (예: 체스 엔진)
-  ASL-2: 현재 프론티어 모델 수준 — 표준 안전 조치로 충분
-  ASL-3: 재앙적 오용 가능성이 유의미해지는 능력 수준
-         → 강화된 보안(모델 가중치 유출 방지) + 배포 전 위험 평가 의무화
-  ASL-4+: 정의되지 않은 더 높은 위험 수준 — 도달 전 추가 안전조치 사전 정의 필요
+2026-02 v3.0에서 전면 개정, 현행 v3.4 (2026-07-08 시행)
 
-핵심 메커니즘: 새 모델 출시 전 위험 평가(Capability Evaluation) 실시
-             → 특정 ASL 임계값을 넘으면 해당 레벨의 안전조치 없이는 배포 금지
+산업 전체 권고:          capability threshold별로 업계 전체에 필요하다고 보는 mitigation
+                         → 회사 자체 계획과 분리하며, 단독 이행을 약속하지는 않음
+Frontier Safety Roadmap: Security·Alignment·Safeguards·Policy의 공개 목표
+                         → hard commitment는 아니며 진척을 스스로 평가해 공개
+Risk Report:             3~6개월마다 발행, 모델의 위험 수준과 개발·배포를 계속하는 근거 제시
+                         → 조건에 해당하면 외부 검토 의무
+Governance:              Responsible Scaling Officer, Long-Term Benefit Trust, 미준수 신고 절차
+
+ASL(AI Safety Level): 현재 모델에 적용 중인 보호 수준(예: ASL-3 protections)을 가리키는 용도로 유지.
+                      미래 능력 수준에 대해서는 고정된 통제 목록 대신 안전 논증을 요구
 ```
 
 ### OpenAI Preparedness Framework와 Google DeepMind FSF
@@ -218,7 +221,7 @@ AI Governance and Compliance는 기술적 안전 조치([[AI/Engineering/Harness
 - WilmerHale "Transparency in Frontier Artificial Intelligence Act (SB 53): California Requires New Standardized AI Safety Disclosures" (2025-10-01) — [wilmerhale.com](https://wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251001-transparency-in-frontier-artificial-intelligence-act-sb-53-california-requires-new-standardized-ai-safety-disclosures)
 - NIST "AI Risk Management Framework (AI RMF 1.0)" — [nist.gov](https://www.nist.gov/itl/ai-risk-management-framework)
 - ISO/IEC 42001:2023 "Artificial intelligence management system" — [iso.org](https://www.iso.org/standard/81230.html)
-- Anthropic "Responsible Scaling Policy" — [anthropic.com](https://www.anthropic.com/rsp)
+- Anthropic "Responsible Scaling Policy" (v3.4, 2026-07-08) — [anthropic.com](https://www.anthropic.com/responsible-scaling-policy) · [rsp-updates](https://www.anthropic.com/rsp-updates)
 - OpenAI "Preparedness Framework" — [openai.com](https://openai.com/safety/preparedness/)
 - Google DeepMind "Frontier Safety Framework" — [deepmind.google](https://deepmind.google/discover/blog/updating-the-frontier-safety-framework/)
 - METR "About" — [metr.org](https://metr.org/about)

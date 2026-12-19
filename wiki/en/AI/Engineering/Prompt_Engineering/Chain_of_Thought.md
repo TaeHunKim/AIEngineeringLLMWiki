@@ -128,7 +128,9 @@ Reasoning models (o1/o3, Claude Extended Thinking, Gemini Deep Think, etc.):
 
 **What changes when prompting reasoning models:**
 - **Thinking budget / effort-level control**: "how deeply to think" is set directly via API parameters (e.g., `thinking_budget`, `reasoning_effort`) rather than through CoT phrasing.
-- **Don't feed thinking blocks back on the next turn**: it's standard practice not to carry a model's internal reasoning content forward in the conversation history for reuse — prior reasoning can actually degrade the quality of later responses.
+- **Preserved thinking — return thinking/reasoning as you received it**: don't strip internal reasoning from earlier turns; the principle is to keep it in the conversation history exactly as the API returned it, append-only. How strictly this is required depends on the provider and model.
+  - **Claude**: returning thinking blocks is required during tool use. Models with preserved thinking (Fable and Mythos 5.1/5.2, Opus, Sonnet and Haiku 5.5) bind each thinking block to `system`, `tools` and the earlier messages, so changing that prefix can produce a 400 error — depending on the model and the `prefix_mismatch_behavior` setting, the block may instead be dropped or let through.
+  - **OpenAI (Responses API)**: with function calling, pass the returned reasoning items back along with the tool outputs. Use `previous_response_id`, or if you manage history yourself, include all output items in their original order. On newer models, changing the preceding history can cause that reasoning to be dropped.
 - **Prefer adaptive mode**: rather than forcing "always think deeply," letting the model scale its own reasoning depth to the problem's difficulty is often the better cost/quality tradeoff.
 
 **When explicit CoT prompting still applies**: this shift hasn't fully replaced CoT. Explicit CoT prompting is still useful for non-reasoning models (low-cost tiers, lightweight models), for latency- or cost-sensitive situations where reasoning mode is turned off, and where explainability requirements call for exposing the model's thought process directly to users.
@@ -150,3 +152,6 @@ Using a reasoning model's CoT for safety monitoring (CoT monitorability) is cove
 - Press et al. (2022) "Measuring and Narrowing the Compositionality Gap in Language Models" — [arXiv:2210.03350](https://arxiv.org/abs/2210.03350)
 - Chen et al. (2022) "Program of Thoughts Prompting" — [arXiv:2211.12588](https://arxiv.org/abs/2211.12588)
 - learnprompting.org "Chain-of-Thought Prompting" — [learnprompting.org](https://learnprompting.org/docs/intermediate/chain_of_thought)
+- Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
+- Anthropic "Prefix checks on thinking blocks" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks)
+- OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

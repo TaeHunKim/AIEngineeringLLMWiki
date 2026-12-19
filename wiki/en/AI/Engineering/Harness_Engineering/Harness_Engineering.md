@@ -49,7 +49,7 @@ The sub-documents are divided into three areas. **Safety** is a defense layer th
 
 ## Naming Collision: Distinguishing from "Agent Harness"
 
-Starting in 2026, part of the industry began using the term "agent harness (engineering)" with a **different meaning** than this chapter — in recent usage from LangChain, Anthropic, and others, it refers to the **execution scaffolding** around an agent (the five layers: execution runtime, context system, capability surface, governance layer, and protocol adapters). In other words, it's closer to the execution infrastructure concept spanning [[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], and [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] — "all the code and configuration that gives a model state, tool execution, feedback loops, and constraints, turning it into an agent that actually works."
+Starting in late 2025, part of the industry began using the term "agent harness (engineering)" with a **different meaning** than this chapter — in recent usage from LangChain, Anthropic, and others, it refers to the **execution scaffolding** around an agent (the five layers: execution runtime, context system, capability surface, governance layer, and protocol adapters). In other words, it's closer to the execution infrastructure concept spanning [[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], and [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] — "all the code and configuration that gives a model state, tool execution, feedback loops, and constraints, turning it into an agent that actually works."
 
 Here, **Harness Engineering** is used in the narrow sense the overview above defines — **safety, evaluation, and observability** (Guardrails + Evaluation + Observability). If you encounter the phrase "agent harness" in outside material, it usually refers not to this chapter but to the execution-scaffolding meaning above (mainly a combination of Agent Engineering, Flow Engineering, and Context Engineering) — read it with that distinction in mind. Loops that automatically evolve a harness in this execution-scaffolding sense are covered in [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]].
 
@@ -84,3 +84,6 @@ Harness Engineering is the **gateway for transitioning AI systems from experimen
 
 ## Related Concepts
 [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]
+
+## Sources
+- Anthropic "Effective harnesses for long-running agents" (2025-11-26) — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)

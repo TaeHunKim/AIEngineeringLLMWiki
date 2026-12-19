@@ -24,31 +24,40 @@ flowchart LR
 
 - **2025년 4월**: Google Cloud Next에서 발표. Google 주도, Anthropic·AWS·Microsoft·SAP 등 지지
 - **2025년 6월**: Linux Foundation에 기증, 중립 거버넌스 확보. Apache 2.0 라이선스로 오픈소스
-- **2025년 하반기**: IBM의 Agent Communication Protocol(ACP)이 A2A로 합류하고 v1.0 안정 스펙(서명된 Agent Card, 멀티 프로토콜, 엔터프라이즈 멀티테넌시) 릴리즈
-- **2026년**: Linux Foundation 산하 **Agentic AI Foundation(AAIF)** Growth Stage 프로젝트로 합류해 MCP와 단일 거버넌스 지붕 아래 통합. Vertex AI Agent Builder, AWS Bedrock AgentCore, Azure AI Foundry·Copilot Studio 등 주요 클라우드 플랫폼에서 GA 지원, 결제 확장(AP2)과 연동
+- **2025년 8월**: IBM의 Agent Communication Protocol(ACP)이 A2A로 합류
+- **2026년 3월**: 첫 안정 스펙인 v1.0 릴리즈 — multi-protocol binding과 version negotiation, multi-tenancy, 서명된 Agent Card
+- **2026년 8월 17일**: Linux Foundation 산하 **Agentic AI Foundation(AAIF)**의 hosted project로 합류해 MCP와 단일 거버넌스 지붕 아래 통합. Vertex AI Agent Builder, AWS Bedrock AgentCore, Azure AI Foundry·Copilot Studio 등 주요 클라우드 플랫폼에서 GA 지원, 결제 확장(AP2)과 연동
 
 ## 핵심 개념
 
 ### Agent Card
 
-에이전트가 자신의 능력을 선언하는 JSON 문서 — "명함" 역할:
+에이전트가 자신의 능력을 선언하는 JSON 문서 — "명함" 역할. v1.0에서는 `https://{domain}/.well-known/agent-card.json`에 게시하고, endpoint는 `supportedInterfaces`, 능력 단위는 `skills`로 선언한다:
 
 ```json
 {
-    "agent_id": "sentiment-analyzer-v2",
-    "name": "감성 분석 전문 에이전트",
-    "version": "2.1.0",
-    "capabilities": [
-        "text_classification",
-        "sentiment_analysis",
-        "multilingual_support"
-    ],
-    "supported_languages": ["ko", "en", "ja"],
-    "input_formats": ["text/plain", "application/json"],
-    "output_formats": ["application/json"],
-    "pricing": {"per_request_usd": 0.001},
-    "endpoint": "https://api.example.com/agent/sentiment",
-    "auth": {"type": "bearer_token"}
+  "name": "감성 분석 전문 에이전트",
+  "description": "고객 리뷰의 감성을 분석한다",
+  "supportedInterfaces": [
+    {"url": "https://api.example.com/a2a/v1", "protocolBinding": "JSONRPC", "protocolVersion": "1.0"}
+  ],
+  "provider": {"organization": "Example Inc.", "url": "https://www.example.com"},
+  "version": "2.1.0",
+  "capabilities": {"streaming": true, "pushNotifications": false},
+  "securitySchemes": {
+    "bearer": {"httpAuthSecurityScheme": {"scheme": "Bearer"}}
+  },
+  "securityRequirements": [{"schemes": {"bearer": {"list": []}}}],
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "sentiment-analysis",
+      "name": "감성 분석",
+      "description": "한국어·영어·일본어 텍스트의 감성을 판정한다",
+      "tags": ["sentiment", "multilingual"]
+    }
+  ]
 }
 ```
 
@@ -126,7 +135,7 @@ flowchart TD
 | **메시지 성격** | "이 함수를 실행하라" | "이 복잡한 목표를 달성하라" |
 | **발표 주체** | Anthropic (2024년 11월) | Google (2025년 4월) |
 | **역할 (AAIF 2계층)** | **North-South** (에이전트 ↔ 수직 도구·데이터) | **East-West** (에이전트 ↔ 수평 협력·위임) |
-| **거버넌스** | Linux Foundation AAIF (2025년 12월~) | Linux Foundation AAIF (2025년 6월 기증 → AAIF 합류) |
+| **거버넌스** | Linux Foundation AAIF (2025년 12월~) | Linux Foundation AAIF (2025년 6월 기증 → 2026년 8월 AAIF 합류) |
 
 **자동차 수리점 비유**:
 - Shop Manager(A2A)가 Mechanic(A2A)에게 진단 태스크 위임
@@ -146,6 +155,8 @@ A2A는 **에이전트 생태계의 상호운용성 레이어**다. 단일 에이
 - Google Developers Blog (2025) "Announcing the Agent2Agent Protocol (A2A)" — [developers.googleblog.com](https://developers.googleblog.com/en/a2a-a2a-new-era-of-agent-interoperability/)
 - A2A Protocol 공식 스펙 — [a2a-protocol.org](https://a2a-protocol.org/latest/specification/)
 - A2A GitHub — [github.com/a2aproject/A2A](https://github.com/a2aproject/A2A)
+- Agentic AI Foundation (2026) "A2A joins AAIF's open agentic stack" — [aaif.io](https://aaif.io/blog/a2a-joins-aaif)
+- A2A v1.0.0 release (2026-03-12) — [github.com](https://github.com/a2aproject/A2A/releases/tag/v1.0.0)
 - Linux Foundation (2026) "A2A Protocol Surpasses 150 Organizations" — [linuxfoundation.org](https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year)
 - Wikipedia "Agent2Agent" — [en.wikipedia.org](https://en.wikipedia.org/wiki/Agent2Agent)
 - [[AI/sources/Prototype_to_Production|Prototype_to_Production]] (이 위키의 기존 소스 — A2A vs MCP 비교)

@@ -25,7 +25,7 @@ Where [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output
 
 ## Jev
 
-TypeSafe AI's Jev (early access released 2026-09-15) exposes **three question primitives**.
+TypeSafe AI's Jev (early access released 2026-09-15) exposes **three question primitives** for text judgments (see below for the image-oriented Box).
 
 | Primitive | Input | Returns |
 |-----------|-------|---------|
@@ -37,25 +37,27 @@ Multiple questions can be sent in parallel in one request, and responses are sch
 
 TypeSafe's self-reported figures are 70–500ms responses, $0.042 per million input tokens (output free), and 40–400x cheaper and 40–200x faster than frontier LLMs. These numbers come from **the vendor's own benchmarks** and should be read as near-best-case results.
 
+**Jev 1.16** (`jev-1.16.0`), launched 2026-12-16, is the first **LTSafe** (long-term support) model, guaranteed for 24 months through at least 2028-12-16, with at least 12 months' notice before retirement. The default context limits are 64k per request and 32k per question; sending the `TypeSafe-Danger-Zone-Long-Context: true` header raises them to 262k. The **Box** primitive, which returns a bounding box for a target in an image, works on Jev 1.14 or later, but the docs state that image input and Box are not yet production-ready. As of 2026-12-20 the `jev-latest` alias points to 1.14, so use 1.16 by pinning the version ID.
+
 ## Frontier Labs Enter
 
 Within two weeks of Jev's release, OpenAI and Microsoft shipped APIs of the same shape. The question primitives of all three products have converged on essentially the same three kinds (true/false · choice · scale).
 
 | Aspect | Jev (TypeSafe AI) | OpenAI Decisions API | Microsoft-Decision-1 |
 |------|-------------------|----------------------|----------------------|
-| Release | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta | 2026-10-09 Microsoft Foundry |
+| Release | 2026-09-15 early access | 2026-09-30 limited preview → 2026-10-06 public beta → 2026-10-22 GA | 2026-10-09 Microsoft Foundry |
 | Model | Undisclosed | `gpt-6-luna` only | Qwen3.5-9B post-training |
 | Primitives | Noul / Choice / Score | `predicate` / `choice` / `score` | Yes/no / multiple choice / scoring |
 | Returns | Probability per option | Per-option `probabilities` + separate `confidence`; `refusal` possible | Probability per option |
-| Input | Text | Text + images (up to 128) | Text |
-| Price (1M input) | $0.042, output free | $0.10, output free | $0.042, output free |
+| Input | Text (images opt-in) | Text + images (up to 128) | Text |
+| Price (1M input) | $0.042, output free | $0.10 (cached $0.01), output free | $0.042, output free |
 | Weights | Closed (hosted API) | Closed | Closed (API only) |
 
 ### OpenAI Decisions API
 
-Sam Altman announced it at DevDay (2026-09-30), saying that "by focusing the model on that choice, we can make it extremely fast", and it opened as a public beta for all developers on October 6 (no GA date yet). A single `POST /v1/decisions` request can carry several independent questions; questions that depend on each other must go in separate requests. `score` returns the probability-weighted average of the level indices.
+Sam Altman announced it at DevDay (2026-09-30), saying that "by focusing the model on that choice, we can make it extremely fast", and after a public beta for all developers from October 6 it became generally available on October 22. GA added prompt caching ($0.01 per million cached input tokens) and native GPT-Live integration, and raised the per-request question limit from 200 to 400. A single `POST /v1/decisions` request can carry several independent questions; questions that depend on each other must go in separate requests. `score` returns the probability-weighted average of the level indices.
 
-**How `confidence` is computed and how the per-option distribution is produced have not been disclosed.** Speed is backed only by vendor figures — "about 10x faster than the Responses API" and 150ms (a DevDay slide) — while p50/p95, rate limits, and the maximum number of options are unpublished. Any question can come back as a `refusal`, a behavior Jev does not have, so automated pipelines must treat refusals as a separate branch. Besides text it accepts image input, and a guide for calling Decisions from GPT-Live voice sessions was released alongside it.
+**How `confidence` is computed and how the per-option distribution is produced have not been disclosed.** Speed is backed only by vendor figures — "about 10x faster than the Responses API" and 150ms (a DevDay slide) — while the official guide states neither p50/p95 latency nor the maximum number of options for `choice`. Any question can come back as a `refusal`, a behavior Jev does not have, so automated pipelines must treat refusals as a separate branch. Besides text it accepts image input, and a guide for calling Decisions from GPT-Live voice sessions was released alongside it.
 
 ### Microsoft-Decision-1
 
@@ -210,3 +212,7 @@ A Decision Model is a component that replaces the "short judgment" calls scatter
 - Digital Today, "Microsoft joins decision-focused AI model race with Microsoft-Decision-1" (2026-10-09; performance figures are Microsoft's internal measurements) — [digitaltoday.co.kr](https://www.digitaltoday.co.kr/en/view/112711/microsoft-joins-decision-focused-ai-model-race-unveils-microsoft-decision-1)
 - systemonemodels.org, "Jev alternatives: open-source reproductions, local models and classifiers" — [systemonemodels.org](https://systemonemodels.org/examples/alternatives/) (community-curated — re-verify per-project figures in each repo)
 - Zhang et al. (2026), AnyJev — [github.com/nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev) (figures are the authors' own measurements; the gold labels of the typed-decisions benchmark are teacher-LLM outputs)
+- OpenAI (2026) "Build more responsive apps with the Decisions API" — [openai.com](https://openai.com/index/decisions-api/)
+- OpenAI "Decisions" guide — [developers.openai.com](https://developers.openai.com/api/docs/guides/decisions)
+- TypeSafe "Models" — [docs.typesafe.ai](https://docs.typesafe.ai/models)
+- TypeSafe "Box" — [docs.typesafe.ai](https://docs.typesafe.ai/primitives/box.md)

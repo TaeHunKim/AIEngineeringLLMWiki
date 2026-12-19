@@ -46,7 +46,7 @@ Practical order:
 
 ## The Shift in the Reasoning-Model Era
 
-Reasoning models like o1/o3, Claude Extended Thinking, and Gemini Deep Think perform CoT internally, so eliciting phrases like "think step by step" matter less, and the center of gravity is shifting toward API-level controls like thinking budgets. See [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] for details.
+Reasoning models like o1/o3, Claude Extended Thinking, and Gemini Deep Think perform CoT internally, so eliciting phrases like "think step by step" matter less, and the center of gravity is shifting toward API-level controls like thinking budgets. The principle is not to discard or edit the thinking/reasoning a reasoning model returns but to send it back unchanged on the next request (preserved thinking, append-only); on some models, changing the earlier history causes an error ([Anthropic docs](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [OpenAI docs](https://developers.openai.com/api/docs/guides/reasoning)). See [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] for details.
 
 ## Role in AI Engineering
 
@@ -54,3 +54,7 @@ Prompt Engineering is a means to adjust behavior without changing weights. The i
 
 ## Related Concepts
 [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]
+
+## Sources
+- Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
+- OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

@@ -104,21 +104,56 @@ result = Runner.run_sync(support_agent, "환불 어떻게 하나요?")
 Claude Code의 내부 하네스를 범용 SDK로 공개한 것. **Claude Code와 동일한 에이전트 루프**(파일 시스템 접근, 코드 실행, 서브에이전트 위임)를 자체 애플리케이션에 내장할 수 있다.
 
 ```python
-from claude_agent_sdk import ClaudeAgent, Subagent
+import asyncio
 
-agent = ClaudeAgent(
-    system_prompt="코드 리뷰를 수행하는 에이전트",
-    subagents=[
-        Subagent(name="security-reviewer", description="보안 취약점 검토 전담"),
-        Subagent(name="style-reviewer", description="코드 스타일 검토 전담"),
-    ],
-    session_store="./sessions",  # 세션 영속화 — 재개 가능
+from claude_agent_sdk import (
+    AgentDefinition,
+    ClaudeAgentOptions,
+    ClaudeSDKClient,
+    ResultMessage,
+    query,
 )
+
+options = ClaudeAgentOptions(
+    system_prompt="코드 리뷰를 수행하는 에이전트",
+    allowed_tools=["Read", "Grep", "Glob", "Agent"],  # Agent: subagent 위임 도구
+    agents={
+        "security-reviewer": AgentDefinition(
+            description="보안 취약점 검토 전담",
+            prompt="보안 취약점을 검토한다.",
+            tools=["Read", "Grep", "Glob"],
+        ),
+        "style-reviewer": AgentDefinition(
+            description="코드 스타일 검토 전담",
+            prompt="코드 스타일을 검토한다.",
+            tools=["Read", "Grep", "Glob"],
+        ),
+    },
+)
+
+
+async def main():
+    # query(): 단발성 작업
+    async for message in query(prompt="src/ 디렉터리를 리뷰해줘", options=options):
+        if isinstance(message, ResultMessage):
+            print(message.result)
+
+    # ClaudeSDKClient: multi-turn
+    async with ClaudeSDKClient(options=options) as client:
+        await client.query("src/ 디렉터리를 리뷰해줘")
+        async for message in client.receive_response():
+            print(message)
+        await client.query("가장 심각한 문제부터 정리해줘")
+        async for message in client.receive_response():
+            print(message)
+
+
+asyncio.run(main())
 ```
 
 **특징**:
 - **Subagents**: 컨텍스트를 분리한 채로 위임되는 하위 에이전트 — 메인 에이전트의 컨텍스트 창을 오염시키지 않음
-- **Session Store**: 파일 기반 세션 저장 — 프로세스가 죽어도 정확한 지점에서 재개 (→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 durable execution과 같은 문제의식)
+- **Session**: 대화 transcript가 로컬에 자동 저장되어 `resume`·`continue_conversation`·`fork_session`으로 이어서 실행한다. 다른 호스트에서 재개하려면 `session_store` adapter로 외부 저장소에 mirroring한다 (→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 durable execution과 같은 문제의식)
 - Claude Code가 실전에서 검증한 "하네스" 설계를 그대로 재사용 가능
 
 ## 경량·타입 안전·분산 런타임 생태계
@@ -177,6 +212,8 @@ Agent Frameworks는 에이전트 설계의 "언어"에서 "제품"으로의 전�
 - OpenAI "New tools for building agents" — [openai.com](https://openai.com/index/new-tools-for-building-agents/)
 - OpenAI Agents SDK 문서 — [openai.github.io/openai-agents-python](https://openai.github.io/openai-agents-python/)
 - Anthropic "Claude Agent SDK" — [docs.claude.com](https://docs.claude.com/en/api/agent-sdk/overview)
+- Anthropic "Subagents in the SDK" — [code.claude.com](https://code.claude.com/docs/en/agent-sdk/subagents)
+- Anthropic "Work with sessions" — [code.claude.com](https://code.claude.com/docs/en/agent-sdk/sessions)
 - Pydantic AI 공식 문서 — [ai.pydantic.dev](https://ai.pydantic.dev)
 - Agno 공식 문서 — [docs.agno.com](https://docs.agno.com)
 - Mastra 공식 문서 — [mastra.ai/docs](https://mastra.ai/docs)

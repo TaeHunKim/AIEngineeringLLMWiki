@@ -46,7 +46,7 @@ Prompt Engineering: 입력 텍스트 변경 (비용 낮음, 즉시 적용)
 
 ## Reasoning 모델 시대의 변화
 
-o1/o3, Claude Extended Thinking, Gemini Deep Think 같은 reasoning 모델은 CoT를 내부적으로 수행하므로, "단계별로 생각해" 같은 유도 문구의 역할이 줄어들고 thinking budget 같은 API 파라미터 제어로 무게중심이 옮겨가고 있다. 자세한 내용은 [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] 참고.
+o1/o3, Claude Extended Thinking, Gemini Deep Think 같은 reasoning 모델은 CoT를 내부적으로 수행하므로, "단계별로 생각해" 같은 유도 문구의 역할이 줄어들고 thinking budget 같은 API 파라미터 제어로 무게중심이 옮겨가고 있다. reasoning 모델이 반환한 thinking/reasoning은 버리거나 고치지 말고 그대로 다음 요청에 돌려주는 것(preserved thinking, append-only)이 원칙이며, 일부 모델은 앞선 히스토리를 바꾸면 오류를 낸다([Anthropic 문서](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), [OpenAI 문서](https://developers.openai.com/api/docs/guides/reasoning)). 자세한 내용은 [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] 참고.
 
 ## AI Engineering에서의 역할
 
@@ -54,3 +54,7 @@ Prompt Engineering은 가중치 변경 없이 동작을 조정하는 수단이�
 
 ## 관련 개념
 [[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Loop_Engineering/Continuous_Optimization]]
+
+## 출처
+- Anthropic "Preserved thinking" — [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
+- OpenAI "Reasoning models" — [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning)

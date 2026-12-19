@@ -11,11 +11,11 @@ order: 3
 ## 왜 필요한가?
 
 ```
-Llama 3 70B 파라미터 기준:
+70B 파라미터 모델(Llama 3 계열) 기준, weight만 계산:
   FP32  : 70B × 4bytes = 280 GB  (불가능)
   FP16  : 70B × 2bytes = 140 GB  (A100 2장)
   INT8  : 70B × 1byte  = 70 GB   (A100 1장)
-  INT4  : 70B × 0.5byte = 35 GB  (RTX 4090 가능)
+  INT4  : 70B × 0.5byte = 35 GB  (RTX 4090 24GB 1장에는 안 들어감)
 ```
 
 ## 양자화 유형
@@ -124,3 +124,4 @@ Quantization은 Compression & Optimization 레이어의 핵심 도구로, **배�
 - Frantar et al. (2022) "GPTQ: Accurate Post-Training Quantization" — [arXiv:2210.17323](https://arxiv.org/abs/2210.17323)
 - Cast AI "LLM Quantization Methods: GPTQ, AWQ, GGUF" — [cast.ai](https://cast.ai/blog/demystifying-quantizations-llms/)
 - Microsoft "A practical guide to INT4 quantization for SLMs" — [Medium](https://medium.com/data-science-at-microsoft/a-practical-guide-to-int4-quantization-for-slms-gptq-vs-awq-olive-and-real-world-results-2f63d6963d1d)
+- NVIDIA "GeForce RTX 4090" specifications — [nvidia.com](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)

@@ -35,14 +35,14 @@ Context Engineering = 이 공간을 가장 유용하게 채우는 기술
 ```
 1. 무엇을 넣을까?      → Retrieval Strategies (RAG / GraphRAG / SQL RAG)로 관련 정보 검색
 2. 어떻게 압축할까?   → Context Compression으로 토큰 절약
-3. 어떻게 기억할까?   → Memory & Semantic Cache
+3. 어떻게 기억할까?   → LLM_Memory · Semantic_Cache
 4. 어떤 순서로?       → "Lost in the Middle" 문제 회피 (→ Lost_in_the_Middle)
 5. 루프 전체를 어떻게? → 장기 실행 에이전트의 Context Rot 대응 (→ Agentic_Context_Management)
 ```
 
 ## AI Engineering에서의 역할
 
-Context Engineering은 **LLM의 즉각적 성능을 결정하는 계층**이다. 파인튜닝 없이도 올바른 컨텍스트 구성만으로 성능을 2-3배 향상시킬 수 있다. RAG 아키텍처 설계가 이 계층의 핵심 실무다.
+Context Engineering은 **LLM의 즉각적 성능을 결정하는 계층**이다. 파인튜닝 없이도 올바른 컨텍스트 구성만으로 성능을 개선할 수 있다. RAG 아키텍처 설계가 이 계층의 핵심 실무다.
 
 ## 관련 개념
 [[AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt Engineering]] · [[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]]
