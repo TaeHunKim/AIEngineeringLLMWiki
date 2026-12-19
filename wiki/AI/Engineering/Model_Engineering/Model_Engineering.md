@@ -25,13 +25,17 @@ flowchart LR
     subgraph AE["Architecture & Efficiency"]
         TOK["Tokenization"] --> ARCH["Dense / MoE<br/>롱컨텍스트"] --> Q["Quantization"]
     end
+    subgraph RR["Reasoning & RL"]
+        RLT["RL 학습"] --> VER["Reward · Verifier"] --> TTC["Test-Time Compute"]
+    end
     MT --> TT
-    TT --> AE
+    TT --> RR
+    RR --> AE
 ```
 
 ## 하위 문서
 
-세 하위 카테고리로 나뉜다. **모델 유형**은 출력 형태(토큰/벡터/판정)에 따른 모델 분류, **학습·조정**은 그 가중치를 만들고 바꾸는 방법, **아키텍처·효율**은 구조적 선택으로 용량과 비용을 결정하는 방법을 다룬다.
+네 하위 카테고리로 나뉜다. **모델 유형**은 출력 형태(토큰/벡터/판정)에 따른 모델 분류, **학습·조정**은 그 가중치를 만들고 바꾸는 방법, **추론·강화학습**은 추론 능력을 만드는 학습과 추론 시점 연산, **아키텍처·효율**은 구조적 선택으로 용량과 비용을 결정하는 방법을 다룬다.
 
 ### 모델 유형
 
@@ -56,7 +60,15 @@ flowchart LR
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi 계열 |
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse |
 | [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Task Arithmetic, TIES, DARE, SLERP, MergeKit 기반 Zero-Training 모델 병합 |
+
+### 추론·강화학습
+
+| 문서 | 내용 |
+|------|------|
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning_and_RL]] | 카테고리 개요 |
 | [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 검증 가능 보상 환경, Gymnasium 계보, Verifier 설계 |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | Parallel/Sequential/Search 스케일링, Compute-Optimal 배분 |
 
 ### 아키텍처·효율
 

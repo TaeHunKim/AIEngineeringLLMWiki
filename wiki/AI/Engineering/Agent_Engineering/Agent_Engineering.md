@@ -7,7 +7,7 @@ nav_order: 40
 
 ## 개요
 
-**Agent Engineering**은 LLM을 단순한 텍스트 생성기가 아닌 **자율적으로 목표를 추구하는 시스템**으로 설계하는 기술이다. Lilian Weng (OpenAI, 2023)의 정의에 따르면 Planning·Memory·Tools 3기둥이며, 2026년 5월 업데이트에서 **Deployment**가 4번째 핵심 요소로 추가됐다.
+**Agent Engineering**은 LLM을 단순한 텍스트 생성기가 아닌 **자율적으로 목표를 추구하는 시스템**으로 설계하는 기술이다. Lilian Weng(OpenAI, 2023)은 에이전트를 Planning·Memory·Tools 3기둥으로 정의했고, Google의 [[AI/sources/Introduction_to_Agents|Introduction_to_Agents]] 백서는 **Deployment**를 4번째 요소로 더해 설명한다. 이 계층은 에이전트가 어떻게 생각하고 협업하는가를 다룬다.
 
 ```mermaid
 flowchart LR
@@ -24,13 +24,13 @@ flowchart LR
 
 ## 하위 문서
 
-에이전트 설계 지식은 네 갈래로 나뉜다. **기법·패턴**은 어떤 에이전트에도 재사용되는 구성 요소이고, **인프라·운영**은 에이전트를 만들고 배포하고 관측하는 기반이며, **적용 사례**는 이 둘이 특정 도메인에서 조합된 시스템 유형이다.
+에이전트 설계 지식은 네 갈래로 나뉜다. **기초**는 에이전트의 구성 요소와 아키텍처 선택, **기법·패턴**은 어떤 에이전트에도 재사용되는 구성 요소, **프레임워크**는 이를 구현하는 라이브러리와 SDK, **적용 사례**는 특정 도메인에서 조합된 시스템 유형이다. 에이전트를 실행하는 스캐폴드는 [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]], 배포·운영 인프라는 [[AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]이 다룬다.
 
 ### 기초
 
 | 문서 | 내용 |
 |------|------|
-| [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars\|Agent_Core_Pillars]] | Planning/Memory/Tools/**Deployment** 4기둥 (Weng 2023 + 2026년 5월) |
+| [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars\|Agent_Core_Pillars]] | Planning/Memory/Tools/**Deployment** 4기둥 (Weng 2023 + Deployment) |
 | [[AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent_Architectures]] | Single/Orchestrator/Router/Multi-Agent/**Long-running** |
 
 ### 기법·패턴
@@ -39,22 +39,21 @@ flowchart LR
 |------|------|
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques\|Agent_Techniques]] | 카테고리 개요 |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns\|Workflow_Patterns]] | 5가지 워크플로 패턴(chaining/routing/parallelization/orchestrator-workers/evaluator-optimizer) |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|ReAct_Pattern]] | Thought-Action-Observation 루프 (Yao, 2022) |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection\|Planning_and_Reflection]] | Plan-and-Solve, Reflexion (NeurIPS 2023) |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] | 기억 추출·갱신·충돌·삭제 lifecycle, provenance와 사용자 격리 |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | 조정 패턴, 통신 프로토콜, 실패 모드(MASFT/MAST/Groupthink) |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology\|Multi_Agent_Topology]] | 노드·엣지 유형, 동적 라우팅, 조직 그래프 거버넌스 |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent_Skills_and_Protocols]] | Agent Skills(SKILL.md·progressive disclosure), MCP, A2A, AG-UI, A2UI, Agentic Commerce(ACP·UCP·AP2) |
 
-### 인프라·운영
+### 프레임워크
 
 | 문서 | 내용 |
 |------|------|
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure\|Agent_Infrastructure]] | 카테고리 개요 |
-| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
-| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity·인가(JIT, NIST NCCoE), Simulation |
-| [[AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | AgentOps 방법론 3 Pillars, agentops.ai 플랫폼, 도구 비교 (LangSmith/Langfuse/Braintrust 등) |
-| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | 3단계 평가 레이어, Agent Workbench 7가지 표면 |
-| [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] | 격리 스펙트럼(container/gVisor/microVM), E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy |
-| [[AI/Engineering/Harness_Engineering/Durable_Execution\|Durable_Execution]] | 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | 프레임워크 비교와 선택 기준 — Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI 등 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, checkpoint·재개 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 인덱싱-질의 파이프라인, Workflows |
 
 ### 적용 사례
 
@@ -104,4 +103,4 @@ flowchart LR
 Agent Engineering은 **AI 자동화의 최전선**이다. 반복적인 지식 노동(리서치, 코드 작성, 데이터 분석)을 자율적으로 처리하는 시스템을 만들며, AI Engineering 스택의 "두뇌" 역할을 한다.
 
 ## 관련 개념
-[[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
+[[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]

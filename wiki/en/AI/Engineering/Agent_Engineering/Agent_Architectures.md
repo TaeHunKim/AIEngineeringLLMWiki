@@ -1,5 +1,6 @@
 ---
 order: 2
+aliases: ["en/ai/engineering/flow_engineering/flow_engineering", "en/ai/engineering/flow_engineering/linear_flow/linear_flow", "en/ai/engineering/flow_engineering/graph_flow/graph_flow"]
 ---
 
 # Agent Architectures
@@ -7,6 +8,29 @@ order: 2
 ## Overview
 
 How an agent system is structured greatly affects its performance, cost and stability. This page is an **architecture selection guide** — it summarizes the structure and selection criteria for Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent and Long-running Agent, and leaves detailed implementation of each pattern to [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] (workflow patterns), [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] (single-agent loop) and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] (collaboration and failure modes).
+
+## Choosing Workflow or Agent
+
+Before choosing an architecture, first decide **who determines the next step**. Fix the segments whose steps can be enumerated in advance as **deterministic workflows** (linear/DAG) where code owns the flow, and place conditional graphs or agent loops only in segments where the next step is known only at run time. Mixing both in one system is common.
+
+```mermaid
+flowchart TD
+    T{Nature of the task segment} -->|"Fixed steps and order"| WF["Deterministic workflow<br/>linear · DAG"]
+    T -->|"Branching or retry on results"| CG["Conditional graph<br/>explicit state transitions"]
+    T -->|"Next step decided at run time"| AG["Agent loop"]
+    CG --> R{Additional requirements}
+    AG --> R
+    R -->|"Resume after interruption, long waits"| DE["Checkpoint · Durable Execution"]
+    R -->|"Irreversible actions"| HITL["Human-in-the-Loop approval"]
+```
+
+| Aspect | Deterministic workflow | Graph / agent |
+|------|------|------|
+| Flow | Fixed order | Branches and cycles |
+| Debugging and cost prediction | Easy | Hard |
+| Typical cases | RAG QA, summarization, extraction and transformation | Verify-then-retry, approval steps, dynamic tool choice |
+
+The vocabulary of patterns is in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]], expressing state transitions in code in [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]], and failure recovery and long waits in [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]].
 
 ## 1. Single Agent
 

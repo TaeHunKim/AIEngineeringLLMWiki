@@ -1,6 +1,6 @@
 ---
 order: 1
-aliases: ["ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns"]
+aliases: ["ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns", "ai/engineering/flow_engineering/graph_flow/cyclic_flows"]
 ---
 
 # Anthropic's Workflow Patterns (워크플로 패턴)
@@ -74,6 +74,29 @@ def evaluator_optimizer(task: str, proposer, evaluator, max_iter: int = 5) -> st
         proposal = proposer(task, feedback=verdict.feedback)
     return proposal  # 최대 반복 도달
 ```
+
+### 종료 조건과 무한 루프 방지
+
+평가 후 재생성(Evaluate-and-Retry), 자기 수정(Self-Correction), 도구 호출 루프처럼 **순환이 있는 흐름은 종료 조건이 반드시 필요하다.** 평가자의 통과 판정 하나에만 의존하면 통과하지 못하는 입력에서 비용이 계속 쌓인다.
+
+```python
+MAX_ITERATIONS = 10
+
+def should_continue(state) -> str:
+    if state["passed"]:                          # 성공 조건
+        return "done"
+    if state["iterations"] >= MAX_ITERATIONS:    # 반복 상한
+        return "escalate"
+    if state["total_tokens"] > BUDGET_TOKENS:    # 예산 상한
+        return "escalate"
+    if state["last_output"] == state["output"]:  # 진전 없음
+        return "escalate"
+    return "retry"
+```
+
+- 상한에 닿은 경우는 성공과 구분해 사람에게 넘기거나 실패로 기록한다.
+- 반복 횟수와 토큰 사용량은 state에 누적해 사이클마다 확인한다.
+- 재시도에는 평가자의 구체적 지적이나 테스트 출력 같은 새 정보를 넣는다. 같은 입력을 반복하면 같은 실패가 나온다.
 
 ## 5가지 패턴 요약
 

@@ -18,7 +18,8 @@ order: 0
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi series, On-Policy (GKD) |
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse |
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Task Arithmetic, TIES, DARE, SLERP, zero-training merging with MergeKit |
-| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
+
+Reward models and verifiers, RL environments, and test-time compute are covered in [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL|Reasoning and RL]].
 
 ## Related Concepts
 [[en/AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model Types]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture and Efficiency]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]

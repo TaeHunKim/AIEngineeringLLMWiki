@@ -18,4 +18,4 @@ aliases: ["ai/engineering/harness_engineering/alignment_and_governance/alignment
 | [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance\|AI_Governance_and_Compliance]] | RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드 |
 
 ## 관련 개념
-[[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Harness Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Safety|Harness Safety]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Evaluation|Harness Evaluation]]
+[[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Safety|Safety]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Evaluation|Evaluation]]

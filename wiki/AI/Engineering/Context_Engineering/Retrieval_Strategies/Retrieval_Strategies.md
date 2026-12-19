@@ -14,8 +14,8 @@ flowchart TD
     A[사용자 질문] --> B{Retrieval Strategy 선택}
     B -->|"비정형 텍스트 문서"| C[RAG]
     B -->|"복잡한 관계·전역 분석"| D[GraphRAG]
-    B -->|"정형 DB 조회 집계·필터"| E["NL2SQL + SQL RAG"]
-    B -->|"복합 정형+비정형"| F["Hybrid (SQL RAG + RAG)"]
+    B -->|"정형 DB 조회 집계·필터"| E[NL2SQL]
+    B -->|"복합 정형+비정형"| F["Hybrid RAG (SQL + Vector)"]
     B -->|"코드베이스·실시간 파일 트리"| H["Agentic Search (grep/LSP)"]
     C --> G["검색 결과 → LLM 컨텍스트 주입 → 최종 응답"]
     D --> G
@@ -24,7 +24,7 @@ flowchart TD
     H --> G
 ```
 
-## 5가지 핵심 전략
+## 4가지 핵심 전략
 
 ### 1. RAG (Retrieval-Augmented Generation)
 
@@ -69,21 +69,7 @@ Knowledge Graph의 구조적 관계와 커뮤니티 클러스터를 활용해 �
 
 ---
 
-### 4. SQL RAG
-
-SQL을 검색 메커니즘으로 활용하는 RAG 아키텍처 패턴. NL2SQL을 포함하며, 벡터 RAG와 결합한 Hybrid 아키텍처로 확장 가능.
-
-```
-적합 데이터: 정형 + 비정형 혼합 엔터프라이즈 데이터
-적합 질문: 수치 분석 + 문서 참조가 동시에 필요한 복합 질문
-검색 방식: SQL 실행 + 벡터 검색 (Hybrid)
-```
-
-→ 상세: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]
-
----
-
-### 5. Agentic Search & Code Retrieval
+### 4. Agentic Search & Code Retrieval
 
 사전 벡터 인덱싱 없이 에이전트가 `ripgrep`·`glob`·AST/LSP 도구를 반복 호출해 실시간 파일시스템·코드베이스를 능동 탐색하는 전략.
 
@@ -103,7 +89,7 @@ SQL을 검색 메커니즘으로 활용하는 RAG 아키텍처 패턴. NL2SQL을
 |------------|----------|----------|------|
 | 비정형 문서 (PDF, 텍스트) | 사실 검색, 설명 | **RAG** | GraphRAG |
 | 비정형 문서 | 전역 요약, 엔티티 관계 | **GraphRAG** | RAG |
-| 정형 DB (수치, 트랜잭션) | 집계, 필터, 랭킹 | **SQL RAG + NL2SQL** | — |
+| 정형 DB (수치, 트랜잭션) | 집계, 필터, 랭킹 | **NL2SQL** | — |
 | 정형 DB | 단순 조회 | **NL2SQL** | — |
 | 정형 + 비정형 혼합 | 복합 분석 | **Hybrid (SQL + Vector)** | — |
 | 지식 그래프 / 온톨로지 | 관계 추론 | **GraphRAG** | RAG |
@@ -113,8 +99,7 @@ SQL을 검색 메커니즘으로 활용하는 RAG 아키텍처 패턴. NL2SQL을
 
 ```mermaid
 flowchart LR
-    RAG["RAG<br/>구축 쉬움<br/>텍스트 전용"] --> SR["SQL RAG<br/>DB 스키마 이해 필요<br/>정확한 수치"]
-    SR --> NL["NL2SQL<br/>Schema Linking<br/>정확도 관리"]
+    RAG["RAG<br/>구축 쉬움<br/>텍스트 전용"] --> NL["NL2SQL<br/>Schema Linking<br/>정확한 수치"]
     NL --> GR["GraphRAG<br/>고비용 인덱싱<br/>강력한 분석"]
     GR --> HY["Hybrid<br/>운영 복잡도 최고<br/>커버리지 최고"]
 ```
@@ -128,7 +113,7 @@ flowchart LR
 flowchart TD
     Q[질문] --> R[Router Agent]
     R -->|"문서 질문"| A[RAG 실행]
-    R -->|"수치 질문"| B[SQL RAG 실행]
+    R -->|"수치 질문"| B[NL2SQL 실행]
     R -->|"관계 질문"| C[GraphRAG 실행]
     R -->|"복합 질문"| D[여러 전략 병렬 실행 후 결합]
 ```
@@ -153,7 +138,6 @@ flowchart TD
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | OWL, 도메인 온톨로지 |
 | | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | 에이전트 기반 지식 그래프 자동 구축 파이프라인 |
 | **NL2SQL** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]] | Text-to-SQL 파이프라인, 벤치마크, 최신 기법 |
-| **SQL RAG** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG\|SQL RAG]] | 정형 데이터 RAG, Hybrid 아키텍처 |
 | **Agentic Search** | [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval\|Agentic Search & Code Retrieval]] | 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교 |
 
 벡터·그래프 검색 전략의 품질은 임베딩 모델의 표현력에 상한이 걸린다. 임베딩·리랭커 모델 자체의 아키텍처와 선택 기준은 [[AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]]·[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]]에서 다룬다.

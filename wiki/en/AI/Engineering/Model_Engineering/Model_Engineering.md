@@ -25,13 +25,17 @@ flowchart LR
     subgraph AE["Architecture & Efficiency"]
         TOK["Tokenization"] --> ARCH["Dense / MoE<br/>Long Context"] --> Q["Quantization"]
     end
+    subgraph RR["Reasoning & RL"]
+        RLT["RL training"] --> VER["Reward · Verifier"] --> TTC["Test-Time Compute"]
+    end
     MT --> TT
-    TT --> AE
+    TT --> RR
+    RR --> AE
 ```
 
 ## Sub-documents
 
-It is divided into three subcategories. **Model Types** covers model classification based on output format (token/vector/judgment), **Training & Tuning** covers methods for creating and modifying weights, and **Architecture & Efficiency** covers methods for determining capacity and cost through structural choices.
+The documents fall into four subcategories. **Model Types** classifies models by output form (tokens, vectors, decisions), **Training and Tuning** covers how those weights are built and changed, **Reasoning and RL** covers the training that produces reasoning ability and inference-time compute, and **Architecture and Efficiency** covers how structural choices determine capacity and cost.
 
 ### Model Types
 
@@ -56,7 +60,15 @@ It is divided into three subcategories. **Model Types** covers model classificat
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation\|Model_Distillation]] | Teacher-Student, DistilBERT/Phi series |
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation\|Synthetic_Data_and_Curation]] | Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse |
 | [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging\|Model_Merging]] | Zero-training model merging with Task Arithmetic, TIES, DARE, SLERP, MergeKit |
+
+### Reasoning and RL
+
+| Document | Contents |
+|------|------|
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL\|Reasoning and RL]] | Category overview |
 | [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers\|Reward_Models_and_Verifiers]] | ORM/PRM/GenRM, RLVR → Rubrics as Rewards, reward hacking, RewardBench 2 |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Verifiable reward environments, Gymnasium lineage, verifier design |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test-Time Compute Scaling]] | Parallel/Sequential/Search scaling, compute-optimal allocation |
 
 ### Architecture and Efficiency
 

@@ -7,7 +7,7 @@ nav_order: 40
 
 ## Overview
 
-**Agent Engineering** is the discipline of designing LLMs not as mere text generators, but as **systems that autonomously pursue goals**. Per Lilian Weng's (OpenAI, 2023) definition, agents rest on three pillars — Planning, Memory, and Tools — with **Deployment** added as the fourth core element in the May 2026 update.
+**Agent Engineering** is the practice of designing LLMs not as simple text generators but as **systems that autonomously pursue goals**. Lilian Weng (OpenAI, 2023) defined agents by three pillars — Planning, Memory, and Tools — and Google's [[en/AI/sources/Introduction_to_Agents|Introduction to Agents]] whitepaper adds **Deployment** as a fourth element. This layer covers how agents think and collaborate.
 
 ```mermaid
 flowchart LR
@@ -22,15 +22,15 @@ flowchart LR
     DEPLOY["Deployment infrastructure<br/>sustains the entire cycle in production"] -.-> agent
 ```
 
-## Sub-documents
+## Documents
 
-Agent design knowledge splits into four groups. **Techniques & Patterns** are building blocks reusable across any agent; **Infrastructure & Operations** is the foundation for building, deploying, and observing agents; **Applications** are system types where both come together in a specific domain.
+Knowledge of agent design falls into four groups. **Foundations** are the components of an agent and the choice of architecture, **techniques and patterns** are building blocks reusable in any agent, **frameworks** are the libraries and SDKs that implement them, and **applications** are system types combining them in particular domains. The scaffold that executes agents is covered by [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]], and deployment and operations infrastructure by [[en/AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]].
 
 ### Foundations
 
 | Document | Content |
 |------|------|
-| [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars\|Agent Core Pillars]] | Planning/Memory/Tools/**Deployment** 4 pillars (Weng 2023 + May 2026) |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars\|Agent Core Pillars]] | Planning/Memory/Tools/**Deployment** 4 pillars (Weng 2023 + Deployment) |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Architectures\|Agent Architectures]] | Single/Orchestrator/Router/Multi-Agent/**Long-running** |
 
 ### Techniques/Patterns
@@ -39,22 +39,21 @@ Agent design knowledge splits into four groups. **Techniques & Patterns** are bu
 |------|------|
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques\|Agent_Techniques]] | Category Overview |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns\|Workflow_Patterns]] | 5 Workflow Patterns (chaining/routing/parallelization/orchestrator-workers/evaluator-optimizer) |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|ReAct Pattern]] | Thought-Action-Observation loop (Yao, 2022) |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection\|Planning_and_Reflection]] | Plan-and-Solve, Reflexion (NeurIPS 2023) |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] | Memory Extraction/Update/Conflict/Deletion lifecycle, provenance and user isolation |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | Coordination Patterns, Communication Protocols, Failure Modes (MASFT/MAST/Groupthink) |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology\|Multi-Agent Topology]] | Node and edge types, dynamic routing, organizational graph governance |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols\|Agent_Skills_and_Protocols]] | Agent Skills(SKILL.md·progressive disclosure), MCP, A2A, AG-UI, A2UI, Agentic Commerce(ACP·UCP·AP2) |
 
-### Infrastructure & Operations
+### Frameworks
 
-| Document | Content |
+| Document | Contents |
 |------|------|
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure\|Agent_Infrastructure]] | Category overview |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
-| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity & authorization (JIT, NIST NCCoE), Simulation |
-| [[en/AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | 3 Pillars methodology, agentops.ai platform, tool comparison (LangSmith/Langfuse/Braintrust, etc.) |
-| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Eval-Driven Development & Agent Workbench]] | 3-stage evaluation layers, 7 Agent Workbench surfaces |
-| [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] | Isolation spectrum (container/gVisor/microVM), E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy |
-| [[en/AI/Engineering/Harness_Engineering/Durable_Execution\|Durable Execution]] | Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent Frameworks]] | Framework comparison and selection — Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI and others |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent and Middleware |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, checkpoint and resume |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | Indexing-query pipeline, Workflows |
 
 ### Applications
 
@@ -104,4 +103,4 @@ flowchart LR
 Agent Engineering is the **frontier of AI automation**. It builds systems that autonomously handle repetitive knowledge work (research, code writing, data analysis), serving as the "brain" of the AI Engineering stack.
 
 ## Related Concepts
-[[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
+[[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]

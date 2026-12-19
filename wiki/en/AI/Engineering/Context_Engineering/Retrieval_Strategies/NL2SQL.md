@@ -1,5 +1,6 @@
 ---
-order: 3
+order: 4
+aliases: ["en/ai/engineering/context_engineering/retrieval_strategies/sql_rag"]
 ---
 
 # NL2SQL (Natural Language to SQL)
@@ -126,7 +127,7 @@ Exposing raw DB tables (hundreds of DDLs) directly to an LLM repeatedly causes t
 
 - **Text-to-Metric**: Instead of having the LLM write complex `JOIN`/`GROUP BY` SQL directly, the task becomes a **Tool Use** call selecting from predefined metric, dimension, and filter schemas (YAML/JSON) in the Semantic Layer.
 - **Deterministic SQL Compilation**: The Semantic Layer engine compiles the selected metric combination into verified SQL, guaranteeing consistent numbers and join paths for the same metric.
-- **Separation of Roles**: While `NL2SQL` focuses on natural-language-to-query accuracy, Schema Linking, and Semantic Layer mapping, the production system architecture combining it with unstructured vector search and routing/hybrid retrieval is covered in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL_RAG]].
+- **Separation of Roles**: `NL2SQL` covers natural-language-to-query accuracy, Schema Linking, and Semantic Layer mapping. Routing and combining SQL results with unstructured vector search is covered in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]].
 
 ## Benchmarks
 
@@ -189,15 +190,19 @@ Exposing raw DB tables (hundreds of DDLs) directly to an LLM repeatedly causes t
 6. Complex aggregation/analysis queries
    - Accuracy drops sharply on Window Functions, CTEs, complex subqueries
    - ~73% accuracy on BIRD Dev — still 30% errors
+
+7. Large result sets
+   - Millions of rows returned into the context exceed the limit
+   - Solution: enforce LIMIT, steer toward aggregate queries first
 ```
 
 ## Role in AI Engineering
 
-NL2SQL is the **core of Retrieval Strategy for structured data**. It is essential for BI Chatbots and data analysis agents that provide natural language access to enterprise ERP, CRM, and data warehouses. Combined with [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]], it enables building Hybrid systems that simultaneously leverage vector search (unstructured knowledge) + SQL search (structured data).
+NL2SQL is the **core of Retrieval Strategy for structured data**. It is essential for BI Chatbots and data analysis agents that provide natural language access to enterprise ERP, CRM, and data warehouses. For using vector search (unstructured knowledge) together with SQL search (structured data), see the Vector + SQL section of [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]].
 
 ## Related Concepts
 
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]
 
 ## Sources
 
@@ -216,3 +221,5 @@ NL2SQL is the **core of Retrieval Strategy for structured data**. It is essentia
 [7] Retrieval-Augmented NL2SQL Generation with Data-Centric Query Capsules (SIGIR-AP 2025) — [dl.acm.org/doi/10.1145/3767695.3769489](https://dl.acm.org/doi/10.1145/3767695.3769489)
 
 [8] BASE-SQL: A powerful open source Text-To-SQL baseline approach — [arxiv.org/pdf/2502.10739](https://arxiv.org/pdf/2502.10739)
+
+[9] dbt Labs, "dbt Semantic Layer & MetricFlow" — [docs.getdbt.com](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-semantic-layer)

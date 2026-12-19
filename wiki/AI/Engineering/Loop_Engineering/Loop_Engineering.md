@@ -7,16 +7,28 @@ nav_order: 80
 
 ## 개요
 
-**Loop Engineering**은 AI 시스템이 배포된 이후에도 **스스로 개선되는 사이클**을 설계하는 기술이다. "배포로 끝이 아니라 배포가 시작이다"라는 원칙 아래, 프로덕션 데이터를 다시 시스템 개선에 활용하는 피드백 루프를 구축한다.
+**Loop Engineering**은 AI 시스템이 배포된 이후에도 **계속 개선되는 사이클**을 설계하는 기술이다. "배포로 끝이 아니라 배포가 시작이다"라는 원칙 아래, 프로덕션 신호를 데이터·프롬프트·harness 개선으로 되돌리는 피드백 루프를 구축한다.
 
 ```mermaid
 flowchart TD
-    A[프로덕션 운영] -->|Observability| B["데이터 수집 & 품질 평가"]
-    B -->|"Data Flywheel / Self-Evolving Flywheel"| C["고품질 데이터 축적<br/>실제 + 합성"]
-    C -->|Continuous Optimization| D["DSPy(SIMBA/GEPA) / RLVR<br/>Test-Time Compute"]
-    D -->|"Runtime + Serving Optimization"| E["RouteLLM 라우팅 + Speculative Decoding 배포"]
-    E --> A
+    A["프로덕션 운영<br/>(Operations)"] -->|Observability| B["데이터 수집 & 품질 평가"]
+    B -->|"Data Flywheel"| C["고품질 데이터 축적<br/>실제 + 합성"]
+    C -->|Continuous Optimization| D["프롬프트·모델·harness 후보"]
+    D -->|"held-out 평가 · 배포 gate"| A
 ```
+
+배포·서빙·비용 인프라는 [[AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]이 다루며, 이 루프가 만든 후보는 그 배포 경로를 거쳐 프로덕션에 반영된다.
+
+## 용어 주석: 두 가지 "loop"
+
+"loop"는 두 가지를 가리킨다.
+
+| 구분 | 의미 | 주기 | 다루는 곳 |
+|---|---|---|---|
+| **에이전트 실행 루프** | 한 작업 안에서 모델이 추론 → tool 호출 → 관찰을 반복 | 초~시간 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|ReAct_Pattern]] · [[AI/Engineering/Harness_Engineering/Harness_Engineering\|Harness Engineering]] |
+| **개선 루프** | 여러 작업의 결과를 모아 시스템 자체를 바꿈 | 일~주 | 이 챕터 |
+
+업계 글에서 "loop engineering"은 실행 루프를 가리키기도 하므로 문맥으로 구분해야 한다. 여기서는 개선 루프를 뜻한다.
 
 ## 하위 문서
 
@@ -24,20 +36,10 @@ flowchart TD
 |------|------|
 | [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] | 자기 강화 데이터 사이클, Self-Evolving Flywheel, RLVR + 합성 데이터 |
 | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프 |
-| [[AI/Engineering/Operations_Engineering/Runtime_Optimization\|Runtime_Optimization]] | API 호출 측 최적화 — Semantic Cache, 모델 라우팅, 배칭, 스트리밍, 비용 제어 루프 |
-| [[AI/Engineering/Operations_Engineering/Production_Operations\|Production_Operations]] | AI 게이트웨이, 배포 전략, A/B 테스트, SRE/카오스 엔지니어링, FinOps |
-| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | RLVR 훈련을 위한 검증 가능한 보상 환경 — Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier, 보상 설계 |
 | [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses\|Self_Evolving_Harnesses]] | 가중치 고정 harness 진화 루프 — AHE, HarnessEvolve, RRSI, MOSS, 과적합·held-out 검증 |
-| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 비용 절감을 자율 판단·수행하는 워처 에이전트(Agentic FinOps) — 모델 라우팅, 작업 스크립트화, 컨텍스트 사용량 감사 (Loop Engineering의 특수화) |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing\|Complexity_Aware_Model_Routing]] | FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] | Agentic Compilation, Tool-Making, LOOP Skill Engine |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context_Usage_Auditing]] | 검색됐지만 안 쓰인 RAG 컨텍스트 감사, retrieval-K 자동 조정 |
-| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering\|Serving_Engineering]] | 서빙 엔진 내부 최적화 (Runtime_Optimization의 인프라 층위) — PagedAttention/RadixAttention, Speculative Decoding, 분산 서빙 |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals\|Inference_Internals]] | KV Cache, PagedAttention, Continuous Batching, Chunked Prefill, RadixAttention, FlashAttention |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding\|Speculative_Decoding]] | Draft 모델 기반 가속 — EAGLE-3, Medusa, n-gram/Prompt Lookup |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, 콜드 스타트 |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance |
-| &nbsp;&nbsp;└ [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | LiteRT-LM·Apple Foundation Models·llama.cpp/MLX, 온디바이스 에이전트, 클라우드-엣지 분할 |
+| [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors\|Loop_Networks_and_Anchors]] | 여러 개선 루프의 네트워크 — Work Graph vs Improvement Graph, 구조적 실패 모드, Anchor |
+
+개선 루프의 목표 지표를 비용으로 둔 자율 워처 패턴은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]]에 있다.
 
 ## 루프 없이는 무엇이 문제인가
 
@@ -58,4 +60,4 @@ Loop Engineering이 있으면:
 Loop Engineering은 **AI 시스템에 진화 능력을 부여하는 최상위 계층**이다. 데이터 플라이휠이 돌면 사용자 기반이 클수록 더 빠르게 개선되는 네트워크 효과가 발생한다. 이것이 AI 스타트업과 대형 플랫폼의 경쟁에서 핵심 해자(moat)가 된다.
 
 ## 관련 개념
-[[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Assurance_Engineering/Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|Assurance_Engineering/LLM_as_a_Judge]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|Model_Engineering/PEFT_LoRA_QLoRA]] · [[AI/Engineering/Graph_Engineering/Graph_Engineering|Graph Engineering (여러 loop의 네트워크로 확장)]]
+[[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Assurance_Engineering/Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|Assurance_Engineering/LLM_as_a_Judge]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Model_Engineering/RL_Environments]]

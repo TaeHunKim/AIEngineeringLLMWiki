@@ -3,63 +3,11 @@ order: 6
 aliases: ["ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench"]
 ---
 
-# Eval-Driven Development & Agent Workbench
+# Agent Workbench (에이전트 워크벤치)
 
 ## 개요
 
-에이전트가 데모에서는 통과하지만 프로덕션에서는 예측 못 한 방식으로 실패한다. 벤치마크는 "이 모델이 전반적으로 유능한가"에는 답하지만 "이 에이전트가 우리 제품에 맞는 결과를 내는가"에는 답하지 못한다. 이 문서는 두 가지 상호보완적 규율을 다룬다: **Eval-Driven Development**(평가를 개발 루프의 중심에 두는 방법론)와 **Agent Workbench**(에이전트가 신뢰할 수 있게 작업하기 위해 필요한 7가지 표면을 갖춘 실행 환경).
-
-## Eval-Driven Agent Development
-
-Anthropic의 지침: "단순한 프롬프트로 시작하고, 포괄적 평가로 최적화하며, 필요할 때만 멀티스텝 에이전트 시스템을 추가하라." 평가는 마지막 단계가 아니라 다른 모든 선택을 이끄는 **바깥쪽 루프(outer loop)**다.
-
-### 3단계 평가 레이어
-
-```
-1. Static Benchmarks (정적 벤치마크)
-   범용 능력 비교, 회귀 게이팅용
-   코드: SWE-bench Verified · 브라우징/데스크톱: WebArena, OSWorld
-   범용: GAIA · 도구 사용: BFCL V4
-   주의: 데이터 오염 — SWE-bench+ 연구에서 32.67% 해답 유출(solution leakage) 발견
-        → 항상 "Verified" 또는 감사된(audited) 점수를 보고할 것
-
-2. Custom Offline Evals (커스텀 오프라인 평가)
-   제품의 실제 형태에 맞춘 평가
-     - LLM-as-Judge (Langfuse, Phoenix, Opik)
-     - 실행 기반 (Execution-based): 패치를 실제 실행해 테스트 통과 확인
-     - 궤적 기반 (Trajectory-based): 정답 행동 순서와 비교
-       (OSWorld-Human 연구: 최상위 에이전트도 정답 대비 1.4~2.7배 더 많은 단계 소모)
-
-3. Online Evals (온라인/프로덕션 평가)
-     - 세션 리플레이 (Langfuse)
-     - 가드레일 트리거 알람 (→ Guardrail_Engineering)
-     - 스텝별 비용·지연시간 추적 (OTel 스팬 → Observability_and_Tracing)
-```
-
-### Evaluator-Optimizer 타이트 루프
-
-1. Proposer(제안자)가 출력 생성
-2. Evaluator(평가자)가 판정
-3. 평가자가 통과할 때까지 개선 반복
-
-[[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]]의 Self-Refine을 일반화한 형태이며, 신경 쓰는 어떤 에이전트 플로우든 이 루프로 감쌀 수 있다.
-
-### 2026년 실무 표준
-
-```
-✓ 평가 코드는 애플리케이션 코드 옆에 위치 (별도 저장소 아님)
-✓ 모든 PR마다 CI에서 자동 실행
-✓ 평가 점수로 머지 게이트 ("main 대비 5% 이상 회귀 시 머지 차단")
-✓ 모든 가드레일 규칙은 대응하는 평가 케이스를 가짐
-✓ 모든 학습된 규칙(Reflexion 반성, 워크플로 학습 규칙 등)은 대응하는 실패 케이스를 가짐
-```
-
-### 흔한 실패
-
-- **베이스라인 부재**: 마지막으로 알려진 정상 상태(last-known-good) 없이는 평가 결과를 해석할 수 없다
-- **근거 없는 LLM 판정자**: 판정자 LLM도 환각한다 → CRITIC 패턴처럼 외부 도구로 근거를 확인해야 함
-- **평가에 대한 과적합**: 평가 점수를 최적화하는 것이 실제 프로덕션 유용성과 괴리될 수 있음 → 케이스를 주기적으로 순환(rotate)
-- **불안정한(flaky) 평가**: 비결정적 케이스가 오탐 알람을 유발 → 시드 고정, 상태 스냅샷
+**Agent Workbench**는 에이전트가 신뢰할 수 있게 작업하기 위해 필요한 7가지 표면(지침, 상태, 범위, feedback, 검증, 리뷰, 인계)을 갖춘 실행 환경이다. 모델 주위의 이 표면이 빠지면, 유능한 모델도 무엇이 완료인지 추측하고 세션마다 처음부터 다시 시작한다. [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]의 구성요소 가운데 "작업"을 정의하고 기록하는 부분에 해당한다.
 
 ## Agent Workbench: 왜 유능한 모델도 실패하는가
 
@@ -128,7 +76,7 @@ Harvey: 하네스 최적화만으로 법률 에이전트 정확도 2배 이상 �
 
 ### 실행 도구: Workbench Pack
 
-Phase 14 캡스톤(31~42강)은 위 7가지 표면을 하나의 설치 가능한 디렉토리로 패키징한다:
+7가지 표면은 하나의 설치 가능한 디렉토리로 패키징할 수 있다:
 
 ```
 agent-workbench-pack/
@@ -154,34 +102,20 @@ agent-workbench-pack/
 
 **배포 형태**: (1) 디렉토리로 직접 복사(`cp -r`), (2) GitHub 템플릿 저장소로 fork, (3) SkillKit 같은 스킬 배포 채널로 `skillkit install agent-workbench-pack` 한 번에 여러 에이전트 도구에 설치.
 
-### 핵심 서브 레슨 요약 (14·31~14·41)
-
-| 레슨 | 핵심 내용 |
-|------|---------|
-| Instructions as Executable Constraints | 규칙을 산문이 아니라 검사 가능한 함수로 표현 |
-| Repo Memory and Durable State | 대화가 아니라 리포지토리 파일이 진실의 시스템 |
-| Initialization Scripts | 세션 시작 시 상태·스코프를 일관되게 로드 |
-| Scope Contracts and Task Boundaries | 허용/금지 파일 범위를 명시적 계약으로 |
-| Runtime Feedback Loops | 실제 명령 출력을 루프에 캡처(성공 환각 방지) |
-| Verification Gates | 결정론적 검증 함수, 실패 시 기본적으로 닫힘(fail closed) |
-| Reviewer Agent | 빌더와 다른 권한·역할을 가진 독립 2차 검토자 |
-| Multi-Session Handoff | 세션 종료 시 무엇이 남았는지 다음 세션에 전달 |
-
 ## Eval-Driven Development와 Workbench의 관계
 
-두 방법론은 상호 보완적이다: Eval-Driven Development가 "무엇이 성공인지 어떻게 측정할 것인가"를 다룬다면, Agent Workbench의 Verification Gate가 그 측정을 실제 실행 루프 안에 강제한다. Phase 14의 모든 레슨은 대응하는 평가 케이스를 만들어낸다 — 예를 들어 Reflexion(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]])은 "재시도 시 학습된 반성이 실제로 적용되는가"라는 평가 케이스를, 실패 모드([[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]])는 "탐지기가 알려진 실패를 태깅하는가"라는 케이스를 만든다.
+두 방법론은 상호 보완적이다. [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval_Driven_Development]]가 "무엇이 성공인지"를 정하면, Workbench의 Verification Gate가 그 측정을 실제 실행 루프 안에 강제한다. 각 표면은 대응하는 평가 케이스를 만들어낸다 — 예를 들어 Reflexion(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]])은 "재시도 시 학습된 반성이 실제로 적용되는가"라는 평가 케이스를, 실패 모드([[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]])는 "탐지기가 알려진 실패를 태깅하는가"라는 케이스를 만든다.
 
 ## AI Engineering에서의 역할
 
-Eval-Driven Development와 Agent Workbench는 "모델이 얼마나 똑똑한가"에서 "시스템이 얼마나 신뢰할 수 있는가"로 초점을 옮기는 2026년의 핵심 흐름이다. Terminal Bench·Vercel·Harvey의 사례가 보여주듯, 같은 모델이라도 하네스(워크벤치) 설계만으로 성공률이 극적으로 달라진다. 본 문서의 7가지 표면은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 실패 모드(MASFT/MAST)를 예방하는 구체적 엔지니어링 대응책이기도 하다 — 예를 들어 Verification Gate는 "Verification Gap" 실패를, Handoff는 "Coordination Failure"를 구조적으로 줄인다.
+Agent Workbench는 "모델이 얼마나 똑똑한가"에서 "시스템이 얼마나 신뢰할 수 있는가"로 초점을 옮기는 2026년의 핵심 흐름이다. Terminal Bench·Vercel·Harvey의 사례가 보여주듯, 같은 모델이라도 하네스(워크벤치) 설계만으로 성공률이 극적으로 달라진다. 본 문서의 7가지 표면은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 실패 모드(MASFT/MAST)를 예방하는 구체적 엔지니어링 대응책이기도 하다 — 예를 들어 Verification Gate는 "Verification Gap" 실패를, Handoff는 "Coordination Failure"를 구조적으로 줄인다.
 
 ## 관련 개념
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]]
 
 ## 출처
-- Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - LangChain "The Anatomy of an Agent Harness" — [blog.langchain.com](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 - MongoDB "The Agent Harness: Why the LLM Is the Smallest Part of Your Agent System" — [mongodb.com](https://www.mongodb.com/company/blog/technical/agent-harness-why-llm-is-smallest-part-of-your-agent-system)
 - Anthropic "Effective harnesses for long-running agents" — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - Martin Fowler / Böckeler, B. "Harness engineering for coding agent users" — [martinfowler.com](https://martinfowler.com/articles/harness-engineering.html)
-- AI Engineering from Scratch, Phase 14 · Lessons 30-42 (Eval-Driven Development, Agent Workbench 시리즈) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
+- AI Engineering from Scratch, Phase 14 · Lessons 31-42 (Agent Workbench 시리즈) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

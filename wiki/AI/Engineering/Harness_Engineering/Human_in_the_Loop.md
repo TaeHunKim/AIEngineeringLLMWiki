@@ -225,7 +225,7 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 HITL은 **에이전트 시스템의 안전 밸브**다. 완전 자동화와 안전성 사이의 균형을 잡아주며, 규제 산업(금융, 의료, 법률)에서 AI 자동화 도입을 가능하게 한다. Anthropic의 에이전트 안전 가이드라인에서도 위험 작업 전 인간 검토를 강력 권고한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic_Flows]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]
+[[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]
 
 ## 출처
 - LangChain 공식 "Making it easier to build HITL agents with interrupt" — [langchain.com](https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt)

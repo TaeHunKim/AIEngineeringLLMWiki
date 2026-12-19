@@ -6,7 +6,7 @@ order: 0
 
 ## Overview
 
-**Agent Applications** covers agent types where [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] and [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]] come together in a specific domain: coding, deep research, computer use and voice, long-running autonomous systems, background execution, payments and commerce, and security. Each document focuses on the constraints unique to its domain (permission model, citation verification, latency, etc.) and the combination of techniques that fits them.
+**Agent Applications** covers agent types where [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] and [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] come together in a specific domain: coding, deep research, computer use and voice, long-running autonomous systems, background execution, payments and commerce, and security. Each document focuses on the constraints unique to its domain (permission model, citation verification, latency, etc.) and the combination of techniques that fits them.
 
 ## Sub-documents
 
@@ -22,4 +22,4 @@ order: 0
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security Agents]] | Autonomous vulnerability discovery and patching with AIxCC, Big Sleep, Codex Security; GTIG 2026-11 automated attack report; dual-use governance |
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]

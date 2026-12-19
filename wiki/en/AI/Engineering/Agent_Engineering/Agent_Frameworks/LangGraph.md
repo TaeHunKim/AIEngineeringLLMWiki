@@ -70,10 +70,10 @@ A checkpoint saves the execution state of a thread. It is necessary to distingui
 
 ## Role in AI Engineering
 
-LangGraph is a state-based execution mechanism for Flow Engineering. It solves problems different from organizational-level Agent authority/budget design or knowledge graphs for retrieval.
+LangGraph is a state-based execution mechanism. It solves problems different from organizational-level Agent authority/budget design or knowledge graphs for retrieval.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic Flows]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]
 
 ## Sources
 - LangGraph, [Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart)

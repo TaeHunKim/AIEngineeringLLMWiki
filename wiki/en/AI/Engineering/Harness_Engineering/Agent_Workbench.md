@@ -3,63 +3,11 @@ order: 6
 aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/eval_driven_development_and_agent_workbench"]
 ---
 
-# Eval-Driven Development & Agent Workbench
+# Agent Workbench
 
 ## Overview
 
-Agents pass demos but fail in production in unexpected ways. Benchmarks answer "is this model generally capable?" but not "does this agent produce results fit for our product?" This document covers two complementary disciplines: **Eval-Driven Development** (methodology that places evaluation at the center of the development loop) and **Agent Workbench** (execution environment with 7 surfaces that agents need to work reliably).
-
-## Eval-Driven Agent Development
-
-Anthropic's guidance: "Start with simple prompts, optimize with comprehensive evaluation, and only add multi-step agent systems when needed." Evaluation is not the last step — it's the **outer loop** that drives every other choice.
-
-### 3-Layer Evaluation
-
-```
-1. Static Benchmarks
-   General capability comparison, regression gating
-   Code: SWE-bench Verified · Browsing/Desktop: WebArena, OSWorld
-   General: GAIA · Tool use: BFCL V4
-   Caution: Data contamination — SWE-bench+ research found 32.67% solution leakage
-            → Always report "Verified" or audited scores
-
-2. Custom Offline Evals
-   Evaluation tailored to your product's actual shape
-     - LLM-as-Judge (Langfuse, Phoenix, Opik)
-     - Execution-based: actually run patches and verify test passage
-     - Trajectory-based: compare against ground-truth action sequences
-       (OSWorld-Human research: top agents use 1.4~2.7x more steps than ground truth)
-
-3. Online Evals (Production Evaluation)
-     - Session replay (Langfuse)
-     - Guardrail trigger alerts (→ Guardrail Engineering)
-     - Per-step cost & latency tracking (OTel spans → Observability & Tracing)
-```
-
-### Evaluator-Optimizer Tight Loop
-
-1. Proposer generates output
-2. Evaluator judges it
-3. Iterate improvements until evaluator passes
-
-This is a generalization of Self-Refine from [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] — you can wrap any agent flow you care about in this loop.
-
-### 2026 Production Standards
-
-```
-✓ Eval code lives next to application code (not a separate repository)
-✓ Automatically runs in CI on every PR
-✓ Merge gate on eval scores ("block merge if >5% regression vs main")
-✓ Every guardrail rule has a corresponding eval case
-✓ Every learned rule (Reflexion reflection, workflow learning rules) has a corresponding failure case
-```
-
-### Common Failures
-
-- **No baseline**: Without a last-known-good state, eval results cannot be interpreted
-- **Ungrounded LLM judges**: Judge LLMs hallucinate too → verify with external tools like the CRITIC pattern
-- **Overfitting to evals**: Optimizing eval scores can diverge from actual production utility → rotate cases periodically
-- **Flaky evals**: Non-deterministic cases cause false alarms → fix seeds, state snapshots
+An **Agent Workbench** is an execution environment with the seven surfaces (instructions, state, scope, feedback, verification, review, handoff) that an agent needs to work reliably. Without these surfaces around the model, even a capable model guesses what "done" means and restarts from zero every session. Among the components of [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]], it is the part that defines and records "the task".
 
 ## Agent Workbench: Why Capable Models Still Fail
 
@@ -150,34 +98,20 @@ agent-workbench-pack/
 └── bin/install.sh
 ```
 
-### Key Sub-Lessons Summary (14·31~14·41)
-
-| Lesson | Key Content |
-|------|---------|
-| Instructions as Executable Constraints | Express rules as checkable functions, not prose |
-| Repo Memory and Durable State | Repository files, not the conversation, are the system of record |
-| Initialization Scripts | Load state and scope consistently at session start |
-| Scope Contracts and Task Boundaries | Make allowed/forbidden file scope an explicit contract |
-| Runtime Feedback Loops | Capture real command output into the loop (prevents hallucinated success) |
-| Verification Gates | Deterministic verification functions, fail closed by default |
-| Reviewer Agent | Independent second reviewer with different permissions and role than the builder |
-| Multi-Session Handoff | Pass what remains to the next session when a session ends |
-
 ## Relationship Between Eval-Driven Development and Workbench
 
-The two methodologies are complementary: Eval-Driven Development addresses "how to measure what success is," while the Workbench's Verification Gate enforces that measurement inside the actual execution loop. Every workbench surface generates a corresponding eval case — for example, Reflexion (→ [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]) produces an eval case "does the learned reflection actually apply on retry?", and failure modes ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]) produce a case "does the detector tag known failures?"
+The two methodologies are complementary. [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval-Driven Development]] decides what success is, and the Workbench's Verification Gate enforces that measurement inside the actual execution loop. Every workbench surface generates a corresponding eval case — for example, Reflexion (→ [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]) produces an eval case "does the learned reflection actually apply on retry?", and failure modes ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]) produce a case "does the detector tag known failures?"
 
 ## Role in AI Engineering
 
-Eval-Driven Development and Agent Workbench represent the 2026 shift from "how smart is the model" to "how reliable is the system." As the Terminal Bench/Vercel/Harvey cases demonstrate, the same model's success rate changes dramatically based solely on harness (workbench) design. The 7 surfaces in this document are also concrete engineering countermeasures that prevent the failure modes (MASFT/MAST) from [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] — for example, Verification Gate structurally reduces "Verification Gap" failures, and Handoff reduces "Coordination Failure."
+Agent Workbench represents the 2026 shift from "how smart is the model" to "how reliable is the system." As the Terminal Bench/Vercel/Harvey cases demonstrate, the same model's success rate changes dramatically based solely on harness (workbench) design. The 7 surfaces in this document are also concrete engineering countermeasures that prevent the failure modes (MASFT/MAST) from [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] — for example, Verification Gate structurally reduces "Verification Gap" failures, and Handoff reduces "Coordination Failure."
 
 ## Related Concepts
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]
 
 ## Sources
-- Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/research/building-effective-agents)
 - LangChain "The Anatomy of an Agent Harness" — [blog.langchain.com](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 - MongoDB "The Agent Harness: Why the LLM Is the Smallest Part of Your Agent System" — [mongodb.com](https://www.mongodb.com/company/blog/technical/agent-harness-why-llm-is-smallest-part-of-your-agent-system)
 - Anthropic "Effective harnesses for long-running agents" — [anthropic.com](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - Martin Fowler / Böckeler, B. "Harness engineering for coding agent users" — [martinfowler.com](https://martinfowler.com/articles/harness-engineering.html)
-- AI Engineering from Scratch, Phase 14 · Lessons 30-42 (Eval-Driven Development, Agent Workbench series) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)
+- AI Engineering from Scratch, Phase 14 · Lessons 31-42 (Agent Workbench series) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

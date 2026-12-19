@@ -1,6 +1,6 @@
 ---
 order: 6
-aliases: ["ai/engineering/graph_engineering/multi_agent_topology"]
+aliases: ["ai/engineering/graph_engineering/multi_agent_topology", "ai/engineering/graph_engineering/graph_engineering"]
 ---
 
 # Multi-Agent Topology (멀티에이전트 토폴로지)
@@ -21,6 +21,18 @@ flowchart TD
     DF --> HC{Human Checkpoint}
     HC -->|승인| OUT[최종 응답]
 ```
+
+## 명명 계보와 세 관점
+
+"Graph Engineering"은 2026년 7월 전후 업계에서 부상한 용어다. Carlos E. Perez(Intuition Machine)는 이를 `prompt → context → harness → loop → graph engineering`으로 이어지는 명명의 최신 단계로 정리한다. LangChain(Sydney Runkle)은 "그래프로 에이전트를 구성하는 일 자체는 LangGraph가 3년째 해온 것"이라며 새로움을 반박하고, 멀티에이전트 조직 설계라는 문제의식은 Horling & Lesser(2005)의 조직 패러다임 서베이까지 거슬러 올라간다. 달라진 점은 **그래프의 각 노드에 스스로 추론·행동하는 완전한 에이전트가 들어간다는 것**, 그래서 **런타임에 형태가 바뀌는 조직을 거버넌스 단위로 다뤄야 한다는 것**이다.
+
+| 관점 | 핵심 주장 | 초점 |
+|------|-----------|------|
+| **LangChain** | 그래프(노드/엣지/state)로 에이전트 행동에 구조적 제약을 부여. 새로운 것은 노드 안에 완전한 에이전트가 들어갈 수 있다는 점 | 구현 메커니즘 |
+| **TrueFoundry** | 멀티에이전트 시스템의 토폴로지(누가 존재하고, 무엇을 소유하고, 어떤 전이가 허용되는가)를 명시적으로 설계 | 조직 구조 + 거버넌스 |
+| **Eigent** | 여러 feedback loop(메트릭, eval, 감사, 정책, 워크플로)를 서로 감시·제약·교정하는 네트워크로 엮는 작업 | loop들의 네트워크 |
+
+Eigent가 말하는 loop 네트워크의 설계와 실패 모드는 [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop_Networks_and_Anchors]]에서 다룬다.
 
 ## 노드 유형
 
@@ -103,6 +115,14 @@ MMLU/MMLU-Pro/GPQA 등에서 6개 에이전트를 모두 쓰는 기존 방법보
 
 GoA가 "그래프 토폴로지를 자동으로 찾아내는" 2026년의 학술적 시도라면, 이보다 20년 앞선 Horling & Lesser(2005)의 "A Survey of Multi-agent Organizational Paradigms"(Knowledge Engineering Review 19(4))는 이미 hierarchy(계층)·holarchy(홀라키)·coalition(연합)·team(팀)·congregation(회중)·society(사회)·federation(연방)·market(시장)·matrix(매트릭스) 등 여러 조직 패러다임을 정리하고, 조직 구조가 시스템 성능에 정량적으로 유의미한 영향을 미친다는 것을 보였다. 이 문서의 Router/Join/Human Checkpoint 같은 노드 유형과 monitor/own/veto 엣지는 사실 이 패러다임들 중 hierarchy·federation의 변형에 가깝다 — "그래프 엔지니어링"이라는 이름 자체는 새롭지만, 다루는 설계 문제(누가 누구에게 보고하고, 누가 누구를 거부할 수 있는가)는 MAS 연구에서 오래전부터 다뤄온 것이다.
 
+## 다른 그래프 개념과의 경계
+
+| 개념 | 그래프의 의미 | 답하는 질문 |
+|---|---|---|
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | 실행 흐름 그래프 (StateGraph, 조건부 엣지, 순환) | 그래프를 어떻게 코드로 짜는가 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 데이터 그래프 (엔티티-관계) | 무엇을 검색하는가 |
+| Multi-Agent Topology | 조직 그래프 (노드의 권한·예산, 위임·감시·거부권) | 누가 무엇을 할 수 있는가 |
+
 ## AI Engineering에서의 역할
 
 노드 안에 완전한 에이전트가 들어갈 수 있게 되면서, 멀티에이전트 시스템은 더 이상 "여러 LLM 호출의 파이프라인"이 아니라 "여러 자율적 행위자로 구성된 조직"에 가까워진다. Multi-Agent Topology는 이 조직을 설계·통제하는 실무 기법이며, [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]이 다루는 조정 패턴·실패 모드와 함께 읽어야 한다 — 조정 패턴이 "에이전트들이 어떻게 상호작용하는가"라면, 토폴로지는 "그 상호작용이 허용되는 구조가 무엇인가"를 먼저 정의한다.
@@ -116,3 +136,6 @@ GoA가 "그래프 토폴로지를 자동으로 찾아내는" 2026년의 학술�
 - LangChain, ["3 Years of Graph Engineering with LangGraph"](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) (2026)
 - "Graph-of-Agents: A Graph-based Framework for Multi-Agent LLM Collaboration" (2026) — [arXiv:2604.17148](https://arxiv.org/abs/2604.17148)
 - "Graph-Augmented Large Language Model Agents: Current Progress and Future Prospects" (2025) — [arXiv:2507.21407](https://arxiv.org/pdf/2507.21407)
+- LangChain, ["The Art of Loop Engineering"](https://www.langchain.com/blog/the-art-of-loop-engineering) (2026)
+- Eigent, ["Graph Engineering for AI Agents"](https://www.eigent.ai/blog/graph-engineering-ai-agents) (2026)
+- Carlos E. Perez (Intuition Machine), ["Is Graph Engineering Here? LangChain Says It's Nothing New"](https://ai-engineering-trend.medium.com/is-graph-engineering-here-langchain-says-its-nothing-new-17a35a2bad37) (2026)

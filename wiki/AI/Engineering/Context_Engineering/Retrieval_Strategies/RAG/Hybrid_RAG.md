@@ -6,14 +6,15 @@ order: 6
 
 ## 개요
 
-"Hybrid RAG"는 두 가지 독립된 의미로 쓰인다.
+"Hybrid RAG"는 서로 다른 검색 경로를 조합하는 구성을 통칭하며, 대표적인 조합은 다음과 같다.
 
 | 유형 | 조합 | 주요 목적 |
 |------|------|-----------|
 | **Hybrid Search RAG** | Dense(벡터) + Sparse(BM25/SPLADE) | 검색 Recall 향상 |
 | **Vector + Graph RAG** | Vector RAG + GraphRAG(Knowledge Graph) | 로컬 유사도 + 전역 구조 동시 처리 |
+| **Vector + SQL RAG** | Vector RAG + SQL 질의(NL2SQL) | 비정형 문서 + 정확한 수치·집계 |
 
-두 개념은 서로 독립적이며, 실전에서는 셋 모두를 조합하는 "Full Hybrid" 구성도 가능하다.
+이 조합들은 서로 독립적이며, 실전에서는 함께 쓰는 "Full Hybrid" 구성도 가능하다.
 
 ---
 
@@ -164,6 +165,56 @@ flowchart TD
 
 ---
 
+## 4. Vector + SQL Hybrid RAG
+
+### 원리
+
+벡터 검색은 의미 유사도 기반이라 **정확한 수치·집계에 약하다.** "2024년 4분기 서울 지역 매출 합계"를 묻는 질문에 벡터 검색은 매출 보고서 청크를 돌려줄 뿐 합산하지 못한다. 정형 데이터는 SQL로 조회하고 비정형 문서는 벡터로 검색해, 두 결과를 한 컨텍스트에서 답한다.
+
+| 특성 | 벡터 검색 | SQL 질의 |
+|------|---------|---------|
+| 데이터 타입 | 비정형 텍스트 | 정형 테이블 |
+| 검색 방식 | 의미 유사도 (ANN) | 쿼리 실행 |
+| 집계 연산 | 불가 | SUM, AVG, COUNT 등 정확 계산 |
+| 최신성 | 인덱싱 시점 | 조회 시점 |
+| 적합 질문 | "~에 대해 설명해줘" | "~의 합계·평균·랭킹은?" |
+
+### 라우팅
+
+```mermaid
+flowchart TD
+    Q["사용자 질문"] --> R{"질문 분석 & 라우팅"}
+    R -->|"계약서의 환불 조건은?"| VS["벡터 검색 → 문서 청크"]
+    R -->|"지난 달 환불 건수는?"| SR["NL2SQL → 결과 테이블"]
+    R -->|"환불 정책과 통계를 함께"| BOTH["양쪽 실행"]
+    VS --> CTX["컨텍스트 결합"]
+    SR --> CTX
+    BOTH --> CTX
+    CTX --> LLM["LLM → 통합 응답"]
+```
+
+SQL 결과는 순위 목록이 아니라 테이블이므로 보통 점수를 융합하지 않고 출처를 표시해 컨텍스트에 나란히 넣는다. SQL 생성의 정확도와 보안(read-only 계정, 허용 테이블 제한)은 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]에서 다룬다.
+
+### 한 쿼리 안에서의 결합
+
+날짜 범위·부서 같은 **하드 필터는 SQL 조건**으로, 의미 검색은 **벡터 거리**로 처리해 한 쿼리에 담을 수 있다.
+
+```sql
+-- SQL Server 2025 네이티브 벡터 검색
+SELECT TOP 10
+    document_id,
+    content,
+    VECTOR_DISTANCE('cosine', embedding, @query_embedding) AS distance
+FROM documents
+WHERE created_at >= '2024-01-01'          -- SQL 하드 필터
+  AND department = 'engineering'          -- SQL 하드 필터
+ORDER BY distance ASC;                    -- 벡터 유사도 정렬
+```
+
+SQL Server 2025처럼 DB가 벡터 타입과 검색을 내장하면 별도 벡터 DB 없이 구성할 수 있다. 프레임워크 수준에서는 LlamaIndex의 `SQLAutoVectorQueryEngine`이 SQL 질의 tool과 벡터 질의 tool 사이의 선택·결합을 제공한다.
+
+---
+
 ## AI Engineering에서의 역할
 
 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced_Retrieval]]의 Two-Stage 파이프라인에서 Stage 1(Recall 확보)을 담당한다: Hybrid Search(Dense+Sparse)로 Top-100을 뽑고 → Cross-encoder Reranker로 Top-5로 좁히는 조합이 현재 표준 실무 패턴이다. Vector+Graph 결합은 관계 추론이 필요한 도메인(의료, 법률, 지식 집약 산업)에서 특히 효과적이다. Multi-Store Hybrid(Vector+Graph+KV)는 단일 쿼리가 사실 검색·관계 탐색·전역 요약을 동시에 요구할 때 가장 큰 이점을 보이며, StructRAG의 Router 방식과 RAGU의 MixSearch 방식이 현재 대표적인 구현이다.
@@ -181,3 +232,5 @@ flowchart TD
 5. Sarmah et al. (2024) "HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction" — ACM ICAIF '24 — [arXiv:2408.04948](https://arxiv.org/abs/2408.04948)
 6. Xu et al. (2024) "StructRAG: Boosting Knowledge Intensive Reasoning of LLMs via Inference-time Hybrid Information Structurization" — [arXiv:2410.08815](https://arxiv.org/abs/2410.08815)
 7. (2025) "RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM" — [arXiv:2607.11683](https://arxiv.org/abs/2607.11683)
+8. Microsoft Learn "Vector search and vector index in SQL Server 2025" — [learn.microsoft.com](https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors)
+9. LlamaIndex "SQLAutoVectorQueryEngine" — [docs.llamaindex.ai](https://docs.llamaindex.ai/en/stable/examples/query_engine/SQLAutoVectorQueryEngine/)

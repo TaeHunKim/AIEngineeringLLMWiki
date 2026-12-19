@@ -1,8 +1,14 @@
-# Claude Code Instructions
+# Agent Instructions
+
+<!--
+CLAUDE.md / CLAUDE.local.md 를 만들면 Claude Code가 이 파일을 읽지 않는다.
+개인 메모가 필요하면 /config 의 Project instructions 를 claude-md-and-agents-md 로 설정한다.
+Task Master 가 CLAUDE.md 를 다시 생성하면 내용을 AGENTS.md 로 합치고 삭제한다.
+-->
 
 ## Task Master AI Instructions
-**Import Task Master's development workflow commands and guidelines, treat as if import is in the main CLAUDE.md file.**
-@./.taskmaster/CLAUDE.md
+**Import Task Master's development workflow commands and guidelines, treat as if import is in the main AGENTS.md file.**
+@./.taskmaster/AGENTS.md
 
 ## LLM Wiki Generation Instruction
 * Refer llm_wiki.md file for details. Detailed maintenance doctrine lives in `wiki/AI/SCHEMA.md`.
@@ -25,8 +31,8 @@ Inside a table cell the alias pipe **must** be escaped as `\|`. An unescaped `|`
 cell and truncates the link, so it is not even recognized as a link. This has regressed twice.
 
 ```markdown
-Outside a table:  [[AI/Engineering/Harness_Engineering/Red_Teaming|Red_Teaming]]
-Inside a table:   | [[AI/Engineering/Harness_Engineering/Red_Teaming\|Red_Teaming]] | ... |
+Outside a table:  [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]
+Inside a table:   | [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | ... |
 ```
 
 Likewise, never put a wikilink inside a fenced code block — it renders as raw `[[path|alias]]`
@@ -59,7 +65,9 @@ Whenever you make wiki updates that go beyond minor typo or broken-link/formatti
 
 Run `npm run lint:wiki`. It enforces all of the above (table pipes, dead links, KO/EN file-set,
 `order:`, heading-structure and link-target parity, `en/` prefix, prose style) and exits non-zero on violations.
-A Claude Code Stop hook, a git pre-commit hook and CI run it automatically, but run it yourself after wiki edits too.
+An agent turn-end gate (`scripts/hooks/agent-stop-lint.sh`, run by the Claude Code Stop hook in `.claude/settings.json`,
+the Codex Stop hook in `.codex/hooks.json` and the OpenCode plugin in `.opencode/plugins/wiki-lint`), a git pre-commit
+hook and CI run it automatically, but run it yourself after wiki edits too.
 Do not hand-roll a link checker — normalizing `\|` to `|` before splitting makes escaped and
 unescaped links look identical and silently reports broken links as fine.
 

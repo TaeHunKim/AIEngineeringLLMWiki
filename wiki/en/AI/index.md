@@ -10,7 +10,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 
 ## Engineering
 
-- [[en/AI/Engineering/index|AI Engineering Wiki]]: Complete AI Engineering architecture — 8 layers: Model/Prompt/Context/Flow/Agent/Harness/Loop/Graph
+- [[en/AI/Engineering/index|AI Engineering Wiki]]: Complete AI Engineering architecture — 8 layers: Model/Prompt/Context/Agent/Harness/Assurance/Operations/Loop
 
 #### Model Engineering
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]]: Decoder-only Transformer overview, base/instruct/reasoning stages, open-weight vs closed API
@@ -24,7 +24,10 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]: Dense vs MoE (Total/Active Params), RoPE/YaRN/LongRoPE long-context, SLM-for-Agents
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Synthetic Data & Curation]]: Self-Instruct/Evol-Instruct, judge filtering, dedup/decontamination, model collapse
 - [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Model Merging]]: Task Arithmetic, TIES, DARE, SLERP, zero-training merging with MergeKit
+- [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reasoning_and_RL|Reasoning and RL]]: How RL training, rewards and verifiers, environments, and test-time compute relate
 - [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward Models & Verifiers]]: ORM/PRM/GenRM, Rubrics as Rewards, reward hacking, RewardBench 2
+- [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]]: Verifiable-reward environments for RLVR training, Gymnasium lineage, SWE-Gym/GEM/AgentGym, verifier & reward design
+- [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test-Time Compute Scaling]]: Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]]: VLM architecture (adapter-bridged vs. native), image tokenization, audio/video, MMMU/DocVQA
 - [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Tokenization]]: BPE/WordPiece/SentencePiece, vocabulary-size trade-offs, multilingual/Korean token efficiency
 - [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]]: Jev-style System One Models, Choice/Score/Noul primitives, logprob wrappers vs trained models, calibration (ECE)
@@ -38,13 +41,11 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]]: Wei 2022 CoT, Yao 2023 ToT, Self-Consistency
 - [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]]: Temperature/Top-K/Top-P/Min-P/Beam Search
 - [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]]: JSON, schema, and semantic validation; provider contracts and failure handling
-- [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]: Static prefix design, cache breakpoints/TTL, how it differs from Semantic Cache
 - [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic Prompt Optimization]]: APE/OPRO/TextGrad and GEPA; DSPy selection, compilation, and independent evaluation
-- [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Test-Time Compute Scaling]]: Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation
 
 #### Context Engineering
 - [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]]: Storage location, scope, persistence, context selection, and the relationship between memory and RAG
-- [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]]: GPTCache, Redis implementation, category-aware cache, cost savings
+- [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]: Static prefix design, cache breakpoints/TTL, how it differs from Semantic Cache
 - [[en/AI/Engineering/Context_Engineering/Context_Compression|Context Compression]]: LLM Lingua, Map-Reduce, Lost in the Middle
 - [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost in the Middle]]: Liu et al. 2023, long-context middle degradation, Query-Aware Contextualization
 - [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format (OKF)]]: Open standard for packaging organizational knowledge for AI agents (Google Cloud 2026)
@@ -63,70 +64,70 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction|Agentic KG Construction]]: 4-stage agent pipeline (User Intent/File-Suggestion/Schema Proposal), Google ADK + Neo4j (DeepLearning.AI 2026)
 - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]: Microsoft 2024, Leiden clustering, Local/Global/DRIFT Search, LazyGraphRAG/LightRAG
 - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]: Text-to-SQL pipeline, Spider·BIRD benchmarks, DIN-SQL·DAIL-SQL
-- [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]: Structured-data RAG, Vector+SQL hybrid architecture
 - [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]]: Index-free live filesystem, `grep`, and AST/LSP search; Vector RAG & Compiled Knowledge comparison
-
-#### Flow Engineering
-- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]: LCEL, v1 create_agent and middleware, and legacy API distinctions
-- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex|LlamaIndex]]: 5-stage pipeline, AutoMergingRetriever
-- [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]]: Tool-call and result contracts, authorization checks, retry, and idempotency
-- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]]: StateGraph, conditional termination, checkpoints, resumption, and side effects
-- [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic Flows]]: Evaluate-and-Retry, Self-Correction patterns
-- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]]: Yao 2022, Thought-Action-Observation loop
-- [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]]: Breakpoints, Edit & Continue, Time Travel
 
 #### Agent Engineering
 - [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]]: Lilian Weng 2023 — Planning/Memory/Tools 3 pillars
 - [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]: Single/Orchestrator/Router/Multi-Agent
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic's Workflow Patterns]]: Prompt Chaining/Routing/Parallelization/Orchestrator-Workers/Evaluator-Optimizer (Anthropic 2024)
+- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]]: Yao 2022, Thought-Action-Observation loop
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]]: Plan-and-Solve, ReWOO, ToT/LATS, Reflexion, Self-Refine/CRITIC
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]]: Memory extraction, updates, conflicts, and deletion lifecycle; provenance and user isolation
+- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]: Coordination patterns, MASFT/MAST failure taxonomy (Cemri et al. NeurIPS 2025)
+- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]]: Node/edge types, LangGraph `Send()` dynamic routing, identity/budget/guardrail governance, Graph-of-Agents
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]: Anthropic Skills, Google A2A Protocol 2025
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]: Host-Client-Server, 4 primitives, Transports/Sampling/OAuth 2.1, Gateway/Registry ecosystem
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]]: Agent Card, task request/response structure, v1.0 spec (Google 2025)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]]: Real-time bidirectional streaming standard for agent↔user UI (CopilotKit 2025)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]: Catalog-based declarative generative UI (Google)
 - [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]]: AutoGen v0.4 → Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
-- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]: Coordination patterns, MASFT/MAST failure taxonomy (Cemri et al. NeurIPS 2025)
+- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]: LCEL, v1 create_agent and middleware, and legacy API distinctions
+- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]]: StateGraph, conditional termination, checkpoints, resumption, and side effects
+- [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex|LlamaIndex]]: 5-stage pipeline, AutoMergingRetriever
+- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]: AGENTS.md, spec-driven development, Plan→Edit→Verify loop, worktree parallelism, ACI
+- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]]: Planner/Researcher/Synthesizer, bounded sub-agents, citation verification, BrowseComp
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]: Claude/OpenAI CUA/Gemini GUI & browser control, Vision vs. DOM hybrid, sandbox safety
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]: Pipecat/LiveKit WebRTC, VAD & turn-taking, Cascaded vs. Native S2S voice agents
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]]: METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL
-- [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Eval-Driven Development & Agent Workbench]]: 3-stage evaluation layers, Agent Workbench 7 Surfaces
-- [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]: AgentOps methodology 3 Pillars + Observe→Act→Evolve, tool comparison
-- [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]: Agent Runtime/Memory Bank/Gateway/Registry/Identity/Simulation/Optimizer, AWS Bedrock AgentCore·Azure AI Foundry comparison
-- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]]: AGENTS.md, spec-driven development, Plan→Edit→Verify loop, worktree parallelism, ACI
-- [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep Research Agents]]: Planner/Researcher/Synthesizer, bounded sub-agents, citation verification, BrowseComp
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]: Delegated, parallel, and proactive agents; trigger, approval-gate, and notification design
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Agentic Commerce]]: UCP·ACP·AP2·x402·MPP layers and spending-limit, approval, and audit design
 - [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security Agents]]: Autonomous vulnerability discovery and patching, responding to agent-driven attacks, dual-use governance
-- [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]]: container/gVisor/microVM isolation, egress control, credential-injection proxy
-- [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]]: Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest
 
 #### Harness Engineering
+- [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]: Definition and components of a harness, managed harnesses
+- [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]]: Tool-call and result contracts, authorization checks, retry, and idempotency
+- [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]]: Breakpoints, Edit & Continue, Time Travel
+- [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]]: container/gVisor/microVM isolation, egress control, credential-injection proxy
+- [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]]: Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest
+- [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent Workbench]]: Seven surfaces from instructions to handoff, Workbench Pack
+
+#### Assurance Engineering
+- [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]]: Safety + Evaluation + Alignment & Governance, adjacent terms
 - [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]: NeMo Guardrails, Guardrails AI, LlamaGuard, PVE indirect injection defense, watermarking
+- [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM pattern, Spotlighting
+- [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]]: HarmBench, PAIR, Many-shot/ASCII Jailbreaking, Garak/PyRIT
+- [[en/AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination & Grounding]]: hallucination taxonomy, Semantic Entropy, SelfCheckGPT, claim-level groundedness, production stack
 - [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]: MT-Bench (Zheng 2023), RAGAS, 4 bias types
 - [[en/AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Agent-as-a-Judge]]: Trajectory evaluation, DevAI benchmark, Critic Agent, Multi-Agent-as-Judge (Zhuge et al. ICML 2025)
 - [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]: MMLU/HumanEval/SWE-bench/BFCL/GAIA/AgentBench, pass@k
 - [[en/AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Human Evaluation]]: Preference Annotation, IAA (Cohen's Kappa), Chatbot Arena
 - [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]]: LangSmith/Langfuse/Arize Phoenix
-- [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]]: HarmBench, PAIR, Many-shot/ASCII Jailbreaking, Garak/PyRIT
+- [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development|Eval-Driven Development]]: Evals inside the development loop, three evaluation layers, merge gates
 - [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment Research]]: Reward Hacking, Sleeper Agents, Agentic Misalignment, In-Context Scheming, Alignment Faking, AI Control
 - [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Mechanistic Interpretability]]: Sparse Autoencoders, Circuit Tracing, internal circuit analysis
 - [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]]: RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, model cards
-- [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM pattern, Spotlighting
-- [[en/AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination & Grounding]]: hallucination taxonomy, Semantic Entropy, SelfCheckGPT, claim-level groundedness, production stack
 
-#### Loop Engineering
-- [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]: Agent-in-the-Loop, self-reinforcing data collection cycle
-- [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]: Operational loop of failure collection, held-out evaluation, A/B testing, deployment, and rollback
-- [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]: API-calling-side optimization — Semantic Cache, Model Routing, batching, streaming
+#### Operations Engineering
+- [[en/AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]: LLMOps and AgentOps lineage, layers from serving to cost
 - [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]]: AI gateway, deployment strategies, A/B testing, SRE/chaos, FinOps
-- [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]]: Verifiable-reward environments for RLVR training, Gymnasium lineage, SWE-Gym/GEM/AgentGym, verifier & reward design
-- [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]: Harness evolution loops with frozen weights, AHE/HarnessEvolve/RRSI/MOSS, held-out validation
+- [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]: API-calling-side optimization — Semantic Cache, Model Routing, batching, streaming
+- [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]: Agent Runtime/Memory Bank/Gateway/Registry/Identity/Simulation/Optimizer, AWS Bedrock AgentCore·Azure AI Foundry comparison
+- [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]: AgentOps methodology 3 Pillars + Observe→Act→Evolve, tool comparison
 - [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]]: Agentic FinOps, autonomous watcher for model routing/scriptification/context auditing
 - [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]]: FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing
 - [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic Task Scriptification]]: Agentic Compilation, Tool-Making, LOOP Skill Engine
 - [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Context Usage Auditing]]: RAG chunk usage auditing, automatic retrieval-K tuning
+- [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]]: GPTCache, Redis implementation, category-aware cache, cost savings
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving Engineering]]: Serving-engine-internal optimization, Prefill/Decode two stages, TTFT/TPOT/Goodput, engine-selection decision table
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]]: KV Cache, PagedAttention, Continuous/Chunked Batching, RadixAttention, FlashAttention
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]]: Draft/Target models, acceptance rate, SpecInfer/Medusa/EAGLE-3/n-gram
@@ -134,8 +135,10 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]]: FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar/Outlines/llguidance
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]: SLM and 4-bit on-device inference, per-stage NPU performance, thermal, hybrid routing
 
-#### Graph Engineering
-- [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]]: Node/edge types, LangGraph `Send()` dynamic routing, identity/budget/guardrail governance, Graph-of-Agents
+#### Loop Engineering
+- [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]: Agent-in-the-Loop, self-reinforcing data collection cycle
+- [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]]: Operational loop of failure collection, held-out evaluation, A/B testing, deployment, and rollback
+- [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]: Harness evolution loops with frozen weights, AHE/HarnessEvolve/RRSI/MOSS, held-out validation
 - [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]]: Work Graph vs Improvement Graph, 4 failure modes including Goodhart's Law, Anchors
 
 ---

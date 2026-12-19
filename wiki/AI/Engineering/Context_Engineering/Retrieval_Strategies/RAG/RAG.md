@@ -66,7 +66,7 @@ Context Recall:    필요한 문서가 검색됐는가?
 RAG는 **지식 집약적 AI 서비스의 기반 아키텍처**다. 엔터프라이즈 QA, 법률 리서치, 의료 정보 제공, 코드 문서 검색 등 "정확한 정보가 중요한" 모든 도메인에서 기본값으로 채택된다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Hallucination_and_Grounding]]
 
 ## 출처
 - Lewis et al. (2020) "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" — [arxiv.org/abs/2005.11401](https://arxiv.org/abs/2005.11401)

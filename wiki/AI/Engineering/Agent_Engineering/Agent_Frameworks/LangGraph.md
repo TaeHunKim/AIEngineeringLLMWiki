@@ -70,10 +70,10 @@ Checkpoint는 thread의 실행 상태를 저장한다. 같은 thread의 이전 �
 
 ## AI Engineering에서의 역할
 
-LangGraph는 Flow Engineering의 상태 기반 실행 메커니즘이다. 조직 수준의 Agent 권한·예산 설계나 검색용 Knowledge Graph와는 다른 문제를 해결한다.
+LangGraph는 상태 기반 실행 메커니즘이다. 조직 수준의 Agent 권한·예산 설계나 검색용 Knowledge Graph와는 다른 문제를 해결한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic_Flows]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]]
+[[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]]
 
 ## 출처
 - LangGraph, [Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart)

@@ -40,7 +40,7 @@ Piskala (2026) divides spec rigor into three levels [3] — **spec-first** (writ
 Explore (read-only)  →  Plan  →  Edit  →  Run tests/lint  →  On failure, re-edit based on logs
 ```
 
-The key is the last step — **test results are objective feedback**, so the agent converges on execution results rather than its own judgment. Weak tests let an agent produce code that merely passes, so supplement with test-first (TDD) or a separate reviewer agent. The general patterns follow [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] and [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic Flows]].
+The key is the last step — **test results are objective feedback**, so the agent converges on execution results rather than its own judgment. Weak tests let an agent produce code that merely passes, so supplement with test-first (TDD) or a separate reviewer agent. The general patterns follow [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]].
 
 ### 4. Parallel and Background Execution
 
@@ -72,7 +72,8 @@ For details and limitations (contamination, saturation) see [[en/AI/Engineering/
 | Document | Covers |
 |----------|--------|
 | [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent Frameworks]] | Agent SDKs (Claude Agent SDK, etc.) in general |
-| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Eval-Driven Development & Agent Workbench]] | Eval-driven development and Workbench surfaces |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent Workbench]] | The seven Workbench surfaces |
+| [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | Evaluation-driven development |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous Systems]] | Permission modes, safety controls, long-running execution |
 | **This document** | Integrated view of coding-specific elements (context files, spec, verify loop, worktree) |
 

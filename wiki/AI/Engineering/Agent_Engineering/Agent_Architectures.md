@@ -1,5 +1,6 @@
 ---
 order: 2
+aliases: ["ai/engineering/flow_engineering/flow_engineering", "ai/engineering/flow_engineering/linear_flow/linear_flow", "ai/engineering/flow_engineering/graph_flow/graph_flow"]
 ---
 
 # Agent Architectures
@@ -7,6 +8,29 @@ order: 2
 ## 개요
 
 에이전트 시스템을 어떻게 구성하는가에 따라 성능, 비용, 안정성이 크게 달라진다. 이 문서는 **아키텍처 선택 가이드**다 — Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent, Long-running Agent의 구조와 선택 기준을 정리하고, 각 패턴의 세부 구현은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]](워크플로 패턴), [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]](단일 에이전트 루프), [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]](협업·실패 모드)에 맡긴다.
+
+## Workflow vs Agent 선택
+
+아키텍처를 고르기 전에 **다음 단계를 누가 정하는가**를 먼저 결정한다. 단계를 미리 나열할 수 있는 구간은 코드가 흐름을 소유하는 **결정론적 워크플로**(선형/DAG)로 고정하고, 실행 중에야 다음 단계를 알 수 있는 구간에만 조건부 그래프나 에이전트 루프를 둔다. 한 시스템 안에서 둘을 섞는 것이 일반적이다.
+
+```mermaid
+flowchart TD
+    T{태스크 구간의 특성} -->|"단계와 순서가 고정"| WF["결정론적 워크플로<br/>선형 · DAG"]
+    T -->|"결과에 따른 분기·재시도"| CG["조건부 그래프<br/>명시적 상태 전이"]
+    T -->|"다음 단계를 실행 중에 결정"| AG["에이전트 루프"]
+    CG --> R{추가 요구}
+    AG --> R
+    R -->|"중단 후 재개·장시간 대기"| DE["Checkpoint · Durable Execution"]
+    R -->|"비가역 행동"| HITL["Human-in-the-Loop 승인"]
+```
+
+| 비교 | 결정론적 워크플로 | 그래프·에이전트 |
+|------|------|------|
+| 흐름 | 고정된 순서 | 분기·순환 가능 |
+| 디버깅·비용 예측 | 쉬움 | 어려움 |
+| 적합 사례 | RAG QA, 요약, 추출·변환 | 검증 후 재시도, 승인 단계, 동적 도구 선택 |
+
+패턴의 어휘는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]], 상태 전이를 코드로 표현하는 방법은 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]], 장애 복구와 장기 대기는 [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]]에서 다룬다.
 
 ## 1. Single Agent (단일 에이전트)
 

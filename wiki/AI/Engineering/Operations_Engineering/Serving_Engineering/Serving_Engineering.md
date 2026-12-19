@@ -7,7 +7,7 @@ aliases: ["ai/engineering/loop_engineering/serving_engineering/serving_engineeri
 
 ## 개요
 
-**Serving Engineering**은 셀프호스팅 서빙 엔진 내부에서 GPU 자원을 최대로 활용해 추론을 처리하는 기법 전반을 가리킨다. Loop Engineering의 **인프라 층위**에 해당하며, 새로운 통제 대상을 도입하는 별도 계층이 아니라 런타임 최적화를 인프라 관점으로 특수화한 것이다.
+**Serving Engineering**은 셀프호스팅 서빙 엔진 내부에서 GPU 자원을 최대로 활용해 추론을 처리하는 기법 전반을 가리킨다. [[AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]의 가장 아래층으로, 런타임 최적화를 인프라 관점에서 다룬다.
 
 같은 "비용·레이턴시를 줄인다"는 목표라도 개입 지점이 다르다 — [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]]이 **애플리케이션이 API를 어떻게 더 적게·더 싸게 호출할 것인가**(캐싱·라우팅·배칭)를 다룬다면, 이 챕터는 **이미 도착한 요청을 GPU에서 어떻게 가장 효율적으로 처리할 것인가**를 다룬다.
 

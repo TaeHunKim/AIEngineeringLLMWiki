@@ -38,6 +38,8 @@ Industry indicators (as of 2026):
 | [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic Task Scriptification]] | Auto-compiles repeated deterministic tasks into validated scripts/tools — Agentic Compilation, Tool-Making, LOOP Skill Engine |
 | [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context Usage Auditing]] | Audits and removes RAG context that was retrieved but never actually used |
 
+[[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]], which skips the request altogether, is a caching layer used together with these mechanisms.
+
 ## The Watcher Must Also Watch Its Own Cost
 
 The watcher agent itself also analyzes logs and calls LLMs to make its decisions, so if its own operating cost exceeds the savings it produces, the whole system backfires. This meta-observability concern doesn't belong to any single one of the three optimization mechanisms, so it's covered here.
@@ -69,7 +71,7 @@ This is essentially the unit-economics principle from [[en/AI/Engineering/Operat
 Cost Engineering applies the principle Loop Engineering already established — a feedback loop that feeds production data back into system improvement — to a concrete, easily measurable objective metric (cost), attempting to fully automate it. Each of the three mechanisms has clear savings potential but also its own distinct failure mode (routing misjudgment, script misapplication, under-retrieval of context), so none of them should ever be applied fully automatically without the safe-deployment patterns from [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]].
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Graph_Engineering/Graph_Engineering|Graph Engineering]]
+[[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]
 
 ## Sources
 - Finout, ["How FinOps Must Evolve for the Agentic Era of AI"](https://www.finout.io/blog/how-finops-must-evolve-for-the-agentic-era-of-ai) (2026)

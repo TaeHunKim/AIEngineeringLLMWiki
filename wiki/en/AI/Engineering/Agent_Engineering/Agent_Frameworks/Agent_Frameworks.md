@@ -1,6 +1,6 @@
 ---
 order: 0
-aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks"]
+aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks", "en/ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure"]
 ---
 
 # Agent Frameworks
@@ -8,6 +8,14 @@ aliases: ["en/ai/engineering/agent_engineering/agent_infrastructure/agent_framew
 ## Overview
 
 While [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] provides criteria for "when a framework is needed," this document addresses "which framework to choose." Production-grade agent frameworks matured rapidly between 2024~2026. Each framework starts from a different design philosophy (state graphs, actor model, role crews, SDK-native).
+
+## Documents
+
+| Document | Contents |
+|------|------|
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent and Middleware, legacy API distinction |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, conditional termination, checkpoint/resume and side effects |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | Indexing-query pipeline, event-driven Workflows |
 
 ## LangGraph — State Graph
 
@@ -45,7 +53,7 @@ result = await agent.run("Migrate the entire src/ directory to async/await patte
 **Microsoft Agent Framework 1.0** (GA 2026-04-03) unifies Microsoft's **AutoGen** (actor-model asynchronous multi-agent orchestration) and **Semantic Kernel** (enterprise state management, type safety, filters, and connector ecosystem) into a single **.NET + Python SDK**.
 
 - **Core features**: Declarative YAML agent definitions, native MCP and A2A support, and built-in Azure AI Foundry governance and OpenTelemetry tracing.
-- **Legacy status**: AutoGen v0.4 (actor runtime) and Semantic Kernel have moved to maintenance mode (bug/security fixes only); new .NET/Azure and multi-agent projects should adopt Microsoft Agent Framework directly → [[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]].
+- **Legacy status**: AutoGen v0.4 (actor runtime) and Semantic Kernel have moved to maintenance mode (bug/security fixes only); new .NET/Azure and multi-agent projects should adopt Microsoft Agent Framework directly → selection criteria in [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]].
 
 ## CrewAI — Role-Based Crews and Flows
 

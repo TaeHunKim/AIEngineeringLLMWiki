@@ -6,14 +6,15 @@ order: 6
 
 ## Overview
 
-"Hybrid RAG" is used with two distinct meanings.
+"Hybrid RAG" is a general name for configurations that combine different retrieval paths. The representative combinations are as follows.
 
 | Type | Combination | Primary Purpose |
 |------|-------------|-----------------|
 | **Hybrid Search RAG** | Dense (vector) + Sparse (BM25/SPLADE) | Improve retrieval Recall |
 | **Vector + Graph RAG** | Vector RAG + GraphRAG (Knowledge Graph) | Handle both local similarity + global structure |
+| **Vector + SQL RAG** | Vector RAG + SQL queries (NL2SQL) | Unstructured documents + exact figures and aggregates |
 
-The two concepts are independent, and in practice a "Full Hybrid" configuration combining all three is also possible.
+These combinations are independent, and in practice a "Full Hybrid" configuration that uses them together is also possible.
 
 ---
 
@@ -164,6 +165,56 @@ flowchart TD
 
 ---
 
+## 4. Vector + SQL Hybrid RAG
+
+### Principle
+
+Vector search is based on semantic similarity, so it is **weak at exact figures and aggregates.** For "total revenue in the Seoul region in Q4 2024", vector search only returns chunks of revenue reports and cannot sum them. Structured data is queried with SQL, unstructured documents are searched with vectors, and both results are answered from one context.
+
+| Property | Vector search | SQL query |
+|------|---------|---------|
+| Data type | Unstructured text | Structured tables |
+| Retrieval | Semantic similarity (ANN) | Query execution |
+| Aggregation | Not possible | Exact SUM, AVG, COUNT and so on |
+| Freshness | As of indexing | As of query |
+| Suited questions | "Explain ~" | "What is the total, average, or ranking of ~?" |
+
+### Routing
+
+```mermaid
+flowchart TD
+    Q["User question"] --> R{"Question analysis & routing"}
+    R -->|"What are the refund terms in the contract?"| VS["Vector search → document chunks"]
+    R -->|"How many refunds last month?"| SR["NL2SQL → result table"]
+    R -->|"Refund policy and statistics together"| BOTH["Run both"]
+    VS --> CTX["Combine context"]
+    SR --> CTX
+    BOTH --> CTX
+    CTX --> LLM["LLM → unified answer"]
+```
+
+SQL results are tables rather than ranked lists, so scores are usually not fused; the results are placed side by side in the context with their sources marked. SQL generation accuracy and security (read-only accounts, restricted table lists) are covered in [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]].
+
+### Combining Within One Query
+
+**Hard filters** such as date range and department can be expressed as **SQL conditions** and semantic search as **vector distance**, all in one query.
+
+```sql
+-- SQL Server 2025 native vector search
+SELECT TOP 10
+    document_id,
+    content,
+    VECTOR_DISTANCE('cosine', embedding, @query_embedding) AS distance
+FROM documents
+WHERE created_at >= '2024-01-01'          -- SQL hard filter
+  AND department = 'engineering'          -- SQL hard filter
+ORDER BY distance ASC;                    -- order by vector similarity
+```
+
+When the database has built-in vector types and search, as SQL Server 2025 does, no separate vector DB is needed. At the framework level, LlamaIndex's `SQLAutoVectorQueryEngine` provides selection and combination between a SQL query tool and a vector query tool.
+
+---
+
 ## Role in AI Engineering
 
 Handles Stage 1 (ensuring Recall) in the [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] Two-Stage pipeline: the current standard production pattern combines Hybrid Search (Dense+Sparse) to retrieve Top-100 → then Cross-encoder Reranker to narrow to Top-5. Vector+Graph combination is especially effective in domains requiring relationship reasoning (medical, legal, knowledge-intensive industries). Multi-Store Hybrid (Vector+Graph+KV) shows the greatest benefit when a single query requires fact retrieval, relationship exploration, and global summarization simultaneously; StructRAG's Router approach and RAGU's MixSearch approach are currently the representative implementations.
@@ -181,3 +232,5 @@ Handles Stage 1 (ensuring Recall) in the [[en/AI/Engineering/Context_Engineering
 5. Sarmah et al. (2024) "HybridRAG: Integrating Knowledge Graphs and Vector Retrieval Augmented Generation for Efficient Information Extraction" — ACM ICAIF '24 — [arXiv:2408.04948](https://arxiv.org/abs/2408.04948)
 6. Xu et al. (2024) "StructRAG: Boosting Knowledge Intensive Reasoning of LLMs via Inference-time Hybrid Information Structurization" — [arXiv:2410.08815](https://arxiv.org/abs/2410.08815)
 7. (2025) "RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM" — [arXiv:2607.11683](https://arxiv.org/abs/2607.11683)
+8. Microsoft Learn "Vector search and vector index in SQL Server 2025" — [learn.microsoft.com](https://learn.microsoft.com/en-us/sql/sql-server/ai/vectors)
+9. LlamaIndex "SQLAutoVectorQueryEngine" — [docs.llamaindex.ai](https://docs.llamaindex.ai/en/stable/examples/query_engine/SQLAutoVectorQueryEngine/)

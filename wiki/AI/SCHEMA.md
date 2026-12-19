@@ -4,7 +4,7 @@
 
 ## 디렉토리 구조
 - `sources/`: 각 원본 문서(PDF, 블로그 포스트 등)별 요약, 핵심 내용, 메타데이터가 담긴 페이지. 원본 문서를 수정하지 않고 이곳에 요약본을 생성합니다.
-- `Engineering/`: LLM 기반 AI 시스템을 설계·구축·운영하는 실무 지식 페이지. Model/Prompt/Context/Flow/Agent/Harness/Loop/Graph 8계층 구조로 구성됩니다.
+- `Engineering/`: LLM 기반 AI 시스템을 설계·구축·운영하는 실무 지식 페이지. Model/Prompt/Context/Agent/Harness/Assurance/Operations/Loop 8계층 구조로 구성됩니다.
 - `index.md`: 전체 출처와 Engineering 문서에 대한 목록 및 한 줄 요약.
 - `Whats_New.md`: 새로 추가되거나 실질적으로 보강된 문서 목록을 최신 날짜순(역시간순)으로 요약하는 페이지 (`wiki/AI/Whats_New.md` 및 `wiki/en/AI/Whats_New.md`). `noGraph: true` 프론트매터를 통해 Quartz의 Graph View와 Backlinks에서는 제외된다.
 - `log.md`: 문서 인제스트 및 위키 업데이트에 대한 시간순 로그.
@@ -16,7 +16,7 @@
 
 ## 이중 언어 미러 규칙 (매우 중요)
 
-이 위키는 `wiki/AI/`(한국어)와 `wiki/en/AI/`(영어) 두 트리를 **1:1 미러**로 유지한다. 이 규칙은 `CLAUDE.md`에도 명시되어 있으며, 여기서는 위키 유지보수 관점에서 구체화한다.
+이 위키는 `wiki/AI/`(한국어)와 `wiki/en/AI/`(영어) 두 트리를 **1:1 미러**로 유지한다. 이 규칙은 `AGENTS.md`에도 명시되어 있으며, 여기서는 위키 유지보수 관점에서 구체화한다.
 
 - **동시 작성**: `Engineering/` 하위 문서를 신규 작성·수정할 때는 **반드시 KO(`wiki/AI/...`)와 EN(`wiki/en/AI/...`) 양쪽을 같은 세션에서 함께 갱신**한다. 한쪽만 갱신하고 넘어가지 않는다.
 - **프론트매터 동일성**: `order:`(및 챕터 인덱스의 `nav_order:`) 값은 KO/EN 파일 간에 **반드시 동일**해야 한다. `quartz.ts`의 Explorer `sortFn`이 이 값으로 사이드바 순서를 계산하므로, 값이 어긋나면 두 언어의 사이드바 순서가 서로 달라진다.
@@ -24,7 +24,7 @@
 - **표 안 wikilink 이스케이프**: 마크다운 표 셀 안에 wikilink를 쓸 때는 파이프를 `\|`로 이스케이프한다(`[[경로\|표시명]]`). 이스케이프하지 않으면 파이프가 셀을 끝내버려 **링크가 중간에 잘리고 링크로 인식조차 되지 않는다**. 커밋 `d56ac62`에서 한 번, 2026-09 세션에서 54건 다시 재발한 항목이므로 `npm run lint:wiki`(L1)로 기계적으로 확인한다.
 - **코드 펜스 안에는 wikilink를 쓰지 않는다**: ASCII 다이어그램·체크리스트 블록 안에 `[[...]]`를 넣으면 링크로 렌더링되지 않고 raw 텍스트로 그대로 노출된다. 블록 안에서는 문서명만 평문으로 적고, 실제 링크는 블록 바깥 산문이나 `## 관련 개념`에 둔다(L7).
 - **관련 개념·출처 동수 원칙**: `## 관련 개념`/`## Related Concepts`, `## 출처`/`## Sources` 섹션은 KO/EN 간 링크·인용 개수가 일치해야 한다. 번역 과정에서 누락되기 쉬우므로 L8/L9/L10이 자동 검사한다.
-- **신규 폴더 생성 시**: `Engineering/` 하위에 새 하위 폴더(예: `Cost_Engineering/`, `Serving_Engineering/`)를 만들 때는 `quartz.ts`의 `FOLDER_ORDER` 맵에도 해당 폴더의 `slugSegment`(소문자)를 등록해야 한다. 누락 시 사이드바에서 기본값(99)으로 폴백되어 챕터가 최하단으로 밀려난다.
+- **신규 폴더 생성 시**: `Engineering/` 하위에 새 하위 폴더(예: `Operations_Engineering/Cost_Engineering/`, `Operations_Engineering/Serving_Engineering/`)를 만들 때는 `quartz.ts`의 `FOLDER_ORDER` 맵에도 해당 폴더의 `slugSegment`(소문자)를 등록해야 한다. 누락 시 사이드바에서 기본값(99)으로 폴백되어 챕터가 최하단으로 밀려난다.
 
 ## 이중 언어 워크플로 (KO 작성 → EN 자동 번역)
 
@@ -115,4 +115,4 @@ L8/L9/L10을 문서 쌍 단위로 끄려면 KO 또는 EN frontmatter에 `lint-ig
 
 ### 규칙을 어디에 적을 것인가
 
-저작 시점에 필요한 규칙은 **매 세션 자동 로드되는 `CLAUDE.md`**에, 상세 배경과 워크플로우는 이 문서에 적는다. 이 문서에만 적어둔 규칙은 에이전트가 직접 찾아 읽지 않으면 컨텍스트에 들어오지 않아 지켜지지 않는다(2026-09 세션에서 L1 규칙을 여기 추가해놓고 같은 세션에 54건 위반한 사례가 있다).
+저작 시점에 필요한 규칙은 **매 세션 자동 로드되는 `AGENTS.md`**(Claude Code·Codex·OpenCode 공통)에, 상세 배경과 워크플로우는 이 문서에 적는다. 이 문서에만 적어둔 규칙은 에이전트가 직접 찾아 읽지 않으면 컨텍스트에 들어오지 않아 지켜지지 않는다. `CLAUDE.md`나 `CLAUDE.local.md`를 만들면 Claude Code가 `AGENTS.md`를 읽지 않으므로 만들지 않는다. 턴 종료 게이트(`scripts/hooks/agent-stop-lint.sh`)는 Claude Code·Codex의 Stop hook과 OpenCode의 `.opencode/plugins/wiki-lint`가 실행한다(2026-09 세션에서 L1 규칙을 여기 추가해놓고 같은 세션에 54건 위반한 사례가 있다).

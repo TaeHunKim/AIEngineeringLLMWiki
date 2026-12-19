@@ -225,7 +225,7 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 HITL is the **safety valve of agent systems**. It balances full automation with safety, enabling AI automation adoption in regulated industries (finance, medical, legal). Anthropic's agent safety guidelines also strongly recommend human review before risky operations.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic Flows]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]
 
 ## Sources
 - LangChain Official "Making it easier to build HITL agents with interrupt" — [langchain.com](https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt)

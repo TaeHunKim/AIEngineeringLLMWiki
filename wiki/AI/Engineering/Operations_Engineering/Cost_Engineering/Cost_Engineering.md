@@ -37,6 +37,8 @@ aliases: ["ai/engineering/loop_engineering/cost_engineering/cost_engineering"]
 | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] | 반복되는 결정론적 작업을 검증된 스크립트/도구로 자동 컴파일 — Agentic Compilation, Tool-Making, LOOP Skill Engine |
 | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing\|Context_Usage_Auditing]] | 검색됐지만 실제로 쓰이지 않은 RAG 컨텍스트를 감사·제거 |
 
+요청 자체를 생략하는 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]]는 위 메커니즘과 함께 쓰는 캐시 계층이다.
+
 ## 감시자 자신의 비용도 감시해야 한다
 
 워처 에이전트 자체도 로그를 분석하고 LLM을 호출해가며 판단을 내리므로, 그 운영 비용이 절감액을 넘어서면 전체 시스템이 역효과를 낸다. 이 메타 관찰성 문제는 세 최적화 메커니즘 어디에도 속하지 않는 설계 원칙이라 여기서 다룬다.
@@ -66,7 +68,7 @@ aliases: ["ai/engineering/loop_engineering/cost_engineering/cost_engineering"]
 Cost Engineering은 Loop Engineering이 이미 확립한 "프로덕션 데이터를 다시 시스템 개선에 활용하는 피드백 루프"라는 원칙을, 비용이라는 구체적이고 측정하기 쉬운 목표 지표에 적용해 완전히 자동화하려는 시도다. 세 메커니즘 각각은 명확한 절감 효과가 있지만 동시에 고유한 실패 모드(라우팅 오판, 스크립트 오적용, 컨텍스트 과소 검색)를 가지므로, 어떤 경우에도 [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]]의 안전 배포 패턴 없이 완전 자동 적용해서는 안 된다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop_Engineering/Loop_Engineering]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[AI/Engineering/Graph_Engineering/Graph_Engineering|Graph_Engineering]]
+[[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop_Engineering/Loop_Engineering]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]]
 
 ## 출처
 - Finout, ["How FinOps Must Evolve for the Agentic Era of AI"](https://www.finout.io/blog/how-finops-must-evolve-for-the-agentic-era-of-ai) (2026)

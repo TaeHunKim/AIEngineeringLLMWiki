@@ -14,8 +14,8 @@ flowchart TD
     A[User question] --> B{Choose Retrieval Strategy}
     B -->|"Unstructured text documents"| C[RAG]
     B -->|"Complex relationships, global analysis"| D[GraphRAG]
-    B -->|"Structured DB queries, aggregation, filters"| E["NL2SQL + SQL RAG"]
-    B -->|"Mixed structured+unstructured"| F["Hybrid (SQL RAG + RAG)"]
+    B -->|"Structured DB queries, aggregation, filters"| E[NL2SQL]
+    B -->|"Mixed structured+unstructured"| F["Hybrid RAG (SQL + Vector)"]
     B -->|"Codebases & live file trees"| H["Agentic Search (grep/LSP)"]
     C --> G["Retrieval results → LLM context injection → Final response"]
     D --> G
@@ -24,7 +24,7 @@ flowchart TD
     H --> G
 ```
 
-## 5 Core Strategies
+## 4 Core Strategies
 
 ### 1. RAG (Retrieval-Augmented Generation)
 
@@ -69,21 +69,7 @@ Core challenge: Schema Linking, SQL generation accuracy
 
 ---
 
-### 4. SQL RAG
-
-RAG architecture patterns using SQL as the retrieval mechanism. Includes NL2SQL and can extend to Hybrid architecture combining with vector RAG.
-
-```
-Suitable data: Mixed structured + unstructured enterprise data
-Suitable questions: Complex questions requiring both numerical analysis and document reference
-Search method: SQL execution + vector search (Hybrid)
-```
-
-→ Details: [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|SQL RAG]]
-
----
-
-### 5. Agentic Search & Code Retrieval
+### 4. Agentic Search & Code Retrieval
 
 An index-free strategy where the agent iteratively invokes `ripgrep`, `glob`, and AST/LSP tools to explore live filesystems and codebases directly.
 
@@ -103,7 +89,7 @@ Search method: Deterministic lexical/symbol search (grep/glob/LSP) + optional se
 |------------|----------|----------|------|
 | Unstructured documents (PDF, text) | Fact retrieval, explanation | **RAG** | GraphRAG |
 | Unstructured documents | Global summary, entity relationships | **GraphRAG** | RAG |
-| Structured DB (numbers, transactions) | Aggregation, filters, ranking | **SQL RAG + NL2SQL** | — |
+| Structured DB (numbers, transactions) | Aggregation, filters, ranking | **NL2SQL** | — |
 | Structured DB | Simple lookup | **NL2SQL** | — |
 | Mixed structured + unstructured | Complex analysis | **Hybrid (SQL + Vector)** | — |
 | Knowledge graph / ontology | Relationship inference | **GraphRAG** | RAG |
@@ -113,10 +99,9 @@ Search method: Deterministic lexical/symbol search (grep/glob/LSP) + optional se
 
 ```mermaid
 flowchart LR
-    RAG["RAG<br/>Easy to build<br/>Text only"] --> SR["SQL RAG<br/>Requires DB schema understanding<br/>Accurate numbers"]
-    SR --> NL["NL2SQL<br/>Schema Linking<br/>Accuracy management"]
-    NL --> GR["GraphRAG<br/>High-cost indexing<br/>Powerful analysis"]
-    GR --> HY["Hybrid<br/>Highest operational complexity<br/>Highest coverage"]
+    RAG["RAG<br/>Easy to build<br/>text only"] --> NL["NL2SQL<br/>Schema Linking<br/>exact figures"]
+    NL --> GR["GraphRAG<br/>costly indexing<br/>strong analysis"]
+    GR --> HY["Hybrid<br/>highest ops complexity<br/>widest coverage"]
 ```
 Low cost/complexity → High cost/complexity
 
@@ -128,7 +113,7 @@ Low cost/complexity → High cost/complexity
 flowchart TD
     Q[Question] --> R[Router Agent]
     R -->|"Document question"| A[Run RAG]
-    R -->|"Numerical question"| B[Run SQL RAG]
+    R -->|"Numerical question"| B[Run NL2SQL]
     R -->|"Relationship question"| C[Run GraphRAG]
     R -->|"Complex question"| D[Run multiple strategies in parallel, then combine]
 ```
@@ -153,7 +138,6 @@ flowchart TD
 | | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology\|Ontology]] | OWL, Domain Ontology |
 | | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction\|Agentic KG Construction]] | Agent-based Knowledge Graph Automatic Construction Pipeline |
 | **NL2SQL** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL\|NL2SQL]] | Text-to-SQL Pipeline, Benchmarks, State-of-the-Art Techniques |
-| **SQL RAG** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG\|SQL RAG]] | Structured Data RAG, Hybrid Architecture |
 | **Agentic Search** | [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval\|Agentic Search & Code Retrieval]] | Index-free live filesystem, `grep`, and AST/LSP search; Vector RAG & Compiled Knowledge comparison |
 
 For vector and graph retrieval strategies, retrieval quality is capped by the expressiveness of the embedding model. The architecture and selection criteria of embedding and reranker models themselves are covered in [[en/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Embedding_Models]] and [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Multimodal_Embeddings]].

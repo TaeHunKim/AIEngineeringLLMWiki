@@ -6,7 +6,7 @@ order: 0
 
 ## 개요
 
-**Agent Applications**는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]]와 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]가 특정 도메인에서 조합된 에이전트 유형을 다룬다. 코딩, 심층 리서치, 컴퓨터 사용·음성, 장기 실행 자율 시스템, 백그라운드 실행, 결제·커머스, 보안이 여기에 속한다. 각 문서는 해당 도메인에 고유한 제약(권한 모델, 인용 검증, 지연시간 등)과 그에 맞춘 기법 조합에 초점을 둔다.
+**Agent Applications**는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]]와 [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]이 특정 도메인에서 조합된 에이전트 유형을 다룬다. 코딩, 심층 리서치, 컴퓨터 사용·음성, 장기 실행 자율 시스템, 백그라운드 실행, 결제·커머스, 보안이 여기에 속한다. 각 문서는 해당 도메인에 고유한 제약(권한 모델, 인용 검증, 지연시간 등)과 그에 맞춘 기법 조합에 초점을 둔다.
 
 ## 하위 문서
 
@@ -22,4 +22,4 @@ order: 0
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents\|Security_Agents]] | AIxCC·Big Sleep·Codex Security 자율 취약점 발견·패치, GTIG 2026-11 자동화 공격 보고, 듀얼유즈 거버넌스 |
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure|Agent Infrastructure]]
+[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]

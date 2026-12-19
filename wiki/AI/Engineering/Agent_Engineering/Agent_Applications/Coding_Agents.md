@@ -40,7 +40,7 @@ Piskala(2026)는 spec의 엄격도를 세 단계로 나눈다 [3] — **spec-fir
 탐색(read-only)  →  계획 수립  →  수정  →  테스트/린트 실행  →  실패 시 로그를 근거로 재수정
 ```
 
-핵심은 마지막 단계다 — **테스트 결과가 객관적 피드백**이므로 에이전트가 자기 판단이 아니라 실행 결과로 수렴한다. 테스트가 부실하면 에이전트는 통과만 하는 코드를 만들 수 있으므로, 테스트 먼저 작성(TDD)이나 별도 reviewer 에이전트로 보완한다. 일반 패턴은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]]·[[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic_Flows]]를 따른다.
+핵심은 마지막 단계다 — **테스트 결과가 객관적 피드백**이므로 에이전트가 자기 판단이 아니라 실행 결과로 수렴한다. 테스트가 부실하면 에이전트는 통과만 하는 코드를 만들 수 있으므로, 테스트 먼저 작성(TDD)이나 별도 reviewer 에이전트로 보완한다. 일반 패턴은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]]·[[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]]를 따른다.
 
 ### 4. 병렬·백그라운드 실행
 
@@ -72,7 +72,8 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 | 문서 | 다루는 것 |
 |------|-----------|
 | [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | 에이전트 SDK(Claude Agent SDK 등) 일반 |
-| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | 평가 주도 개발과 Workbench 표면 |
+| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | Workbench 7가지 표면 |
+| [[AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 평가 주도 개발 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | 권한 모드, 안전 제어, 장기 실행 |
 | **본 문서** | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 

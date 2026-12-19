@@ -1,6 +1,6 @@
 ---
 order: 1
-aliases: ["en/ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns"]
+aliases: ["en/ai/engineering/agent_engineering/agent_techniques/anthropic_workflow_patterns", "en/ai/engineering/flow_engineering/graph_flow/cyclic_flows"]
 ---
 
 # Anthropic's Workflow Patterns
@@ -74,6 +74,29 @@ def evaluator_optimizer(task: str, proposer, evaluator, max_iter: int = 5) -> st
         proposal = proposer(task, feedback=verdict.feedback)
     return proposal  # max iterations reached
 ```
+
+### Termination Conditions and Preventing Infinite Loops
+
+Flows with cycles — regenerate after evaluation (Evaluate-and-Retry), self-correction, tool-call loops — **must have termination conditions.** Relying only on the evaluator's pass verdict lets cost keep accumulating on inputs that never pass.
+
+```python
+MAX_ITERATIONS = 10
+
+def should_continue(state) -> str:
+    if state["passed"]:                          # success condition
+        return "done"
+    if state["iterations"] >= MAX_ITERATIONS:    # iteration cap
+        return "escalate"
+    if state["total_tokens"] > BUDGET_TOKENS:    # budget cap
+        return "escalate"
+    if state["last_output"] == state["output"]:  # no progress
+        return "escalate"
+    return "retry"
+```
+
+- Treat hitting a cap separately from success: hand it to a person or record it as a failure.
+- Accumulate iteration count and token usage in state and check them every cycle.
+- Put new information into each retry, such as the evaluator's specific findings or test output. Repeating the same input produces the same failure.
 
 ## 5 Patterns Summary
 

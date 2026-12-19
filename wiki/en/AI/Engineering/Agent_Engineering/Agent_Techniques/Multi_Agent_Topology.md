@@ -1,6 +1,6 @@
 ---
 order: 6
-aliases: ["en/ai/engineering/graph_engineering/multi_agent_topology"]
+aliases: ["en/ai/engineering/graph_engineering/multi_agent_topology", "en/ai/engineering/graph_engineering/graph_engineering"]
 ---
 
 # Multi-Agent Topology
@@ -21,6 +21,18 @@ flowchart TD
     DF --> HC{Human Checkpoint}
     HC -->|approve| OUT[Final response]
 ```
+
+## Naming Lineage and Three Perspectives
+
+"Graph Engineering" is a term that emerged in the industry around July 2026. Carlos E. Perez (Intuition Machine) frames it as the latest step in the naming sequence `prompt → context → harness → loop → graph engineering`. LangChain (Sydney Runkle) disputes its novelty, saying that "composing agents as graphs is what LangGraph has been doing for three years", and the concern of designing multi-agent organizations goes back to Horling & Lesser's 2005 survey of organizational paradigms. What has changed is that **each node of the graph holds a complete agent that reasons and acts on its own**, and therefore **an organization whose shape changes at run time has to be handled as a unit of governance**.
+
+| Perspective | Core claim | Focus |
+|------|-----------|------|
+| **LangChain** | Graphs (nodes/edges/state) impose structural constraints on agent behavior. What is new is that a complete agent can sit inside a node | Implementation mechanism |
+| **TrueFoundry** | Explicitly design the topology of a multi-agent system (who exists, what they own, which transitions are permitted) | Organizational structure + governance |
+| **Eigent** | Weaving multiple feedback loops (metrics, evals, audits, policies, workflows) into a network in which they monitor, constrain, and correct one another | Network of loops |
+
+The design and failure modes of the loop network Eigent describes are covered in [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]].
 
 ## Node Types
 
@@ -103,6 +115,14 @@ On MMLU/MMLU-Pro/GPQA, GoA with only 3 selected agents outperformed baselines us
 
 Where GoA is a 2026 academic attempt to *automatically discover* graph topology, Horling & Lesser's 2005 survey "A Survey of Multi-agent Organizational Paradigms" (Knowledge Engineering Review 19(4)) already catalogued organizational paradigms — hierarchy, holarchy, coalition, team, congregation, society, federation, market, matrix — twenty years earlier, and showed that organizational structure has a quantitatively significant effect on system performance. The node types and monitor/own/veto edges in this document are, in fact, close variants of the hierarchy and federation paradigms — the name "Graph Engineering" is new, but the design problem it addresses (who reports to whom, who can veto whom) has long been studied in MAS research.
 
+## Boundaries with Other Graph Concepts
+
+| Concept | What the graph means | Question it answers |
+|---|---|---|
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | Execution flow graph (StateGraph, conditional edges, cycles) | How is the graph written in code |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entity-relation) | What is retrieved |
+| Multi-Agent Topology | Organizational graph (node authority and budget, delegation, monitoring, veto) | Who can do what |
+
 ## Role in AI Engineering
 
 Once a node can contain a full agent, a multi-agent system stops being "a pipeline of LLM calls" and becomes closer to "an organization of autonomous actors." Multi-Agent Topology is the practice of designing and controlling this organization, and should be read alongside the coordination patterns and failure modes in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] — where coordination patterns describe "how agents interact," topology first defines "what structure that interaction is allowed to take."
@@ -116,3 +136,6 @@ Once a node can contain a full agent, a multi-agent system stops being "a pipeli
 - LangChain, ["3 Years of Graph Engineering with LangGraph"](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) (2026)
 - "Graph-of-Agents: A Graph-based Framework for Multi-Agent LLM Collaboration" (2026) — [arXiv:2604.17148](https://arxiv.org/abs/2604.17148)
 - "Graph-Augmented Large Language Model Agents: Current Progress and Future Prospects" (2025) — [arXiv:2507.21407](https://arxiv.org/pdf/2507.21407)
+- LangChain, ["The Art of Loop Engineering"](https://www.langchain.com/blog/the-art-of-loop-engineering) (2026)
+- Eigent, ["Graph Engineering for AI Agents"](https://www.eigent.ai/blog/graph-engineering-ai-agents) (2026)
+- Carlos E. Perez (Intuition Machine), ["Is Graph Engineering Here? LangChain Says It's Nothing New"](https://ai-engineering-trend.medium.com/is-graph-engineering-here-langchain-says-its-nothing-new-17a35a2bad37) (2026)

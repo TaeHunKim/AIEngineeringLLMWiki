@@ -7,7 +7,7 @@ aliases: ["en/ai/engineering/loop_engineering/serving_engineering/serving_engine
 
 ## Overview
 
-**Serving Engineering** covers the techniques for processing inference by maximizing GPU resource utilization inside a self-hosted serving engine. It is Loop Engineering's **infrastructure tier** — not a separate layer introducing a new object of control, but runtime optimization specialized to an infrastructure perspective.
+**Serving Engineering** refers to the techniques that process inference inside a self-hosted serving engine while making the most of GPU resources. It is the bottom layer of [[en/AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]] and handles runtime optimization from the infrastructure side.
 
 Both share the goal of reducing cost and latency, but they intervene at different points — where [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] covers **how the application calls the API less often and more cheaply** (caching, routing, batching), this chapter covers **how an already-arrived request is processed as efficiently as possible on the GPU.**
 

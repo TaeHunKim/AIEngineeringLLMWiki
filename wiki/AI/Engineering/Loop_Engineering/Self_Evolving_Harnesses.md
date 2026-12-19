@@ -8,7 +8,7 @@ order: 3
 
 **Self-Evolving Harness**는 모델 가중치는 고정한 채, 에이전트를 둘러싼 **실행 스캐폴딩**(system prompt, tool, middleware, memory, skill, 제어 흐름)을 에이전트 자신의 실행 기록을 근거로 반복 수정해 성능을 끌어올리는 루프다. 2026년 들어 같은 base model이라도 harness 설계에 따라 벤치마크 점수가 수 %p씩 갈린다는 사실이 확인되면서, "사람이 손으로 튜닝하던 harness를 루프로 자동 진화시킨다"는 연구가 빠르게 늘었다.
 
-여기서 harness는 [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Harness Engineering]] 허브의 "명명 충돌" 절이 구분한 **agent harness(실행 스캐폴딩)** 의미다. 안전·평가·관찰 계층을 가리키는 이 위키의 Harness Engineering과는 다르다. 다만 평가 계층은 이 루프의 필수 부품이다. 진화된 harness가 실제로 나아졌는지는 held-out 평가와 trace로만 판단할 수 있기 때문이다.
+여기서 harness는 [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]이 다루는 **agent harness(실행 스캐폴딩)** 의미다. 안전·평가를 다루는 [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]]과는 구분되지만, 평가 계층은 이 루프의 필수 부품이다. 진화된 harness가 실제로 나아졌는지는 held-out 평가와 trace로만 판단할 수 있기 때문이다.
 
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]]의 DSPy·GEPA가 **프롬프트와 few-shot 예시**를 최적화하고, [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]]이 **가중치를 바꿀 데이터**를 쌓는다면, 이 문서는 **코드·도구·메모리까지 포함한 harness 전체**를 최적화 대상으로 삼는 루프를 다룬다.
 

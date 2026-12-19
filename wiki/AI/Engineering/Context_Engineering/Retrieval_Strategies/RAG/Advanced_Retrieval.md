@@ -114,7 +114,7 @@ top_docs = [docs[r.index] for r in response.results]  # relevance_score 순으�
 
 ### RRF와 성능-지연 트레이드오프
 
-여러 검색 결과 리스트를 모델 없이 순위만으로 결합하는 RRF(`Σ 1/(k + rank_i)`, 보통 k=60)는 reranker 앞단의 Dense+Sparse 결합에 쓰인다 → [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]].
+Dense+Sparse 결과를 모델 없이 순위만으로 결합하는 RRF는 reranker 앞단에 쓰인다 → [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid_RAG]].
 
 ```
 정확도 높음  ← Cross-encoder (BGE/Qwen3) → API Reranker (Cohere)

@@ -114,7 +114,7 @@ Adoption cost is low since it just needs to be added as a 2nd stage to an existi
 
 ### RRF and the Performance–Latency Trade-off
 
-RRF (`Σ 1/(k + rank_i)`, usually k=60), which combines several result lists by rank alone without a model, is used to fuse Dense+Sparse results ahead of the reranker → [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]].
+RRF, which fuses Dense+Sparse results by rank alone without a model, is used ahead of the reranker → [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]].
 
 ```
 Higher accuracy  ← Cross-encoder (BGE/Qwen3) → API Reranker (Cohere)

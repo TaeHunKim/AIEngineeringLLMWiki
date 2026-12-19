@@ -1,6 +1,6 @@
 ---
 order: 0
-aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks"]
+aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_frameworks", "ai/engineering/agent_engineering/agent_infrastructure/agent_infrastructure"]
 ---
 
 # Agent Frameworks (에이전트 프레임워크)
@@ -8,6 +8,14 @@ aliases: ["ai/engineering/agent_engineering/agent_infrastructure/agent_framework
 ## 개요
 
 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow Patterns]]가 "언제 프레임워크가 필요한가"의 기준을 제시했다면, 이 문서는 "어떤 프레임워크를 고를 것인가"를 다룬다. 2024~2026년 사이 프로덕션급 에이전트 프레임워크가 빠르게 성숙했다. 각 프레임워크는 서로 다른 설계 철학(상태 그래프, 액터 모델, 역할 크루, SDK 네이티브)에서 출발했다.
+
+## 하위 문서
+
+| 문서 | 내용 |
+|------|------|
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, 조건부 종료, checkpoint·재개와 side effect |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 인덱싱-질의 파이프라인, 이벤트 기반 Workflows |
 
 ## LangGraph — 상태 그래프
 
@@ -51,7 +59,7 @@ result = await agent.run("src/ 디렉터리 전체를 async/await 패턴으로 �
 **Microsoft Agent Framework 1.0**(2026-04-03 GA)은 Microsoft의 **AutoGen**(액터 모델 기반 비동기 멀티 에이전트 오케스트레이션)과 **Semantic Kernel**(엔터프라이즈 상태 관리·타입 안전성·필터·커넥터 생태계)을 하나의 **.NET + Python 통합 SDK**로 합친 프로덕션 프레임워크다.
 
 - **핵심 특징**: 선언적 YAML 에이전트 정의, MCP·A2A 네이티브 지원, Azure AI Foundry 거버넌스·OpenTelemetry 추적 통합.
-- **기존 계보**: AutoGen v0.4(액터 런타임)와 Semantic Kernel은 유지보수 모드(버그·보안 패치)로 전환됐으며, 신규 .NET/Azure 및 멀티 에이전트 프로젝트는 Microsoft Agent Framework를 표준으로 검토한다 → [[AI/Engineering/Flow_Engineering/Flow_Engineering|Flow_Engineering]].
+- **기존 계보**: AutoGen v0.4(액터 런타임)와 Semantic Kernel은 유지보수 모드(버그·보안 패치)로 전환됐으며, 신규 .NET/Azure 및 멀티 에이전트 프로젝트는 Microsoft Agent Framework를 표준으로 검토한다 → 선택 기준은 [[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]].
 
 ## CrewAI — Role-Based Crews and Flows
 
