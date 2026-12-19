@@ -222,6 +222,7 @@ These three approaches solve the same tool-schema-bloat problem with different t
 Function Calling is a key technology for turning LLMs from text generators into systems that perform real-world actions. It connects many external interactions, including search, DB queries, API calls, and code execution, through structured requests and results. It shares schema constraints with Structured Output ([[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]), while execution permissions and side effects require separate contracts. MCP standardizes tool discovery and communication; it does not replace provider-specific API adapters.
 
 ## Related Concepts
+[[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]
 [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## Sources

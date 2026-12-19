@@ -97,6 +97,7 @@ order: 0
 #### Harness Engineering
 - [[AI/Engineering/Harness_Engineering/Harness_Engineering|Engineering/Harness_Engineering/Harness_Engineering]]: harness의 정의와 구성요소, 관리형 harness
 - [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Engineering/Harness_Engineering/Tool_Use_and_Function_Calling]]: Tool 호출·결과 계약, 권한 검증, retry·idempotency
+- [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Engineering/Harness_Engineering/Permissions_and_Hooks]]: 실행 권한, 승인 정책, tool·turn hook
 - [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Engineering/Harness_Engineering/Human_in_the_Loop]]: Breakpoints, Edit & Continue, Time Travel
 - [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Engineering/Harness_Engineering/Agent_Sandboxes]]: container/gVisor/microVM 격리, egress 통제, 자격 증명 주입 proxy
 - [[AI/Engineering/Harness_Engineering/Durable_Execution|Engineering/Harness_Engineering/Durable_Execution]]: 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest

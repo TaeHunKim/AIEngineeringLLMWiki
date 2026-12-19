@@ -222,6 +222,7 @@ send_email(to="team@company.com", body=f"조사 결과: {top_result}")
 Function Calling은 LLM을 "텍스트 생성기"에서 "실제 행동 실행자"로 전환시키는 핵심 기술이다. 검색, DB 조회, API 호출, 코드 실행 등 많은 외부 상호작용을 구조화된 요청과 결과로 연결한다. Structured Output([[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]])과 schema 제약을 공유하지만, 실행 권한·side effect 관리는 별도의 계약이다. MCP는 도구 discovery와 통신을 표준화하며 모델별 API adapter를 대체하지 않는다.
 
 ## 관련 개념
+[[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]
 [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Agent_Skills_and_Protocols/MCP]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## 출처

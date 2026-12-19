@@ -14,6 +14,7 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ### Restructuring and corrections
 
+- **New [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]**: execution permissions, approvals, tool and turn-end hooks, and differences between tools.
 - **Eight layers redefined**: [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] covers execution scaffolds, [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]] covers safety, evaluation and governance, and [[en/AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]] covers LLMOps and operations. Redirects preserve the previous URLs for moved documents.
 - **Consolidation**: SQL RAG material is incorporated into [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] and [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]], with workflow and evaluation material organized into their respective documents.
 - **Figures and explanations corrected**: removed generalized performance figures from [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT]] and [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]], and clarified the conditions for preserving the output distribution and variable performance of [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]].

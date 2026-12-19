@@ -127,6 +127,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
 ### 5. [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] — The execution scaffold around a model
 
 - [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] — Tool-call and result contracts, authorization checks, retry, and idempotency
+- [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]] — execution permissions, approval policies, and tool and turn hooks
 - [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] — Breakpoints, Edit & Continue, Time Travel
 - [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] — container/gVisor/microVM isolation, E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy
 - [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] — Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest

@@ -36,6 +36,7 @@ flowchart TD
 | Component | Question it answers | Document |
 |---|---|---|
 | Tool execution contract | How is a model's request validated and executed | [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool Use & Function Calling]] |
+| Permissions and hooks | How is tool execution controlled and validated? | [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] |
 | Approval and intervention | Where does a human stop and check | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] |
 | Sandbox | Where does generated code run, and what can it access | [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] |
 | Durable execution | How does work continue after failures, restarts, and long waits | [[en/AI/Engineering/Harness_Engineering/Durable_Execution\|Durable Execution]] |

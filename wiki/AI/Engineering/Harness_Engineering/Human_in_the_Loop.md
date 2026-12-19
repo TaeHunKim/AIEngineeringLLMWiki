@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 2
 aliases: ["ai/engineering/flow_engineering/graph_flow/human_in_the_loop"]
 ---
 

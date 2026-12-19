@@ -96,6 +96,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 #### Harness Engineering
 - [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]: Definition and components of a harness, managed harnesses
 - [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]]: Tool-call and result contracts, authorization checks, retry, and idempotency
+- [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]: execution permissions, approval policies, and tool and turn hooks
 - [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]]: Breakpoints, Edit & Continue, Time Travel
 - [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]]: container/gVisor/microVM isolation, egress control, credential-injection proxy
 - [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]]: Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest

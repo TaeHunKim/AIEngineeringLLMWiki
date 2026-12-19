@@ -127,6 +127,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
 ### 5. [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] — 모델을 감싸는 실행 스캐폴드
 
 - [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] — Tool 호출·결과 계약, 권한 검증, retry·idempotency
+- [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]] — 실행 권한, 승인 정책, tool·turn hook
 - [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] — Breakpoints, Edit & Continue, Time Travel
 - [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] — container/gVisor/microVM 격리, E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy
 - [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] — 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest

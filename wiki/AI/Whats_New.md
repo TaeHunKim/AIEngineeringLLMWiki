@@ -14,6 +14,7 @@ noGraph: true
 
 ### 구조 재편과 사실 정정
 
+- **신규 [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks|Permissions and Hooks]]**: 실행 권한·승인·tool 및 턴 종료 hook의 설계와 도구별 차이를 정리했다.
 - **8계층 재정의**: [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]]은 실행 scaffold, [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance Engineering]]은 안전·평가·거버넌스, [[AI/Engineering/Operations_Engineering/Operations_Engineering|Operations Engineering]]은 LLMOps와 운영을 다룬다. 이동한 문서에는 기존 URL의 redirect를 제공한다.
 - **중복 통합**: SQL RAG의 내용을 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]과 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]]에 통합하고, workflow와 evaluation 관련 내용을 해당 문서로 정리했다.
 - **수치와 설명 정정**: [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT]]·[[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]]의 일반화된 성능 수치를 제거하고, [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]]의 출력 분포 보존 조건과 성능 변동을 명확히 했다.

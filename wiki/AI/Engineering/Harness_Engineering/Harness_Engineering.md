@@ -36,6 +36,7 @@ flowchart TD
 | 구성요소 | 답하는 질문 | 문서 |
 |---|---|---|
 | Tool 실행 계약 | 모델의 요청을 어떻게 검증하고 실행하는가 | [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] |
+| 권한·hook | 도구 실행을 어떻게 제어하고 검증하는가 | [[AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] |
 | 승인·개입 | 어느 지점에서 사람이 멈추고 확인하는가 | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
 | Sandbox | 생성된 코드를 어디에서, 무엇에 접근할 수 있게 실행하는가 | [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] |
 | 내구 실행 | 장애·재시작·장기 대기 뒤에 어떻게 이어 가는가 | [[AI/Engineering/Harness_Engineering/Durable_Execution\|Durable_Execution]] |
