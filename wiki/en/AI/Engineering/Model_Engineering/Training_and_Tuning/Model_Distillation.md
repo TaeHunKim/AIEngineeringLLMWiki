@@ -89,7 +89,7 @@ Student (small model):
 |--|------|-------|------|
 | **Purpose** | Create smaller model | Compress existing model | Specialize existing model |
 | **Output** | New model | Same-architecture model | Adapter |
-| **Performance loss** | Present (5~15%) | Minimal (1~5%) | Almost none |
+| **Performance change** | Depends on teacher, student and task | Depends on quantization format and task | Depends on adapter configuration and task |
 | **Deployment form** | Independent model | Compressed model | Base + Adapter |
 
 ## Role in AI Engineering

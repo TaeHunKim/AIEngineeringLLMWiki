@@ -118,19 +118,14 @@ Because LoRA adapters are only tens of MBs, **a single Base Model can stay resid
 
 | | Full FT | LoRA | QLoRA |
 |--|---------|------|-------|
-| **Performance** | Best | 95~99% of Full FT | 93~97% of Full FT |
-| **GPU memory** | 100% | ~30% | ~10% |
-| **Training speed** | Baseline | ~2-3× faster | ~1.5-2× faster |
-| **Feasible GPU** | A100 cluster | Single RTX 4090 | Even RTX 3090 possible |
+| **Performance** | Adjusts all weights | Depends on task and adapter configuration | Depends on task and quantization configuration |
+| **GPU memory** | Stores weights, gradients and optimizer state | Stores frozen base weights and adapter state | Stores quantized base weights and adapter state |
+| **Training speed** | Baseline | Depends on implementation and workload | Depends on quantization operations and implementation |
+| **Hardware** | Depends on model and training configuration | Depends on model and adapter configuration | Depends on quantization format and memory requirements |
 
 ## Practical Selection Guide
 
-```
-GPU memory <24GB   → QLoRA
-GPU memory 24~80GB → LoRA
-GPU memory >80GB    → Full FT (or LoRA for speed)
-Don't want to touch model weights → Prompt Tuning
-```
+Estimate model size, sequence length, batch size, optimizer state and activation memory together. Consider QLoRA when memory is constrained, or LoRA to train adapters without quantization. Decide whether full fine-tuning is needed based on task-specific evaluation and available resources.
 
 ## Role in AI Engineering
 
