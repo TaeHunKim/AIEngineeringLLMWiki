@@ -24,6 +24,7 @@ noGraph: true
 - **중복 통합**: SQL RAG의 내용을 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]]과 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Hybrid RAG]]에 통합하고, workflow와 evaluation 관련 내용을 해당 문서로 정리했다.
 - **수치와 설명 정정**: [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT]]·[[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]]의 일반화된 성능 수치를 제거하고, [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]]의 출력 분포 보존 조건과 성능 변동을 명확히 했다.
 - **중복 정리**: 대화 히스토리 trimming은 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]]에 모으고, [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]]와 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]은 관련 정본으로 연결했다.
+- **[[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]]**: 에이전트 운영과 메모리 제품 설명의 중복을 줄이고 각 정본에 연결했다.
 - **[[AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]**: 합성 데이터와 실행 trace의 품질·출처 관리에 집중하고 RL 환경과 verifier는 해당 문서에 연결했다.
 
 ## 2026-12-12

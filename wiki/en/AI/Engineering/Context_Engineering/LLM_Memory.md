@@ -46,9 +46,7 @@ If the message is simply sliced, the tool call and the corresponding result can 
 
 ## Boundaries of Implementation
 
-LangChain v1 configures thread-level memory with Agent state and checkpointer. Examples using past `ConversationBufferMemory` series should be read along with the legacy version. Current Agent API examples refer to [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]].
-
-Letta/MemGPT is an example of explicit movement between context and external memory, Mem0 is for fact extraction and updating, and Zep/Graphiti are cases to examine relational representations including temporal information. Regardless of which library you choose, persistence, tenant isolation, deletion propagation, and retrieval evaluation must be verified separately. SDK calls and operational lifecycle are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]].
+Verify thread-state persistence, tenant isolation, deletion propagation and retrieval quality regardless of implementation. See [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] for products, SDKs and the operational lifecycle of external memory, and [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] for framework implementation.
 
 ## Types of Memory Content
 
@@ -90,7 +88,3 @@ LLM Memory connects stored states with the context required for current inferenc
 
 ## References
 - Weng, L. (2023), [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)
-- LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
-- Packer et al. (2023), [MemGPT](https://arxiv.org/abs/2310.08560)
-- Chhikara et al. (2025), [Mem0](https://arxiv.org/abs/2504.19413)
-- Rasmussen et al. (2025), [Zep](https://arxiv.org/abs/2501.13956)

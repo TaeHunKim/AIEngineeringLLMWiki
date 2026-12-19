@@ -46,7 +46,7 @@ aliases: ["ai/engineering/loop_engineering/production_operations"]
 
 ## 배포 전략: Shadow, Canary, Progressive Deployment
 
-새 모델·프롬프트·에이전트 버전을 안전하게 프로덕션에 내보내는 전략. [[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]에서 다룬 Safe Rollout 4전략(Canary/Blue-Green/A-B/Feature Flags)의 인프라적 기반이다.
+새 모델·프롬프트·에이전트 버전을 안전하게 프로덕션에 내보내는 전략이다. 에이전트 실행에 특화된 운영 체크리스트는 [[AI/Engineering/Operations_Engineering/AgentOps|AgentOps]]를 참고한다.
 
 ```
 Shadow Deployment (섀도 배포):

@@ -46,9 +46,7 @@ Short-term은 사용 범위를 뜻할 수 있으며, 반드시 프로세스 종�
 
 ## 구현의 경계
 
-LangChain v1은 Agent state와 checkpointer로 thread-level memory를 구성한다. 과거 `ConversationBufferMemory` 계열을 사용하는 예제는 legacy 버전과 함께 읽어야 한다. 현재 Agent API 예제는 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]을 참조한다.
-
-Letta/MemGPT는 context와 외부 기억 사이의 명시적 이동, Mem0는 사실 추출·갱신, Zep/Graphiti는 시간 정보를 포함한 관계 표현을 살펴볼 수 있는 사례다. 어느 라이브러리를 선택하든 persistence·tenant isolation·삭제 전파·retrieval 평가를 별도로 검증한다. SDK 호출과 운영 lifecycle은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]]에서 다룬다.
+Thread state의 persistence·tenant isolation·삭제 전파와 retrieval 품질은 구현에 관계없이 검증해야 한다. 제품과 SDK, 외부 기억의 운영 lifecycle은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]], 프레임워크 구현은 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]을 참고한다.
 
 ## 기억 내용의 유형
 
@@ -90,7 +88,3 @@ LLM Memory는 저장된 상태와 현재 추론에 필요한 context를 연결�
 
 ## 출처
 - Weng, L. (2023), [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)
-- LangChain, [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)
-- Packer et al. (2023), [MemGPT](https://arxiv.org/abs/2310.08560)
-- Chhikara et al. (2025), [Mem0](https://arxiv.org/abs/2504.19413)
-- Rasmussen et al. (2025), [Zep](https://arxiv.org/abs/2501.13956)

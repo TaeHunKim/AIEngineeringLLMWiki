@@ -46,7 +46,7 @@ What the gateway handles centrally:
 
 ## Deployment Strategies: Shadow, Canary, Progressive Deployment
 
-Strategies for safely deploying new model/prompt/agent versions to production. The infrastructure basis for the Safe Rollout 4 strategies (Canary/Blue-Green/A-B/Feature Flags) covered in [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]].
+Strategies for safely deploying new model, prompt and agent versions to production. See [[en/AI/Engineering/Operations_Engineering/AgentOps|AgentOps]] for agent-specific operational checks.
 
 ```
 Shadow Deployment:
