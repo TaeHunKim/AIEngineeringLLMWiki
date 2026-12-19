@@ -50,7 +50,7 @@ Techniques that touch the weights directly, like [[en/AI/Engineering/Model_Engin
 
 ## Evaluation
 
-Base models are typically evaluated by perplexity or few-shot completion accuracy, while instruct/reasoning models are evaluated on instruction-following, conversational quality, and reasoning accuracy — because the evaluation axes differ, directly comparing the same benchmark score between a base and an instruct model is easy to misread. Standard benchmarks (MMLU, HumanEval, SWE-bench, etc.) and LLM-as-a-Judge methodology are covered in [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] and [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]].
+Base models are typically evaluated by perplexity or few-shot completion accuracy, while instruct/reasoning models are evaluated on instruction-following, conversational quality, and reasoning accuracy — because the evaluation axes differ, directly comparing the same benchmark score between a base and an instruct model is easy to misread. Standard benchmarks (MMLU, HumanEval, SWE-bench, etc.) and LLM-as-a-Judge methodology are covered in [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] and [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]].
 
 ## Scope
 
@@ -68,7 +68,7 @@ Base models are typically evaluated by perplexity or few-shot completion accurac
 The LLM is the foundation model that most of the upper layers covered in this wiki assume. The choice of which stage (base/instruct/reasoning) to use, and whether to self-host an open-weight model or use a closed API, constrains the design of all the Prompt, Context, Agent, and Harness Engineering layers that follow — for example, reasoning models have a different latency/cost profile because of their long internal reasoning tokens, and open-weight models allow self-fine-tuning and quantization but come with serving infrastructure responsibility.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model_Types]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training_and_Tuning]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture_and_Efficiency]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt_Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]
+[[en/AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model_Types]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training_and_Tuning]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture_and_Efficiency]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt_Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]
 
 ## Sources
 - Vaswani et al. (2017) "Attention Is All You Need" — [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)

@@ -19,7 +19,7 @@ The four perspectives below provide a comprehensive explanation for comparing st
 | **In-Weights** | Patterns and knowledge reflected in parameters through training | Not updated by general inference; does not guarantee accurate lookup or deletion of individual facts |
 | **In-Cache** | Reusable computational states such as attention KV | Depends on runtime, prefix, TTL, and eviction conditions; is not a substitute for user memory storage |
 
-The KV Cache does not add separate semantic knowledge. The implementation of the computational state refers to [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]], and prefix reuse at the API level refers to [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]]. Since the provider can support cache reuse across requests, it is not generalized as "valid only within the same session."
+The KV Cache does not add separate semantic knowledge. The implementation of the computational state refers to [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]], and prefix reuse at the API level refers to [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]. Since the provider can support cache reuse across requests, it is not generalized as "valid only within the same session."
 
 ## Scope and Lifespan are Different Axes
 
@@ -46,7 +46,7 @@ If the message is simply sliced, the tool call and the corresponding result can 
 
 ## Boundaries of Implementation
 
-LangChain v1 configures thread-level memory with Agent state and checkpointer. Examples using past `ConversationBufferMemory` series should be read along with the legacy version. Current Agent API examples refer to [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]].
+LangChain v1 configures thread-level memory with Agent state and checkpointer. Examples using past `ConversationBufferMemory` series should be read along with the legacy version. Current Agent API examples refer to [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]].
 
 Letta/MemGPT is an example of explicit movement between context and external memory, Mem0 is for fact extraction and updating, and Zep/Graphiti are cases to examine relational representations including temporal information. Regardless of which library you choose, persistence, tenant isolation, deletion propagation, and retrieval evaluation must be verified separately. SDK calls and operational lifecycle are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]].
 
@@ -86,7 +86,7 @@ Evaluation includes not only memory recall but also the rate of incorrectly stor
 LLM Memory connects stored states with the context required for current inference. It is important to select valid information with the correct permissions at the necessary time, rather than just the amount of memory.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
+[[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
 
 ## References
 - Weng, L. (2023), [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)

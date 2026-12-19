@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 3
 ---
 
 # Self-Evolving Harnesses (자기 진화 하네스)
@@ -8,7 +8,7 @@ order: 6
 
 **Self-Evolving Harness**는 모델 가중치는 고정한 채, 에이전트를 둘러싼 **실행 스캐폴딩**(system prompt, tool, middleware, memory, skill, 제어 흐름)을 에이전트 자신의 실행 기록을 근거로 반복 수정해 성능을 끌어올리는 루프다. 2026년 들어 같은 base model이라도 harness 설계에 따라 벤치마크 점수가 수 %p씩 갈린다는 사실이 확인되면서, "사람이 손으로 튜닝하던 harness를 루프로 자동 진화시킨다"는 연구가 빠르게 늘었다.
 
-여기서 harness는 [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] 허브의 "명명 충돌" 절이 구분한 **agent harness(실행 스캐폴딩)** 의미다. 안전·평가·관찰 계층을 가리키는 이 위키의 Harness Engineering과는 다르다. 다만 평가 계층은 이 루프의 필수 부품이다. 진화된 harness가 실제로 나아졌는지는 held-out 평가와 trace로만 판단할 수 있기 때문이다.
+여기서 harness는 [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Harness Engineering]] 허브의 "명명 충돌" 절이 구분한 **agent harness(실행 스캐폴딩)** 의미다. 안전·평가·관찰 계층을 가리키는 이 위키의 Harness Engineering과는 다르다. 다만 평가 계층은 이 루프의 필수 부품이다. 진화된 harness가 실제로 나아졌는지는 held-out 평가와 trace로만 판단할 수 있기 때문이다.
 
 [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]]의 DSPy·GEPA가 **프롬프트와 few-shot 예시**를 최적화하고, [[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]]이 **가중치를 바꿀 데이터**를 쌓는다면, 이 문서는 **코드·도구·메모리까지 포함한 harness 전체**를 최적화 대상으로 삼는 루프를 다룬다.
 
@@ -67,7 +67,7 @@ AHE의 ablation은 이득의 대부분이 system prompt가 아니라 **tool, mid
 | Automatic Prompt Optimization | 프롬프트 문구·예시 | [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] |
 | DSPy / GEPA / RLVR | 프롬프트 프로그램, 또는 가중치 | [[AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] |
 | Data Flywheel | 학습 데이터 → 가중치 | [[AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] |
-| Deterministic Task Scriptification | 반복 태스크를 스크립트로 고정(비용 목적) | [[AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
+| Deterministic Task Scriptification | 반복 태스크를 스크립트로 고정(비용 목적) | [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
 | Darwin Gödel Machine, AlphaEvolve | 에이전트 코드·알고리즘의 개방형 진화(능력 상한 탐색) | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
 | **Self-Evolving Harness** | 가중치 고정, harness 전체를 프로덕션·벤치마크 증거로 진화 | 이 문서 |
 
@@ -76,7 +76,7 @@ AHE의 ablation은 이득의 대부분이 system prompt가 아니라 **tool, mid
 Self-Evolving Harness는 Loop Engineering의 "배포가 시작이다" 원칙을 harness 수준으로 확장한다. 가중치를 건드리지 않으므로 학습 인프라가 필요 없고, 수정 단위가 파일·스냅샷이라 되돌리기 쉽다. 그래서 파인튜닝보다 먼저 시도할 수 있는 개선 루프다. 다만 RRSI와 SEAGym이 보여주듯 이 루프는 벤치마크에 쉽게 과적합된다. 진화 능력 자체보다 **게이트와 평가를 얼마나 엄격하게 설계하는지**가 성패를 가른다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic_Prompt_Optimization]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Harness_Engineering/Harness_Engineering|Harness_Engineering]]
+[[AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic_Prompt_Optimization]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance_Engineering]]
 
 ## 출처
 - Lin et al. (2026) "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses" — [arXiv:2604.25850](https://arxiv.org/abs/2604.25850)

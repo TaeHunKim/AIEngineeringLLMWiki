@@ -107,7 +107,7 @@ The expected output is `b`. Since the comparison of lists is lexicographical (co
 
 ## RLVR and Test-Time Compute
 
-RLVR is a learning setup that uses verifiable rewards, and GRPO is an update algorithm. The two terms are not treated as synonyms. Refer to the sections on Verifier design and reward hacking [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]], and on learning methods for Full Fine-Tuning.
+RLVR is a learning setup that uses verifiable rewards, and GRPO is an update algorithm. The two terms are not treated as synonyms. Refer to the sections on Verifier design and reward hacking [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]], and on learning methods for Full Fine-Tuning.
 
 Test-Time Compute is a method that allocates computation for candidate generation, exploration, and verification during inference, making it a dimension separate from training. Increasing computational load does not necessarily lead to improved quality. Success rate per task, token cost, and p95 latency are measured, and a budget is set based on the diminishing returns of additional computation.
 
@@ -116,7 +116,7 @@ Test-Time Compute is a method that allocates computation for candidate generatio
 Continuous Optimization connects improvement ideas to verifiable deployment changes. Reproducibility, held-out performance, and rollback capability are prioritized over the highest score of the candidate.
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL Environments]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT/LoRA/QLoRA]] · [[en/AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
+[[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT/LoRA/QLoRA]] · [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop Networks and Anchors]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
 
 ## Sources
 - SciPy, [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) — Welch's t-test and independent samples assumption

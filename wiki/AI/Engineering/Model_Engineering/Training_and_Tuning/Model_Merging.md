@@ -74,7 +74,7 @@ dtype: bfloat16
 Model Merging은 **Zero-Training 모델 커스터마이징** 수단이다. 자체 데이터로 SFT/DPO를 돌려 만든 도메인 특화 모델과 오픈소스의 추론·코딩 특화 모델을 결합할 때, 전체 데이터셋을 섞어 재학습하는 비용 없이 몇 분 만에 후보 모델을 만들어 검증할 수 있게 한다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]
+[[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full_Fine-Tuning]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]
 
 ## 출처
 - [1] Wortsman et al. (2022) "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time" — [arXiv:2203.05482](https://arxiv.org/abs/2203.05482)

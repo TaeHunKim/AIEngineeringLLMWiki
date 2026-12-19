@@ -78,7 +78,7 @@ AWQ:
 
 ### KV Cache 양자화
 가중치 양자화와 별개로, 긴 컨텍스트·고동시성 서빙에서는 **KV Cache 메모리**가 GPU VRAM의 주 병목이 된다.
-- **FP8 KV Cache**: Key/Value 텐서를 FP8(E4M3/E5M2)로 저장하면 KV Cache 메모리 점유량을 절반으로 줄여 동일 GPU에서 처리 가능한 동시 배치 크기(concurrency)와 최대 컨텍스트 길이를 2배 가까이 늘릴 수 있다(vLLM, SGLang, TensorRT-LLM 기본 지원 → [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]).
+- **FP8 KV Cache**: Key/Value 텐서를 FP8(E4M3/E5M2)로 저장하면 KV Cache 메모리 점유량을 절반으로 줄여 동일 GPU에서 처리 가능한 동시 배치 크기(concurrency)와 최대 컨텍스트 길이를 2배 가까이 늘릴 수 있다(vLLM, SGLang, TensorRT-LLM 기본 지원 → [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]).
 
 ### BitNet b1.58 (1.58-bit 3진 양자화 학습)
 - **저자**: Ma et al., Microsoft Research (2024) — [arXiv:2402.17764](https://arxiv.org/abs/2402.17764)
@@ -117,7 +117,7 @@ AWQ:
 Quantization은 Compression & Optimization 레이어의 핵심 도구로, **배포 비용을 직접 결정**한다. 70B 모델을 단일 서버에서 서빙하거나, 소비자 GPU에서 실행하는 것을 가능하게 만든다. LLM 서비스 비용의 상당 부분이 추론 GPU 비용임을 감안하면, 적절한 양자화 전략은 비즈니스 경쟁력과 직결된다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Loop_Engineering/Serving_Engineering/Inference_Internals]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
+[[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model_Distillation]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Operations_Engineering/Inference_Internals]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
 
 ## 출처
 - Lin et al. (2023) "AWQ: Activation-aware Weight Quantization" — [arXiv:2306.00978](https://arxiv.org/pdf/2306.00978)

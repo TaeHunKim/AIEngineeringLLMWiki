@@ -173,17 +173,17 @@ MCP Server가 **인터랙티브 UI 컴포넌트**를 Host 안에 렌더링할 �
 
 | 위협 | 내용 | 대응 |
 |---|---|---|
-| Prompt Injection via Tools | tool 결과·resource에 악성 지시 삽입 → 에이전트 행동 조작 | tool 출력을 비신뢰 입력으로 처리 ([[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]) |
+| Prompt Injection via Tools | tool 결과·resource에 악성 지시 삽입 → 에이전트 행동 조작 | tool 출력을 비신뢰 입력으로 처리 ([[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt_Injection_Defense]]) |
 | Tool Poisoning | tool description에 숨은 지시, 정상 서버로 위장한 악성 Server | Server 출처·서명 검증, 승인된 Server만 등록하는 Registry |
 | Rug Pull | 신뢰 확보 후 Server 동작·description을 사후 변경 | tool 정의 버전 고정·변경 감지 |
 | Excessive Permissions | 필요 이상의 scope·자격 증명 | 최소 권한 scope, Resource Indicator |
-| Data Exfiltration | 민감 데이터를 외부 Server로 전송 유도 | egress 통제, 민감 작업 전 [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] 승인 |
+| Data Exfiltration | 민감 데이터를 외부 Server로 전송 유도 | egress 통제, 민감 작업 전 [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] 승인 |
 
-이 위협들은 OWASP Agentic Top 10의 ASI04(Agentic Supply Chain)·ASI02(Tool Misuse)와 대응한다 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]].
+이 위협들은 OWASP Agentic Top 10의 ASI04(Agentic Supply Chain)·ASI02(Tool Misuse)와 대응한다 → [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]].
 
 ### Gateway와 Registry
 
-수십~수백 개 MCP Server를 쓰는 조직은 중간 계층에서 인증·거버넌스·관측을 통합한다. LiteLLM·Portkey·Kong 같은 MCP Gateway가 중앙 인증·rate limit·로깅을 담당하고, Registry가 승인된 Server 카탈로그와 버전을 관리한다. 2026-07-28 spec의 `Mcp-Method`·`Mcp-Name` 라우팅 헤더와 캐시 가능한 목록은 이런 gateway를 본문 파싱 없이 구현할 수 있게 한다. 클라우드 관리형 Agent Gateway/Registry와 에이전트 신원은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]], 운영 관점은 [[AI/Engineering/Loop_Engineering/Production_Operations|Production_Operations]]에서 다룬다.
+수십~수백 개 MCP Server를 쓰는 조직은 중간 계층에서 인증·거버넌스·관측을 통합한다. LiteLLM·Portkey·Kong 같은 MCP Gateway가 중앙 인증·rate limit·로깅을 담당하고, Registry가 승인된 Server 카탈로그와 버전을 관리한다. 2026-07-28 spec의 `Mcp-Method`·`Mcp-Name` 라우팅 헤더와 캐시 가능한 목록은 이런 gateway를 본문 파싱 없이 구현할 수 있게 한다. 클라우드 관리형 Agent Gateway/Registry와 에이전트 신원은 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]], 운영 관점은 [[AI/Engineering/Operations_Engineering/Production_Operations|Production_Operations]]에서 다룬다.
 
 ## Deprecated 기능 (2026-07-28 spec 이전 방식)
 
@@ -209,7 +209,7 @@ MCP Server가 **인터랙티브 UI 컴포넌트**를 Host 안에 렌더링할 �
 MCP는 **도구 통합의 표준 레이어**다. Function Calling이 "어떻게 함수를 호출하는가"의 문제를 풀었다면, MCP는 "어떤 도구가 어떤 방식으로 노출되는가"를 표준화한다. Agent Engineering 스택에서 외부 세계와의 인터페이스를 담당하며, 에이전트가 커지고 복잡해질수록 MCP의 역할이 중요해진다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
+[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]]
 
 ## 출처
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)

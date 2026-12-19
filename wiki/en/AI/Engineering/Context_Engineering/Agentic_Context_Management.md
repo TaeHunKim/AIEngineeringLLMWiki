@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 5
 ---
 
 # Agentic Context Management
@@ -85,7 +85,7 @@ Lead agent's context: [instruction] → [sub-agent A summary, 1.5K] + [sub-agent
                                               never touches the lead agent's context at all
 ```
 
-Anthropic reports that this pattern, used in its multi-agent research system, outperformed single-agent approaches on complex research tasks [4]. This is the **context-level answer** to "why split agents apart at all" — a question this wiki's [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] (communication/coordination patterns) and [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi_Agent_Topology]] (agents as nodes/edges) also address — context isolation is one of the reasons topologies get split in the first place.
+Anthropic reports that this pattern, used in its multi-agent research system, outperformed single-agent approaches on complex research tasks [4]. This is the **context-level answer** to "why split agents apart at all" — a question this wiki's [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] (communication/coordination patterns) and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi_Agent_Topology]] (agents as nodes/edges) also address — context isolation is one of the reasons topologies get split in the first place.
 
 ## Filesystem Offloading and Note-Taking
 
@@ -100,18 +100,18 @@ Traditional long prompt: [10M tokens raw] → direct attention → Context Rot &
 RLM paradigm:            [REPL var: prompt] → code search/slice → recursive sub_llm(snippet) → synthesize
 ```
 
-RLMs process inputs up to two orders of magnitude (100×) beyond native context windows while avoiding Context Rot; post-training small open-weight models (such as RLM-Qwen3-8B) on RLM trajectories brings them close to much larger frontier models on long-horizon benchmarks [7]. Production deployments require strict REPL sandboxing ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]]) and recursion depth/cost caps.
+RLMs process inputs up to two orders of magnitude (100×) beyond native context windows while avoiding Context Rot; post-training small open-weight models (such as RLM-Qwen3-8B) on RLM trajectories brings them close to much larger frontier models on long-horizon benchmarks [7]. Production deployments require strict REPL sandboxing ([[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]]) and recursion depth/cost caps.
 
 ## Risk: Governance Decay
 
-Compaction and other context-management strategies carry a known risk. **Governance Decay** (arXiv:2606.22528, 2026) [5] identifies how repeated context compaction can quietly erode "not immediately visible but important" information — such as safety constraints or system instructions — during summarization. The risk is especially acute when a summarization prompt is tuned to favor precision over recall: what looks on the surface like "removing unnecessary content" can, over several Compaction cycles, wear away exactly the constraints [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] set up. For long-running agents, the recommended design is to exclude safety-related instructions from the Compaction target, or place them in a fixed region — like the System Prompt — that gets re-injected unconditionally every cycle.
+Compaction and other context-management strategies carry a known risk. **Governance Decay** (arXiv:2606.22528, 2026) [5] identifies how repeated context compaction can quietly erode "not immediately visible but important" information — such as safety constraints or system instructions — during summarization. The risk is especially acute when a summarization prompt is tuned to favor precision over recall: what looks on the surface like "removing unnecessary content" can, over several Compaction cycles, wear away exactly the constraints [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] set up. For long-running agents, the recommended design is to exclude safety-related instructions from the Compaction target, or place them in a fixed region — like the System Prompt — that gets re-injected unconditionally every cycle.
 
 ## Role in AI Engineering
 
-Agentic Context Management is the higher-level design discipline for **how to combine individual component techniques — RAG, Memory, Compression — along an agent's time axis**. Problems that don't exist in one-shot Q&A — quality dropping even though the window isn't full (Context Rot), compaction eroding safety guardrails (Governance Decay), and where to draw information boundaries between sub-agents (Isolation) — are all addressed here. For the cost-reduction angle on managing context from a Loop Engineering perspective, see [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Context_Usage_Auditing|Context_Usage_Auditing]].
+Agentic Context Management is the higher-level design discipline for **how to combine individual component techniques — RAG, Memory, Compression — along an agent's time axis**. Problems that don't exist in one-shot Q&A — quality dropping even though the window isn't full (Context Rot), compaction eroding safety guardrails (Governance Decay), and where to draw information boundaries between sub-agents (Isolation) — are all addressed here. For the cost-reduction angle on managing context from a Loop Engineering perspective, see [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Context_Usage_Auditing]].
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Harness_Engineering/Harness_Safety/Guardrail_Engineering]] · [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Context_Usage_Auditing|Loop_Engineering/Cost_Engineering/Context_Usage_Auditing]]
+[[en/AI/Engineering/Context_Engineering/Context_Compression|Context_Compression]] · [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle|Lost_in_the_Middle]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Operations_Engineering/Context_Usage_Auditing]]
 
 ## Sources
 1. Hong, Troynikov & Huber (Chroma, 2025) "Context Rot: How Increasing Input Tokens Impacts LLM Performance" — [research.trychroma.com/context-rot](https://research.trychroma.com/context-rot)

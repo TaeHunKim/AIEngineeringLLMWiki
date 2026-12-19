@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 3
 ---
 
 # Self-Evolving Harnesses
@@ -8,7 +8,7 @@ order: 6
 
 **Self-Evolving Harness** is a loop that iteratively modifies the **execution scaffolding** (system prompt, tool, middleware, memory, skill, control flow) surrounding an agent while keeping the model weights fixed, thereby boosting performance based on the agent's own execution history. As it has been confirmed that benchmark scores can vary by several percentage points depending on the harness design even with the same base model in 2026, research on "automatically evolving the harness that was manually tuned by humans in a loop" has rapidly increased.
 
-Here, harness refers to the meaning of **agent harness (execution scaffolding)** distinguished in the "Naming Conflict" section of [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness Engineering]] Hub. This is different from the Harness Engineering referred to in this wiki, which points to the safety, evaluation, and observation layers. However, the evaluation layer is an essential component of this loop. This is because whether the evolved harness has actually improved can only be judged by held-out evaluation and traces.
+Here, harness refers to the meaning of **agent harness (execution scaffolding)** distinguished in the "Naming Conflict" section of [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering|Harness Engineering]] Hub. This is different from the Harness Engineering referred to in this wiki, which points to the safety, evaluation, and observation layers. However, the evaluation layer is an essential component of this loop. This is because whether the evolved harness has actually improved can only be judged by held-out evaluation and traces.
 
 While DSPy and GEPA in [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] optimize **prompts and few-shot examples**, and [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] accumulates **data to change weights**, this document covers a loop that takes the **entire harness, including code, tools, and memory**, as the optimization target.
 
@@ -67,7 +67,7 @@ Separation:        task execution agent ≠ evolution pipeline ≠ evaluation cr
 | Automatic Prompt Optimization | Prompt wording and examples | [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] |
 | DSPy / GEPA / RLVR | Prompt programs, or weights | [[en/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] |
 | Data Flywheel | Training data → weights | [[en/AI/Engineering/Loop_Engineering/Data_Flywheel\|Data_Flywheel]] |
-| Deterministic Task Scriptification | Fixing repetitive tasks into scripts (for cost purposes) | [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
+| Deterministic Task Scriptification | Fixing repetitive tasks into scripts (for cost purposes) | [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification\|Deterministic_Task_Scriptification]] |
 | Darwin Gödel Machine, AlphaEvolve | Open-ended evolution of agent code/algorithms (exploring capability ceilings) | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
 | **Self-Evolving Harness** | Weights fixed; evolves the entire harness based on production/benchmark evidence | This document |
 
@@ -76,7 +76,7 @@ Separation:        task execution agent ≠ evolution pipeline ≠ evaluation cr
 Self-Evolving Harness extends the "deployment is the start" principle of Loop Engineering to the harness level. Since it does not modify weights, it does not require training infrastructure, and the units of modification are files/snapshots, making rollback easy. Therefore, it is an improvement loop that can be attempted before fine-tuning. However, as shown by RRSI and SEAGym, this loop is easily overfit to benchmarks. Success is determined not by the evolutionary capability itself, but by **how strictly the gates and evaluations are designed**.
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic_Prompt_Optimization]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[en/AI/Engineering/Harness_Engineering/Harness_Engineering|Harness_Engineering]]
+[[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous_Optimization]] · [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Automatic_Prompt_Optimization]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[en/AI/Engineering/Assurance_Engineering/Assurance_Engineering|Assurance_Engineering]]
 
 ## Sources
 - Lin et al. (2026) "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses" — [arXiv:2604.25850](https://arxiv.org/abs/2604.25850)

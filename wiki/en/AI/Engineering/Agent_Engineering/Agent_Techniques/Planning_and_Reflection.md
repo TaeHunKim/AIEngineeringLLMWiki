@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 ---
 
 # Planning & Reflection
@@ -36,7 +36,7 @@ Now execute the plan one step at a time:
 
 ### LangGraph Plan-and-Execute
 
-The Planner produces a list of steps, the Executor runs them one at a time, and the Replanner looks at the results to revise the remaining plan or finish. Below is a minimal example showing only the graph structure; `plan_steps`, `run_step` and `revise_plan` are implemented with LLM calls or with `create_agent` from [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]].
+The Planner produces a list of steps, the Executor runs them one at a time, and the Replanner looks at the results to revise the remaining plan or finish. Below is a minimal example showing only the graph structure; `plan_steps`, `run_step` and `revise_plan` are implemented with LLM calls or with `create_agent` from [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]].
 
 ```python
 from typing import TypedDict
@@ -174,7 +174,7 @@ CRITIC:      Validates with external tools → "This sentence in the response co
 
 ## Human-in-the-Loop at the Planning Stage
 
-Showing a draft plan to a person before execution and taking corrections is the cheapest way to avoid wasted cost on long tasks. A common setup pauses after the planner node with LangGraph's `interrupt()`, takes approval or edits, and resumes; implementation patterns are covered in [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]].
+Showing a draft plan to a person before execution and taking corrections is the cheapest way to avoid wasted cost on long tasks. A common setup pauses after the planner node with LangGraph's `interrupt()`, takes approval or edits, and resumes; implementation patterns are covered in [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]].
 ## Planning vs Reflection Comparison
 
 | | Planning | Reflection |
@@ -201,7 +201,7 @@ Showing a draft plan to a person before execution and taking corrections is the 
 Planning & Reflection elevates agents from "executors" to "self-improving systems." Especially for repetitive tasks (code debugging, research, content generation), the Reflexion pattern achieves continuously improving quality without human supervision. ReWOO/ToT/LATS form a spectrum of "how broadly to search," while Self-Refine/CRITIC form a spectrum of "what basis to use for self-correction."
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]
 
 ## Sources
 - Shinn et al. (2023) "Reflexion: Language Agents with Verbal Reinforcement Learning" — [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)

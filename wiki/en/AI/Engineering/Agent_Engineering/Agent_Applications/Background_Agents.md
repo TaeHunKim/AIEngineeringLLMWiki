@@ -34,7 +34,7 @@ Background Agent Configuration:
   Review        Per-task pages with results and action history; steer the run mid-task
 ```
 
-**Runtime** is the persistent sandbox pattern of [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]. Since **State** must be executable even after process restart/redeployment, Durable Execution of [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] is prerequisite. When remote tool calls take a long time, the Tasks extension of the MCP 2026-07-28 spec (polling with `tasks/get` after returning a job handle) serves as a protocol-level asynchronous processing mechanism (→ [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]).
+**Runtime** is the persistent sandbox pattern of [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]. Since **State** must be executable even after process restart/redeployment, Durable Execution of [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] is prerequisite. When remote tool calls take a long time, the Tasks extension of the MCP 2026-07-28 spec (polling with `tasks/get` after returning a job handle) serves as a protocol-level asynchronous processing mechanism (→ [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]).
 
 ## Case Study: Claude Duet Design Choices
 
@@ -68,7 +68,7 @@ Even if running in the background, users must be able to change direction midway
 | Cloud Coding Agent | Delegated execution of code domains, worktree parallelism | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
 | Long-running Autonomous Systems | Reliability, safety mechanisms, and self-improvement of single long-running systems | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
 | Computer Use | The ability to operate screen and browser | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
-| HITL Pattern | Design of approval and suspension graphs | [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] |
+| HITL Pattern | Design of approval and suspension graphs | [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
 | **Background Agents** | Triggers, notifications, approvals, and reviews for executions separated from sessions | This document |
 
 ## Role in AI Engineering
@@ -76,7 +76,7 @@ Even if running in the background, users must be able to change direction midway
 The Background Agent transforms agents from "tools that answer when called" to "colleagues that work autonomously." The difficult problem here is designing the delegation boundary: **when to work alone versus when to ask.** Products in 2026 are converging on a three-tier structure: autonomous reading and preparation, irreversible actions requiring approval after accurate preview, and certain high-risk actions that are forbidden even with approval. The infrastructure supporting this structure includes sandboxing, credential isolation, and behavior checking outside the task model.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## Sources
 - OpenAI "ChatGPT Release Notes" — GPT-6 Pro parallel agents (2026-10-16) — [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)

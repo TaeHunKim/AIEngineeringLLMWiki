@@ -8,7 +8,7 @@ order: 1
 
 **토크나이저**는 원문 텍스트를 모델이 실제로 처리하는 단위인 토큰으로 쪼개는 구성요소다. 프롬프트를 쓰는 순간부터 API 비용이 청구되는 순간까지 보이지 않게 개입하면서 비용·컨텍스트 예산·다국어 성능을 좌우하지만, 정작 프롬프트·비용 최적화 논의에서는 당연하게 전제되는 경우가 많다.
 
-[[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]]과 [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]]이 "토큰 하나의 비용"을 다룬다면, 이 문서는 **그 토큰이 애초에 어떻게 만들어지는가**를 다룬다.
+[[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]]과 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]이 "토큰 하나의 비용"을 다룬다면, 이 문서는 **그 토큰이 애초에 어떻게 만들어지는가**를 다룬다.
 
 ## 서브워드 토크나이제이션 방식
 
@@ -62,7 +62,7 @@ flowchart LR
     한국어 코퍼스 비중을 높여 재학습한 토크나이저가 이 불이익을 완화
 ```
 
-이 불이익은 [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] 관점에서 다국어 서비스의 비용 구조를 설계할 때 반드시 고려해야 하는 변수다 — 같은 라우팅·캐싱 전략이라도 언어별 토큰 밀도가 다르면 실제 비용 곡선이 달라진다.
+이 불이익은 [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] 관점에서 다국어 서비스의 비용 구조를 설계할 때 반드시 고려해야 하는 변수다 — 같은 라우팅·캐싱 전략이라도 언어별 토큰 밀도가 다르면 실제 비용 곡선이 달라진다.
 
 ## 숫자·코드 토큰화가 산술·코딩 성능에 미치는 영향
 
@@ -95,15 +95,15 @@ flowchart LR
 | 문서 | 다루는 것 |
 |------|-----------|
 | **본 문서 (Tokenization)** | 토크나이저 **자체**의 알고리즘, 어휘 크기 트레이드오프, 언어별 효율 |
-| [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 토큰 단위 **비용을 최적화**하는 라우팅·캐싱·감사 전략 |
-| [[AI/Engineering/Prompt_Engineering/Prompt_Caching\|Prompt_Caching]] | 토큰 **경계**를 이용해 캐시 브레이크포인트를 설계하는 방법 |
+| [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost_Engineering]] | 토큰 단위 **비용을 최적화**하는 라우팅·캐싱·감사 전략 |
+| [[AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt_Caching]] | 토큰 **경계**를 이용해 캐시 브레이크포인트를 설계하는 방법 |
 
 ## AI Engineering에서의 역할
 
 토크나이저는 프롬프트를 쓰는 순간부터 API 비용이 청구되는 순간까지 보이지 않게 개입하는 계층이다. 다국어 서비스, 특히 한국어 서비스를 설계할 때 토큰 효율 불이익을 무시하면 영어 기준으로 추정한 비용·컨텍스트 예산이 실제 운영에서 크게 벗어난다. 모델 선택·라우팅 전략을 짤 때 "이 모델의 토크나이저가 우리 서비스 언어에서 얼마나 효율적인가"는 벤치마크 점수 못지않게 실질적인 선택 기준이다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]]
+[[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]]
 
 ## 출처
 - Sennrich et al. (2016) "Neural Machine Translation of Rare Words with Subword Units (BPE)" — [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)

@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 ---
 
 # Multi-Agent Coordination (멀티 에이전트 조정과 실패 모드)
@@ -64,7 +64,7 @@ Verifier: 최종 결과가 원래 목표를 충족하는지 독립적으로 검�
 
 ### Handoffs and Routines
 
-OpenAI Agents SDK가 대중화한 패턴(→ [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]]). 무거운 오케스트레이션 레이어 없이, 한 에이전트가 대화의 제어권 자체를 다른 에이전트에 완전히 이전한다. Supervisor가 계속 개입하는 방식보다 가볍고, 상태 비저장(stateless) 오케스트레이션에 가깝다.
+OpenAI Agents SDK가 대중화한 패턴(→ [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]]). 무거운 오케스트레이션 레이어 없이, 한 에이전트가 대화의 제어권 자체를 다른 에이전트에 완전히 이전한다. Supervisor가 계속 개입하는 방식보다 가볍고, 상태 비저장(stateless) 오케스트레이션에 가깝다.
 
 ## Shared Memory and Blackboard Patterns
 
@@ -202,7 +202,7 @@ SRE(Site Reliability Engineering)의 사고 대응 방식을 멀티 에이전트
 멀티 에이전트 시스템은 단일 에이전트보다 강력하지만, 조정 실패의 새로운 표면을 함께 들여온다. Cemri et al.의 수치(41~86.7% 실패율)가 보여주듯 "에이전트를 여러 개 두면 더 낫다"는 직관은 검증 없이는 위험하다. 실무에서는 조정 패턴을 고를 때 항상 대응하는 실패 모드와 완화책(명시적 역할 계약, 독립 Verifier, Circuit Breaker, 정기 MAST 감사)을 함께 설계해야 한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep_Research_Agents]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research (Multi-Agent Collusion)]]
+[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Deep_Research_Agents]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Alignment_Research (Multi-Agent Collusion)]]
 
 ## 출처
 - Cemri et al. (2025) "Why Do Multi-Agent LLM Systems Fail? (MAST)" — [arXiv:2503.13657](https://arxiv.org/abs/2503.13657), NeurIPS 2025

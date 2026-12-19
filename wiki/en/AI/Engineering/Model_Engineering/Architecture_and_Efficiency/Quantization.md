@@ -80,7 +80,7 @@ AWQ:
 
 ### KV Cache Quantization
 Independent of weight quantization, **KV Cache memory** is the primary GPU VRAM bottleneck in long-context, high-concurrency serving:
-- **FP8 KV Cache**: Storing Key/Value tensors in FP8 (E4M3/E5M2) halves KV Cache footprint, nearly doubling concurrency and max context length on a single GPU (natively supported in vLLM, SGLang, TensorRT-LLM → [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]).
+- **FP8 KV Cache**: Storing Key/Value tensors in FP8 (E4M3/E5M2) halves KV Cache footprint, nearly doubling concurrency and max context length on a single GPU (natively supported in vLLM, SGLang, TensorRT-LLM → [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]).
 
 ### BitNet b1.58 (1.58-bit Ternary Quantization Training)
 - **Authors**: Ma et al., Microsoft Research (2024) — [arXiv:2402.17764](https://arxiv.org/abs/2402.17764)
@@ -118,7 +118,7 @@ Memory savings during fine-tuning:
 Quantization is a core tool in the Compression & Optimization layer that **directly determines deployment costs**. It makes serving 70B models on a single server or running on consumer GPUs possible. Given that a significant portion of LLM service costs come from inference GPU costs, proper quantization strategy is directly tied to business competitiveness.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Loop_Engineering/Serving_Engineering/Inference_Internals]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]
+[[en/AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Distillation|Model Distillation]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Operations_Engineering/Inference_Internals]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]
 
 ## Sources
 - Lin et al. (2023) "AWQ: Activation-aware Weight Quantization" — [arXiv:2306.00978](https://arxiv.org/pdf/2306.00978)

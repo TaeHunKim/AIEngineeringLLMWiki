@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 ---
 
 # Agent Memory (에이전트 메모리)
@@ -137,7 +137,7 @@ Sleep-time Compute:
   → 실제 요청 시점에는 이미 정리된 메모리만 조회 (지연시간 감소)
 ```
 
-**효과**: 응답 시점의 지연시간과 토큰 비용을 줄이면서도 메모리 품질(모순 해소, 최신성)을 유지. Runtime Optimization의 캐싱 전략([[AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]])과 철학이 비슷하지만, 대상이 응답 자체가 아니라 메모리 상태라는 점이 다르다.
+**효과**: 응답 시점의 지연시간과 토큰 비용을 줄이면서도 메모리 품질(모순 해소, 최신성)을 유지. Runtime Optimization의 캐싱 전략([[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]])과 철학이 비슷하지만, 대상이 응답 자체가 아니라 메모리 상태라는 점이 다르다.
 
 ## Mem0 — 사실 추출과 갱신
 
@@ -215,7 +215,7 @@ TTL 만료와 사용자 삭제 요청은 구분한다. Backup 보존 정책도 �
 | Scope 고정 | 통합 | 한 태스크·tenant에서 얻은 기억이 다른 scope로 새지 않도록 범위를 저장 시점에 고정 |
 | 감사·롤백 | 운영 | 기억별 provenance로 오염 원천을 추적하고 해당 source에서 온 기억을 일괄 폐기 |
 
-기억을 읽어 오는 경로는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]와 같은 비신뢰 입력 취급이 필요하다. 여러 에이전트가 기억을 공유할 때의 전파는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 Memory Poisoning 실패 모드를 참고한다.
+기억을 읽어 오는 경로는 [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]와 같은 비신뢰 입력 취급이 필요하다. 여러 에이전트가 기억을 공유할 때의 전파는 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]의 Memory Poisoning 실패 모드를 참고한다.
 
 ## Weight Memory — 텍스트 기억의 보완
 
@@ -238,14 +238,14 @@ Memory가 필요한 task와 필요 없는 task를 나눠 baseline을 만든다. 
 
 LongMemEval-V2에서는 궤적 파일을 코딩 에이전트가 직접 탐색하는 방식이 RAG 파이프라인보다 정확도가 높았지만 지연이 컸다. 즉 "벡터 검색 + 주입"이 기본값일 필요는 없고, 기억을 파일로 두고 에이전트가 도구로 찾아보게 하는 설계도 선택지다. 공개 벤치마크 점수는 dataset·judge·retrieval budget에 의존하므로, 자기 도메인의 정정·삭제·충돌 시나리오로 재현 평가를 만든다.
 
-Managed Memory Bank를 쓰더라도 retention·access control·consistency 조건을 확인한다. Runtime의 중단 후 재개와 사용자 장기 기억은 다른 기능이며, 인프라 선택은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]에서 다룬다.
+Managed Memory Bank를 쓰더라도 retention·access control·consistency 조건을 확인한다. Runtime의 중단 후 재개와 사용자 장기 기억은 다른 기능이며, 인프라 선택은 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]에서 다룬다.
 
 ## AI Engineering에서의 역할
 
 Agent Memory는 에이전트를 "일회용 도구"에서 "지속 학습하는 어시스턴트"로 만드는 핵심 요소다. 사용자와의 장기 관계 구축, 조직의 노하우 축적, 반복 실수 방지 등 개인화된 AI 경험의 기반이다. 프로덕션에서는 Memory ETL 파이프라인으로 기억의 품질을 관리하고, 영속 저장소·접근 정책·삭제 전파 검증으로 세션 복구와 장기 운영을 지원한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Context_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
+[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Context_Engineering/LLM_Memory|LLM_Memory]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning_and_Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 
 ## 출처
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)

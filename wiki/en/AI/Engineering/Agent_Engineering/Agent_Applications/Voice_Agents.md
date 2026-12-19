@@ -81,14 +81,14 @@ Semantic Endpointing (Semantic Turn-Taking):
 
 ## Latency Masking During Tool Calls and Safety
 
-When a database lookup or external API call takes 1–3 seconds mid-conversation, dead air breaks user trust. Production agents emit a brief conversational filler ("Let me check that for you") before dispatching asynchronous tool calls, and require explicit verbal confirmation (Human-in-the-Loop) before state-mutating actions (bookings, payments). Real-time content filtering and PII masking follow [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]].
+When a database lookup or external API call takes 1–3 seconds mid-conversation, dead air breaks user trust. Production agents emit a brief conversational filler ("Let me check that for you") before dispatching asynchronous tool calls, and require explicit verbal confirmation (Human-in-the-Loop) before state-mutating actions (bookings, payments). Real-time content filtering and PII masking follow [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]].
 
 ## Role in AI Engineering
 
-Voice Agents apply the strictest latency discipline across [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] streaming/TTFT techniques and [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|low-latency generation models]]. Perceived quality is often governed less by raw LLM intelligence than by real-time systems engineering—WebRTC transport, semantic endpointing, and clean barge-in state reconciliation.
+Voice Agents apply the strictest latency discipline across [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] streaming/TTFT techniques and [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|low-latency generation models]]. Perceived quality is often governed less by raw LLM intelligence than by real-time systems engineering—WebRTC transport, semantic endpointing, and clean barge-in state reconciliation.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
+[[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
 - Pipecat Documentation — [docs.pipecat.ai](https://docs.pipecat.ai)

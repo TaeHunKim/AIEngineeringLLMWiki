@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 3
 ---
 
 # Planning & Reflection
@@ -36,7 +36,7 @@ plan_and_solve_prompt = """
 
 ### LangGraph Plan-and-Execute
 
-Planner가 단계 목록을 만들고, Executor가 한 단계씩 실행하며, Replanner가 결과를 보고 남은 계획을 고치거나 종료한다. 아래는 그래프 구조만 보여 주는 최소 예제로, `plan_steps`·`run_step`·`revise_plan`은 각각 LLM 호출이나 [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]]의 `create_agent`로 구현한다.
+Planner가 단계 목록을 만들고, Executor가 한 단계씩 실행하며, Replanner가 결과를 보고 남은 계획을 고치거나 종료한다. 아래는 그래프 구조만 보여 주는 최소 예제로, `plan_steps`·`run_step`·`revise_plan`은 각각 LLM 호출이나 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]의 `create_agent`로 구현한다.
 
 ```python
 from typing import TypedDict
@@ -172,7 +172,7 @@ def self_refine(task: str, llm, max_iterations: int = 3) -> str:
     return output
 ```
 
-**성능**: GPT-4 기준 코드 최적화·수학 추론·대화 응답 등 7개 태스크에서 평균 약 20% 품질 향상 (사람 평가 기준). [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]]의 Evaluator-Optimizer 패턴이 Self-Refine을 일반화한 형태다.
+**성능**: GPT-4 기준 코드 최적화·수학 추론·대화 응답 등 7개 태스크에서 평균 약 20% 품질 향상 (사람 평가 기준). [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]]의 Evaluator-Optimizer 패턴이 Self-Refine을 일반화한 형태다.
 
 ### CRITIC (Correcting with Tool-Interactive Critiquing)
 
@@ -206,7 +206,7 @@ def critic_loop(task: str, llm, tools: dict, max_iterations: int = 3) -> str:
 
 ## 계획 단계의 Human-in-the-Loop
 
-초안 계획을 실행 전에 사람에게 보여 주고 수정을 받는 것은 장기 작업의 비용 낭비를 막는 가장 싼 방법이다. LangGraph의 `interrupt()`로 planner 노드 뒤에서 멈추고 승인·수정 입력을 받아 재개하는 구성이 일반적이며, 구현 패턴은 [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]에서 다룬다.
+초안 계획을 실행 전에 사람에게 보여 주고 수정을 받는 것은 장기 작업의 비용 낭비를 막는 가장 싼 방법이다. LangGraph의 `interrupt()`로 planner 노드 뒤에서 멈추고 승인·수정 입력을 받아 재개하는 구성이 일반적이며, 구현 패턴은 [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]에서 다룬다.
 
 ## Planning vs Reflection 비교
 
@@ -234,7 +234,7 @@ def critic_loop(task: str, llm, tools: dict, max_iterations: int = 3) -> str:
 Planning & Reflection은 에이전트를 "실행기"에서 "자기 개선 시스템"으로 격상시킨다. 특히 반복적인 태스크(코드 디버깅, 리서치, 콘텐츠 생성)에서 Reflexion 패턴은 인간 감독 없이도 품질이 지속적으로 향상되는 효과를 낸다. ReWOO·ToT·LATS는 "얼마나 넓게 탐색할 것인가"의 스펙트럼을, Self-Refine·CRITIC은 "무엇을 근거로 스스로를 고칠 것인가"의 스펙트럼을 이루며, 태스크의 난이도와 비용 허용치에 따라 선택한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic_Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]
+[[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Workflow_Patterns]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]]
 
 ## 출처
 - Shinn et al. (2023) "Reflexion: Language Agents with Verbal Reinforcement Learning" — [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)

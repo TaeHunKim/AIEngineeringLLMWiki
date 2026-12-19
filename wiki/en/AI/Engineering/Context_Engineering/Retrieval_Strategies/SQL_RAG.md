@@ -222,7 +222,7 @@ SQL RAG is the **key bridge connecting enterprise data layers with LLMs**. It is
 
 ## Related Concepts
 
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|GraphRAG]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|NL2SQL]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|GraphRAG]]
 
 ## Sources
 

@@ -8,7 +8,7 @@ order: 8
 
 **Security Agent**는 코드·바이너리·실행 중인 서비스를 분석해 취약점을 찾고, 재현하고, 패치하거나, 반대로 악용하는 에이전트다. 소프트웨어 보안은 코딩 에이전트와 같은 이유로 에이전트화가 빠르다 — **크래시, sanitizer 경고, 익스플로잇 성공 여부라는 객관적 verifier**가 있기 때문이다. 2025년 DARPA AIxCC와 Google Big Sleep이 방어 측 가능성을 보였고, 2026년 11월에는 공격자가 LLM 프레임워크로 취약점 발견부터 악용까지를 사람 없이 자동화한 사례가 처음으로 공개 보고되었다.
 
-[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]]이 **LLM 시스템 자체**를 공격해 약점을 찾는 활동이고, [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]가 에이전트를 **공격 대상**으로 보고 방어하는 문서라면, 이 문서는 에이전트를 **보안 작업의 수행 주체**로 다룬다.
+[[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]이 **LLM 시스템 자체**를 공격해 약점을 찾는 활동이고, [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]가 에이전트를 **공격 대상**으로 보고 방어하는 문서라면, 이 문서는 에이전트를 **보안 작업의 수행 주체**로 다룬다.
 
 ## 방어 측: 자율 취약점 발견·패치
 
@@ -75,14 +75,14 @@ Cloud Security Alliance는 이를 "patch-to-exploit 파이프라인"으로 정�
 ## 운영 원칙
 
 - **스코프 명시**: 대상 자산·허용 기법을 기계가 읽을 수 있는 형태로 정의하고, 스코프 밖 요청은 도구 계층에서 거부한다.
-- **격리된 실행**: PoC·퍼징은 egress가 막힌 sandbox에서만 실행한다(→ [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]).
+- **격리된 실행**: PoC·퍼징은 egress가 막힌 sandbox에서만 실행한다(→ [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]).
 - **사람 승인**: 운영 시스템에 대한 실제 익스플로잇 실행, 외부 공개, 패치 병합은 HITL 게이트를 둔다.
-- **분석 대상은 비신뢰 입력**: 저장소 내용·바이너리 문자열·웹 응답에 에이전트를 조작하는 지시가 숨어 있을 수 있다(→ [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
+- **분석 대상은 비신뢰 입력**: 저장소 내용·바이너리 문자열·웹 응답에 에이전트를 조작하는 지시가 숨어 있을 수 있다(→ [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
 - **책임 있는 공개**: 발견된 취약점은 공개 정책과 유지보수자 triage 용량을 고려해 검증된 것만 보고한다.
-- **규제**: 고위험 활용과 범용 모델의 사이버 능력 평가 요구는 [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] 참고.
+- **규제**: 고위험 활용과 범용 모델의 사이버 능력 평가 요구는 [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]] 참고.
 
 ## 관련 개념
-[[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
+[[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
 
 ## 출처
 - [1] DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)

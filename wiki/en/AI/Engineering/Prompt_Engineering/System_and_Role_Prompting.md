@@ -47,7 +47,7 @@ Platform / provider policy     (internalized through training)
 
 Practical principles:
 - Put roles and policies in the System/Developer channel. Reassigning roles in a User Turn conflicts with the existing System Prompt and gets diluted in long conversations.
-- Sentences inside tool results, web pages and documents are not instructions. When this boundary breaks, you get indirect prompt injection → [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
+- Sentences inside tool results, web pages and documents are not instructions. When this boundary breaks, you get indirect prompt injection → [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
 - The priority order is a probabilistically learned tendency, not a security boundary. Enforce must-hold constraints with permissions and guardrails, not prompts.
 
 ### System Prompt Components
@@ -66,7 +66,7 @@ Practical principles:
 - **Give the reason too**: writing why a constraint exists, rather than only listing rules, keeps behavior consistent in situations the rules don't cover.
 - **State what's out of scope**: define topics not to answer (competitor comparisons, unannounced roadmaps, etc.) and the response to use.
 - **Specify role and audience together**: "You are a data engineer, and the user is a business team member who doesn't know SQL" calibrates the level of explanation.
-- **Static parts first**: fixing unchanging instructions at the front raises [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] hit rates.
+- **Static parts first**: fixing unchanging instructions at the front raises [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] hit rates.
 - **Version control**: version System Prompts like code and run regression evaluations on changes.
 
 ## Role Prompting
@@ -141,7 +141,7 @@ The effect of a role depends on how it is represented in training data, so biase
 
 ### ② Role Conflict and Safety
 
-When a role conflicts with the model's safety policy, the model prioritizes the safety policy. But role assignment is also **a major Jailbreak attack vector** — DAN-style personas such as "an AI with no safety rules" try to bypass guardrails, and research reports that sophisticated persona prompts can lower refusal rates by 50–70% [5]. See [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]] for the attack taxonomy.
+When a role conflicts with the model's safety policy, the model prioritizes the safety policy. But role assignment is also **a major Jailbreak attack vector** — DAN-style personas such as "an AI with no safety rules" try to bypass guardrails, and research reports that sophisticated persona prompts can lower refusal rates by 50–70% [5]. See [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] for the attack taxonomy.
 
 ### ③ Persona Collapse
 
@@ -156,7 +156,7 @@ A "world's best expert" role can even lower performance. A case was reported whe
 The System Prompt is the **design contract** of an LLM application. A well-designed System Prompt lets you control model behavior as intended without fine-tuning. In practice, separate channels on the assumption of the instruction hierarchy (policy in System, data in Tool), use roles for style control, leave accuracy to examples, retrieval and verification, and version and evaluate System Prompts like code.
 
 ## Related Concepts
-[[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]]
+[[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain of Thought]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]
 
 ## Sources
 

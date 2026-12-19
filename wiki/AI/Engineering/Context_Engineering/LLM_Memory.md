@@ -19,7 +19,7 @@ order: 1
 | **In-Weights** | 학습으로 파라미터에 반영된 패턴·지식 | 일반 추론만으로 갱신되지 않음; 개별 사실의 정확한 조회·삭제를 보장하지 않음 |
 | **In-Cache** | attention의 KV 등 재사용 가능한 계산 상태 | runtime·prefix·TTL·eviction 조건에 의존; 사용자 기억 저장소의 대체물이 아님 |
 
-KV Cache는 별도의 의미적 지식을 추가하지 않는다. 계산 상태의 구현은 [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]], API 단위 prefix 재사용은 [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]]을 참조한다. Provider가 요청 사이의 cache 재사용을 지원할 수 있으므로 "같은 세션에서만 유효"라고 일반화하지 않는다.
+KV Cache는 별도의 의미적 지식을 추가하지 않는다. 계산 상태의 구현은 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]], API 단위 prefix 재사용은 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]을 참조한다. Provider가 요청 사이의 cache 재사용을 지원할 수 있으므로 "같은 세션에서만 유효"라고 일반화하지 않는다.
 
 ## Scope와 수명은 다른 축이다
 
@@ -46,7 +46,7 @@ Short-term은 사용 범위를 뜻할 수 있으며, 반드시 프로세스 종�
 
 ## 구현의 경계
 
-LangChain v1은 Agent state와 checkpointer로 thread-level memory를 구성한다. 과거 `ConversationBufferMemory` 계열을 사용하는 예제는 legacy 버전과 함께 읽어야 한다. 현재 Agent API 예제는 [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|LangChain]]을 참조한다.
+LangChain v1은 Agent state와 checkpointer로 thread-level memory를 구성한다. 과거 `ConversationBufferMemory` 계열을 사용하는 예제는 legacy 버전과 함께 읽어야 한다. 현재 Agent API 예제는 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]]을 참조한다.
 
 Letta/MemGPT는 context와 외부 기억 사이의 명시적 이동, Mem0는 사실 추출·갱신, Zep/Graphiti는 시간 정보를 포함한 관계 표현을 살펴볼 수 있는 사례다. 어느 라이브러리를 선택하든 persistence·tenant isolation·삭제 전파·retrieval 평가를 별도로 검증한다. SDK 호출과 운영 lifecycle은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Memory]]에서 다룬다.
 
@@ -86,7 +86,7 @@ flowchart LR
 LLM Memory는 저장된 상태와 현재 추론에 필요한 context를 연결한다. 기억의 양보다 필요한 시점에 올바른 권한으로 유효한 정보를 선택하는 것이 중요하다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
+[[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic_Cache]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent_Engineering/Agent_Memory]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
 
 ## 출처
 - Weng, L. (2023), [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/)

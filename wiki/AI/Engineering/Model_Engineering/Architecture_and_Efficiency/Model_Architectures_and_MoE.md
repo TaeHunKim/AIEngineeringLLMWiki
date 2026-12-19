@@ -79,7 +79,7 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 | **NSA** (Native Sparse Attention) | 압축된 거친 블록 + 선택된 세밀한 블록 + sliding window를 결합, 학습 단계부터 sparse | 긴 시퀀스 어텐션 연산 | DeepSeek 연구 (ACL 2025) |
 | **DSA / CSA** (DeepSeek / Compressed Sparse Attention) | 가벼운 인덱서(lightning indexer)로 top-k 토큰 선택 또는 압축된 토큰 스트림과 sliding window 결합 | 어텐션 연산 $O(L^2) \to O(L\cdot k)$ 및 1M급 컨텍스트 KV 비용 | DeepSeek-V3.2 / V4 계열 |
 
-서빙 관점의 주의점: MLA는 latent 복원 경로가 표준 어텐션과 달라 **서빙 엔진의 전용 커널 지원**이 있어야 이득이 난다(vLLM·SGLang 지원). DSA 같은 토큰 선택형 sparse attention은 연산을 줄이지만 선택 후보가 되는 전체 KV는 여전히 보관하므로, 메모리 절감은 MLA·양자화(FP8 KV cache)와 조합해야 한다. KV cache 관리 자체는 [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]에서 다룬다.
+서빙 관점의 주의점: MLA는 latent 복원 경로가 표준 어텐션과 달라 **서빙 엔진의 전용 커널 지원**이 있어야 이득이 난다(vLLM·SGLang 지원). DSA 같은 토큰 선택형 sparse attention은 연산을 줄이지만 선택 후보가 되는 전체 KV는 여전히 보관하므로, 메모리 절감은 MLA·양자화(FP8 KV cache)와 조합해야 한다. KV cache 관리 자체는 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]]에서 다룬다.
 
 ## 잔차 연결 확장과 안정화: mHC (Manifold-Constrained Hyper-Connections)
 
@@ -89,18 +89,18 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 
 ## SLM-for-Agents
 
-대부분의 실제 에이전트 태스크(도구 하나 호출하기, 정해진 형식으로 라우팅하기, 짧은 코드 조각 수정하기)는 프론티어 모델의 범용 추론 능력을 요구하지 않는다는 것이 업계의 반복된 관찰이다 — NVIDIA 연구진은 이런 태스크 다수에서 **소형 모델(SLM)이 구조적으로 더 적합한 선택**이라고 주장한다: 지연시간이 낮고, 병렬로 여러 인스턴스를 띄우기 쉬우며, 좁은 태스크에 파인튜닝하기도 쉽다. 2026년 기준 이런 SLM의 다수가 앞서 다룬 MoE 구조를 소형화한 형태(예: Total 30B급, Active 3B급)로 나온다는 점도 특징이다 — "작은 모델"이라기보다는 "작은 Active Params를 가진 모델"에 가깝다. 이런 모델을 노트북·휴대폰에서 직접 돌릴 때의 하드웨어 제약은 [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]에서 다룬다.
+대부분의 실제 에이전트 태스크(도구 하나 호출하기, 정해진 형식으로 라우팅하기, 짧은 코드 조각 수정하기)는 프론티어 모델의 범용 추론 능력을 요구하지 않는다는 것이 업계의 반복된 관찰이다 — NVIDIA 연구진은 이런 태스크 다수에서 **소형 모델(SLM)이 구조적으로 더 적합한 선택**이라고 주장한다: 지연시간이 낮고, 병렬로 여러 인스턴스를 띄우기 쉬우며, 좁은 태스크에 파인튜닝하기도 쉽다. 2026년 기준 이런 SLM의 다수가 앞서 다룬 MoE 구조를 소형화한 형태(예: Total 30B급, Active 3B급)로 나온다는 점도 특징이다 — "작은 모델"이라기보다는 "작은 Active Params를 가진 모델"에 가깝다. 이런 모델을 노트북·휴대폰에서 직접 돌릴 때의 하드웨어 제약은 [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]에서 다룬다.
 
 ## 경계: 서빙 최적화는 Serving_Engineering 소관
 
-이 문서는 **모델이 어떤 구조로 설계되는가**를 다룬다. 그 구조를 실제로 어떻게 빠르게 서빙하는가 — Speculative Decoding, vLLM의 PagedAttention, SGLang의 RadixAttention, Disaggregated Prefill/Decode 같은 추론 인프라 최적화 — 는 [[AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]]에서 다루며, API 호출 측 애플리케이션 최적화는 [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]]에서 다룬다. 두 레이어는 상호 보완적이다: 이 문서는 "무엇을 서빙하는가", Serving Engineering은 "어떻게 서빙하는가"에 답한다.
+이 문서는 **모델이 어떤 구조로 설계되는가**를 다룬다. 그 구조를 실제로 어떻게 빠르게 서빙하는가 — Speculative Decoding, vLLM의 PagedAttention, SGLang의 RadixAttention, Disaggregated Prefill/Decode 같은 추론 인프라 최적화 — 는 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Serving_Engineering]]에서 다루며, API 호출 측 애플리케이션 최적화는 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]]에서 다룬다. 두 레이어는 상호 보완적이다: 이 문서는 "무엇을 서빙하는가", Serving Engineering은 "어떻게 서빙하는가"에 답한다.
 
 ## AI Engineering에서의 역할
 
 모델 아키텍처 선택은 대부분의 애플리케이션 팀에게는 보이지 않는 결정이다 — API로 제공되는 모델을 쓸 뿐 그 내부 구조를 바꾸지 않는다. 하지만 자체 호스팅, 온프레미스 배포, 비용에 극도로 민감한 대규모 에이전트 워크로드를 설계할 때는 이 선택이 직접적인 비용·지연시간 결정 요인이 된다 — Total/Active Params 비율이 곧 메모리 요구량과 토큰당 비용을 가르고, 컨텍스트 길이 아키텍처가 [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] 전체가 다룰 수 있는 상한선을 정한다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural_Memory_and_Test_Time_Training]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Loop_Engineering/Serving_Engineering/Distributed_Serving]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
+[[AI/Engineering/Model_Engineering/Model_Engineering|Model Engineering]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Neural_Memory_and_Test_Time_Training|Neural_Memory_and_Test_Time_Training]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Operations_Engineering/Distributed_Serving]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context_Engineering/Agentic_Context_Management]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Operations_Engineering/Complexity_Aware_Model_Routing]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]
 
 ## 출처
 - Turing Post "10 Small Language Models to Know in 2026" — [turingpost.com](https://www.turingpost.com/p/slmslist)

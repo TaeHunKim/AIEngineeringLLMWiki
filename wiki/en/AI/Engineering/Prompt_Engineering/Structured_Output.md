@@ -28,7 +28,7 @@ This is based on the official documentation as of 2026-11-01. Support conditions
 | OpenAI Chat Completions | `response_format` | Different from Responses in request/response shape |
 | Anthropic Messages | `output_config.format` | stop reason, refusal, max tokens, supported schema constraints |
 
-Anthropic's assistant prefilling does not guarantee schema and cannot be used with JSON structured outputs. The old `output_format` beta examples are not directly applicable to the new API. Strict tool input is a separate feature from the structured final answer, and tool calls are covered in [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]].
+Anthropic's assistant prefilling does not guarantee schema and cannot be used with JSON structured outputs. The old `output_format` beta examples are not directly applicable to the new API. Strict tool input is a separate feature from the structured final answer, and tool calls are covered in [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]].
 
 ## OpenAI Responses Examples
 
@@ -116,7 +116,7 @@ Tool Use is a **request for execution**, and Structured Output is an **output co
 Structured output clarifies the interface between model results and software. A reliable data flow requires designing schema validation, semantic validation, and failure state handling together.
 
 ## Related Concepts
-[[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]]
+[[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls|Sampling Controls]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]]
 
 ## Sources
 - OpenAI, [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)

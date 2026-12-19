@@ -43,7 +43,7 @@ Real-time robotics simultaneously requires **long-horizon semantic reasoning (se
 
 1. **The Embodiment Gap**: Robots differ in DoF, gripper geometry, camera mounts, and control rates. Bridging a generalist policy to new hardware relies on **cross-embodiment training** ($\pi_0$/$\pi_{0.5}$ [4]), sample-efficient adaptation recipes (OpenVLA-OFT [2]), or simulation-backed RL fine-tuning.
 2. **Physical Data Scarcity & World-Model Data Factories**: Real-world teleoperation data is expensive and slow to collect. Physics-grounded world foundation models like **NVIDIA Cosmos** [5] generate synthetic physical trajectories and Sim2Real video translations conditioned on text, video, and actions, accelerating both policy training and closed-loop evaluation.
-3. **Real-Time Safety and Latency**: Unlike text hallucinations, physical policy errors cause hardware damage or human injury. Hardware-enforced torque/velocity safety controllers, low-latency edge inference ([[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]), and pre-deployment world-model simulation checks are mandatory.
+3. **Real-Time Safety and Latency**: Unlike text hallucinations, physical policy errors cause hardware damage or human injury. Hardware-enforced torque/velocity safety controllers, low-latency edge inference ([[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]), and pre-deployment world-model simulation checks are mandatory.
 
 ## Major Ecosystem Landscape
 
@@ -61,14 +61,14 @@ Real-time robotics simultaneously requires **long-horizon semantic reasoning (se
 | **This document (World Models & VLA)** | Physical dynamics forecasting (World Models) and continuous robotic control (VLA/WAM) architectures |
 | [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal Models]] | General VLMs and audio/video understanding and generation models |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer Use Agents]] | Software agents operating digital screens and GUIs rather than physical hardware |
-| [[en/AI/Engineering/Loop_Engineering/RL_Environments\|RL Environments]] | Verifiable reward environment design for reinforcement learning |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL Environments]] | Verifiable reward environment design for reinforcement learning |
 
 ## Role in AI Engineering
 
-World Models and VLAs extend the output space of AI Engineering from "tokens and API calls" to **spatiotemporal physical simulation and continuous motor control**. Techniques proven in digital agent engineering—multimodal pre-training, synthetic data curation, System 1/2 layering, and simulation-based verification ([[en/AI/Engineering/Loop_Engineering/RL_Environments|RL Environments]])—transfer directly into physical systems here.
+World Models and VLAs extend the output space of AI Engineering from "tokens and API calls" to **spatiotemporal physical simulation and continuous motor control**. Techniques proven in digital agent engineering—multimodal pre-training, synthetic data curation, System 1/2 layering, and simulation-based verification ([[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]])—transfer directly into physical systems here.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Loop_Engineering/RL_Environments|RL Environments]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
+[[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large Language Models]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] · [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL Environments]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
 - [1] Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)

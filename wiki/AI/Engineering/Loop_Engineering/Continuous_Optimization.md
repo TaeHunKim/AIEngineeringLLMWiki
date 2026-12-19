@@ -107,7 +107,7 @@ print(runner.analyze()["winner"])  # b: 첫 원소가 아니라 평균으로 비
 
 ## RLVR과 Test-Time Compute의 위치
 
-RLVR은 검증 가능한 보상을 사용하는 학습 설정이고, GRPO는 업데이트 알고리즘이다. 두 용어를 동의어로 취급하지 않는다. Verifier 설계와 reward hacking은 [[AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]], 학습 방식은 Full Fine-Tuning의 관련 절을 참조한다.
+RLVR은 검증 가능한 보상을 사용하는 학습 설정이고, GRPO는 업데이트 알고리즘이다. 두 용어를 동의어로 취급하지 않는다. Verifier 설계와 reward hacking은 [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]], 학습 방식은 Full Fine-Tuning의 관련 절을 참조한다.
 
 Test-Time Compute는 추론 시 후보 생성·탐색·검증에 계산을 배분하는 방법으로 학습과 별개의 축이다. 계산량을 늘려도 품질이 반드시 좋아지는 것은 아니다. Task별 성공률과 token cost·p95 latency를 측정하고 추가 계산의 한계 효과로 budget을 정한다.
 
@@ -116,7 +116,7 @@ Test-Time Compute는 추론 시 후보 생성·탐색·검증에 계산을 배�
 Continuous Optimization은 개선 아이디어를 검증 가능한 배포 변경으로 연결한다. 후보의 최고 점수보다 재현성, held-out 성능, rollback 가능성을 우선한다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors|Graph_Engineering/Loop_Networks_and_Anchors]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost_Engineering/Cost_Engineering]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
+[[AI/Engineering/Loop_Engineering/Data_Flywheel|Data_Flywheel]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/PEFT_LoRA_QLoRA|PEFT_LoRA_QLoRA]] · [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Loop_Engineering/Loop_Networks_and_Anchors]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Operations_Engineering/Cost_Engineering]] · [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self_Evolving_Harnesses]]
 
 ## 출처
 - SciPy, [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html) — Welch 검정과 독립 표본 가정

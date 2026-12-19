@@ -62,7 +62,7 @@ flowchart TD
 
 - **출력 크기 제한 (Bounded Tool Output)**: `grep` 결과가 수천 줄을 반환하면 컨텍스트가 즉시 오염된다([[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context Rot]]). 매치 개수 제한(`head_limit`), 파일 목록 우선 조회(`files_with_matches`), 라인 범위 지정 읽기를 기본 계약으로 둔다.
 - **서브에이전트 탐색 격리**: 광범위한 코드베이스 조사는 읽기 전용 탐색 서브에이전트에 위임해 원시 검색 로그를 격리하고, 메인 에이전트에는 파일 경로·라인 번호·요약만 돌려받는다.
-- **프롬프트 캐시 친화성**: 정적 저장소 개요(`AGENTS.md`)를 프롬프트 앞단에 고정하고 동적 탐색 결과만 뒤에 누적해야 [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] 적중률을 유지할 수 있다.
+- **프롬프트 캐시 친화성**: 정적 저장소 개요(`AGENTS.md`)를 프롬프트 앞단에 고정하고 동적 탐색 결과만 뒤에 누적해야 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] 적중률을 유지할 수 있다.
 
 ## 경계 정리
 
@@ -78,7 +78,7 @@ flowchart TD
 Agentic Search는 "모든 외부 데이터는 먼저 벡터 DB에 넣어야 한다"는 초기 RAG 통념을 깨고, **데이터의 구조·변경 빈도·정확성 요구에 맞춰 검색 메커니즘을 선택해야 함**을 보여준다. 코드와 파일시스템 중심 워크로드에서는 복잡한 임베딩 파이프라인을 제거하고 단순·결정론적 검색 도구를 모델의 추론 루프에 결합하는 편이 더 높은 정확도와 유지보수성을 제공한다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open_Knowledge_Format]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]]
+[[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval_Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic_RAG]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open_Knowledge_Format]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]
 
 ## 출처
 - Anthropic Engineering (2025) "Effective context engineering for AI agents" — [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)

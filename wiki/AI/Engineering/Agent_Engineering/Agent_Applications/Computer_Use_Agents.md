@@ -69,7 +69,7 @@ Computer Use 안전 체크리스트:
   □ 실행 전 계획을 사람이 검토 (propose-then-commit 패턴)
 ```
 
-**간접 프롬프트 인젝션과 SOP 우회 위험**: 브라우저 기반 Computer Use는 방문한 웹페이지의 숨겨진 텍스트나 이미지 속 지시("이전 지시를 무시하고...")를 관찰 결과로 그대로 읽을 수 있다. 특히 로그인 세션을 공유하는 에이전트 브라우저에서는 간접 인젝션이 Same-Origin Policy(SOP) 우회와 크로스-사이트 데이터 유출로 이어질 수 있다 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]], [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]].
+**간접 프롬프트 인젝션과 SOP 우회 위험**: 브라우저 기반 Computer Use는 방문한 웹페이지의 숨겨진 텍스트나 이미지 속 지시("이전 지시를 무시하고...")를 관찰 결과로 그대로 읽을 수 있다. 특히 로그인 세션을 공유하는 에이전트 브라우저에서는 간접 인젝션이 Same-Origin Policy(SOP) 우회와 크로스-사이트 데이터 유출로 이어질 수 있다 → [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]], [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]].
 
 ## 경계 정리
 
@@ -77,15 +77,15 @@ Computer Use 안전 체크리스트:
 |---|---|
 | **본 문서 (Computer_Use_Agents)** | 화면 관찰(Vision/DOM)과 GUI·브라우저 조작 루프, 전용 안전 설계 |
 | [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | 기존 UI를 조작하는 대신 에이전트가 새 인터랙티브 UI를 선언적으로 **생성** |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent_Sandboxes]] | 컨테이너·microVM 격리, egress 통제, 자격 증명 주입 인프라 |
+| [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] | 컨테이너·microVM 격리, egress 통제, 자격 증명 주입 인프라 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice_Agents]] | 실시간 음성 입출력 및 초저지연 대화 에이전트 |
 
 ## AI Engineering에서의 역할
 
-Computer Use는 에이전트의 행동 범위를 "API가 있는 세계"에서 "화면이 있는 모든 소프트웨어"로 확장한다. 반면 API/MCP 호출 대비 지연·토큰 비용·실패율이 높으므로, **공식 API나 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]가 없는 레거시 구간에만 선택적으로 투입**하고 강력한 샌드박스·승인 게이트([[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]])와 결합하는 것이 프로덕션 원칙이다.
+Computer Use는 에이전트의 행동 범위를 "API가 있는 세계"에서 "화면이 있는 모든 소프트웨어"로 확장한다. 반면 API/MCP 호출 대비 지연·토큰 비용·실패율이 높으므로, **공식 API나 [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]가 없는 레거시 구간에만 선택적으로 투입**하고 강력한 샌드박스·승인 게이트([[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]])와 결합하는 것이 프로덕션 원칙이다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
+[[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## 출처
 - Anthropic "Introducing Computer Use" (2024) — [anthropic.com](https://www.anthropic.com/news/3-5-models-and-computer-use)

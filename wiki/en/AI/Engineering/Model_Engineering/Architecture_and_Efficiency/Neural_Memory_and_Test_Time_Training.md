@@ -80,14 +80,14 @@ Whereas TTT and Titans compress long incoming sequences into fast weights at inf
 | **This document (Neural Memory & Test-Time Training)** | In-architecture test-time weight updates (TTT, Titans/MIRAS) and $O(1)$ conditional memory (Engram) |
 | [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE\|Model Architectures & MoE]] | Core structural design: Dense vs. MoE, RoPE/YaRN, Hybrid SSM, MLA/NSA/DSA, and mHC |
 | [[en/AI/Engineering/Context_Engineering/LLM_Memory\|LLM Memory]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent Memory]] | Application- and external-storage-layer session and user memory |
-| [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Serving-infrastructure KV cache offloading (LMCache, Mooncake) and distributed execution |
+| [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed Serving]] | Serving-infrastructure KV cache offloading (LMCache, Mooncake) and distributed execution |
 
 ## Role in AI Engineering
 
 Neural memory and conditional memory address the physical limits of endlessly scaling KV caches in GPU HBM. As serving kernels and open-weight implementations mature, portions of long-context retention and static factual recall that currently require external RAG pipelines or aggressive compaction can migrate directly into the model architecture itself.
 
 ## Related Concepts
-[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[en/AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]
+[[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] · [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Pre-training_and_Continual_Learning|Pre-training & Continual Learning]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference Internals]] · [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]
 
 ## Sources
 - [1] Sun et al. (2024) "Learning to (Learn at Test Time): RNNs with Expressive Hidden States" — [arXiv:2407.04620](https://arxiv.org/abs/2407.04620)

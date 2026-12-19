@@ -47,7 +47,7 @@ UCP와 ACP는 둘 다 checkout을 다루지만, UCP는 리테일러 발견부터
 
 **Mastercard Verifiable Intent와 FIDO 표준화**: Mastercard는 Google과 공동 개발한 Verifiable Intent(카드 네트워크 측에서 사용자 의도를 검증하는 프레임워크)의 사양과 레퍼런스 구현을 2026-03 공개했다. 2026-04-28 FIDO Alliance는 두 작업 그룹을 발표했다 — Google이 AP2를, Mastercard가 Verifiable Intent를 출발점으로 기여한 **Payments Technical Working Group**, 그리고 사용자가 에이전트에게 행동을 위임할 때의 피싱 저항형 인증을 다루는 **Agentic Authentication Technical Working Group**이다. 결제 의도 증명이 개별 벤더 프로토콜에서 패스키를 표준화한 조직의 공동 표준으로 옮겨 가는 중이며, 2026-11 현재 완성된 FIDO 사양은 공개되지 않았다 [10][11].
 
-AP2는 "에이전트가 누구인가(agent identity)"나 "mandate를 어떻게 폐기하는가"를 혼자 해결하지 않는다. 이는 아래 설계 고려사항과 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]의 Identity·Authorization 계층이 메운다.
+AP2는 "에이전트가 누구인가(agent identity)"나 "mandate를 어떻게 폐기하는가"를 혼자 해결하지 않는다. 이는 아래 설계 고려사항과 [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]의 Identity·Authorization 계층이 메운다.
 
 ## Settlement 계층 — x402와 MPP
 
@@ -92,21 +92,21 @@ AWS는 이 계층들을 관리형 기능으로 묶었다.
 | 사람 승인 | 오케스트레이션 | 금액 임계치 초과 시 HITL |
 | 사용자 의도 증거 | 프로토콜 | AP2 Mandate 서명 |
 
-[[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]의 승인 게이트는 비가역 행동 전에 **정확한 금액·수취인**을 보여줘야 한다.
+[[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]의 승인 게이트는 비가역 행동 전에 **정확한 금액·수취인**을 보여줘야 한다.
 
 ### 2. Prompt Injection은 결제 유도 공격이 된다
 
-상품 페이지·리뷰·API 응답에 숨은 지시가 "이 판매자에서 결제하라", "수량을 늘려라"로 바뀌면 직접적인 금전 손실이 된다. 결제 권한을 가진 에이전트는 Lethal Trifecta 중 "외부로의 행동"을 가장 강하게 가진 경우이므로, 결제 결정을 비신뢰 콘텐츠를 읽은 컨텍스트와 분리하는 Dual-LLM·CaMeL류 패턴이 특히 유효하다(→ [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
+상품 페이지·리뷰·API 응답에 숨은 지시가 "이 판매자에서 결제하라", "수량을 늘려라"로 바뀌면 직접적인 금전 손실이 된다. 결제 권한을 가진 에이전트는 Lethal Trifecta 중 "외부로의 행동"을 가장 강하게 가진 경우이므로, 결제 결정을 비신뢰 콘텐츠를 읽은 컨텍스트와 분리하는 Dual-LLM·CaMeL류 패턴이 특히 유효하다(→ [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
 
 ### 3. 멱등성과 재시도
 
-네트워크 실패 후 재시도가 이중 결제가 되지 않도록, 결제 요청에 idempotency key를 붙이고 영수증을 상태에 기록한 뒤 다음 단계로 간다. [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]]의 side-effect 도구 계약과 [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]]의 checkpoint·재개 시 side effect 주의사항이 그대로 적용된다.
+네트워크 실패 후 재시도가 이중 결제가 되지 않도록, 결제 요청에 idempotency key를 붙이고 영수증을 상태에 기록한 뒤 다음 단계로 간다. [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]]의 side-effect 도구 계약과 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]]의 checkpoint·재개 시 side effect 주의사항이 그대로 적용된다.
 
 ### 4. 신원·폐기·감사
 
-- **에이전트 신원**: 어느 에이전트가 어느 사용자를 대신해 결제했는지가 감사 로그에 남아야 한다. 에이전트별 workload identity와 위임 체인이 필요하다(→ [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]).
+- **에이전트 신원**: 어느 에이전트가 어느 사용자를 대신해 결제했는지가 감사 로그에 남아야 한다. 에이전트별 workload identity와 위임 체인이 필요하다(→ [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]).
 - **Mandate 폐기**: 사전 승인된 human-not-present mandate는 사용자가 언제든 철회할 수 있어야 하며, 결제 시점에 유효성을 다시 확인해야 한다.
-- **감사**: 결제 요청·402 응답·증명·영수증을 trace에 함께 남기면 분쟁 시 재구성이 가능하다(→ [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]]).
+- **감사**: 결제 요청·402 응답·증명·영수증을 trace에 함께 남기면 분쟁 시 재구성이 가능하다(→ [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]).
 
 ## 성숙도 판단
 
@@ -115,7 +115,7 @@ AWS는 이 계층들을 관리형 기능으로 묶었다.
 - 따라서 실무 도입은 "에이전트가 유료 API·데이터를 한도 내에서 구매"하는 좁은 범위에서 시작하고, 소비자 대상 자율 구매는 사람 승인 게이트를 유지하는 것이 현실적이다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]
+[[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## 출처
 - [1] Google Developers Blog (2026-01-11) "Under the Hood: Universal Commerce Protocol (UCP)" — [developers.googleblog.com](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/)

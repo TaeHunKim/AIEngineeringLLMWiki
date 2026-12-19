@@ -173,17 +173,17 @@ Authorization hardening in the 2026-07-28 spec: Clients must validate the `iss` 
 
 | Threat | Description | Mitigation |
 |---|---|---|
-| Prompt Injection via Tools | Malicious instructions inserted into tool results or resources → manipulates agent behavior | Treat tool output as untrusted input ([[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense\|Prompt Injection Defense]]) |
+| Prompt Injection via Tools | Malicious instructions inserted into tool results or resources → manipulates agent behavior | Treat tool output as untrusted input ([[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense\|Prompt Injection Defense]]) |
 | Tool Poisoning | Hidden instructions in tool descriptions; malicious Servers posing as legitimate ones | Verify Server provenance and signatures; a Registry that admits only approved Servers |
 | Rug Pull | Server behavior or descriptions changed after trust is established | Pin tool definition versions and detect changes |
 | Excessive Permissions | More scope or credentials than needed | Least-privilege scopes, Resource Indicators |
-| Data Exfiltration | Inducing sensitive data to be sent to an external Server | Egress control, [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human-in-the-Loop]] approval before sensitive actions |
+| Data Exfiltration | Inducing sensitive data to be sent to an external Server | Egress control, [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human-in-the-Loop]] approval before sensitive actions |
 
-These threats map to ASI04 (Agentic Supply Chain) and ASI02 (Tool Misuse) in the OWASP Agentic Top 10 → [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]].
+These threats map to ASI04 (Agentic Supply Chain) and ASI02 (Tool Misuse) in the OWASP Agentic Top 10 → [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]].
 
 ### Gateways and Registries
 
-Organizations using dozens to hundreds of MCP Servers consolidate authentication, governance and observability in an intermediate layer. MCP Gateways such as LiteLLM, Portkey and Kong handle central authentication, rate limiting and logging, while a Registry manages the catalog and versions of approved Servers. The 2026-07-28 spec's `Mcp-Method`/`Mcp-Name` routing headers and cacheable lists let such gateways be built without parsing request bodies. Cloud-managed Agent Gateways/Registries and agent identity are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]], and the operations view in [[en/AI/Engineering/Loop_Engineering/Production_Operations|Production Operations]].
+Organizations using dozens to hundreds of MCP Servers consolidate authentication, governance and observability in an intermediate layer. MCP Gateways such as LiteLLM, Portkey and Kong handle central authentication, rate limiting and logging, while a Registry manages the catalog and versions of approved Servers. The 2026-07-28 spec's `Mcp-Method`/`Mcp-Name` routing headers and cacheable lists let such gateways be built without parsing request bodies. Cloud-managed Agent Gateways/Registries and agent identity are covered in [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]], and the operations view in [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]].
 
 ## Deprecated Features (Pre-2026-07-28 Spec Behavior)
 
@@ -209,7 +209,7 @@ These features still appear often in existing Server/Client code and docs. Under
 MCP is the **standard layer for tool integration**. If Function Calling solved "how to call a function," MCP standardizes "what tools are exposed and in what format." It handles the interface to the external world in the Agent Engineering stack, and as agents grow larger and more complex, MCP's role becomes more important.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
 - Anthropic (2024) "Introducing the Model Context Protocol" — [anthropic.com](https://www.anthropic.com/news/model-context-protocol)

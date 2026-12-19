@@ -8,7 +8,7 @@ order: 1
 
 A **tokenizer** is the component that splits raw text into the tokens a model actually processes. It intervenes invisibly from the moment a prompt is written to the moment API cost is billed, shaping cost, context budget, and multilingual performance — yet it's often taken for granted in prompt and cost optimization discussions.
 
-Where [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] and [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] deal with "the cost of a single token," this document deals with **how that token gets produced in the first place**.
+Where [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] and [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] deal with "the cost of a single token," this document deals with **how that token gets produced in the first place**.
 
 ## Subword Tokenization Methods
 
@@ -64,7 +64,7 @@ Practical implications:
     mitigate this penalty
 ```
 
-This penalty is a variable that must be factored in when designing the cost structure of a multilingual service from a [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] perspective — the same routing/caching strategy produces a different real-world cost curve when per-language token density differs.
+This penalty is a variable that must be factored in when designing the cost structure of a multilingual service from a [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] perspective — the same routing/caching strategy produces a different real-world cost curve when per-language token density differs.
 
 ## How Number/Code Tokenization Affects Arithmetic and Coding Performance
 
@@ -100,15 +100,15 @@ Common practical issues:
 | Document | Covers |
 |------|-----------|
 | **This document (Tokenization)** | The algorithm of the tokenizer **itself**, vocabulary-size trade-offs, per-language efficiency |
-| [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | Routing/caching/auditing strategies that **optimize** per-token cost |
-| [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching\|Prompt Caching]] | How to design cache breakpoints using token **boundaries** |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering\|Cost Engineering]] | Routing/caching/auditing strategies that **optimize** per-token cost |
+| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt Caching]] | How to design cache breakpoints using token **boundaries** |
 
 ## Role in AI Engineering
 
 The tokenizer is a layer that invisibly intervenes from the moment a prompt is written to the moment API cost is billed. When designing a multilingual service — Korean in particular — ignoring the token-efficiency penalty means cost and context-budget estimates made on an English baseline diverge sharply from actual operation. When choosing a model or routing strategy, "how efficient is this model's tokenizer for our service's language" is as practical a selection criterion as any benchmark score.
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]
+[[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Cost Engineering]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] · [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]]
 
 ## Sources
 - Sennrich et al. (2016) "Neural Machine Translation of Rare Words with Subword Units (BPE)" — [arXiv:1508.07909](https://arxiv.org/abs/1508.07909)

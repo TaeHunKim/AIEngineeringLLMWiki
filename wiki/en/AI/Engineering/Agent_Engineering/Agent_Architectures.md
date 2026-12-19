@@ -6,7 +6,7 @@ order: 2
 
 ## Overview
 
-How an agent system is structured greatly affects its performance, cost and stability. This page is an **architecture selection guide** — it summarizes the structure and selection criteria for Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent and Long-running Agent, and leaves detailed implementation of each pattern to [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic Workflow Patterns]] (workflow patterns), [[en/AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct Pattern]] (single-agent loop) and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] (collaboration and failure modes).
+How an agent system is structured greatly affects its performance, cost and stability. This page is an **architecture selection guide** — it summarizes the structure and selection criteria for Single Agent, Orchestrator & Sub-Agents, Router, Multi-Agent and Long-running Agent, and leaves detailed implementation of each pattern to [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] (workflow patterns), [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct Pattern]] (single-agent loop) and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] (collaboration and failure modes).
 
 ## 1. Single Agent
 
@@ -73,7 +73,7 @@ flowchart TD
     FA & SR & DB & EX --> RES[Integrated Response]
 ```
 
-Implement classification with a small LLM, [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] or embedding similarity, and receive the result as an enum via [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]]. Routing from a cost perspective (choosing model size) is covered in [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]].
+Implement classification with a small LLM, [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Models]] or embedding similarity, and receive the result as an enum via [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]]. Routing from a cost perspective (choosing model size) is covered in [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity-Aware Model Routing]].
 
 **Pros**: Simple, fast, low cost.
 **Cons**: A routing error runs the wrong pipeline — a fallback that sends low-confidence classifications to a default path is needed.
@@ -100,13 +100,13 @@ async def parallel_research(topic: str):
     return await synthesis_agent.ainvoke({"messages": [{"role": "user", "content": str(results)}]})
 ```
 
-Collaboration protocols such as Debate, Voting and Blackboard, and the typical failure modes of multi-agent systems, are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]; topology from an organizational-structure perspective is covered in [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Multi-Agent Topology]].
+Collaboration protocols such as Debate, Voting and Blackboard, and the typical failure modes of multi-agent systems, are covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]]; topology from an organizational-structure perspective is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Multi-Agent Topology]].
 
 ## 5. Long-running Agent
 
 A pattern that runs for minutes to days, waiting for events such as webhooks, human approval or completion of external jobs and then resuming. Large-scale refactoring, compliance reviews with approval steps, and research spanning several days are typical cases.
 
-The key to implementation is the runtime, not the model — it needs **state persistence (checkpoints)**, resumption after interruption (durable execution), and context compression for long sessions. Typical options are LangGraph's checkpointer + `interrupt()`, a managed Agent Runtime ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]), and LangChain Deep Agents, which builds in planning, sub-agents and file-based context offloading ([[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent Frameworks]]). Usage where the user hands off work and walks away is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
+The key to implementation is the runtime, not the model — it needs **state persistence (checkpoints)**, resumption after interruption (durable execution), and context compression for long sessions. Typical options are LangGraph's checkpointer + `interrupt()`, a managed Agent Runtime ([[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]), and LangChain Deep Agents, which builds in planning, sub-agents and file-based context offloading ([[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks#LangChain Deep Agents — Agent Harness|Agent Frameworks]]). Usage where the user hands off work and walks away is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]].
 
 ## Architecture Selection Guide
 
@@ -133,7 +133,7 @@ flowchart TD
 Choosing an agent architecture is a **core architectural decision** in AI system design. Best practice is to start simple (Single Agent) and expand to Orchestrator or Multi-Agent only when evaluation confirms the limits. Complex architectures can raise performance, but debugging, cost and failure modes grow along with them.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human-in-the-Loop]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Anthropic Workflow Patterns]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]]
 
 ## Sources
 - Anthropic "Building Effective Agents" — [anthropic.com](https://www.anthropic.com/engineering/building-effective-agents)

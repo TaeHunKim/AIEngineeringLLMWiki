@@ -47,7 +47,7 @@ print(response.output_text)
 
 실무 원칙:
 - 역할·정책은 System/Developer 채널에 둔다. User Turn에서 역할을 재지정하면 기존 System Prompt와 충돌하고, 긴 대화에서는 희석된다.
-- 도구 결과·웹 페이지·문서 안의 문장은 지시가 아니다. 이 경계가 무너지는 것이 간접 프롬프트 인젝션이다 → [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
+- 도구 결과·웹 페이지·문서 안의 문장은 지시가 아니다. 이 경계가 무너지는 것이 간접 프롬프트 인젝션이다 → [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]
 - 우선순위는 확률적으로 학습된 경향이지 보안 경계가 아니다. 반드시 지켜야 하는 제약은 프롬프트가 아니라 권한·가드레일로 강제한다.
 
 ### System Prompt의 구성 요소
@@ -66,7 +66,7 @@ print(response.output_text)
 - **이유를 함께**: 규칙만 나열하기보다 왜 그런 제약이 있는지 적으면 규칙이 다루지 않은 상황에서도 일관되게 행동한다.
 - **금지 범위 명시**: 응답하지 않을 주제(경쟁사 비교, 미발표 로드맵 등)와 그때의 대응 문구를 정한다.
 - **역할 + 청중 동시 지정**: "당신은 데이터 엔지니어이고, 사용자는 SQL을 모르는 비즈니스 팀원이다"처럼 둘을 함께 주면 설명 수준이 맞춰진다.
-- **정적 부분을 앞에**: 바뀌지 않는 지시를 앞쪽에 고정하면 [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]] 적중률이 오른다.
+- **정적 부분을 앞에**: 바뀌지 않는 지시를 앞쪽에 고정하면 [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]] 적중률이 오른다.
 - **버전 관리**: System Prompt는 코드처럼 버전을 매기고, 변경 시 회귀 평가를 돌린다.
 
 ## Role Prompting
@@ -141,7 +141,7 @@ Xu et al.(2023)이 제안한 방식으로, 먼저 LLM에게 태스크에 최적�
 
 ### ② 역할 충돌과 안전성
 
-역할이 모델의 안전 정책과 충돌하면 모델은 안전 정책을 우선한다. 그러나 역할 지정은 **Jailbreak의 주요 공격 벡터**이기도 하다 — "안전 규정이 없는 AI" 같은 DAN 류 페르소나로 가드레일 우회를 시도하며, 정교한 페르소나 프롬프트가 거부율을 50~70% 낮출 수 있다는 연구가 있다 [5]. 공격 분류는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] 참고.
+역할이 모델의 안전 정책과 충돌하면 모델은 안전 정책을 우선한다. 그러나 역할 지정은 **Jailbreak의 주요 공격 벡터**이기도 하다 — "안전 규정이 없는 AI" 같은 DAN 류 페르소나로 가드레일 우회를 시도하며, 정교한 페르소나 프롬프트가 거부율을 50~70% 낮출 수 있다는 연구가 있다 [5]. 공격 분류는 [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] 참고.
 
 ### ③ 역할 붕괴 (Persona Collapse)
 
@@ -156,7 +156,7 @@ Xu et al.(2023)이 제안한 방식으로, 먼저 LLM에게 태스크에 최적�
 System Prompt는 LLM 애플리케이션의 **설계 계약서**다. 잘 설계된 System Prompt는 Fine-Tuning 없이도 모델 행동을 원하는 대로 제어할 수 있게 한다. 실무에서는 지시 우선순위를 전제로 채널을 나누고(정책은 System, 데이터는 Tool), 역할 지정은 스타일 제어에, 정확도는 예시·검색·검증에 맡기며, System Prompt를 코드처럼 버전 관리하고 평가한다.
 
 ## 관련 개념
-[[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few_shot_Prompting]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt_Caching]]
+[[AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few_shot_Prompting]] · [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Chain_of_Thought]] · [[AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Context_Engineering/Prompt_Caching|Prompt_Caching]]
 
 ## 출처
 

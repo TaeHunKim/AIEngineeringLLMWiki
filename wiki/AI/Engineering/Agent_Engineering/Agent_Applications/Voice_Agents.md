@@ -81,14 +81,14 @@ pipeline = Pipeline([
 
 ## 도구 호출 시 지연 마스킹과 안전 설계
 
-음성 대화 도중 DB 조회나 외부 API 호출이 1~3초 걸리면 침묵이 치명적인 UX 저하로 이어진다. 실무에서는 비동기 도구 호출 직전에 짧은 필러("잠시만 확인해 드릴게요")를 즉시 스트리밍하거나, 상태 변경 액션(예약 확정·결제)은 구두 재확인(Human-in-the-Loop) 후 실행한다. 실시간 콘텐츠 필터링·PII 마스킹 등 안전 장치는 [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]]을 따른다.
+음성 대화 도중 DB 조회나 외부 API 호출이 1~3초 걸리면 침묵이 치명적인 UX 저하로 이어진다. 실무에서는 비동기 도구 호출 직전에 짧은 필러("잠시만 확인해 드릴게요")를 즉시 스트리밍하거나, 상태 변경 액션(예약 확정·결제)은 구두 재확인(Human-in-the-Loop) 후 실행한다. 실시간 콘텐츠 필터링·PII 마스킹 등 안전 장치는 [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]]을 따른다.
 
 ## AI Engineering에서의 역할
 
-Voice Agents는 [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]]의 스트리밍·TTFT 최적화와 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|저지연 생성 모델]] 요구사항이 가장 엄격하게 적용되는 응용 계층이다. 모델 품질 자체보다 **트랜스포트(WebRTC)·Endpointing·끼어들기 상태 복구** 같은 실시간 시스템 엔지니어링이 사용자 체감 품질을 결정한다.
+Voice Agents는 [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]]의 스트리밍·TTFT 최적화와 [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|저지연 생성 모델]] 요구사항이 가장 엄격하게 적용되는 응용 계층이다. 모델 품질 자체보다 **트랜스포트(WebRTC)·Endpointing·끼어들기 상태 복구** 같은 실시간 시스템 엔지니어링이 사용자 체감 품질을 결정한다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
+[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]] · [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail_Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
 - Pipecat 공식 문서 — [docs.pipecat.ai](https://docs.pipecat.ai)

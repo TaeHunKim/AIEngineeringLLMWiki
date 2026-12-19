@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 7
 ---
 
 # Agent Skills & Protocols
@@ -63,7 +63,7 @@ pdfplumber로 페이지별 텍스트를 읽는다 ...
 | 2. 지침 | 작업이 description과 맞을 때 | `SKILL.md` 본문 | 수천 토큰 이하 권장 |
 | 3. 리소스 | 본문이 가리킬 때만 | `references/`, `scripts/` 실행 결과 | 필요한 만큼 |
 
-덕분에 수십~수백 개 스킬을 설치해도 평소 컨텍스트 비용은 메타데이터 몇 줄뿐이다. 스크립트는 코드 자체가 아니라 **실행 결과만** 컨텍스트에 들어오므로, 결정론적으로 처리할 수 있는 일은 스크립트로 빼는 편이 토큰·정확도 모두 유리하다([[AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic_Task_Scriptification]]와 같은 원리).
+덕분에 수십~수백 개 스킬을 설치해도 평소 컨텍스트 비용은 메타데이터 몇 줄뿐이다. 스크립트는 코드 자체가 아니라 **실행 결과만** 컨텍스트에 들어오므로, 결정론적으로 처리할 수 있는 일은 스크립트로 빼는 편이 토큰·정확도 모두 유리하다([[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic_Task_Scriptification]]와 같은 원리).
 
 ### 스킬 vs 도구 vs MCP
 
@@ -81,7 +81,7 @@ pdfplumber로 페이지별 텍스트를 읽는다 ...
 - **단일 책임**: 하나의 스킬은 하나의 작업 유형. "문서 처리 전반"보다 "PDF 폼 채우기"가 트리거 정확도가 높다.
 - **본문은 짧게, 상세는 references로**: 본문이 길어질수록 활성화 비용이 커진다. 드물게 필요한 내용은 별도 파일로 분리하고 본문에서 경로로 가리킨다.
 - **취약한 단계는 스크립트로**: 파싱·변환·검증처럼 LLM이 틀리기 쉬운 결정론적 단계는 스크립트로 제공한다.
-- **신뢰 경계**: 스킬은 지침과 실행 코드를 함께 가져오므로 서드파티 스킬은 설치 전 검토 대상이다. 출처가 불분명한 스킬은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] 안에서만 실행한다.
+- **신뢰 경계**: 스킬은 지침과 실행 코드를 함께 가져오므로 서드파티 스킬은 설치 전 검토 대상이다. 출처가 불분명한 스킬은 [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] 안에서만 실행한다.
 
 ---
 
@@ -105,7 +105,7 @@ pdfplumber로 페이지별 텍스트를 읽는다 ...
 Agent Skills는 절차적 지식의 **모듈화와 재사용**을 가능하게 하고, Progressive Disclosure 덕분에 능력의 수를 늘려도 컨텍스트 비용이 거의 늘지 않는다. MCP·A2A·AG-UI·A2UI·커머스 프로토콜은 에이전트 생태계의 **상호운용성**을 확보한다. 실무에서는 "도구는 MCP로 노출, 절차는 스킬로 기술, 위임은 A2A로, 사용자 경험은 AG-UI/A2UI로" 계층을 나누는 것이 기본 설계가 되고 있다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open_Knowledge_Format]]
+[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent_Architectures]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent_Core_Pillars]] · [[AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic_Context_Management]] · [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open_Knowledge_Format]]
 
 ## 출처
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)

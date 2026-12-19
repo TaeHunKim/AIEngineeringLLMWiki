@@ -43,7 +43,7 @@ flowchart LR
 
 1. **Embodiment Gap (형태 격차)**: 로봇마다 관절 자유도, 그리퍼 형상, 카메라 시점, 제어 주파수가 다르다. 범용 파운데이션 정책을 새 하드웨어에 이식하기 위해 **Cross-Embodiment 학습**($\pi_0$·$\pi_{0.5}$ [4]), 소량 시연 데이터 기반 어댑테이션(OpenVLA-OFT [2]), 또는 시뮬레이션 기반 RL 파인튜닝이 사용된다.
 2. **물리 데이터 부족과 월드 모델 데이터 팩토리**: 실제 로봇 원격조작(teleoperation) 데이터는 수집 비용이 매우 높다. **NVIDIA Cosmos** [5] 같은 물리 기반 World Foundation Model은 텍스트·비디오·행동 조건으로 물리 법칙을 따르는 합성 환경 영상과 Sim2Real 변환 데이터를 대량 생성해 정책 학습과 사전 안전 검증(policy evaluation)을 가속한다.
-3. **실시간 안전과 지연 제약**: 텍스트 환각과 달리 물리 에이전트의 오동작은 장비 파손·인명 사고로 직결된다. 하드웨어 수준의 토크·속도 제한기(safety controller), 저지연 온디바이스 추론([[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]), 배포 전 월드 모델 시뮬레이션 검증이 필수다.
+3. **실시간 안전과 지연 제약**: 텍스트 환각과 달리 물리 에이전트의 오동작은 장비 파손·인명 사고로 직결된다. 하드웨어 수준의 토크·속도 제한기(safety controller), 저지연 온디바이스 추론([[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]), 배포 전 월드 모델 시뮬레이션 검증이 필수다.
 
 ## 주요 생태계 지형
 
@@ -61,14 +61,14 @@ flowchart LR
 | **본 문서 (World_Models_and_VLA)** | 물리 동역학 예측(World Models)과 로봇 연속 제어(VLA/WAM) 모델 아키텍처·생태계 |
 | [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models\|Multimodal_Models]] | 이미지·오디오·비디오 이해·생성용 VLM/멀티모달 모델 일반 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] | 물리 세계가 아닌 디지털 화면·GUI를 조작하는 소프트웨어 에이전트 |
-| [[AI/Engineering/Loop_Engineering/RL_Environments\|RL_Environments]] | 검증 가능한 보상 기반 강화학습 훈련 환경 설계 |
+| [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments\|RL_Environments]] | 검증 가능한 보상 기반 강화학습 훈련 환경 설계 |
 
 ## AI Engineering에서의 역할
 
-World Models와 VLA는 AI Engineering의 출력 공간을 "토큰·API 호출"에서 **시공간 물리 시뮬레이션과 연속 제어**로 확장한다. 디지털 에이전트에서 축적된 멀티모달 사전학습, 합성 데이터 큐레이션, System 1/2 계층화, 시뮬레이션 기반 평가([[AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]]) 패턴이 물리 세계로 그대로 전이되는 접점이다.
+World Models와 VLA는 AI Engineering의 출력 공간을 "토큰·API 호출"에서 **시공간 물리 시뮬레이션과 연속 제어**로 확장한다. 디지털 에이전트에서 축적된 멀티모달 사전학습, 합성 데이터 큐레이션, System 1/2 계층화, 시뮬레이션 기반 평가([[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]]) 패턴이 물리 세계로 그대로 전이되는 접점이다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large_Language_Models]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Loop_Engineering/RL_Environments|RL_Environments]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
+[[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Model_Engineering/Model_Types/Large_Language_Models|Large_Language_Models]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion_Language_Models]] · [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|RL_Environments]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
 - [1] Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)

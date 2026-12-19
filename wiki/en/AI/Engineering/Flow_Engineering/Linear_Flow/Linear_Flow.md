@@ -17,9 +17,9 @@ flowchart TD
 
 | Document | Content |
 |------|------|
-| [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API distinction |
-| [[en/AI/Engineering/Flow_Engineering/Linear_Flow/LlamaIndex\|LlamaIndex]] | 5-stage indexing-query pipeline (Jerry Liu, 2022) |
-| [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] | Tool calling·result contract, authorization verification, retry·idempotency |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API distinction |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 5-stage indexing-query pipeline (Jerry Liu, 2022) |
+| [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] | Tool calling·result contract, authorization verification, retry·idempotency |
 
 ## Linear vs Graph Flow
 

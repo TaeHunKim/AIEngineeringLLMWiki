@@ -25,7 +25,7 @@ order: 0
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Engineering/Model_Engineering/Model_Architectures_and_MoE]]: Dense vs MoE(Total/Active Params), RoPE/YaRN/LongRoPE 롱컨텍스트, SLM-for-Agents
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Synthetic_Data_and_Curation|Engineering/Model_Engineering/Synthetic_Data_and_Curation]]: Self-Instruct/Evol-Instruct, judge 필터링, dedup/decontamination, model collapse
 - [[AI/Engineering/Model_Engineering/Training_and_Tuning/Model_Merging|Engineering/Model_Engineering/Model_Merging]]: Task Arithmetic/TIES/DARE/SLERP, MergeKit 기반 Zero-Training 모델 병합
-- [[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Engineering/Model_Engineering/Reward_Models_and_Verifiers]]: ORM/PRM/GenRM, Rubrics as Rewards, reward hacking, RewardBench 2
+- [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Engineering/Model_Engineering/Reward_Models_and_Verifiers]]: ORM/PRM/GenRM, Rubrics as Rewards, reward hacking, RewardBench 2
 - [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Engineering/Model_Engineering/Multimodal_Models]]: VLM 아키텍처(어댑터 결합형 vs 네이티브), 이미지 토큰화, 오디오/비디오, MMMU/DocVQA
 - [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Engineering/Model_Engineering/Tokenization]]: BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율
 - [[AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Engineering/Model_Engineering/Decision_Models]]: Jev 계열 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE)
@@ -39,13 +39,13 @@ order: 0
 - [[AI/Engineering/Prompt_Engineering/Chain_of_Thought|Engineering/Prompt_Engineering/Chain_of_Thought]]: Wei 2022 CoT, Yao 2023 ToT, Self-Consistency
 - [[AI/Engineering/Prompt_Engineering/Sampling_Controls|Engineering/Prompt_Engineering/Sampling_Controls]]: Temperature/Top-K/Top-P/Min-P/Beam Search
 - [[AI/Engineering/Prompt_Engineering/Structured_Output|Engineering/Prompt_Engineering/Structured_Output]]: JSON·Schema·의미 검증 구분, provider 계약과 실패 처리
-- [[AI/Engineering/Prompt_Engineering/Prompt_Caching|Engineering/Prompt_Engineering/Prompt_Caching]]: 정적 프리픽스 설계, Cache Breakpoint/TTL, Semantic Cache와의 차이
+- [[AI/Engineering/Context_Engineering/Prompt_Caching|Engineering/Prompt_Engineering/Prompt_Caching]]: 정적 프리픽스 설계, Cache Breakpoint/TTL, Semantic Cache와의 차이
 - [[AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization|Engineering/Prompt_Engineering/Automatic_Prompt_Optimization]]: APE/OPRO/TextGrad·GEPA, DSPy 선택·컴파일·독립 평가
-- [[AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling|Engineering/Prompt_Engineering/Test_Time_Compute_Scaling]]: Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분
+- [[AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Engineering/Prompt_Engineering/Test_Time_Compute_Scaling]]: Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분
 
 #### Context Engineering
 - [[AI/Engineering/Context_Engineering/LLM_Memory|Engineering/Context_Engineering/LLM_Memory]]: 저장 위치·scope·지속성, context 선택, Memory와 RAG의 관계
-- [[AI/Engineering/Context_Engineering/Semantic_Cache|Engineering/Context_Engineering/Semantic_Cache]]: GPTCache, Redis 구현, 카테고리 인식 캐시, 비용 절감 효과
+- [[AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Engineering/Context_Engineering/Semantic_Cache]]: GPTCache, Redis 구현, 카테고리 인식 캐시, 비용 절감 효과
 - [[AI/Engineering/Context_Engineering/Context_Compression|Engineering/Context_Engineering/Context_Compression]]: LLM Lingua, Map-Reduce, Lost in the Middle
 - [[AI/Engineering/Context_Engineering/Lost_in_the_Middle|Engineering/Context_Engineering/Lost_in_the_Middle]]: Liu et al. 2023, 긴 컨텍스트 중간 활용도 저하, Query-Aware Contextualization
 - [[AI/Engineering/Context_Engineering/Open_Knowledge_Format|Engineering/Context_Engineering/Open_Knowledge_Format]]: AI 에이전트용 지식 패키징 오픈 표준 (Google Cloud 2026)
@@ -58,28 +58,28 @@ order: 0
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG]]: Naive/Advanced/Agentic 분류, Self-RAG, CRAG, Query Routing
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG|Engineering/Context_Engineering/Retrieval_Strategies/RAG/Hybrid_RAG]]: Dense+Sparse, Vector+Graph, Vector+Graph+KV 하이브리드
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG|Engineering/Context_Engineering/Retrieval_Strategies/RAG/Multimodal_RAG]]: CLIP/ColPali 공유 임베딩, 텍스트+이미지 통합 검색
-- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph]]: Knowledge Graph 개요, 벡터 DB와의 비교
-- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/LPG_and_RDF|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/LPG_and_RDF]]: Neo4j Cypher vs SPARQL, LPG/RDF 비교
-- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology]]: OWL/Turtle, 도메인 온톨로지, LLM 통합 패턴
-- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Agentic_KG_Construction|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Agentic_KG_Construction]]: User Intent/File-Suggestion/Schema Proposal 4단계 에이전트 파이프라인, Google ADK + Neo4j (DeepLearning.AI 2026)
-- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG]]: Microsoft 2024, Leiden 클러스터링, Local/Global/DRIFT Search, LazyGraphRAG/LightRAG
+- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph]]: Knowledge Graph 개요, 벡터 DB와의 비교
+- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF|Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/LPG_and_RDF]]: Neo4j Cypher vs SPARQL, LPG/RDF 비교
+- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology]]: OWL/Turtle, 도메인 온톨로지, LLM 통합 패턴
+- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction|Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Agentic_KG_Construction]]: User Intent/File-Suggestion/Schema Proposal 4단계 에이전트 파이프라인, Google ADK + Neo4j (DeepLearning.AI 2026)
+- [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG|Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG]]: Microsoft 2024, Leiden 클러스터링, Local/Global/DRIFT Search, LazyGraphRAG/LightRAG
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL|Engineering/Context_Engineering/Retrieval_Strategies/NL2SQL]]: Text-to-SQL 파이프라인, Spider·BIRD 벤치마크, DIN-SQL·DAIL-SQL
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG|Engineering/Context_Engineering/Retrieval_Strategies/SQL_RAG]]: 정형 데이터 RAG, Vector+SQL Hybrid 아키텍처
 - [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval]]: 실시간 파일시스템·`grep`·AST/LSP 능동 탐색, Vector RAG·Compiled Knowledge 비교
 
 #### Flow Engineering
-- [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain|Engineering/Flow_Engineering/Linear_Flow/LangChain]]: LCEL, v1 create_agent·Middleware, legacy API 구분
-- [[AI/Engineering/Flow_Engineering/Linear_Flow/LlamaIndex|Engineering/Flow_Engineering/Linear_Flow/LlamaIndex]]: 5단계 파이프라인, AutoMergingRetriever
-- [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling]]: Tool 호출·결과 계약, 권한 검증, retry·idempotency
-- [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|Engineering/Flow_Engineering/Graph_Flow/LangGraph]]: StateGraph, 조건부 종료, checkpoint·재개와 side effect
+- [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|Engineering/Agent_Engineering/Agent_Frameworks/LangChain]]: LCEL, v1 create_agent·Middleware, legacy API 구분
+- [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex|Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex]]: 5단계 파이프라인, AutoMergingRetriever
+- [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Engineering/Harness_Engineering/Tool_Use_and_Function_Calling]]: Tool 호출·결과 계약, 권한 검증, retry·idempotency
+- [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|Engineering/Agent_Engineering/Agent_Frameworks/LangGraph]]: StateGraph, 조건부 종료, checkpoint·재개와 side effect
 - [[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows]]: Evaluate-and-Retry, Self-Correction 패턴
-- [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern]]: Yao 2022, Thought-Action-Observation 루프
-- [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop]]: Breakpoints, Edit & Continue, Time Travel
+- [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern]]: Yao 2022, Thought-Action-Observation 루프
+- [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Engineering/Harness_Engineering/Human_in_the_Loop]]: Breakpoints, Edit & Continue, Time Travel
 
 #### Agent Engineering
 - [[AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Engineering/Agent_Engineering/Agent_Core_Pillars]]: Lilian Weng 2023 — Planning/Memory/Tools 3기둥
 - [[AI/Engineering/Agent_Engineering/Agent_Architectures|Engineering/Agent_Engineering/Agent_Architectures]]: Single/Orchestrator/Router/Multi-Agent
-- [[AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns|Engineering/Agent_Engineering/Anthropic_Workflow_Patterns]]: Prompt Chaining/Routing/Parallelization/Orchestrator-Workers/Evaluator-Optimizer (Anthropic 2024)
+- [[AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns|Engineering/Agent_Engineering/Anthropic_Workflow_Patterns]]: Prompt Chaining/Routing/Parallelization/Orchestrator-Workers/Evaluator-Optimizer (Anthropic 2024)
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Engineering/Agent_Engineering/Planning_and_Reflection]]: Plan-and-Solve, ReWOO, ToT/LATS, Reflexion, Self-Refine/CRITIC
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Engineering/Agent_Engineering/Agent_Memory]]: 기억 추출·갱신·충돌·삭제 lifecycle, provenance와 사용자 격리
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Engineering/Agent_Engineering/Agent_Skills_and_Protocols]]: Anthropic Skills, Google A2A Protocol 2025
@@ -87,57 +87,57 @@ order: 0
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2A]]: Agent Card, 태스크 요청/응답 구조, v1.0 스펙 (Google 2025)
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/AG_UI]]: 에이전트↔사용자 UI 실시간 양방향 스트리밍 표준 (CopilotKit 2025)
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2UI]]: 카탈로그 기반 선언적 생성 UI (Google)
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Engineering/Agent_Engineering/Agent_Frameworks]]: AutoGen v0.4→Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
+- [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Engineering/Agent_Engineering/Agent_Frameworks]]: AutoGen v0.4→Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
 - [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Engineering/Agent_Engineering/Multi_Agent_Coordination]]: 조정 패턴, MASFT/MAST 실패 분류 (Cemri et al. NeurIPS 2025)
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Engineering/Agent_Engineering/Computer_Use_Agents]]: Claude/OpenAI CUA/Gemini GUI·브라우저 제어, Vision vs DOM 하이브리드, 샌드박스 안전
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Engineering/Agent_Engineering/Voice_Agents]]: Pipecat/LiveKit WebRTC, VAD·턴테이킹, Cascaded vs Native S2S 음성 에이전트
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Engineering/Agent_Engineering/Autonomous_Systems]]: METR Time Horizon, STaR/AlphaEvolve/Darwin Gödel Machine, Kill Switch/HITL
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Engineering/Agent_Engineering/Eval_Driven_Development_and_Agent_Workbench]]: 3단계 평가 레이어, Agent Workbench 7 Surfaces
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps|Engineering/Agent_Engineering/AgentOps]]: AgentOps 방법론 3 Pillars + Observe→Act→Evolve, agentops.ai 플랫폼, LangSmith/Langfuse/Braintrust/Latitude 도구 비교
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Engineering/Agent_Engineering/Agent_Deployment]]: Agent Runtime/Memory Bank/Gateway/Registry/Identity/Simulation/Optimizer, AWS Bedrock AgentCore·Azure AI Foundry 비교
+- [[AI/Engineering/Harness_Engineering/Agent_Workbench|Engineering/Agent_Engineering/Eval_Driven_Development_and_Agent_Workbench]]: 3단계 평가 레이어, Agent Workbench 7 Surfaces
+- [[AI/Engineering/Operations_Engineering/AgentOps|Engineering/Agent_Engineering/AgentOps]]: AgentOps 방법론 3 Pillars + Observe→Act→Evolve, agentops.ai 플랫폼, LangSmith/Langfuse/Braintrust/Latitude 도구 비교
+- [[AI/Engineering/Operations_Engineering/Agent_Deployment|Engineering/Agent_Engineering/Agent_Deployment]]: Agent Runtime/Memory Bank/Gateway/Registry/Identity/Simulation/Optimizer, AWS Bedrock AgentCore·Azure AI Foundry 비교
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Engineering/Agent_Engineering/Coding_Agents]]: AGENTS.md, spec-driven 개발, Plan→Edit→Verify 루프, worktree 병렬, ACI
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Deep_Research_Agents|Engineering/Agent_Engineering/Deep_Research_Agents]]: Planner/Researcher/Synthesizer, bounded sub-agent, 인용 검증, BrowseComp
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Engineering/Agent_Engineering/Background_Agents]]: 위임형·병렬형·선제형 에이전트, 트리거·승인 게이트·알림 설계
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Agentic_Commerce|Engineering/Agent_Engineering/Agentic_Commerce]]: UCP·ACP·AP2·x402·MPP 계층과 지출 한도·승인·감사 설계
 - [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Engineering/Agent_Engineering/Security_Agents]]: 자율 취약점 발견·패치와 에이전트 기반 공격 대응, 듀얼유즈 거버넌스
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Engineering/Agent_Engineering/Agent_Sandboxes]]: container/gVisor/microVM 격리, egress 통제, 자격 증명 주입 proxy
-- [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Engineering/Agent_Engineering/Durable_Execution]]: 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest
+- [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Engineering/Agent_Engineering/Agent_Sandboxes]]: container/gVisor/microVM 격리, egress 통제, 자격 증명 주입 proxy
+- [[AI/Engineering/Harness_Engineering/Durable_Execution|Engineering/Agent_Engineering/Durable_Execution]]: 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest
 
 #### Harness Engineering
-- [[AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Engineering/Harness_Engineering/Guardrail_Engineering]]: NeMo Guardrails, Guardrails AI, LlamaGuard, PVE 간접 인젝션 방어, 워터마킹
-- [[AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|Engineering/Harness_Engineering/LLM_as_a_Judge]]: MT-Bench (Zheng 2023), RAGAS, 4가지 편향
-- [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Agent_as_a_Judge|Engineering/Harness_Engineering/Agent_as_a_Judge]]: Trajectory 평가, DevAI 벤치마크, Critic Agent, Multi-Agent-as-Judge (Zhuge et al. ICML 2025)
-- [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Engineering/Harness_Engineering/Benchmarking]]: MMLU/HumanEval/SWE-bench/BFCL/GAIA/AgentBench, pass@k
-- [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Human_Evaluation|Engineering/Harness_Engineering/Human_Evaluation]]: Preference Annotation, IAA(Cohen's Kappa), Chatbot Arena
-- [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Engineering/Harness_Engineering/Observability_and_Tracing]]: LangSmith/Langfuse/Arize Phoenix
-- [[AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Engineering/Harness_Engineering/Red_Teaming]]: HarmBench, PAIR, Many-shot/ASCII Jailbreaking, Garak/PyRIT
-- [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Alignment_Research|Engineering/Harness_Engineering/Alignment_Research]]: Reward Hacking, Sleeper Agents, Agentic Misalignment, In-Context Scheming, Alignment Faking, AI Control
-- [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Engineering/Harness_Engineering/Mechanistic_Interpretability]]: Sparse Autoencoders, Circuit Tracing, 모델 내부 회로 분석
-- [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|Engineering/Harness_Engineering/AI_Governance_and_Compliance]]: RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드
-- [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Engineering/Harness_Engineering/Prompt_Injection_Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM 패턴, Spotlighting
-- [[AI/Engineering/Harness_Engineering/Harness_Safety/Hallucination_and_Grounding|Engineering/Harness_Engineering/Hallucination_and_Grounding]]: 환각 분류, Semantic Entropy, SelfCheckGPT, claim 단위 groundedness, 프로덕션 스택
+- [[AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Engineering/Harness_Engineering/Guardrail_Engineering]]: NeMo Guardrails, Guardrails AI, LlamaGuard, PVE 간접 인젝션 방어, 워터마킹
+- [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|Engineering/Harness_Engineering/LLM_as_a_Judge]]: MT-Bench (Zheng 2023), RAGAS, 4가지 편향
+- [[AI/Engineering/Assurance_Engineering/Evaluation/Agent_as_a_Judge|Engineering/Harness_Engineering/Agent_as_a_Judge]]: Trajectory 평가, DevAI 벤치마크, Critic Agent, Multi-Agent-as-Judge (Zhuge et al. ICML 2025)
+- [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Engineering/Harness_Engineering/Benchmarking]]: MMLU/HumanEval/SWE-bench/BFCL/GAIA/AgentBench, pass@k
+- [[AI/Engineering/Assurance_Engineering/Evaluation/Human_Evaluation|Engineering/Harness_Engineering/Human_Evaluation]]: Preference Annotation, IAA(Cohen's Kappa), Chatbot Arena
+- [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Engineering/Harness_Engineering/Observability_and_Tracing]]: LangSmith/Langfuse/Arize Phoenix
+- [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Engineering/Harness_Engineering/Red_Teaming]]: HarmBench, PAIR, Many-shot/ASCII Jailbreaking, Garak/PyRIT
+- [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Alignment_Research|Engineering/Harness_Engineering/Alignment_Research]]: Reward Hacking, Sleeper Agents, Agentic Misalignment, In-Context Scheming, Alignment Faking, AI Control
+- [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/Mechanistic_Interpretability|Engineering/Harness_Engineering/Mechanistic_Interpretability]]: Sparse Autoencoders, Circuit Tracing, 모델 내부 회로 분석
+- [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|Engineering/Harness_Engineering/AI_Governance_and_Compliance]]: RSP/Preparedness/FSF, NIST AI RMF, ISO 42001, EU AI Act, 모델 카드
+- [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Engineering/Harness_Engineering/Prompt_Injection_Defense]]: Lethal Trifecta, Meta Rule of Two, CaMeL, Dual-LLM 패턴, Spotlighting
+- [[AI/Engineering/Assurance_Engineering/Safety/Hallucination_and_Grounding|Engineering/Harness_Engineering/Hallucination_and_Grounding]]: 환각 분류, Semantic Entropy, SelfCheckGPT, claim 단위 groundedness, 프로덕션 스택
 
 #### Loop Engineering
 - [[AI/Engineering/Loop_Engineering/Data_Flywheel|Engineering/Loop_Engineering/Data_Flywheel]]: Agent-in-the-Loop, 자기 강화 데이터 수집 사이클
 - [[AI/Engineering/Loop_Engineering/Continuous_Optimization|Engineering/Loop_Engineering/Continuous_Optimization]]: 실패 수집·held-out 평가·A/B·배포·rollback 운영 루프
-- [[AI/Engineering/Loop_Engineering/Runtime_Optimization|Engineering/Loop_Engineering/Runtime_Optimization]]: API 호출 측 최적화 — Semantic Cache, Model Routing, 배칭, 스트리밍
-- [[AI/Engineering/Loop_Engineering/Production_Operations|Engineering/Loop_Engineering/Production_Operations]]: AI 게이트웨이, 배포 전략, A/B 테스트, SRE/카오스, FinOps
-- [[AI/Engineering/Loop_Engineering/RL_Environments|Engineering/Loop_Engineering/RL_Environments]]: RLVR 훈련용 검증 가능 보상 환경, Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier·보상 설계
+- [[AI/Engineering/Operations_Engineering/Runtime_Optimization|Engineering/Loop_Engineering/Runtime_Optimization]]: API 호출 측 최적화 — Semantic Cache, Model Routing, 배칭, 스트리밍
+- [[AI/Engineering/Operations_Engineering/Production_Operations|Engineering/Loop_Engineering/Production_Operations]]: AI 게이트웨이, 배포 전략, A/B 테스트, SRE/카오스, FinOps
+- [[AI/Engineering/Model_Engineering/Reasoning_and_RL/RL_Environments|Engineering/Loop_Engineering/RL_Environments]]: RLVR 훈련용 검증 가능 보상 환경, Gymnasium 계보, SWE-Gym/GEM/AgentGym, Verifier·보상 설계
 - [[AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Engineering/Loop_Engineering/Self_Evolving_Harnesses]]: 가중치 고정 harness 진화 루프, AHE/HarnessEvolve/RRSI/MOSS, held-out 검증
-- [[AI/Engineering/Loop_Engineering/Cost_Engineering/Cost_Engineering|Engineering/Loop_Engineering/Cost_Engineering]]: Agentic FinOps, 모델 라우팅/스크립트화/컨텍스트 감사 자율 워처
-- [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing]]: FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing
-- [[AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification]]: Agentic Compilation, Tool-Making, LOOP Skill Engine
-- [[AI/Engineering/Loop_Engineering/Cost_Engineering/Context_Usage_Auditing|Engineering/Loop_Engineering/Cost_Engineering/Context_Usage_Auditing]]: RAG 청크 사용량 감사, retrieval-K 자동 조정
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/Serving_Engineering|Engineering/Loop_Engineering/Serving_Engineering]]: 서빙 엔진 내부 최적화, Prefill/Decode 2단계, TTFT/TPOT/Goodput, 엔진 선택 결정표
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals]]: KV Cache, PagedAttention, Continuous/Chunked Batching, RadixAttention, FlashAttention
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding]]: Draft/Target 모델, 수락률, SpecInfer/Medusa/EAGLE-3/n-gram
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving|Engineering/Loop_Engineering/Serving_Engineering/Distributed_Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput 스케줄링, 콜드 스타트
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding|Engineering/Loop_Engineering/Serving_Engineering/Constrained_Decoding]]: FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
-- [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference]]: SLM·4-bit 온디바이스 추론, NPU 단계별 성능, thermal, 하이브리드 라우팅
+- [[AI/Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering|Engineering/Operations_Engineering/Cost_Engineering/Cost_Engineering]]: Agentic FinOps, 모델 라우팅/스크립트화/컨텍스트 감사 자율 워처
+- [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing]]: FrugalGPT cascade, RouteLLM, UCCI, Budget-Aware Agentic Routing
+- [[AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification]]: Agentic Compilation, Tool-Making, LOOP Skill Engine
+- [[AI/Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing|Engineering/Operations_Engineering/Cost_Engineering/Context_Usage_Auditing]]: RAG 청크 사용량 감사, retrieval-K 자동 조정
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering|Engineering/Operations_Engineering/Serving_Engineering/Serving_Engineering]]: 서빙 엔진 내부 최적화, Prefill/Decode 2단계, TTFT/TPOT/Goodput, 엔진 선택 결정표
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals]]: KV Cache, PagedAttention, Continuous/Chunked Batching, RadixAttention, FlashAttention
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding]]: Draft/Target 모델, 수락률, SpecInfer/Medusa/EAGLE-3/n-gram
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput 스케줄링, 콜드 스타트
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding]]: FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference]]: SLM·4-bit 온디바이스 추론, NPU 단계별 성능, thermal, 하이브리드 라우팅
 
 #### Graph Engineering
-- [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology|Engineering/Graph_Engineering/Multi_Agent_Topology]]: 노드/엣지 유형, LangGraph `Send()` 동적 라우팅, identity/budget/guardrail 거버넌스, Graph-of-Agents
-- [[AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors|Engineering/Graph_Engineering/Loop_Networks_and_Anchors]]: Work Graph vs Improvement Graph, Goodhart's Law 등 4대 실패 모드, Anchor
+- [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology|Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology]]: 노드/엣지 유형, LangGraph `Send()` 동적 라우팅, identity/budget/guardrail 거버넌스, Graph-of-Agents
+- [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors|Engineering/Loop_Engineering/Loop_Networks_and_Anchors]]: Work Graph vs Improvement Graph, Goodhart's Law 등 4대 실패 모드, Anchor
 
 ---
 

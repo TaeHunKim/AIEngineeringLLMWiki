@@ -21,7 +21,7 @@ Context Engineering = the art of filling this space most usefully
 | Document | Content |
 |------|------|
 | [[en/AI/Engineering/Context_Engineering/LLM_Memory\|LLM_Memory]] | Storage location, scope, persistence, context selection, relationship between Memory and RAG |
-| [[en/AI/Engineering/Context_Engineering/Semantic_Cache\|Semantic_Cache]] | Semantic similarity caching, GPTCache, cost reduction effect |
+| [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache\|Semantic_Cache]] | Semantic similarity caching, GPTCache, cost reduction effect |
 | [[en/AI/Engineering/Context_Engineering/Context_Compression\|Context_Compression]] | LLM Lingua, Map-Reduce, cost reduction |
 | [[en/AI/Engineering/Context_Engineering/Lost_in_the_Middle\|Lost_in_the_Middle]] | Degradation of utilization of long context in LLMs and avoidance strategies |
 | [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format\|Open Knowledge Format (OKF)]] | Open standard for knowledge packaging for AI agents, Markdown+YAML frontmatter bundle (Google Cloud, 2026) |

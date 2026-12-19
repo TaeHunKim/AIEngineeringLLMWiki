@@ -1,6 +1,6 @@
 ---
 order: 0
-nav_order: 60
+nav_order: 40
 ---
 
 # Agent Engineering
@@ -38,7 +38,7 @@ Agent design knowledge splits into four groups. **Techniques & Patterns** are bu
 | Document | Content |
 |------|------|
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques\|Agent_Techniques]] | Category Overview |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Anthropic_Workflow_Patterns\|Anthropic_Workflow_Patterns]] | 5 Workflow Patterns (chaining/routing/parallelization/orchestrator-workers/evaluator-optimizer) |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Workflow_Patterns\|Workflow_Patterns]] | 5 Workflow Patterns (chaining/routing/parallelization/orchestrator-workers/evaluator-optimizer) |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection\|Planning_and_Reflection]] | Plan-and-Solve, Reflexion (NeurIPS 2023) |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory\|Agent_Memory]] | Memory Extraction/Update/Conflict/Deletion lifecycle, provenance and user isolation |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination\|Multi_Agent_Coordination]] | Coordination Patterns, Communication Protocols, Failure Modes (MASFT/MAST/Groupthink) |
@@ -49,12 +49,12 @@ Agent design knowledge splits into four groups. **Techniques & Patterns** are bu
 | Document | Content |
 |------|------|
 | [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Infrastructure\|Agent_Infrastructure]] | Category overview |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks\|Agent Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment\|Agent Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity & authorization (JIT, NIST NCCoE), Simulation |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps\|AgentOps]] | 3 Pillars methodology, agentops.ai platform, tool comparison (LangSmith/Langfuse/Braintrust, etc.) |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench\|Eval-Driven Development & Agent Workbench]] | 3-stage evaluation layers, 7 Agent Workbench surfaces |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent Sandboxes]] | Isolation spectrum (container/gVisor/microVM), E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution\|Durable Execution]] | Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
+| [[en/AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity & authorization (JIT, NIST NCCoE), Simulation |
+| [[en/AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | 3 Pillars methodology, agentops.ai platform, tool comparison (LangSmith/Langfuse/Braintrust, etc.) |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Eval-Driven Development & Agent Workbench]] | 3-stage evaluation layers, 7 Agent Workbench surfaces |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] | Isolation spectrum (container/gVisor/microVM), E2B and Kubernetes agent-sandbox, egress control, credential-injection proxy |
+| [[en/AI/Engineering/Harness_Engineering/Durable_Execution\|Durable Execution]] | Execution journaling, memoization, zero-resource wait; Temporal, Restate, DBOS, Inngest |
 
 ### Applications
 
@@ -104,4 +104,4 @@ flowchart LR
 Agent Engineering is the **frontier of AI automation**. It builds systems that autonomously handle repetitive knowledge work (research, code writing, data analysis), serving as the "brain" of the AI Engineering stack.
 
 ## Related Concepts
-[[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Harness_Engineering/Harness_Safety/Guardrail_Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]]
+[[en/AI/Engineering/Flow_Engineering/Flow_Engineering|Flow Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Assurance_Engineering/Guardrail_Engineering]] · [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Loop_Engineering/Data_Flywheel]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]

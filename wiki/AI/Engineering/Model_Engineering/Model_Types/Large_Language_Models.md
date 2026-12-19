@@ -50,7 +50,7 @@ flowchart LR
 
 ## 평가
 
-Base 모델은 보통 perplexity나 few-shot 완성 정확도로, instruct/reasoning 모델은 instruction-following·대화 품질·추론 정답률로 평가한다 — 평가 축이 다르므로 같은 벤치마크 점수를 base와 instruct 모델 사이에서 그대로 비교하면 오해하기 쉽다. 표준 벤치마크(MMLU, HumanEval, SWE-bench 등)와 LLM-as-a-Judge 평가 방법론은 [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]·[[AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]에서 다룬다.
+Base 모델은 보통 perplexity나 few-shot 완성 정확도로, instruct/reasoning 모델은 instruction-following·대화 품질·추론 정답률로 평가한다 — 평가 축이 다르므로 같은 벤치마크 점수를 base와 instruct 모델 사이에서 그대로 비교하면 오해하기 쉽다. 표준 벤치마크(MMLU, HumanEval, SWE-bench 등)와 LLM-as-a-Judge 평가 방법론은 [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]·[[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM_as_a_Judge]]에서 다룬다.
 
 ## 경계 정리
 
@@ -68,7 +68,7 @@ Base 모델은 보통 perplexity나 few-shot 완성 정확도로, instruct/reaso
 LLM은 이 위키가 다루는 대부분의 상위 계층이 전제하는 기반 모델이다. 어떤 단계(base/instruct/reasoning)를 쓸지, open-weight로 직접 호스팅할지 closed API를 쓸지의 선택은 이후 Prompt·Context·Agent·Harness Engineering 전체의 설계를 제약한다 — 예를 들어 reasoning 모델은 긴 내부 추론 토큰 때문에 지연·비용 프로파일이 다르고, open-weight 모델은 자체 파인튜닝·양자화가 가능하지만 서빙 인프라 책임이 따른다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model_Types]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training_and_Tuning]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture_and_Efficiency]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt_Engineering]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]
+[[AI/Engineering/Model_Engineering/Model_Types/Model_Types|Model_Types]] · [[AI/Engineering/Model_Engineering/Training_and_Tuning/Training_and_Tuning|Training_and_Tuning]] · [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Architecture_and_Efficiency|Architecture_and_Efficiency]] · [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]] · [[AI/Engineering/Prompt_Engineering/Prompt_Engineering|Prompt_Engineering]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]
 
 ## 출처
 - Vaswani et al. (2017) "Attention Is All You Need" — [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)

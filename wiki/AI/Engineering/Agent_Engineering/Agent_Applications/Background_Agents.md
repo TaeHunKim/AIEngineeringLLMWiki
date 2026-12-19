@@ -34,7 +34,7 @@ Background Agent 구성:
   Review        태스크별 페이지에서 결과·행동 내역 확인, 실행 중 방향 수정
 ```
 
-**Runtime**은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]의 persistent sandbox 패턴이다. **State**는 프로세스 재시작·재배포에도 이어서 실행할 수 있어야 하므로 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 Durable Execution이 전제된다. 원격 도구 호출이 오래 걸리는 경우, MCP 2026-07-28 spec의 Tasks extension(작업 핸들 반환 후 `tasks/get`으로 폴링)이 프로토콜 수준의 비동기 처리 수단이 된다(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]).
+**Runtime**은 [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]의 persistent sandbox 패턴이다. **State**는 프로세스 재시작·재배포에도 이어서 실행할 수 있어야 하므로 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]의 Durable Execution이 전제된다. 원격 도구 호출이 오래 걸리는 경우, MCP 2026-07-28 spec의 Tasks extension(작업 핸들 반환 후 `tasks/get`으로 폴링)이 프로토콜 수준의 비동기 처리 수단이 된다(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]]).
 
 ## 사례: Claude Duet의 설계 선택
 
@@ -68,7 +68,7 @@ background 실행이라도 사용자가 도중에 방향을 바꿀 수 있어야
 | 클라우드 코딩 에이전트 | 코드 도메인의 위임형 실행, worktree 병렬 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents\|Coding_Agents]] |
 | 장기 실행 자율 시스템 | 단일 장기 실행의 신뢰성·안전장치·자기개선 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] |
 | Computer Use | 화면·브라우저 조작 능력 자체 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents\|Computer_Use_Agents]] |
-| HITL 패턴 | 승인·중단 그래프 설계 | [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] |
+| HITL 패턴 | 승인·중단 그래프 설계 | [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] |
 | **Background Agents** | 세션과 분리된 실행의 트리거·알림·승인·검토 | 이 문서 |
 
 ## AI Engineering에서의 역할
@@ -76,7 +76,7 @@ background 실행이라도 사용자가 도중에 방향을 바꿀 수 있어야
 Background 에이전트는 에이전트를 "부르면 답하는 도구"에서 "맡겨두면 일하는 동료"로 바꾼다. 이때 어려운 문제는 모델 능력보다 **언제 혼자 하고 언제 묻는가**라는 위임 경계의 설계다. 2026년 제품들은 읽기·준비는 자율, 비가역 행동은 정확한 미리보기 후 승인, 일부 고위험 행동은 승인해도 금지하는 3단 구조로 수렴하고 있다. 이 구조를 지탱하는 것은 sandbox, 자격 증명 격리, 작업 모델 밖의 행동 검사 같은 인프라다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]
+[[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]] · [[AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## 출처
 - OpenAI "ChatGPT Release Notes" — GPT-6 Pro parallel agents (2026-10-16) — [help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)

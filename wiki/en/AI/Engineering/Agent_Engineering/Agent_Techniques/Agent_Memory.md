@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 ---
 
 # Agent Memory
@@ -116,7 +116,7 @@ Sleep-time Compute:
   → At actual request time, only pre-organized memory is queried (reduced latency)
 ```
 
-**Effect**: Reduces response-time latency and token cost while maintaining memory quality (contradiction resolution, freshness). The philosophy is similar to the caching strategies of Runtime Optimization ([[en/AI/Engineering/Loop_Engineering/Runtime_Optimization|Loop_Engineering/Runtime_Optimization]]), but the target is memory state rather than the response itself.
+**Effect**: Reduces response-time latency and token cost while maintaining memory quality (contradiction resolution, freshness). The philosophy is similar to the caching strategies of Runtime Optimization ([[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Operations_Engineering/Runtime_Optimization]]), but the target is memory state rather than the response itself.
 
 ## Mem0 — Fact Extraction and Update
 
@@ -191,7 +191,7 @@ Once long-term memory is poisoned, it becomes **a persistent prompt injection th
 | Fixed scope | Consolidation | Fix scope at write time so memory from one task or tenant does not leak into another |
 | Audit and rollback | Operations | Trace the poisoning source through per-memory provenance and purge all memories from that source |
 
-The read path for memory needs the same untrusted-input handling as [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]. For propagation when multiple agents share memory, see the Memory Poisoning failure mode in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]].
+The read path for memory needs the same untrusted-input handling as [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]. For propagation when multiple agents share memory, see the Memory Poisoning failure mode in [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]].
 
 ## Weight Memory — A Complement to Text Memory
 
@@ -214,14 +214,14 @@ Build a baseline by splitting tasks into those that need memory and those that d
 
 In LongMemEval-V2, having a coding agent explore trajectory files directly was more accurate than RAG pipelines, at higher latency. So "vector search + injection" need not be the default; keeping memories as files that the agent looks up with tools is also an option. Public benchmark scores depend on dataset, judge and retrieval budget, so build reproducible evaluations from your own domain's correction, deletion and conflict scenarios.
 
-Even with a managed Memory Bank, check retention, access control and consistency conditions. Resumption after runtime interruption and long-term user memory are different features; infrastructure selection is covered in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]].
+Even with a managed Memory Bank, check retention, access control and consistency conditions. Resumption after runtime interruption and long-term user memory are different features; infrastructure selection is covered in [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]].
 
 ## Role in AI Engineering
 
 Agent Memory is the core element that transforms an agent from a "one-time tool" into a "continuously learning assistant." It is the foundation for personalized AI experiences, such as building long-term relationships with users, accumulating organizational know-how, and preventing repeated mistakes. In production, the Memory ETL pipeline manages the quality of memory, while persistent storage, access policies, and deletion propagation verification support session recovery and long-term operation.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Context_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Context_Engineering/LLM_Memory|LLM Memory]] · [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Semantic_Cache|Semantic Cache]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]]
 
 ## Sources
 - Weng, L. (2023) "LLM Powered Autonomous Agents" — [lilianweng.github.io](https://lilianweng.github.io/posts/2023-06-23-agent/)

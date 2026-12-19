@@ -35,15 +35,15 @@ Carlos E. Perez(Intuition Machine)는 이를 `prompt → context → harness →
 
 | 문서 | 내용 |
 |------|------|
-| [[AI/Engineering/Graph_Engineering/Multi_Agent_Topology\|Multi-Agent Topology]] | 노드/엣지 유형, 동적 라우팅(LangGraph `Send()`), 거버넌스(identity/budget/guardrail hook), Graph-of-Agents 학술 근거 |
-| [[AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors\|Loop Networks and Anchors]] | Work Graph vs Improvement Graph, 4대 구조적 실패 모드(Goodhart's Law 등), Anchor(외부 고정 기준점) |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology\|Multi-Agent Topology]] | 노드/엣지 유형, 동적 라우팅(LangGraph `Send()`), 거버넌스(identity/budget/guardrail hook), Graph-of-Agents 학술 근거 |
+| [[AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors\|Loop Networks and Anchors]] | Work Graph vs Improvement Graph, 4대 구조적 실패 모드(Goodhart's Law 등), Anchor(외부 고정 기준점) |
 
 ## 다른 그래프 개념과의 경계
 
 | 개념 | 그래프의 의미 | 답하는 질문 |
 |---|---|---|
 | [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow\|Graph Flow]] | 실행 흐름 그래프 (StateGraph, 조건부 엣지, 순환) | 그래프를 어떻게 코드로 짜는가 |
-| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG\|GraphRAG]] / [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 데이터 그래프 (엔티티-관계) | 무엇을 검색하는가 |
+| [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] / [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | 데이터 그래프 (엔티티-관계) | 무엇을 검색하는가 |
 | Graph Engineering | 조직 그래프 (노드의 권한·예산, loop 간 감시·거부권) | 누가 무엇을 할 수 있는가 |
 
 ## AI Engineering에서의 역할
@@ -51,7 +51,7 @@ Carlos E. Perez(Intuition Machine)는 이를 `prompt → context → harness →
 Graph Engineering은 단일 에이전트·단일 루프 수준에서는 보이지 않던 실패 — 서로 다른 loop가 충돌하거나(Inter-loop Conflict), 한 에이전트의 최적화가 다른 에이전트의 목표를 훼손하는 것 — 를 드러내고 관리하는 최상위 계층이다. [[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]]이 "시스템 하나가 스스로 개선되는가"를 다뤘다면, Graph Engineering은 "여러 개선 시스템들이 서로를 방해하지 않고 함께 개선되는가"를 다룬다.
 
 ## 관련 개념
-[[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop_Engineering/Loop_Engineering]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Flow_Engineering/Graph_Flow/Graph_Flow]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance]]
+[[AI/Engineering/Loop_Engineering/Loop_Engineering|Loop_Engineering/Loop_Engineering]] · [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Flow_Engineering/Graph_Flow/Graph_Flow]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Agent_Engineering/Multi_Agent_Coordination]] · [[AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|Assurance_Engineering/AI_Governance_and_Compliance]]
 
 ## 출처
 - Horling, B. & Lesser, V. (2005) "A Survey of Multi-agent Organizational Paradigms" — Knowledge Engineering Review 19(4):281-316

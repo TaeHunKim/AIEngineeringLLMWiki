@@ -18,7 +18,7 @@ order: 1
 
 - **짧게 유지**: 항상 로드되므로 길수록 토큰을 소모하고 [[AI/Engineering/Context_Engineering/Agentic_Context_Management|Context Rot]]을 앞당긴다. 상세 절차는 필요할 때만 불러오는 Skill로 분리한다(→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]).
 - **기계적으로 강제할 수 있는 규칙은 지침이 아니라 훅·린터로**: 문장 규칙은 위반될 수 있지만 pre-commit 검사는 위반을 막는다.
-- 디렉터리 구조 예시와 Agent Workbench 표면은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]]에 있다.
+- 디렉터리 구조 예시와 Agent Workbench 표면은 [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]]에 있다.
 
 ### 2. Spec-driven 개발
 
@@ -40,23 +40,23 @@ Piskala(2026)는 spec의 엄격도를 세 단계로 나눈다 [3] — **spec-fir
 탐색(read-only)  →  계획 수립  →  수정  →  테스트/린트 실행  →  실패 시 로그를 근거로 재수정
 ```
 
-핵심은 마지막 단계다 — **테스트 결과가 객관적 피드백**이므로 에이전트가 자기 판단이 아니라 실행 결과로 수렴한다. 테스트가 부실하면 에이전트는 통과만 하는 코드를 만들 수 있으므로, 테스트 먼저 작성(TDD)이나 별도 reviewer 에이전트로 보완한다. 일반 패턴은 [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern|ReAct_Pattern]]·[[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic_Flows]]를 따른다.
+핵심은 마지막 단계다 — **테스트 결과가 객관적 피드백**이므로 에이전트가 자기 판단이 아니라 실행 결과로 수렴한다. 테스트가 부실하면 에이전트는 통과만 하는 코드를 만들 수 있으므로, 테스트 먼저 작성(TDD)이나 별도 reviewer 에이전트로 보완한다. 일반 패턴은 [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern|ReAct_Pattern]]·[[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows|Cyclic_Flows]]를 따른다.
 
 ### 4. 병렬·백그라운드 실행
 
 - **git worktree**로 작업 디렉터리를 분리해 여러 에이전트가 같은 저장소에서 충돌 없이 병렬 작업
 - **서브에이전트 위임**으로 탐색·리뷰 같은 부작업을 별도 컨텍스트에서 수행해 메인 컨텍스트 보호 (→ [[AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi_Agent_Coordination]])
 - **병렬 에이전트 오케스트레이션**: 한 기능을 여러 에이전트에 나눠 각자 worktree에서 구현하게 하고 결과를 비교·병합한다. 병목은 실행이 아니라 **사람의 검토**로 옮겨가므로, 작업 단위를 파일이 겹치지 않게 쪼개고 각 결과에 테스트 결과를 붙여 돌려받는다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]])
-- **클라우드/백그라운드 에이전트**가 이슈를 받아 PR까지 비동기로 처리 — 장시간 실행 인프라는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]]과 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] 참고
+- **클라우드/백그라운드 에이전트**가 이슈를 받아 PR까지 비동기로 처리 — 장시간 실행 인프라는 [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]]과 [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] 참고
 - **코드베이스 탐색**: 정적 벡터 인덱스 대신 `ripgrep`·`glob`·AST/LSP로 라이브 작업 트리를 능동 탐색하는 패턴은 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] 참고
 
 ### 5. 권한과 샌드박스
 
-파일 쓰기·셸 실행은 비가역적일 수 있으므로 **권한 모드**(읽기 전용 → 수정 자동 승인 → 완전 자율)로 자율성을 위험도에 맞춰 조절한다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]). 저장소 내용·이슈 본문·의존성 README는 **비신뢰 입력**이므로 Lethal Trifecta(비밀 접근 + 비신뢰 콘텐츠 + 외부 통신)가 성립하는 환경은 샌드박스와 승인 게이트가 필요하다(→ [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]], [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]).
+파일 쓰기·셸 실행은 비가역적일 수 있으므로 **권한 모드**(읽기 전용 → 수정 자동 승인 → 완전 자율)로 자율성을 위험도에 맞춰 조절한다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]]). 저장소 내용·이슈 본문·의존성 README는 **비신뢰 입력**이므로 Lethal Trifecta(비밀 접근 + 비신뢰 콘텐츠 + 외부 통신)가 성립하는 환경은 샌드박스와 승인 게이트가 필요하다(→ [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]], [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]).
 
 ### 6. Agent–Computer Interface (ACI)
 
-SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스**(파일 뷰어, 린트가 붙은 편집기, 간결한 검색 출력)가 원시 셸보다 성능을 크게 높인다고 보였다. 도구 출력 형식이 에이전트 성능의 변수라는 점은 [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]]의 도구 설계와 같은 맥락이다.
+SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스**(파일 뷰어, 린트가 붙은 편집기, 간결한 검색 출력)가 원시 셸보다 성능을 크게 높인다고 보였다. 도구 출력 형식이 에이전트 성능의 변수라는 점은 [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]]의 도구 설계와 같은 맥락이다.
 
 ## 평가
 
@@ -65,23 +65,23 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 | SWE-bench Verified / Pro | 실제 GitHub 이슈 해결(테스트 통과 기준) |
 | Terminal-Bench | 터미널 환경의 복합 셸 작업 |
 
-세부와 한계(데이터 오염, 포화)는 [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]]을 참고한다. 벤치마크 점수는 **하네스 구성에 따라 크게 달라지므로** 같은 모델도 스캐폴딩이 다르면 비교 불가하다. 자사 코드베이스 기준의 회귀 평가셋이 최종 판단 근거다.
+세부와 한계(데이터 오염, 포화)는 [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]]을 참고한다. 벤치마크 점수는 **하네스 구성에 따라 크게 달라지므로** 같은 모델도 스캐폴딩이 다르면 비교 불가하다. 자사 코드베이스 기준의 회귀 평가셋이 최종 판단 근거다.
 
 ## 경계 정리
 
 | 문서 | 다루는 것 |
 |------|-----------|
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks\|Agent_Frameworks]] | 에이전트 SDK(Claude Agent SDK 등) 일반 |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench\|Eval_Driven_Development_and_Agent_Workbench]] | 평가 주도 개발과 Workbench 표면 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | 에이전트 SDK(Claude Agent SDK 등) 일반 |
+| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | 평가 주도 개발과 Workbench 표면 |
 | [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]] | 권한 모드, 안전 제어, 장기 실행 |
 | **본 문서** | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 
 ## AI Engineering에서의 역할
 
-코딩 에이전트는 에이전트 엔지니어링의 **테스트베드**다. 객관적 verifier(테스트·컴파일러)가 있어 새로운 기법 — 컨텍스트 파일, Skills, 서브에이전트 위임, 샌드박스 권한 모델, 백그라운드 실행 — 이 가장 먼저 검증되고 다른 도메인으로 퍼진다. 같은 이유로 실패 모드도 먼저 드러난다: 테스트를 고치거나 특수 처리해 통과만 하는 코드는 학습·평가 양쪽의 reward hacking 사례이므로([[AI/Engineering/Model_Engineering/Training_and_Tuning/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 숨은 테스트·변경 범위 검사·사람 리뷰를 검증 루프에 포함한다. 팀 관점에서는 에이전트가 읽는 저장소 자체(지침 파일, 테스트, 린트 규칙)를 **에이전트 친화적으로 정비하는 일**이 모델 선택만큼 생산성을 좌우한다.
+코딩 에이전트는 에이전트 엔지니어링의 **테스트베드**다. 객관적 verifier(테스트·컴파일러)가 있어 새로운 기법 — 컨텍스트 파일, Skills, 서브에이전트 위임, 샌드박스 권한 모델, 백그라운드 실행 — 이 가장 먼저 검증되고 다른 도메인으로 퍼진다. 같은 이유로 실패 모드도 먼저 드러난다: 테스트를 고치거나 특수 처리해 통과만 하는 코드는 학습·평가 양쪽의 reward hacking 사례이므로([[AI/Engineering/Model_Engineering/Reasoning_and_RL/Reward_Models_and_Verifiers|Reward_Models_and_Verifiers]]), 숨은 테스트·변경 범위 검사·사람 리뷰를 검증 루프에 포함한다. 팀 관점에서는 에이전트가 읽는 저장소 자체(지침 파일, 테스트, 린트 규칙)를 **에이전트 친화적으로 정비하는 일**이 모델 선택만큼 생산성을 좌우한다.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench|Eval_Driven_Development_and_Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
+[[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] · [[AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
 
 ## 출처
 - [1] Wang et al. (2024) "OpenHands: An Open Platform for AI Software Developers as Generalist Agents" — [arXiv:2407.16741](https://arxiv.org/abs/2407.16741)

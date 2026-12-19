@@ -18,9 +18,9 @@ nav_order: 20
 | [[en/AI/Engineering/Prompt_Engineering/Chain_of_Thought\|Chain_of_Thought]] | Inducing step-by-step reasoning — CoT/ToT/Self-Consistency |
 | [[en/AI/Engineering/Prompt_Engineering/Sampling_Controls\|Sampling_Controls]] | Controlling output diversity with Temperature/Top-K/Top-P/Min-P |
 | [[en/AI/Engineering/Prompt_Engineering/Structured_Output\|Structured_Output]] | Distinguishing JSON·Schema·semantic validation, provider contracts and failure handling |
-| [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching\|Prompt_Caching]] | Prioritizing static prefixes, Cache Breakpoint/TTL, differences with Semantic Cache |
+| [[en/AI/Engineering/Context_Engineering/Prompt_Caching\|Prompt_Caching]] | Prioritizing static prefixes, Cache Breakpoint/TTL, differences with Semantic Cache |
 | [[en/AI/Engineering/Prompt_Engineering/Automatic_Prompt_Optimization\|Automatic_Prompt_Optimization]] | APE/OPRO/TextGrad·GEPA, DSPy selection·compilation·independent evaluation |
-| [[en/AI/Engineering/Prompt_Engineering/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation |
+| [[en/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling\|Test_Time_Compute_Scaling]] | Parallel/Sequential/Search scaling, ORM vs PRM, Budget Forcing, compute-optimal allocation |
 
 ## Prompt Design Principles
 

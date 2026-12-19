@@ -18,7 +18,7 @@
 1. **Get the Mission** — 사용자의 의도/목표 수신
 2. **Scan the Scene** — 사용 가능한 도구·메모리·세션 상태 탐색
 3. **Think It Through** — Plan/Reason ([[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]])
-4. **Take Action** — Tool 호출 ([[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]])
+4. **Take Action** — Tool 호출 ([[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]])
 5. **Observe and Iterate** — 결과 관찰 후 다시 Plan
    - 예: "Where is my order #12345?" → `find_order("12345")` → `get_shipping_status("ZYX987")` → 최종 답변
 
@@ -85,4 +85,4 @@
 - *(2026년 5월 추가)* Deployment는 4번째 핵심 구성요소 — 로컬 에이전트를 항상 실행되는 서비스로 만드는 것이 아키텍처의 완성이다. Gemini Enterprise Agent Platform이 이를 단일 플랫폼으로 제공.
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
+[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]

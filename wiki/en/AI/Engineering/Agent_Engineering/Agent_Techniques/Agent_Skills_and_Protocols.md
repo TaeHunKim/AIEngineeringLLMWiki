@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 7
 ---
 
 # Agent Skills & Protocols
@@ -63,7 +63,7 @@ The core design of skills is staged use of context.
 | 2. Instructions | When the task matches the description | `SKILL.md` body | A few thousand tokens or less recommended |
 | 3. Resources | Only when the body points to them | `references/`, output of `scripts/` | As much as needed |
 
-This means that even with dozens to hundreds of skills installed, the standing context cost is just a few lines of metadata. Scripts bring only their **execution output** into context, not the code itself, so moving deterministic work into scripts helps both tokens and accuracy (the same principle as [[en/AI/Engineering/Loop_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic Task Scriptification]]).
+This means that even with dozens to hundreds of skills installed, the standing context cost is just a few lines of metadata. Scripts bring only their **execution output** into context, not the code itself, so moving deterministic work into scripts helps both tokens and accuracy (the same principle as [[en/AI/Engineering/Operations_Engineering/Cost_Engineering/Deterministic_Task_Scriptification|Deterministic Task Scriptification]]).
 
 ### Skills vs Tools vs MCP
 
@@ -81,7 +81,7 @@ The three are not competitors but different layers. An MCP server exposes the Ji
 - **Single responsibility**: one skill, one task type. "Fill PDF forms" triggers more accurately than "general document processing."
 - **Keep the body short, put details in references**: the longer the body, the higher the activation cost. Move rarely needed content to separate files and point to them by path from the body.
 - **Script the fragile steps**: provide deterministic steps that LLMs get wrong easily — parsing, conversion, validation — as scripts.
-- **Trust boundary**: skills bring both instructions and executable code, so third-party skills need review before installation. Run skills of unclear provenance only inside [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]].
+- **Trust boundary**: skills bring both instructions and executable code, so third-party skills need review before installation. Run skills of unclear provenance only inside [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]].
 
 ---
 
@@ -105,7 +105,7 @@ The five layers are complementary — call tools with MCP, delegate to other age
 Agent Skills enable **modularization and reuse** of procedural knowledge, and thanks to Progressive Disclosure, adding more capabilities barely raises context cost. MCP, A2A, AG-UI, A2UI and commerce protocols secure **interoperability** across the agent ecosystem. In practice, layering "expose tools via MCP, describe procedures as skills, delegate via A2A, deliver user experience via AG-UI/A2UI" is becoming the default design.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Core_Pillars|Agent Core Pillars]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]]
 
 ## Sources
 - Anthropic (2025) "Equipping Agents for the Real World with Agent Skills" — [anthropic.com](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)

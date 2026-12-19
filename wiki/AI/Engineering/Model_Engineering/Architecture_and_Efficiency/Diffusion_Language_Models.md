@@ -10,7 +10,7 @@ order: 4
 
 Autoregressive(AR) 모델의 decode 단계는 토큰 하나당 forward pass 하나가 필요해 **메모리 대역폭에 묶인 직렬 작업**이다. dLLM은 한 번의 forward pass로 여러 토큰을 확정할 수 있어 같은 하드웨어에서 지연시간을 크게 줄일 수 있다. 2026년에는 상용 API(Inception Mercury)와 오픈웨이트 모델(DiffusionGemma)이 함께 나오면서 연구 주제에서 선택 가능한 서빙 옵션으로 넘어왔다.
 
-[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]]가 AR Transformer 안에서의 구조 선택(Dense/MoE, Hybrid SSM)을 다루고, [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]이 AR 모델의 직렬성을 draft-verify로 우회한다면, 이 문서는 **생성 방식 자체를 병렬로 바꾸는** 접근을 다룬다.
+[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]]가 AR Transformer 안에서의 구조 선택(Dense/MoE, Hybrid SSM)을 다루고, [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]이 AR 모델의 직렬성을 draft-verify로 우회한다면, 이 문서는 **생성 방식 자체를 병렬로 바꾸는** 접근을 다룬다.
 
 ## 동작 원리
 
@@ -67,16 +67,16 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 - **에이전트 내부 루프**: 도구 호출 인자 생성·라우팅·짧은 판단을 여러 번 반복하는 루프는 총 지연시간이 호출 수 × 단일 호출 지연이라, 단일 호출 지연 단축이 체감 성능을 좌우한다.
 - **코드 편집·채우기(infilling)**: 양방향 문맥을 쓰므로 중간 삽입·부분 수정에 자연스럽다.
 - **실시간 음성**: 첫 응답까지의 지연이 사용자 경험을 결정한다(→ [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]).
-- **로컬·온디바이스**: 동시성이 낮아 dLLM의 이점이 가장 잘 드러난다(→ [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]).
+- **로컬·온디바이스**: 동시성이 낮아 dLLM의 이점이 가장 잘 드러난다(→ [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]]).
 
-품질이 최우선인 복잡한 추론·계획은 여전히 AR reasoning 모델이 기본이며, [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]으로 단순·지연 민감 호출만 dLLM에 보내는 조합이 현실적이다.
+품질이 최우선인 복잡한 추론·계획은 여전히 AR reasoning 모델이 기본이며, [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]]으로 단순·지연 민감 호출만 dLLM에 보내는 조합이 현실적이다.
 
 ## AI Engineering에서의 역할
 
 dLLM은 "더 똑똑한 모델"이 아니라 **지연시간-품질 곡선의 다른 점**을 제공한다. 에이전트 시스템 설계자는 모델 선택을 품질 하나로 하지 않고, 호출 유형별로 지연 예산을 정한 뒤 AR·dLLM·speculative decoding 중 어디에 둘지 결정하게 된다.
 
 ## 관련 개념
-[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Loop_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Loop_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
+[[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model_Architectures_and_MoE]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/Inference_Internals|Inference_Internals]] · [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On_Device_Inference]] · [[AI/Engineering/Operations_Engineering/Cost_Engineering/Complexity_Aware_Model_Routing|Complexity_Aware_Model_Routing]] · [[AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice_Agents]]
 
 ## 출처
 - [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)

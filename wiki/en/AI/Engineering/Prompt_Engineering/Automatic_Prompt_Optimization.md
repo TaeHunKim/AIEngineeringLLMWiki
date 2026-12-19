@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 6
 ---
 
 # Automatic Prompt Optimization
@@ -124,7 +124,7 @@ For practical application, sufficient representative examples and a separate hel
 Automatic prompt optimization is a technique that bridges Prompt Engineering and Loop Engineering — the output is still a "prompt" (the subject of Prompt Engineering), but the process of creating it follows an iterative evaluation and improvement loop (the methodology of Loop Engineering). As the cost of manually re-tuning prompts becomes non-negligible in large organizations whenever the model is upgraded, it is useful in pipelines that are reused enough to recoup the cost of automated exploration. Simple tasks are first compared against a manual baseline.
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
+[[en/AI/Engineering/Loop_Engineering/Continuous_Optimization|Continuous Optimization]] · [[en/AI/Engineering/Prompt_Engineering/Few_shot_Prompting|Few-shot Prompting]] · [[en/AI/Engineering/Prompt_Engineering/System_and_Role_Prompting|System & Role Prompting]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] · [[en/AI/Engineering/Loop_Engineering/Self_Evolving_Harnesses|Self-Evolving Harnesses]]
 
 ## References
 - Zhou et al. (2022) "Large Language Models Are Human-Level Prompt Engineers (APE)" — [arXiv:2211.01910](https://arxiv.org/abs/2211.01910)

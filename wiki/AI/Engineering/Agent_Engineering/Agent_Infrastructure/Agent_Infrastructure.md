@@ -12,12 +12,12 @@ order: 0
 
 | 문서 | 내용 |
 |------|------|
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks\|Agent_Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity·인가(JIT, NIST NCCoE), Simulation |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/AgentOps\|AgentOps]] | AgentOps 방법론 3 Pillars, agentops.ai 플랫폼, 도구 비교 (LangSmith/Langfuse/Braintrust 등) |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Eval_Driven_Development_and_Agent_Workbench\|Eval_Driven_Development_and_Agent_Workbench]] | 3단계 평가 레이어, Agent Workbench 7가지 표면 |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent_Sandboxes]] | 격리 스펙트럼(container/gVisor/microVM), E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy |
-| [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution\|Durable_Execution]] | 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks\|Agent_Frameworks]] | LangGraph, Deep Agents, Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Pydantic AI, Agno/Mastra, Spring AI/Dapr |
+| [[AI/Engineering/Operations_Engineering/Agent_Deployment\|Agent_Deployment]] | Agent Runtime, Memory Bank, Gateway, Registry, Identity·인가(JIT, NIST NCCoE), Simulation |
+| [[AI/Engineering/Operations_Engineering/AgentOps\|AgentOps]] | AgentOps 방법론 3 Pillars, agentops.ai 플랫폼, 도구 비교 (LangSmith/Langfuse/Braintrust 등) |
+| [[AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]] | 3단계 평가 레이어, Agent Workbench 7가지 표면 |
+| [[AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent_Sandboxes]] | 격리 스펙트럼(container/gVisor/microVM), E2B·Kubernetes agent-sandbox, egress 통제, 자격 증명 주입 proxy |
+| [[AI/Engineering/Harness_Engineering/Durable_Execution\|Durable_Execution]] | 실행 저널링·메모이제이션·zero-resource 대기, Temporal·Restate·DBOS·Inngest |
 
 ## 관련 개념
-[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]]
+[[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Techniques|Agent Techniques]] · [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]

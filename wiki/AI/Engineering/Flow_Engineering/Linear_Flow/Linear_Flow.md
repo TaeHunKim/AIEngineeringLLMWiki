@@ -17,9 +17,9 @@ flowchart TD
 
 | 문서 | 내용 |
 |------|------|
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/LlamaIndex\|LlamaIndex]] | 5단계 인덱싱-질의 파이프라인 (Jerry Liu, 2022) |
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] | Tool 호출·결과 계약, 권한 검증, retry·idempotency |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|LlamaIndex]] | 5단계 인덱싱-질의 파이프라인 (Jerry Liu, 2022) |
+| [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Tool_Use_and_Function_Calling]] | Tool 호출·결과 계약, 권한 검증, retry·idempotency |
 
 ## Linear vs Graph Flow
 

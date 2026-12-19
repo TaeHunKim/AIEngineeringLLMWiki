@@ -69,7 +69,7 @@ Computer Use Safety Checklist:
   □ Propose-then-commit pattern for human plan review before execution
 ```
 
-**Indirect Prompt Injection and SOP Bypass Risks**: Browser-based Computer Use agents ingest hidden text or instructions embedded in visited webpages as observations. When running inside an authenticated browser session, indirect injection can escalate into Same-Origin Policy (SOP) bypass and cross-site data exfiltration → [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]], [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]].
+**Indirect Prompt Injection and SOP Bypass Risks**: Browser-based Computer Use agents ingest hidden text or instructions embedded in visited webpages as observations. When running inside an authenticated browser session, indirect injection can escalate into Same-Origin Policy (SOP) bypass and cross-site data exfiltration → [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]], [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]].
 
 ## Boundary Clarification
 
@@ -77,15 +77,15 @@ Computer Use Safety Checklist:
 |---|---|
 | **This document (Computer Use Agents)** | Screen observation (Vision/DOM), GUI/browser manipulation loop, dedicated safety controls |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI\|A2UI]] | Declaratively **generating** new interactive UI rather than manipulating existing UI |
-| [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes\|Agent Sandboxes]] | Container/microVM isolation, egress controls, credential injection infrastructure |
+| [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes\|Agent Sandboxes]] | Container/microVM isolation, egress controls, credential injection infrastructure |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents\|Voice Agents]] | Real-time speech I/O and ultra-low-latency conversational agents |
 
 ## Role in AI Engineering
 
-Computer Use expands an agent's reach from "the world with APIs" to "any software with a screen." Because latency, token cost, and failure rates are higher than structured API/MCP calls, production systems reserve Computer Use for **legacy gaps where no API or [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] server exists**, paired with strict sandboxing and approval gates ([[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]]).
+Computer Use expands an agent's reach from "the world with APIs" to "any software with a screen." Because latency, token cost, and failure rates are higher than structured API/MCP calls, production systems reserve Computer Use for **legacy gaps where no API or [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] server exists**, paired with strict sandboxing and approval gates ([[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]]).
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]
+[[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Guardrail_Engineering|Guardrail Engineering]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red Teaming]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Voice_Agents|Voice Agents]]
 
 ## Sources
 - Anthropic "Introducing Computer Use" (2024) — [anthropic.com](https://www.anthropic.com/news/3-5-models-and-computer-use)

@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 4
 ---
 
 # Open Knowledge Format (OKF)
@@ -64,14 +64,14 @@ tags: ["ecommerce", "transactional"]
 | 런타임/DB 필요 | 없음 | 없음 | 트리플스토어 필요 |
 | 표현력 | 자유로운 마크다운 | 엄격한 스키마 | 형식 논리 기반 |
 
-OKF는 엄밀한 추론 대신 "엔지니어가 쉽게 쓰고 에이전트가 읽을 수 있는" 실용성을 택했다. 형식 추론이 필요한 지식은 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology|Ontology]]의 영역이다.
+OKF는 엄밀한 추론 대신 "엔지니어가 쉽게 쓰고 에이전트가 읽을 수 있는" 실용성을 택했다. 형식 추론이 필요한 지식은 [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]]의 영역이다.
 
 ## AI Engineering에서의 역할
 
 OKF는 Context Engineering의 **"조직 지식 계층"**을 표준화한다. AI 프로젝트마다 같은 컨텍스트 조립 코드를 다시 쓰는 중복을 없애고, 데이터 팀·백엔드 팀 같은 도메인 전문가가 AI 인프라 없이 지식을 기여할 수 있게 하며, 여러 에이전트가 같은 조직 지식을 공유하게 한다. 단일 벤더가 제안한 초기 표준이므로, 채택 시에는 형식 자체보다 "개념당 파일 하나, 필수 메타데이터, 상호 링크"라는 구조 원칙을 가져가는 것이 핵심이다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Context_Engineering|Context_Engineering]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]
+[[AI/Engineering/Context_Engineering/Context_Engineering|Context_Engineering]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]]
 
 ## 출처
 - Google Cloud (2026-06-12) "How the Open Knowledge Format can improve data sharing" — [cloud.google.com/blog](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/)

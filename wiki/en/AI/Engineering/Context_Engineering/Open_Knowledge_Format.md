@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 4
 ---
 
 # Open Knowledge Format (OKF)
@@ -64,14 +64,14 @@ Bundles can also be served as Resources of an [[en/AI/Engineering/Agent_Engineer
 | Runtime/DB needed | None | None | Triple store needed |
 | Expressiveness | Free-form markdown | Strict schema | Based on formal logic |
 
-OKF trades rigorous inference for practicality — "easy for engineers to write, readable by agents." Knowledge that needs formal reasoning belongs to [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Ontology|Ontology]].
+OKF trades rigorous inference for practicality — "easy for engineers to write, readable by agents." Knowledge that needs formal reasoning belongs to [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Ontology|Ontology]].
 
 ## Role in AI Engineering
 
 OKF standardizes the **"organizational knowledge layer"** of Context Engineering. It removes the duplication of rewriting the same context-assembly code for every AI project, lets domain experts such as data and backend teams contribute knowledge without AI infrastructure, and lets multiple agents share the same organizational knowledge. Since it is an early standard proposed by a single vendor, the key thing to take when adopting it is the structural principle — "one file per concept, required metadata, cross-links" — more than the format itself.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]
+[[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph|Knowledge Graph]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]]
 
 ## Sources
 - Google Cloud (2026-06-12) "How the Open Knowledge Format can improve data sharing" — [cloud.google.com/blog](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing/)

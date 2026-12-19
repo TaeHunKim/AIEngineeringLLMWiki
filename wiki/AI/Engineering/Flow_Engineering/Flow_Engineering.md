@@ -29,14 +29,14 @@ flowchart LR
 | 문서 | 내용 |
 |------|------|
 | [[AI/Engineering/Flow_Engineering/Linear_Flow/Linear_Flow\|Linear Flow]] | 순차적 파이프라인 개요 |
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/LangChain\|Linear_Flow/LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/LlamaIndex\|Linear_Flow/LlamaIndex]] | 인덱싱-질의 파이프라인 (Jerry Liu, 2022) |
-| [[AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling\|Linear_Flow/Tool_Use_and_Function_Calling]] | Tool 호출·결과 계약, 권한 검증, retry·idempotency |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain\|Linear_Flow/LangChain]] | LCEL, v1 create_agent·Middleware, legacy API 구분 |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LlamaIndex\|Linear_Flow/LlamaIndex]] | 인덱싱-질의 파이프라인 (Jerry Liu, 2022) |
+| [[AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling\|Linear_Flow/Tool_Use_and_Function_Calling]] | Tool 호출·결과 계약, 권한 검증, retry·idempotency |
 | [[AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow\|Graph Flow]] | 순환 그래프 플로우 개요 |
-| [[AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph\|Graph_Flow/LangGraph]] | StateGraph, 조건부 종료, checkpoint·재개와 side effect |
+| [[AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|Graph_Flow/LangGraph]] | StateGraph, 조건부 종료, checkpoint·재개와 side effect |
 | [[AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows\|Graph_Flow/Cyclic_Flows]] | Evaluate-and-Retry, Self-Correction |
-| [[AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern\|Graph_Flow/ReAct_Pattern]] | Thought-Action-Observation (Yao, 2022) |
-| [[AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Graph_Flow/Human_in_the_Loop]] | 인간 개입 포인트 — Breakpoints, Time Travel |
+| [[AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|Graph_Flow/ReAct_Pattern]] | Thought-Action-Observation (Yao, 2022) |
+| [[AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Graph_Flow/Human_in_the_Loop]] | 인간 개입 포인트 — Breakpoints, Time Travel |
 
 ## 기술 선택 기준
 
@@ -51,11 +51,11 @@ flowchart TD
     T -->|.NET/MS 생태계 통합| MAF[Microsoft Agent Framework]
 ```
 
-**Microsoft Agent Framework 1.0** (2026-04-03 GA)은 그동안 별개였던 **Semantic Kernel**(엔터프라이즈 상태 관리·타입 안정성)과 **AutoGen**(멀티 에이전트 오케스트레이션)을 하나의 .NET+Python SDK로 통합했다 — MCP·A2A를 1.0부터 네이티브로 지원한다. AutoGen과 Semantic Kernel은 유지보수 모드로 전환됐다. .NET/Azure 중심 조직에서 LangGraph의 대안으로 고려된다. 프레임워크별 상세 비교는 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]], 장애 복구·장기 대기용 하부 내구성 실행 엔진(Temporal·Restate·DBOS)은 [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]] 참고.
+**Microsoft Agent Framework 1.0** (2026-04-03 GA)은 그동안 별개였던 **Semantic Kernel**(엔터프라이즈 상태 관리·타입 안정성)과 **AutoGen**(멀티 에이전트 오케스트레이션)을 하나의 .NET+Python SDK로 통합했다 — MCP·A2A를 1.0부터 네이티브로 지원한다. AutoGen과 Semantic Kernel은 유지보수 모드로 전환됐다. .NET/Azure 중심 조직에서 LangGraph의 대안으로 고려된다. 프레임워크별 상세 비교는 [[AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Engineering/Agent_Frameworks]], 장애 복구·장기 대기용 하부 내구성 실행 엔진(Temporal·Restate·DBOS)은 [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] 참고.
 
 ## AI Engineering에서의 역할
 
 Flow Engineering은 **LLM 단독으로는 불가능한 태스크를 시스템으로 해결하는 계층**이다. 실무에서는 예측 가능한 경로는 **결정론적 워크플로(Linear/DAG)**로 고정하고, 동적 분기와 반복 검증이 필요한 구간에만 **상태 기반 순환 그래프(Graph Flow)**를 배치한다.
 
 ## 관련 개념
-[[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Infrastructure/Durable_Execution|Durable_Execution]]
+[[AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]]

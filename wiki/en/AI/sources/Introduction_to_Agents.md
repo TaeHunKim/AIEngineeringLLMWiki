@@ -18,7 +18,7 @@ This document traces the evolution of [[en/AI/Engineering/Agent_Engineering/Agen
 1. **Get the Mission** — Receive user intent/goals
 2. **Scan the Scene** — Scan available tools, memory, and session states
 3. **Think It Through** — Plan/Reason ([[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]])
-4. **Take Action** — Call tools ([[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]])
+4. **Take Action** — Call tools ([[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]])
 5. **Observe and Iterate** — Observe the outcome and plan again
    - Example: "Where is my order #12345?" → `find_order("12345")` → `get_shipping_status("ZYX987")` → final answer
 
@@ -85,4 +85,4 @@ This document traces the evolution of [[en/AI/Engineering/Agent_Engineering/Agen
 - *(Added May 2026)* Deployment is the 4th key component — making local agents into always-on services completes the architecture. The Gemini Enterprise Agent Platform delivers this in a unified platform.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] · [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool Use & Function Calling]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Planning_and_Reflection|Planning & Reflection]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] · [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]

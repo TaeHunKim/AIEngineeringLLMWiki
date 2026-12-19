@@ -35,15 +35,15 @@ Three camps define the same term from different angles. The sub-documents center
 
 | Document | Content |
 |----------|---------|
-| [[en/AI/Engineering/Graph_Engineering/Multi_Agent_Topology\|Multi-Agent Topology]] | Node/edge types, dynamic routing (LangGraph `Send()`), governance (identity/budget/guardrail hooks), Graph-of-Agents academic grounding |
-| [[en/AI/Engineering/Graph_Engineering/Loop_Networks_and_Anchors\|Loop Networks and Anchors]] | Work Graph vs Improvement Graph, 4 structural failure modes (Goodhart's Law, etc.), Anchors (external fixed reference points) |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Topology\|Multi-Agent Topology]] | Node/edge types, dynamic routing (LangGraph `Send()`), governance (identity/budget/guardrail hooks), Graph-of-Agents academic grounding |
+| [[en/AI/Engineering/Loop_Engineering/Loop_Networks_and_Anchors\|Loop Networks and Anchors]] | Work Graph vs Improvement Graph, 4 structural failure modes (Goodhart's Law, etc.), Anchors (external fixed reference points) |
 
 ## Boundaries with Other Graph Concepts
 
 | Concept | What the graph means | Question it answers |
 |---|---|---|
 | [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow\|Graph Flow]] | Execution-flow graph (StateGraph, conditional edges, cycles) | How do you write the graph as code? |
-| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/GraphRAG\|GraphRAG]] / [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entities and relations) | What do you retrieve? |
+| [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/GraphRAG\|GraphRAG]] / [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Knowledge_Graph/Knowledge_Graph\|Knowledge Graph]] | Data graph (entities and relations) | What do you retrieve? |
 | Graph Engineering | Organizational graph (node authority and budgets, monitoring and vetoes between loops) | Who can do what? |
 
 ## Role in AI Engineering
@@ -51,7 +51,7 @@ Three camps define the same term from different angles. The sub-documents center
 Graph Engineering is the top layer that surfaces and manages failures invisible at the single-agent, single-loop level — loops that conflict with each other (Inter-loop Conflict), or one agent's optimization undermining another agent's goal. If [[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] asked "does this one system improve itself?", Graph Engineering asks "do multiple improvement systems improve together without undermining each other?"
 
 ## Related Concepts
-[[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]]
+[[en/AI/Engineering/Loop_Engineering/Loop_Engineering|Loop Engineering]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Graph_Flow|Graph Flow]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Multi_Agent_Coordination|Multi-Agent Coordination]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI Governance & Compliance]]
 
 ## Sources
 - Horling, B. & Lesser, V. (2005) "A Survey of Multi-agent Organizational Paradigms" — Knowledge Engineering Review 19(4):281-316

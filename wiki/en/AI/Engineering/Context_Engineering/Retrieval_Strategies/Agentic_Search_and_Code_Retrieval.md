@@ -60,7 +60,7 @@ Production coding agents (Claude Code, Codex, Cursor Agent) center on a **compac
 
 - **Bounded Tool Output**: Uncapped `grep` output returning thousands of lines rapidly triggers [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Context Rot]]. Enforce match caps (`head_limit`), file-list-first modes (`files_with_matches`), and line-range file reads as default tool contracts.
 - **Sub-Agent Search Isolation**: Delegate broad repository exploration to read-only explorer sub-agents so raw search noise stays isolated and only file paths, line numbers, and concise findings return to the lead agent.
-- **Prompt Cache Locality**: Keep static repository guidance (`AGENTS.md`) pinned in the prefix and append dynamic exploration results afterward to preserve [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]] hit rates.
+- **Prompt Cache Locality**: Keep static repository guidance (`AGENTS.md`) pinned in the prefix and append dynamic exploration results afterward to preserve [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]] hit rates.
 
 ## Boundary Clarification
 
@@ -76,7 +76,7 @@ Production coding agents (Claude Code, Codex, Cursor Agent) center on a **compac
 Agentic Search challenges the early assumption that every external knowledge source belongs in a vector database, showing that **retrieval mechanisms must match data structure, mutation rate, and exactness requirements**. On code and live filesystems, dropping fragile embedding sync pipelines in favor of deterministic exploration tools inside the agent's reasoning loop yields higher accuracy and lower operational complexity.
 
 ## Related Concepts
-[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] · [[en/AI/Engineering/Prompt_Engineering/Prompt_Caching|Prompt Caching]]
+[[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Retrieval_Strategies|Retrieval Strategies]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]] · [[en/AI/Engineering/Context_Engineering/Agentic_Context_Management|Agentic Context Management]] · [[en/AI/Engineering/Context_Engineering/Open_Knowledge_Format|Open Knowledge Format]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding Agents]] · [[en/AI/Engineering/Context_Engineering/Prompt_Caching|Prompt Caching]]
 
 ## Sources
 - Anthropic Engineering (2025) "Effective context engineering for AI agents" — [anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)

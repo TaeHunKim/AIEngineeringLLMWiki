@@ -47,7 +47,7 @@ Both UCP and ACP handle checkout, but UCP breaks the **entire commerce flow**, f
 
 **Mastercard Verifiable Intent and FIDO standardization**: Mastercard published the specification and reference implementation of Verifiable Intent — a framework, co-developed with Google, for verifying user intent on the card-network side — in 2026-03. On 2026-04-28 the FIDO Alliance announced two working groups: the **Payments Technical Working Group**, to which Google contributed AP2 and Mastercard contributed Verifiable Intent as starting points, and the **Agentic Authentication Technical Working Group**, covering phishing-resistant authentication when users delegate actions to agents. Payment intent proof is moving from individual vendor protocols to a joint standard at the organization that standardized passkeys; as of 2026-11 no finished FIDO specification has been published [10][11].
 
-AP2 does not solve "who the agent is (agent identity)" or "how a mandate is revoked" on its own. Those gaps are filled by the design considerations below and by the Identity and Authorization layers in [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]].
+AP2 does not solve "who the agent is (agent identity)" or "how a mandate is revoked" on its own. Those gaps are filled by the design considerations below and by the Identity and Authorization layers in [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]].
 
 ## Settlement Layer — x402 and MPP
 
@@ -92,21 +92,21 @@ The key design point is that **the infrastructure, not the model's judgment, enf
 | Human approval | Orchestration | HITL when an amount threshold is exceeded |
 | Evidence of user intent | Protocol | AP2 Mandate signature |
 
-The approval gate in [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]] must show the **exact amount and payee** before an irreversible action.
+The approval gate in [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]] must show the **exact amount and payee** before an irreversible action.
 
 ### 2. Prompt Injection Becomes a Payment-Steering Attack
 
-If hidden instructions in a product page, review, or API response turn into "pay this merchant" or "increase the quantity," the result is direct financial loss. An agent with payment authority holds the "external action" leg of the Lethal Trifecta most strongly, so patterns like Dual-LLM and CaMeL that separate the payment decision from the context that read untrusted content are especially effective (→ [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
+If hidden instructions in a product page, review, or API response turn into "pay this merchant" or "increase the quantity," the result is direct financial loss. An agent with payment authority holds the "external action" leg of the Lethal Trifecta most strongly, so patterns like Dual-LLM and CaMeL that separate the payment decision from the context that read untrusted content are especially effective (→ [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
 
 ### 3. Idempotency and Retries
 
-So that a retry after a network failure does not become a double charge, attach an idempotency key to the payment request and record the receipt in state before moving to the next step. The side-effect tool contract in [[en/AI/Engineering/Flow_Engineering/Linear_Flow/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] and the side-effect caveats for checkpoint/resume in [[en/AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph|LangGraph]] apply directly.
+So that a retry after a network failure does not become a double charge, attach an idempotency key to the payment request and record the receipt in state before moving to the next step. The side-effect tool contract in [[en/AI/Engineering/Harness_Engineering/Tool_Use_and_Function_Calling|Tool_Use_and_Function_Calling]] and the side-effect caveats for checkpoint/resume in [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] apply directly.
 
 ### 4. Identity, Revocation, Audit
 
-- **Agent identity**: The audit log must show which agent paid on behalf of which user. Per-agent workload identity and a delegation chain are required (→ [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]]).
+- **Agent identity**: The audit log must show which agent paid on behalf of which user. Per-agent workload identity and a delegation chain are required (→ [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]]).
 - **Mandate revocation**: A pre-approved human-not-present mandate must be revocable by the user at any time, and its validity must be rechecked at payment time.
-- **Audit**: Keeping the payment request, 402 response, proof, and receipt together in the trace makes reconstruction possible in a dispute (→ [[en/AI/Engineering/Harness_Engineering/Harness_Evaluation/Observability_and_Tracing|Observability_and_Tracing]]).
+- **Audit**: Keeping the payment request, 402 response, proof, and receipt together in the trace makes reconstruction possible in a dispute (→ [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability_and_Tracing]]).
 
 ## Maturity Assessment
 
@@ -115,7 +115,7 @@ So that a retry after a network failure does not become a double charge, attach 
 - In practice, start with the narrow scope of "an agent buys paid APIs and data within limits," and keep a human approval gate for autonomous consumer purchases.
 
 ## Related Concepts
-[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Deployment|Agent_Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop|Human_in_the_Loop]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent_Deployment]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop|Human_in_the_Loop]]
 
 ## Sources
 - [1] Google Developers Blog (2026-01-11) "Under the Hood: Universal Commerce Protocol (UCP)" — [developers.googleblog.com](https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/)

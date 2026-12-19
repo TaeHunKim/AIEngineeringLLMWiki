@@ -22,10 +22,10 @@ flowchart TD
 
 | Document | Content |
 |------|------|
-| [[en/AI/Engineering/Flow_Engineering/Graph_Flow/LangGraph\|LangGraph]] | StateGraph, Conditional Termination, Checkpoint/Resume, and Side Effects |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph\|LangGraph]] | StateGraph, Conditional Termination, Checkpoint/Resume, and Side Effects |
 | [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Cyclic_Flows\|Cyclic_Flows]] | Loop Patterns — Evaluate-and-Retry, Self-Correction |
-| [[en/AI/Engineering/Flow_Engineering/Graph_Flow/ReAct_Pattern\|ReAct_Pattern]] | Thought-Action-Observation Loop (Yao et al. 2022) |
-| [[en/AI/Engineering/Flow_Engineering/Graph_Flow/Human_in_the_Loop\|Human_in_the_Loop]] | Human Approval/Intervention Points — Breakpoints, Time Travel |
+| [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/ReAct_Pattern\|ReAct_Pattern]] | Thought-Action-Observation Loop (Yao et al. 2022) |
+| [[en/AI/Engineering/Harness_Engineering/Human_in_the_Loop\|Human_in_the_Loop]] | Human Approval/Intervention Points — Breakpoints, Time Travel |
 
 ## Why Graph Flow Is Needed
 

@@ -8,7 +8,7 @@ order: 8
 
 A **Security Agent** analyzes code, binaries, and running services to find vulnerabilities, reproduce them, and patch them — or, conversely, exploit them. Software security is becoming agentic quickly for the same reason coding is: it has **objective verifiers in crashes, sanitizer reports, and whether an exploit succeeds**. In 2025 DARPA AIxCC and Google Big Sleep showed what is possible on the defensive side, and in November 2026 a case of attackers using LLM frameworks to automate everything from vulnerability discovery to exploitation without a human was publicly reported for the first time.
 
-Where [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] attacks the **LLM system itself** to find weaknesses, and [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] treats the agent as an **attack target** to defend, this document treats the agent as **the actor performing security work**.
+Where [[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] attacks the **LLM system itself** to find weaknesses, and [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] treats the agent as an **attack target** to defend, this document treats the agent as **the actor performing security work**.
 
 ## Defense: Autonomous Vulnerability Discovery and Patching
 
@@ -75,14 +75,14 @@ Offensive and defensive capabilities are the same technology. arXiv 2602.02595 a
 ## Operating Principles
 
 - **Explicit scope**: Define target assets and permitted techniques in machine-readable form, and reject out-of-scope requests at the tool layer.
-- **Isolated execution**: Run PoCs and fuzzing only in sandboxes with egress blocked (→ [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]]).
+- **Isolated execution**: Run PoCs and fuzzing only in sandboxes with egress blocked (→ [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]]).
 - **Human approval**: Put HITL gates on executing real exploits against production systems, external disclosure, and merging patches.
-- **Analysis targets are untrusted input**: Repository contents, binary strings, and web responses may hide instructions that manipulate the agent (→ [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
+- **Analysis targets are untrusted input**: Repository contents, binary strings, and web responses may hide instructions that manipulate the agent (→ [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]]).
 - **Responsible disclosure**: Report only verified vulnerabilities, considering disclosure policy and maintainers' triage capacity.
-- **Regulation**: For high-risk uses and cyber-capability evaluation requirements for general-purpose models, see [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]].
+- **Regulation**: For high-risk uses and cyber-capability evaluation requirements for general-purpose models, see [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]].
 
 ## Related Concepts
-[[en/AI/Engineering/Harness_Engineering/Harness_Safety/Red_Teaming|Red_Teaming]] · [[en/AI/Engineering/Harness_Engineering/Harness_Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Agent_Engineering/Agent_Infrastructure/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Harness_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
+[[en/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Coding_Agents|Coding_Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[en/AI/Engineering/Assurance_Engineering/Alignment_and_Governance/AI_Governance_and_Compliance|AI_Governance_and_Compliance]]
 
 ## Sources
 - [1] DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)

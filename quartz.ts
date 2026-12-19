@@ -18,39 +18,35 @@ componentRegistry.setOptionOverrides("explorer", {
       model_engineering: 1,
       prompt_engineering: 2,
       context_engineering: 3,
-      flow_engineering: 4,
-      agent_engineering: 5,
-      harness_engineering: 6,
-      loop_engineering: 7,
-      graph_engineering: 8,
+      agent_engineering: 4,
+      harness_engineering: 5,
+      assurance_engineering: 6,
+      operations_engineering: 7,
+      loop_engineering: 8,
       sources: 9,
       // Model_Engineering 하위 (model_engineering.md order:0 이후)
       model_types: 1,
       training_and_tuning: 2,
-      architecture_and_efficiency: 3,
-      // Flow_Engineering 하위 (flow_engineering.md order:0 이후에 등장)
-      linear_flow: 1,
-      graph_flow: 2,
-      // Context_Engineering 하위 (파일 order:0~6 이후에 등장)
+      reasoning_and_rl: 3,
+      architecture_and_efficiency: 4,
+      // Context_Engineering 하위 (파일 order:1~6 이후에 등장)
       retrieval_strategies: 7,
-      // Retrieval_Strategies 하위 (RAG, GraphRAG 폴더 이후 NL2SQL/SQL_RAG/Agentic_Search 파일 등장)
+      // Retrieval_Strategies 하위 (RAG, GraphRAG.md, Knowledge_Graph 이후 NL2SQL/Agentic_Search)
       rag: 1,
-      graphrag: 2,
-      // GraphRAG 하위
-      knowledge_graph: 1,
+      knowledge_graph: 3,
       // Agent_Engineering 하위 (agent_architectures order:2 이후)
       agent_techniques: 3,
-      agent_infrastructure: 4,
+      agent_frameworks: 4,
       agent_applications: 5,
-      // Agent_Techniques 하위 (agent_memory order:3 이후)
-      agent_skills_and_protocols: 6,
-      // Harness_Engineering 하위 (harness_engineering.md order:0 이후)
-      harness_safety: 1,
-      harness_evaluation: 2,
+      // Agent_Techniques 하위 (파일 order:1~6 이후)
+      agent_skills_and_protocols: 7,
+      // Assurance_Engineering 하위
+      safety: 1,
+      evaluation: 2,
       alignment_and_governance: 3,
-      // Loop_Engineering 하위 (Self_Evolving_Harnesses order:6 이후에 등장)
-      cost_engineering: 7,
-      serving_engineering: 8,
+      // Operations_Engineering 하위 (파일 order:1~4 이후에 등장)
+      serving_engineering: 5,
+      cost_engineering: 6,
     }
 
     // 내부 named 함수를 쓰면 esbuild가 __name() 헬퍼를 주입해 브라우저 eval에서 오류 발생
