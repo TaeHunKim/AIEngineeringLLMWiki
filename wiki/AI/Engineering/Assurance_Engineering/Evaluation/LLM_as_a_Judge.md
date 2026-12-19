@@ -188,6 +188,8 @@ grading_cot_prompt = """
 """
 ```
 
+장문 에이전트 궤적의 rubric 검증에서는 프론티어 모델도 상당한 노이즈를 보일 수 있으며, 이를 메타 평가하는 **RuVerBench**(arXiv:2606.29920)는 프롬프트 설계·배치·다수결 전략별 신뢰도를 비교한다.
+
 ## G-Eval과 Prometheus
 
 앞서 DeepEval 예시에 쓰인 `GEval` 메트릭과 오픈소스 판사 모델은 각각 별도로 제창된 기법이다.
@@ -226,3 +228,4 @@ LLM-as-a-Judge는 **Evaluation Engineering의 핵심 도구**다. 수천 개의 
 - Evidently AI "LLM-as-a-judge: a complete guide" — [evidentlyai.com](https://www.evidentlyai.com/llm-guide/llm-as-a-judge)
 - RAGAS 문서 — [docs.ragas.io](https://docs.ragas.io)
 - [[AI/sources/Agent_Quality|Agent_Quality]] (이 위키의 기존 소스, 2025년 11월 최초 발행 → 2026년 5월 업데이트)
+- RuVerBench (2026) "Can LLM-as-a-Judge Reliably Verify Rubrics in Agentic Scenarios?" — [arXiv:2606.29920](https://arxiv.org/abs/2606.29920)

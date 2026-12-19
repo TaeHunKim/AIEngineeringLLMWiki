@@ -48,7 +48,7 @@ def record_cost(model: str, usage) -> float:
 
 To avoid lock-in to a particular platform SDK, instrument with **vendor-neutral OpenTelemetry standard attributes**. Then you can switch backends (LangSmith, Langfuse, Phoenix, Datadog, etc.) without changing instrumentation code.
 
-- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: standard attributes defined by the official OpenTelemetry working group — `gen_ai.provider.name` (formerly `gen_ai.system`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name` (`chat`, `execute_tool`, `invoke_agent`) and more. They are still in development status and attribute names can change, so pin instrumentation library versions.
+- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: standard attributes defined by the official OpenTelemetry working group. Starting with v1.42.0, GenAI, OpenAI, and MCP definitions moved out of the core repository into a dedicated `semantic-conventions-genai` repository. It defines `gen_ai.provider.name` (formerly `gen_ai.system`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name` (`chat`, `execute_tool`, `invoke_agent`) and more; they remain in Development status so attribute names can change, so pin instrumentation library versions.
 - **OpenInference (Arize)**: an open spec extending OTel to express RAG and agent workflows in detail (retriever document lists, tool schemas, reranker scores, etc.). Many tools including Phoenix and Langfuse support it as an ingestion format.
 
 ## Distributed Tracing

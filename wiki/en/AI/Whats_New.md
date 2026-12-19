@@ -29,6 +29,12 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 - **[[en/AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]**: reduced duplicate orchestrator implementation detail and focused on architecture selection.
 - **[[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]**: focuses on quality and provenance of synthetic data and execution traces, with links to RL environments and verifiers.
 
+### Major Content Updates (H2 2026 Primary-Source Verified)
+
+- **Model**: [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]] (Kimi K3, DeepSeek-V4.1-Flash), [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]] (NVFP4 direct pretraining study `arXiv:2610.24343`), [[en/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]] (Clover-35B-A3B-Preview, dLLM-as-drafter link).
+- **Context**: [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]] (Amazon S3 Vectors GA), [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]] (Cohere Rerank 4, Voyage rerank-3, Jina Reranker v3/v3.5).
+- **Agent · Assurance · Operations**: [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] (Meta Muse / OpenAI Dots / Claude Duet comparison), [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]] (OSWorld 2.0), [[en/AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]] (OTel `semantic-conventions-genai` repo split), [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]] (RuVerBench), [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] (adaptive evaluation `arXiv:2606.26479`), [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]] (DFlash & DSpark), [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]] (FOCUS 1.5 AI billing).
+
 ## 2026-12-12
 
 ### New Pages

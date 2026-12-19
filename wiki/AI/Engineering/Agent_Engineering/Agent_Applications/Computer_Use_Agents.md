@@ -45,7 +45,7 @@ def computer_use_loop(task: str, max_steps: int = 50):
 | **DOM / Accessibility Tree** | 브라우저 DOM, OS 접근성 트리(AXTree) | 요소 ID 기반 결정론적 클릭, 텍스트 토큰 소비 적음 | 커스텀 캔버스·비표준 UI·Shadow DOM에서 누락 발생 |
 | **하이브리드 (Set-of-Mark / Grounding)** | 스크린샷 + 번호 라벨 오버레이 또는 전용 Grounding 모델 | 시각 문맥과 정밀 타겟팅을 결합 | 오버레이 생성 파이프라인 및 지연 추가 |
 
-실무에서는 브라우저 자동화에는 Playwright/CDP 기반 **DOM·AXTree + 스크린샷 하이브리드**를, OS 네이티브·레거시 앱에는 **스크린샷 기반 Vision Grounding**을 선택한다. 스크린샷 해상도와 타일링이 컨텍스트 비용에 미치는 영향은 [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]]에서 다룬다.
+실무에서는 브라우저 자동화에는 Playwright/CDP 기반 **DOM·AXTree + 스크린샷 하이브리드**를, OS 네이티브·레거시 앱에는 **스크린샷 기반 Vision Grounding**을 선택한다. 스크린샷 해상도와 타일링이 컨텍스트 비용에 미치는 영향은 [[AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal_Models]]에서 다룬다. 평가 측면에서는 기존 OSWorld가 포화되면서, 사람 기준 중앙값 약 1.6시간이 걸리는 장기 과업 108개로 상태 유지·동적 환경 대응을 평가하는 **OSWorld 2.0**(arXiv:2606.29537)이 후속 기준으로 등장했다.
 
 ## 주요 구현체 비교
 
@@ -92,4 +92,5 @@ Computer Use는 에이전트의 행동 범위를 "API가 있는 세계"에서 "�
 - OpenAI "Introducing Operator" (2025) — [openai.com](https://openai.com/index/introducing-operator/)
 - Google "Gemini 2.5 Computer Use" — [ai.google.dev](https://ai.google.dev/gemini-api/docs/computer-use)
 - Xie et al. (2024) "OSWorld: Benchmarking Multimodal Agents for Open Environments" — [arXiv:2404.07972](https://arxiv.org/abs/2404.07972)
+- XLANG Lab (2026) "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks" — [arXiv:2606.29537](https://arxiv.org/abs/2606.29537)
 - AI Engineering from Scratch, Phase 14 · Lesson 21 (Computer Use Agents) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

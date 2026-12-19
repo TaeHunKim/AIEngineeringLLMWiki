@@ -68,8 +68,9 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 |------|------|------|
 | **BAAI/bge-reranker-v2-m3** | Cross-encoder (open) | Multilingual, 568M params, the default self-hosted choice |
 | **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (open) | LLM-based, multilingual and long documents; choose size for latency/accuracy |
-| **Cohere Rerank v3.5 / v4** | API | Managed, multilingual, supports semi-structured data |
-| **Voyage rerank / Jina Reranker** | API / open | Managed API or open weights, multilingual |
+| **Cohere Rerank 4 (Pro / Fast)** | API | Managed, multilingual, semi-structured JSON, 32K context |
+| **Voyage rerank-3** | API | Up to 32K context, natural-language instruction following |
+| **Jina Reranker v3 / v3.5** | Open weights / API | 0.6B listwise (LBNL architecture), multilingual, 131K context in v3.5 |
 | **ColBERT v2** | Late Interaction | Token-level MaxSim; fast reranking via pre-indexing |
 | **FlashRank** | Cross-encoder (lightweight) | MiniLM-based, runs on CPU |
 

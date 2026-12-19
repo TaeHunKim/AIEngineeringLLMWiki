@@ -36,6 +36,8 @@ This information ages fast, so only representative examples are noted — useful
 
 | Model | Total Params | Active Params | Note |
 |---|---|---|---|
+| Kimi K3 (2026-07) | 2.8T | 104B | 1M context, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653)) |
+| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | — | Lower prefill cost and global KV cache compression ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969)) |
 | DeepSeek-V3 / R1 line | 671B | 37B | Routing + RLVR combined (see the GRPO discussion in [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]) |
 | MiniMax M3 (2026-06) | 229.9B | 9.8B | 256 fine-grained experts |
 | NVIDIA Nemotron 3.5 Lightning | 30B | 3B | Low-latency design for long-running agents, built-in speculative decoding |
@@ -114,3 +116,5 @@ Model architecture is an invisible decision for most application teams — they 
 - Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
 - DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)
 - [11] DeepSeek-AI (2025) "mHC: Manifold-Constrained Hyper-Connections" — [arXiv:2512.24880](https://arxiv.org/abs/2512.24880)
+- Moonshot AI (2026-07) "Kimi K3: Open Frontier Intelligence" — [arXiv:2607.24653](https://arxiv.org/abs/2607.24653)
+- DeepSeek-AI (2026-09) "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression" — [arXiv:2609.19969](https://arxiv.org/abs/2609.19969)

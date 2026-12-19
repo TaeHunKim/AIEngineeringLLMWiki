@@ -45,6 +45,8 @@ Low acceptance rate: Draft predictions are frequently wrong → verified then di
 | **Medusa** | No separate small Draft model — attaches several extra prediction heads to the Target model itself | Multiple heads predict tokens at several future positions in parallel simultaneously |
 | **EAGLE** | A specialized draft head that reuses the Target model's last hidden state | Preserves context better than simple token reuse, improving acceptance rate |
 | **EAGLE-3** | Combines hidden states from multiple layers and improves the tree-based speculation/training approach | Larger gains in acceptance rate and speed vs. earlier generations (EAGLE/EAGLE-2) |
+| **DFlash** | Lightweight block-diffusion adapter injected with target context features to draft token blocks in parallel | Lossless speculative decoding acceleration via parallel drafting ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
+| **DSpark** | Semi-autoregressive drafter + dynamic verification length scheduled by token confidence and load | Reduces suffix acceptance decay and verification waste ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147)) |
 | **n-gram / Prompt Lookup Decoding** | No separate model — directly uses repeating n-gram patterns within the input prompt as the guess | Very cheap and effective for tasks with heavy input-output overlap, like code editing or document summarization |
 
 ## Production Status
@@ -80,3 +82,5 @@ Exact speculative sampling can preserve the Target's output distribution, but th
 - Cai et al. (2024) "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads" — [arXiv:2401.10774](https://arxiv.org/abs/2401.10774)
 - Li et al. (2024/2025) "EAGLE" / "EAGLE-3" — [arXiv:2401.15077](https://arxiv.org/abs/2401.15077), [arXiv:2503.01840](https://arxiv.org/abs/2503.01840)
 - "Speculative Decoding: 2-3x Faster LLM Inference" (2026) — [blog.premai.io](https://blog.premai.io/speculative-decoding-2-3x-faster-llm-inference-2026/)
+- "DFlash: Block Diffusion for Flash Speculative Decoding" (2026) — [arXiv:2602.06036](https://arxiv.org/abs/2602.06036)
+- "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation" (2026) — [arXiv:2607.05147](https://arxiv.org/abs/2607.05147)

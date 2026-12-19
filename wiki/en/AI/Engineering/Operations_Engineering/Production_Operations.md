@@ -130,6 +130,8 @@ Multi-Tenant Cost Attribution:
   → An organizational-scale extension of the Cost Control Loop in Runtime Optimization
 ```
 
+For standardization, **FOCUS 1.5** (ratified by the FinOps Foundation on 2026-12-03) adds official schema support for AI model billing and token cost tracking (`ModelDeveloper`, `ModelFamily`, `ModelId`, prompt-cache read/write metrics, and `Principal ID` / `Credential ID` for requester attribution).
+
 ## Role in AI Engineering
 
 Production Operations is the layer that operates individual optimization techniques ([[en/AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime Optimization]]) safely, observably, and with accountability tracking at organizational scale. At the scale where a single prompt change or model upgrade affects millions of users, releasing a change without gateways, progressive deployment, A/B testing, and chaos engineering itself becomes a risk.
@@ -146,4 +148,5 @@ Production Operations is the layer that operates individual optimization techniq
 - Ray Project "LLMPerf" — [github.com/ray-project/llmperf](https://github.com/ray-project/llmperf)
 - NVIDIA "GenAI-Perf" — [github.com/triton-inference-server/perf_analyzer](https://github.com/triton-inference-server/perf_analyzer)
 - FinOps Foundation "FinOps for AI" — [finops.org](https://www.finops.org/)
+- FinOps Foundation "FOCUS 1.5" (ratified 2026-12-03) — [finops.org](https://www.finops.org/)
 - AI Engineering from Scratch, all of Phase 17 (Infrastructure & Production) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/17-infrastructure-and-production)

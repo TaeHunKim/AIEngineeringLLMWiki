@@ -129,6 +129,8 @@ SOC 2, HIPAA, GDPR, EU AI Act, ISO 42001 등 규제 프레임워크가 LLM 프�
   → Runtime_Optimization의 Cost Control Loop를 조직 전체로 확장한 형태
 ```
 
+표준화 측면에서는 FinOps Foundation이 2026-12-03 비준한 **FOCUS 1.5**가 AI 모델 과금·토큰 비용 추적을 공식 스키마로 편입했다(`ModelDeveloper`·`ModelFamily`·`ModelId`, 프롬프트 캐시 read/write 지표, 요청자 귀속용 `Principal ID`·`Credential ID`).
+
 ## AI Engineering에서의 역할
 
 Production Operations는 개별 최적화 기법([[AI/Engineering/Operations_Engineering/Runtime_Optimization|Runtime_Optimization]])들을 조직 규모에서 안전하고 관측 가능하며 책임 추적 가능한 방식으로 운영하는 계층이다. 하나의 프롬프트 변경이나 모델 업그레이드가 수백만 사용자에게 영향을 미치는 규모에서는, 게이트웨이·점진적 배포·A/B 테스트·카오스 엔지니어링 없이 변경을 내보내는 것 자체가 리스크가 된다.
@@ -145,4 +147,5 @@ Production Operations는 개별 최적화 기법([[AI/Engineering/Operations_Eng
 - Ray Project "LLMPerf" — [github.com/ray-project/llmperf](https://github.com/ray-project/llmperf)
 - NVIDIA "GenAI-Perf" — [github.com/triton-inference-server/perf_analyzer](https://github.com/triton-inference-server/perf_analyzer)
 - FinOps Foundation "FinOps for AI" — [finops.org](https://www.finops.org/)
+- FinOps Foundation "FOCUS 1.5" (2026-12-03 비준) — [finops.org](https://www.finops.org/)
 - AI Engineering from Scratch, Phase 17 전체 (Infrastructure & Production) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/17-infrastructure-and-production)

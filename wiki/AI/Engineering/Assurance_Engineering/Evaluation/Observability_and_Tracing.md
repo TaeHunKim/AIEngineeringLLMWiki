@@ -48,7 +48,7 @@ def record_cost(model: str, usage) -> float:
 
 특정 플랫폼 SDK에 종속되지 않으려면 **벤더 중립적 OpenTelemetry 표준 속성**으로 계측한다. 그러면 백엔드(LangSmith, Langfuse, Phoenix, Datadog 등)를 바꿔도 계측 코드는 그대로다.
 
-- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: OpenTelemetry 공식 워킹 그룹이 정의한 표준 속성. `gen_ai.provider.name`(구 `gen_ai.system`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name`(`chat`, `execute_tool`, `invoke_agent`) 등을 정의한다. 아직 development 상태라 속성 이름이 바뀔 수 있으므로 계측 라이브러리 버전을 고정한다.
+- **OTel GenAI Semantic Conventions (`gen_ai.*`)**: OpenTelemetry 공식 워킹 그룹이 정의한 표준 속성. v1.42.0부터 GenAI·OpenAI·MCP 정의가 코어 저장소에서 별도 `semantic-conventions-genai` 저장소로 분리 이관되었다. `gen_ai.provider.name`(구 `gen_ai.system`), `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, `gen_ai.operation.name`(`chat`, `execute_tool`, `invoke_agent`) 등을 정의하며, 아직 Development 상태라 속성 이름이 바뀔 수 있으므로 계측 라이브러리 버전을 고정한다.
 - **OpenInference (Arize)**: RAG·에이전트 워크플로(Retriever 문서 목록, Tool 스키마, Reranker 점수 등)를 세밀하게 표현하기 위해 OTel 위에서 확장한 오픈 스펙. Phoenix·Langfuse 등 다수 도구가 수집 포맷으로 지원한다.
 
 ## 분산 추적 (Distributed Tracing)

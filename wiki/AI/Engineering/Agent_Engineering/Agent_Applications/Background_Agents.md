@@ -47,6 +47,14 @@ Anthropic이 공개한 Claude Duet 설명(2026-10-21 발표, 10-23 보안 문서
 - **자격 증명 격리**: 모델은 비밀번호·쿠키·토큰을 보지 못한다. 에이전트 쪽 토큰은 placeholder이고, 에이전트 머신 밖의 proxy가 요청 시점에 실제 값을 넣는다.
 - **결제 범위 제한**: 구매는 판매자 하나와 금액 하나로 묶인 일회용 가상 카드로 처리한다.
 
+### 3제품 비교 (2026 하반기)
+
+| 제품 | 전용 실행 환경 | 감시·권한 계층 | 승인 게이트 |
+|------|----------------|----------------|-------------|
+| **Meta Muse** (2026-09) | Muse Secure VM + 전용 브라우저 | **Sentinel** 감시 에이전트 + 보안 자격 증명 저장소 | 결제·이메일 발송 등 민감 행동 전 명시적 승인 |
+| **OpenAI Dots** (2026-09) | dot별 격리 클라우드 VM + 브라우저 | 커스텀 규칙 + Auto-review 레이어, 기본 백그라운드는 읽기 전용 | 메시지 발송·지출·코드 병합 등 상태 변경 전 승인 |
+| **Anthropic Claude Duet** (2026-10) | 독립 클라우드 VM + 분리 브라우저 | 작업 모델 밖 분류기 + 자격 증명 proxy 격리 | 비가역 행동 정확한 미리보기 후 승인, 고위험 행동은 승인해도 차단 |
+
 ## 설계 고려사항
 
 ### 알림 피로 vs 놓침
@@ -83,3 +91,5 @@ Background 에이전트는 에이전트를 "부르면 답하는 도구"에서 "�
 - Anthropic "Introducing Claude Duet" (2026-10-21) — [claude.com](https://claude.com/resources/articles/claude-duet)
 - Anthropic "Claude Duet Safety, Privacy, and Security" (2026-10-23) — [claude.com](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)
 - MCP "The 2026-07-28 Specification" — [blog.modelcontextprotocol.io](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+- OpenAI Dots — [openai.com](https://openai.com)
+- Meta Muse — [meta.com](https://www.meta.com)

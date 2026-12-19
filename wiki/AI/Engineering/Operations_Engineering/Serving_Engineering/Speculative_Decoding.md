@@ -44,6 +44,8 @@ Speculative Decoding:
 | **Medusa** | 별도의 작은 Draft 모델 없이, Target 모델에 여러 개의 추가 예측 head를 부착 | 여러 head가 여러 미래 위치의 토큰을 동시에 병렬 예측 |
 | **EAGLE** | Target 모델의 마지막 hidden state를 재사용하는 특화 draft head | 단순 토큰 재사용보다 문맥 정보를 더 잘 보존해 수락률 향상 |
 | **EAGLE-3** | 여러 레이어의 hidden state를 결합하고 트리 기반 추측·학습 방식을 개선 | 이전 세대(EAGLE/EAGLE-2) 대비 수락률과 속도 향상 폭이 더 큼 |
+| **DFlash** | 경량 블록 디퓨전 어댑터에 target 문맥 특징을 주입해 토큰 블록을 병렬 draft 생성 | 병렬 draft로 무손실 speculative decoding 가속 ([arXiv:2602.06036](https://arxiv.org/abs/2602.06036)) |
+| **DSpark** | 반자기회귀 drafter + 토큰 신뢰도·부하 기반 검증 길이 동적 조절 | 뒤쪽 토큰 수락률 저하와 검증 낭비 완화 ([arXiv:2607.05147](https://arxiv.org/abs/2607.05147)) |
 | **n-gram / Prompt Lookup Decoding** | 별도 모델 없이, 입력 프롬프트 안에서 n-gram이 반복되는 패턴을 그대로 추측에 사용 | 코드 편집·문서 요약처럼 입력과 출력이 많이 겹치는 태스크에서 매우 저렴하게 효과적 |
 
 ## 프로덕션 현황
@@ -79,3 +81,5 @@ Speculative Decoding:
 - Cai et al. (2024) "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads" — [arXiv:2401.10774](https://arxiv.org/abs/2401.10774)
 - Li et al. (2024/2025) "EAGLE" / "EAGLE-3" — [arXiv:2401.15077](https://arxiv.org/abs/2401.15077), [arXiv:2503.01840](https://arxiv.org/abs/2503.01840)
 - "Speculative Decoding: 2-3x Faster LLM Inference" (2026) — [blog.premai.io](https://blog.premai.io/speculative-decoding-2-3x-faster-llm-inference-2026/)
+- "DFlash: Block Diffusion for Flash Speculative Decoding" (2026) — [arXiv:2602.06036](https://arxiv.org/abs/2602.06036)
+- "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation" (2026) — [arXiv:2607.05147](https://arxiv.org/abs/2607.05147)

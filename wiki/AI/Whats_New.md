@@ -29,6 +29,12 @@ noGraph: true
 - **[[AI/Engineering/Agent_Engineering/Agent_Architectures|Agent Architectures]]**: orchestrator의 중복 구현을 줄이고 아키텍처 선택 기준에 집중했다.
 - **[[AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]**: 합성 데이터와 실행 trace의 품질·출처 관리에 집중하고 RL 환경과 verifier는 해당 문서에 연결했다.
 
+### 주요 보강 (2026 하반기 1차 출처 검증 반영)
+
+- **Model**: [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Model_Architectures_and_MoE|Model Architectures & MoE]](Kimi K3, DeepSeek-V4.1-Flash), [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Quantization|Quantization]](NVFP4 직접 사전학습 연구 `arXiv:2610.24343`), [[AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Diffusion_Language_Models|Diffusion Language Models]](Clover-35B-A3B-Preview, dLLM-as-drafter 연결).
+- **Context**: [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Vector_Storage|Vector Storage]](Amazon S3 Vectors GA), [[AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Advanced_Retrieval|Advanced Retrieval]](Cohere Rerank 4, Voyage rerank-3, Jina Reranker v3/v3.5).
+- **Agent · Assurance · Operations**: [[AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]](Meta Muse·OpenAI Dots·Claude Duet 3제품 비교), [[AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]](OSWorld 2.0), [[AI/Engineering/Assurance_Engineering/Evaluation/Observability_and_Tracing|Observability & Tracing]](OTel `semantic-conventions-genai` 분리), [[AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]](RuVerBench), [[AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]](adaptive evaluation `arXiv:2606.26479`), [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative Decoding]](DFlash·DSpark), [[AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]](FOCUS 1.5 AI 과금).
+
 ## 2026-12-12
 
 ### 신규 추가 문서 (New Pages)

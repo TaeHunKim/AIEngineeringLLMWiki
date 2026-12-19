@@ -48,6 +48,9 @@ dLLM을 처음부터 사전학습하는 대신 **학습된 AR 모델을 확산 �
 | **DiffusionGemma** (Google, 2026-06-10) | 오픈웨이트, Apache 2.0, 실험 모델 | Gemma 4 기반 26B MoE(활성 3.8B). 한 forward pass에 256 토큰 블록을 병렬 생성. 단일 H100에서 1000+ tok/s, RTX 5090에서 700+ tok/s, AR Gemma 4 대비 최대 4배. 양자화 시 18GB VRAM. vLLM·MLX·Transformers 지원 [4] |
 | **Gemini Diffusion** (Google DeepMind) | 실험 데모 | 샘플링 1479 tok/s(오버헤드 0.84초 별도). Gemini 2.0 Flash-Lite 대비 HumanEval 89.6% vs 90.2%로 비슷하나 GPQA Diamond 40.4% vs 56.5%로 낮음 [5] |
 | **Inception Mercury** (상용 API) | 비공개 가중치 | 2026-02-24 Mercury 2를 첫 diffusion 기반 reasoning 모델로 발표 [6]. OpenAI 호환 API, AWS Bedrock·Azure Foundry 제공. 에이전트 루프·실시간 음성·코드 편집을 주 용도로 제시 [7] |
+| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | 오픈웨이트 MoE dLLM | 35B 전체(활성 3B). 블록 단위 병렬 디퓨전 생성에 Gated Delta Networks와 양방향 블록 어텐션을 결합해 에이전트·코딩 워크로드와 빠른 추론을 목표로 함 [9] |
+
+별도로 dLLM을 직접 생성 모델이 아니라 **AR 모델의 병렬 draft 모델(dLLM-as-drafter)**로 활용하는 접근(예: DFlash)은 [[AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]]에서 다룬다.
 
 ## 트레이드오프
 
@@ -87,3 +90,4 @@ dLLM은 "더 똑똑한 모델"이 아니라 **지연시간-품질 곡선의 다�
 - [6] The Decoder (2026-02-24) "Inception launches Mercury 2, the first diffusion-based language reasoning model" — [the-decoder.com](https://the-decoder.com/inception-launches-mercury-2-the-first-diffusion-based-language-reasoning-model/)
 - [7] Inception — [inceptionlabs.ai](https://www.inceptionlabs.ai/)
 - [8] Google DeepMind (2026-07-31) "DiffusionGemma Technical Report" — [arXiv:2608.00146](https://arxiv.org/abs/2608.00146)
+- [9] DiffuSpace (2026-11) "Clover-35B-A3B-Preview Technical Report" — [arXiv:2611.24636](https://arxiv.org/abs/2611.24636)

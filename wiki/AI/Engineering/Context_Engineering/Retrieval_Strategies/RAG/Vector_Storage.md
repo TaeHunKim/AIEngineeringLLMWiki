@@ -53,7 +53,7 @@ Vector DB: cos_sim(embed("강아지 먹이"), embed("개 사료")) ≈ 0.92 → 
 | **Product Quantization (PQ)** | 가변 | 8~32× | 서브벡터 클러스터 중심 코드북 근사 |
 | **Binary Quantization (BQ)** | 1-bit | **32×** | 2~4배 Oversampling 후 원본 벡터로 Rescoring |
 
-또한 RAM 상주형 클러스터 비용을 줄이기 위해 **S3/GCS 같은 Object Storage에 컬럼형(Lance/Parquet) 인덱스를 직접 저장**하고 캐시 노드로 서빙하는 **Object Storage 네이티브 벡터 DB**(예: **LanceDB**, **Turbopuffer**)가 대규모 RAG·에이전트 메모리 백엔드로 확산되고 있다.
+또한 RAM 상주형 클러스터 비용을 줄이기 위해 **S3/GCS 같은 Object Storage에 컬럼형(Lance/Parquet) 인덱스를 직접 저장**하고 캐시 노드로 서빙하는 **Object Storage 네이티브 벡터 DB**(예: **LanceDB**, **Turbopuffer**)가 대규모 RAG·에이전트 메모리 백엔드로 확산되고 있다. 클라우드 스토리지 자체에 벡터 인덱스를 내장한 **Amazon S3 Vectors**도 2025-12-02 GA로 전환되었다(인덱스당 최대 20억 벡터, 버킷당 10,000 인덱스, 빈번 질의 약 100ms 이하 / 저빈도 질의 1초 미만, Amazon Bedrock Knowledge Bases·OpenSearch Service 네이티브 연동 — AWS 공식 발표 기준).
 
 ## 주요 벡터 DB 비교
 
@@ -151,3 +151,4 @@ MMR 점수 = λ × sim(query, doc) - (1-λ) × max_sim(doc, already_selected)
 - Johnson et al. (2019) "Billion-scale similarity search with GPUs (FAISS)" — [arXiv:1702.08734](https://arxiv.org/abs/1702.08734)
 - Malkov & Yashunin (2018) "Efficient and robust approximate nearest neighbor search using HNSW" — [arXiv:1603.09320](https://arxiv.org/abs/1603.09320)
 - Subramanya et al. (2019) "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node" — [NeurIPS 2019](https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)
+- AWS (2025-12-02) "Amazon S3 Vectors is now generally available" — [aws.amazon.com](https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance/)

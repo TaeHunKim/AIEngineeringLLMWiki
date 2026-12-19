@@ -74,7 +74,7 @@ AWQ:
 
 ### FP8 / FP4 하드웨어 네이티브 양자화
 - **FP8 (E4M3 / E5M2)**: NVIDIA Hopper(H100/H200) 이상 GPU의 Tensor Core가 네이티브 가속. INT8 대비 동적 범위가 넓어 품질 손실이 거의 없으면서(1% 미만) 메모리 50% 절감 및 처리량 1.5~2× 향상을 달성해 현대 프로덕션 서빙의 기본값으로 자리잡았다.
-- **FP4 (MXFP4 / NVFP4)**: Blackwell(B200) 아키텍처부터 하드웨어 가속을 지원하는 4-bit 부동소수점 포맷. 블록 단위 스케일링(microscaling)을 결합해 INT4보다 아웃라이어 보존력이 높다.
+- **FP4 (MXFP4 / NVFP4)**: Blackwell(B200) 아키텍처부터 하드웨어 가속을 지원하는 4-bit 부동소수점 포맷. 블록 단위 스케일링(microscaling)을 결합해 INT4보다 아웃라이어 보존력이 높다. 추론 양자화를 넘어 **NVFP4 직접 사전학습** 레시피도 연구되고 있으며, dense 8B 및 30B MoE 모델에서 QAT, 비편향 그래디언트 추정, 선택적 고정밀 레이어 유지를 결합해 BF16과의 성능 격차를 줄이는 비교 연구가 공개되었다(Agrusa et al., 2026, [arXiv:2610.24343](https://arxiv.org/abs/2610.24343)).
 
 ### KV Cache 양자화
 가중치 양자화와 별개로, 긴 컨텍스트·고동시성 서빙에서는 **KV Cache 메모리**가 GPU VRAM의 주 병목이 된다.
@@ -125,3 +125,4 @@ Quantization은 Compression & Optimization 레이어의 핵심 도구로, **배�
 - Cast AI "LLM Quantization Methods: GPTQ, AWQ, GGUF" — [cast.ai](https://cast.ai/blog/demystifying-quantizations-llms/)
 - Microsoft "A practical guide to INT4 quantization for SLMs" — [Medium](https://medium.com/data-science-at-microsoft/a-practical-guide-to-int4-quantization-for-slms-gptq-vs-awq-olive-and-real-world-results-2f63d6963d1d)
 - NVIDIA "GeForce RTX 4090" specifications — [nvidia.com](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)
+- Agrusa et al. (2026) "What Matters for NVFP4 Training? A Comparative Study of Low-Precision Pretraining Recipes" — [arXiv:2610.24343](https://arxiv.org/abs/2610.24343)

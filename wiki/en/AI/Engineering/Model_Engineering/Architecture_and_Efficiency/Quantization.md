@@ -76,7 +76,7 @@ AWQ:
 
 ### FP8 / FP4 Hardware-Native Quantization
 - **FP8 (E4M3 / E5M2)**: Natively accelerated by Tensor Cores on NVIDIA Hopper (H100/H200) and newer GPUs. Wider dynamic range than INT8 preserves near-zero quality loss (<1%) while cutting memory by 50% and boosting throughput 1.5–2×, making it the default for modern production serving.
-- **FP4 (MXFP4 / NVFP4)**: 4-bit floating-point formats hardware-accelerated starting with Blackwell (B200). Block-wise microscaling preserves outliers better than uniform INT4.
+- **FP4 (MXFP4 / NVFP4)**: 4-bit floating-point formats hardware-accelerated starting with Blackwell (B200). Block-wise microscaling preserves outliers better than uniform INT4. Beyond inference quantization, direct **NVFP4 pretraining** recipes are also being studied, with comparative evaluations on dense 8B and 30B MoE models combining QAT, unbiased gradient estimation, and selective high-precision layers to close the gap with BF16 (Agrusa et al., 2026, [arXiv:2610.24343](https://arxiv.org/abs/2610.24343)).
 
 ### KV Cache Quantization
 Independent of weight quantization, **KV Cache memory** is the primary GPU VRAM bottleneck in long-context, high-concurrency serving:
@@ -126,3 +126,4 @@ Quantization is a core tool in the Compression & Optimization layer that **direc
 - Cast AI "LLM Quantization Methods: GPTQ, AWQ, GGUF" — [cast.ai](https://cast.ai/blog/demystifying-quantizations-llms/)
 - Microsoft "A practical guide to INT4 quantization for SLMs" — [Medium](https://medium.com/data-science-at-microsoft/a-practical-guide-to-int4-quantization-for-slms-gptq-vs-awq-olive-and-real-world-results-2f63d6963d1d)
 - NVIDIA "GeForce RTX 4090" specifications — [nvidia.com](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)
+- Agrusa et al. (2026) "What Matters for NVFP4 Training? A Comparative Study of Low-Precision Pretraining Recipes" — [arXiv:2610.24343](https://arxiv.org/abs/2610.24343)

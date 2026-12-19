@@ -53,6 +53,8 @@ As vector counts grow, **Quantization** (reducing memory footprint) and **Object
 | **Product Quantization (PQ)** | 8–32x | 90–95% | Billion-scale memory-constrained |
 | **Binary Quantization (BQ)** | 32x (FP32 → 1-bit) | 92–96% (with rescoring) | High-dim embeddings (1536d+) + Top-K rescoring |
 
+Cloud object storage with built-in vector indexing is also reaching production: **Amazon S3 Vectors** became GA on 2025-12-02 (up to 2B vectors per index, 10,000 indexes per bucket, ~100ms or less for frequent queries and under 1s for infrequent queries, native integration with Amazon Bedrock Knowledge Bases and OpenSearch Service per AWS).
+
 ## Key Vector DB Comparison
 
 | DB | Hosting | Features | Suitable for |
@@ -149,3 +151,4 @@ Vector DBs serve as the **long-term memory** of RAG systems. They make it possib
 - Malkov & Yashunin (2018) "Efficient and robust approximate nearest neighbor search using HNSW" — [arXiv:1603.09320](https://arxiv.org/abs/1603.09320)
 - Vertex AI Vector Search docs — [[en/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]]
 - Subramanya et al. (2019) "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node" — [NeurIPS 2019](https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)
+- AWS (2025-12-02) "Amazon S3 Vectors is now generally available" — [aws.amazon.com](https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance/)

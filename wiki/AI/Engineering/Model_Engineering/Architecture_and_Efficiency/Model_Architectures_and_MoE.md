@@ -36,6 +36,8 @@ MoE 모델 (예: 256개 Expert 중 토큰당 8개 활성화):
 
 | 모델 | Total Params | Active Params | 비고 |
 |------|--------------|----------------|------|
+| Kimi K3 (2026-07) | 2.8T | 104B | 1M 컨텍스트, Kimi Delta Attention, Stable LatentMoE ([arXiv:2607.24653](https://arxiv.org/abs/2607.24653)) |
+| DeepSeek-V4.1-Flash (2026-09) | MoE (Causal Encoder-Decoder) | — | prefill 비용 절감 및 전역 KV cache 압축 중심 설계 ([arXiv:2609.19969](https://arxiv.org/abs/2609.19969)) |
 | DeepSeek-V3 / R1 계열 | 671B | 37B | 라우팅+RLVR 결합 사례 (→ [[AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning\|Full_Fine-Tuning]]의 GRPO 서술) |
 | MiniMax M3 (2026-06) | 229.9B | 9.8B | 256 fine-grained Expert |
 | NVIDIA Nemotron 3.5 Lightning | 30B | 3B | 장기 실행 에이전트용 저지연 설계, Speculative Decoding 내장 |
@@ -114,3 +116,5 @@ YaRN 등으로 컨텍스트 길이를 1M 토큰까지 늘려도, 모델이 32K �
 - Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
 - DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)
 - [11] DeepSeek-AI (2025) "mHC: Manifold-Constrained Hyper-Connections" — [arXiv:2512.24880](https://arxiv.org/abs/2512.24880)
+- Moonshot AI (2026-07) "Kimi K3: Open Frontier Intelligence" — [arXiv:2607.24653](https://arxiv.org/abs/2607.24653)
+- DeepSeek-AI (2026-09) "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression" — [arXiv:2609.19969](https://arxiv.org/abs/2609.19969)

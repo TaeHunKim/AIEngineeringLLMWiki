@@ -45,7 +45,7 @@ Accuracy, token cost, and generality depend heavily on how screen state is repre
 | **DOM / Accessibility Tree** | Browser DOM, OS Accessibility Tree (AXTree) | Deterministic element-ID clicking, low text token overhead | Misses custom canvas, non-standard widgets, and isolated Shadow DOM |
 | **Hybrid (Set-of-Mark / Grounding)** | Screenshot + numbered overlays or dedicated grounding model | Combines visual context with precise targeting | Extra overlay pipeline and latency |
 
-In practice, browser automation favors **DOM/AXTree + screenshot hybrids** (via Playwright/CDP), while OS-native and legacy apps rely on **vision-based grounding**. For how screenshot resolution and tiling affect context cost, see [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]].
+In practice, browser automation favors **DOM/AXTree + screenshot hybrids** (via Playwright/CDP), while OS-native and legacy apps rely on **vision-based grounding**. For how screenshot resolution and tiling affect context cost, see [[en/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Multimodal Models]]. On evaluation, as the original OSWorld saturated, **OSWorld 2.0** (arXiv:2606.29537) emerged as a follow-up benchmark with 108 long-horizon tasks taking humans a median of ~1.6 hours to test state maintenance and dynamic environments.
 
 ## Major Implementations Comparison
 
@@ -92,4 +92,5 @@ Computer Use expands an agent's reach from "the world with APIs" to "any softwar
 - OpenAI "Introducing Operator" (2025) — [openai.com](https://openai.com/index/introducing-operator/)
 - Google "Gemini 2.5 Computer Use" — [ai.google.dev](https://ai.google.dev/gemini-api/docs/computer-use)
 - Xie et al. (2024) "OSWorld: Benchmarking Multimodal Agents for Open Environments" — [arXiv:2404.07972](https://arxiv.org/abs/2404.07972)
+- XLANG Lab (2026) "OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks" — [arXiv:2606.29537](https://arxiv.org/abs/2606.29537)
 - AI Engineering from Scratch, Phase 14 · Lesson 21 (Computer Use Agents) — [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/14-agent-engineering)

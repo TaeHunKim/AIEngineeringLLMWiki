@@ -48,6 +48,9 @@ Rather than pretraining a dLLM from scratch, **converting a trained AR model to 
 | **DiffusionGemma** (Google, 2026-06-10) | Open weights, Apache 2.0, experimental | 26B MoE based on Gemma 4 (3.8B active). Generates a 256-token block in parallel per forward pass. 1000+ tok/s on a single H100, 700+ tok/s on an RTX 5090, up to 4× vs. AR Gemma 4. 18GB VRAM when quantized. Supported by vLLM, MLX, Transformers [4] |
 | **Gemini Diffusion** (Google DeepMind) | Experimental demo | 1479 tok/s sampling (plus 0.84 s overhead). Similar to Gemini 2.0 Flash-Lite on HumanEval (89.6% vs 90.2%) but lower on GPQA Diamond (40.4% vs 56.5%) [5] |
 | **Inception Mercury** (commercial API) | Closed weights | Announced Mercury 2 on 2026-02-24 as the first diffusion-based reasoning model [6]. OpenAI-compatible API, available on AWS Bedrock and Azure Foundry. Positioned for agent loops, real-time voice, and code editing [7] |
+| **Clover-35B-A3B-Preview** (DiffuSpace, 2026-11) | Open-weight MoE dLLM | 35B total (3B active). Combines block-level parallel diffusion generation with Gated Delta Networks and bidirectional block attention for agentic and coding workloads and fast inference [9] |
+
+A separate approach uses a dLLM not as the generator itself but as a **parallel draft model for AR models (dLLM-as-drafter)**, such as DFlash; see [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Speculative_Decoding|Speculative_Decoding]].
 
 ## Tradeoffs
 
@@ -87,3 +90,4 @@ A dLLM is not a "smarter model" but **a different point on the latency-quality c
 - [6] The Decoder (2026-02-24) "Inception launches Mercury 2, the first diffusion-based language reasoning model" — [the-decoder.com](https://the-decoder.com/inception-launches-mercury-2-the-first-diffusion-based-language-reasoning-model/)
 - [7] Inception — [inceptionlabs.ai](https://www.inceptionlabs.ai/)
 - [8] Google DeepMind (2026-07-31) "DiffusionGemma Technical Report" — [arXiv:2608.00146](https://arxiv.org/abs/2608.00146)
+- [9] DiffuSpace (2026-11) "Clover-35B-A3B-Preview Technical Report" — [arXiv:2611.24636](https://arxiv.org/abs/2611.24636)

@@ -47,6 +47,14 @@ The description of Claude Duet released by Anthropic (announced 2026-10-21, secu
 - **Credential Isolation**: The model cannot see passwords, cookies, or tokens. The token on the agent side is a placeholder, and a proxy outside the agent machine inserts the actual value at the time of the request.
 - **Payment Scope Limitation**: Purchases are processed using one-time virtual cards tied to a single vendor and a single amount.
 
+### Three-Product Comparison (H2 2026)
+
+| Product | Dedicated Runtime | Oversight / Permission Layer | Approval Gate |
+|------|----------------|----------------|-------------|
+| **Meta Muse** (2026-09) | Muse Secure VM + dedicated browser | **Sentinel** oversight agent + secure credential store | Explicit approval before sensitive actions (purchases, sending emails) |
+| **OpenAI Dots** (2026-09) | Isolated cloud VM + browser per dot | Custom rules + Auto-review layer, read-only background default | Approval before state-changing actions (sending messages, spending, code merges) |
+| **Anthropic Claude Duet** (2026-10) | Independent cloud VM + isolated browser | Classifier outside the task model + credential proxy isolation | Exact preview before irreversible actions; high-risk actions blocked even with approval |
+
 ## Design Considerations
 
 ### Notification Fatigue vs. Missed Alerts
@@ -83,3 +91,5 @@ The Background Agent transforms agents from "tools that answer when called" to "
 - Anthropic "Introducing Claude Duet" (2026-10-21) — [claude.com](https://claude.com/resources/articles/claude-duet)
 - Anthropic "Claude Duet Safety, Privacy, and Security" (2026-10-23) — [claude.com](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)
 - MCP "The 2026-07-28 Specification" — [blog.modelcontextprotocol.io](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
+- OpenAI Dots — [openai.com](https://openai.com)
+- Meta Muse — [meta.com](https://www.meta.com)

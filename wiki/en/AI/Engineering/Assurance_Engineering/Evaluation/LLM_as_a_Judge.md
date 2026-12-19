@@ -187,6 +187,8 @@ Then score it from 1-10.
 """
 ```
 
+In rubric verification over long agent trajectories, even frontier models exhibit substantial noise; **RuVerBench** (arXiv:2606.29920) meta-evaluates reliability across prompt design, batching, and majority-voting strategies.
+
 ## G-Eval and Prometheus
 
 The `GEval` metric used in the DeepEval example above, and open-source judge models, were each proposed as separate techniques.
@@ -225,3 +227,4 @@ When every trace must be judged cheaply, [[en/AI/Engineering/Model_Engineering/M
 - Evidently AI "LLM-as-a-judge: a complete guide" — [evidentlyai.com](https://www.evidentlyai.com/llm-guide/llm-as-a-judge)
 - RAGAS docs — [docs.ragas.io](https://docs.ragas.io)
 - [[en/AI/sources/Agent_Quality|Agent_Quality]] (existing wiki source, first published Nov 2025 → updated May 2026)
+- RuVerBench (2026) "Can LLM-as-a-Judge Reliably Verify Rubrics in Agentic Scenarios?" — [arXiv:2606.29920](https://arxiv.org/abs/2606.29920)

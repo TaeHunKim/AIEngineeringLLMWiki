@@ -132,3 +132,4 @@ Prompt injection is an area where "just train the model to be safer" has repeate
 - OWASP "LLM01:2025 Prompt Injection" — [owasp.org](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - Roesner & Kohlbrenner (2026) "Agentic Browsers and the Same-Origin Policy" (ICLR 2026 Agents in the Wild workshop) — [homes.cs.washington.edu](https://homes.cs.washington.edu/~franzi/pdf/roesner_kohlbrenner_2026_agentic_sop.pdf)
 - OpenAI (2025-12-22) "Hardening Atlas against prompt injection" — [openai.com](https://openai.com/index/hardening-atlas-against-prompt-injection)
+- "Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents" (2026) — [arXiv:2606.26479](https://arxiv.org/abs/2606.26479) (formalizes adaptive attacks against out-of-band reference monitors such as CaMeL, FIDES, and Progent)

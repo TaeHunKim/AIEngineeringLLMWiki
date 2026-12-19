@@ -68,8 +68,9 @@ reranked_docs = sorted(zip(scores, candidate_docs), reverse=True)[:5]
 |------|------|------|
 | **BAAI/bge-reranker-v2-m3** | Cross-encoder (오픈) | 다국어, 568M params, 셀프호스팅 기본 선택지 |
 | **Qwen3-Reranker** (0.6B/4B/8B) | Cross-encoder (오픈) | LLM 기반, 다국어·긴 문서, 크기별 지연·정확도 선택 |
-| **Cohere Rerank v3.5 / v4** | API | 관리형, 다국어, 반구조화 데이터 지원 |
-| **Voyage rerank / Jina Reranker** | API·오픈 | 관리형 API 또는 오픈 가중치, 다국어 |
+| **Cohere Rerank 4 (Pro / Fast)** | API | 관리형, 다국어, 반구조화 JSON, 32K 컨텍스트 지원 |
+| **Voyage rerank-3** | API | 최대 32K 컨텍스트, 자연어 프롬프트 기반 instruction following |
+| **Jina Reranker v3 / v3.5** | 오픈 가중치·API | 0.6B listwise(LBNL 아키텍처), 다국어, v3.5에서 131K 컨텍스트 확장 |
 | **ColBERT v2** | Late Interaction | 토큰별 MaxSim, 사전 인덱싱으로 빠른 재정렬 |
 | **FlashRank** | Cross-encoder (경량) | MiniLM 기반, CPU 실행 가능 |
 
