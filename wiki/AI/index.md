@@ -138,6 +138,7 @@ order: 0
 - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput 스케줄링, 콜드 스타트
 - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding]]: FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
 - [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference]]: SLM·4-bit 온디바이스 추론, NPU 단계별 성능, thermal, 하이브리드 라우팅
+- [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]: GPU, 가속기, 메모리와 배치
 
 #### Loop Engineering
 - [[AI/Engineering/Loop_Engineering/Data_Flywheel|Engineering/Loop_Engineering/Data_Flywheel]]: Agent-in-the-Loop, 자기 강화 데이터 수집 사이클

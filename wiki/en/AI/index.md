@@ -137,6 +137,7 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]]: Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, Goodput scheduling, cold start
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]]: FSM/PDA logit masking, vocabulary indexing, Jump-Forward, XGrammar/Outlines/llguidance
 - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]]: SLM and 4-bit on-device inference, per-stage NPU performance, thermal, hybrid routing
+- [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]]: GPUs, accelerators, memory and placement
 
 #### Loop Engineering
 - [[en/AI/Engineering/Loop_Engineering/Data_Flywheel|Data Flywheel]]: Agent-in-the-Loop, self-reinforcing data collection cycle

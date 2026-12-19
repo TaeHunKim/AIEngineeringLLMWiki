@@ -175,6 +175,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, cold start
     - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA logit masking, Jump-Forward, XGrammar/Outlines/llguidance
     - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLMs and 4-bit, per-stage CPU/GPU/NPU fit, thermal throttling, local + cloud hybrid
+    - [[en/AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]] — GPUs, accelerators, memory and placement
 
 ---
 

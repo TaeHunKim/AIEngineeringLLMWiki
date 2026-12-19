@@ -71,6 +71,7 @@ Goodput
 | [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving\|Distributed_Serving]] | 다중 GPU·다중 리전 — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP 병렬화, Goodput 스케줄링, 콜드 스타트 |
 | [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding\|Constrained_Decoding]] | FSM/PDA 로짓 마스킹, 어휘 인덱싱, Jump-Forward, XGrammar·Outlines·llguidance |
 | [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference\|On_Device_Inference]] | SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, LiteRT-LM·Apple Foundation Models, 로컬+클라우드 하이브리드 라우팅 |
+| [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators\|Hardware and Accelerators]] | GPU·특화 가속기, 메모리와 이기종 배치 |
 
 ## 경계 정리
 

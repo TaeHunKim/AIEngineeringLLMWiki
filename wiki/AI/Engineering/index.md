@@ -175,6 +175,7 @@ Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트
     - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Distributed_Serving|Distributed Serving]] — Disaggregated Prefill/Decode, KV Cache Transfer, TP/PP/EP, 콜드 스타트
     - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Constrained_Decoding|Constrained Decoding]] — FSM/PDA 로짓 마스킹, Jump-Forward, XGrammar·Outlines·llguidance
     - [[AI/Engineering/Operations_Engineering/Serving_Engineering/On_Device_Inference|On-Device Inference]] — SLM·4-bit, CPU/GPU/NPU 단계별 적합성, thermal throttling, 로컬+클라우드 하이브리드
+    - [[AI/Engineering/Operations_Engineering/Serving_Engineering/Hardware_and_Accelerators|Hardware and Accelerators]] — GPU, 가속기, 메모리와 배치
 
 ---
 
