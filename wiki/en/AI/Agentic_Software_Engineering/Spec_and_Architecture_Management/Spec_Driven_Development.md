@@ -35,7 +35,7 @@ Böckeler concluded that all investigated SDD definitions were spec-first, while
 | Rigor          | Suitable Scenario (Criteria)                                                                    | Caution                                                                                      |
 | -------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | spec-first     | New development of a single feature, exploratory tasks                                          | The spec is neglected after implementation, causing drift                                    |
-| spec-anchored  | Products where the same feature is changed multiple times                                       | Drift occurs if spec updates are not included in PR reviews                                  |
+| spec-anchored  | Products where the same feature is changed multiple times                                       | Drift occurs if spec updates are not included in PR checks                                   |
 | spec-as-source | When the generation pipeline is mature and generation results can be deterministically verified | Requires regeneration costs and verification of behavioral equivalence of generation results |
 
 ### Standard Workflow

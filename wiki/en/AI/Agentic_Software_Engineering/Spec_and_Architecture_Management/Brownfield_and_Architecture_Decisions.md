@@ -72,7 +72,7 @@ In the shipping fee virtual example, whether to "move the 50,000 KRW threshold t
 
 ### 7. Branch by Abstraction
 
-Branch by Abstraction is a technique for applying large changes incrementally without using long-lived branches. An abstraction is placed in front of the existing implementation, a new implementation is created behind it, and the old implementation is removed after the switch [4]. Fowler introduced this term while explaining trunk-based development, and it is noted that Stacy Curl originally coined the term [4].
+Branch by Abstraction is a technique for applying large changes incrementally without using long-lived branches. An abstraction is placed in front of the existing implementation, a new implementation is created behind it, and the old implementation is removed after the switch [4]. Fowler notes that Paul Hammant introduced the term while explaining trunk-based development, and that Stacy Curl originally coined it [4].
 
 This technique is suitable for agent tasks because it allows changes to be reviewed in small units. Instead of changing hundreds of lines at once, the process is divided into small PRs: introducing the abstraction, adding the new implementation, switching, and cleanup.
 
@@ -91,7 +91,7 @@ This technique is suitable for agent tasks because it allows changes to be revie
 
 **Counterexample: Not everything needs to be an ADR.** Variable renaming or internal refactoring does not require an ADR. Use ADRs for external contracts, data formats, and irreversible decisions.
 
-**Case 3: Unidentified consumers.** If a settlement batch reads the shipping fee field value, it will not appear in a code search. If it is left as "unidentified" in the impact analysis table, settlement discrepancies will occur after deployment. This is a hypothetical scenario.
+**Case 3: Unidentified consumers.** If a settlement batch reads the shipping fee field value, it will not appear in a code search. If it is not recorded as "unidentified" in the impact analysis table, settlement discrepancies may appear after deployment. This is a hypothetical scenario.
 
 ## Deliverable Example
 

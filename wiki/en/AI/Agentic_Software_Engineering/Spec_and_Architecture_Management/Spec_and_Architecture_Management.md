@@ -22,7 +22,7 @@ The output structure and configuration for each tool are covered in [[en/AI/Agen
 
 The specification fixes "what" to change, and the preservation condition fixes "what" must not be touched. If only one of these is present, the agent will make assumptions to fill the gaps.
 
-## Penetration Example
+## Running Example
 
 The **shipping fee boundary value bug** is used throughout this chapter. This is a hypothetical case for educational purposes. Assume that if the order amount is 50,000 KRW or more, the shipping fee should be 0 KRW, but 3,000 KRW is charged when the amount is exactly 50,000 KRW. The code and figures have not been actually executed or verified. This case follows the sequence of Specification → Preservation Condition → Test → Review Evidence.
 
