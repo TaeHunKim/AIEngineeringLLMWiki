@@ -46,7 +46,7 @@ List the behaviors that must be preserved before modification in a table. Even i
 
 Whether the basis is the amount after coupon application or before coupon application is not in this table. Leave blanks in the specification as questions so that the agent does not make assumptions. The principles of writing specifications are covered in [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_and_Architecture_Management|Spec and Architecture Management]].
 
-## 4. Refactor: Write a failing test first
+## 4. Fix: Write a failing test first
 
 Have them write a reproduction test before they start implementation. A test must fail with the current code to provide evidence that the issue has been "fixed."
 

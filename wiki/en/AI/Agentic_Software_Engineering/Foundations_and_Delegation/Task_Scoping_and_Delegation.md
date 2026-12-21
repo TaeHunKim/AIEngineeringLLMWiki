@@ -24,7 +24,7 @@ OpenAI's Codex guide recommends including four elements in a good prompt: Goal, 
 
 ```text
 Goal:        Modify free shipping threshold to 50,000 KRW or more (Virtual case)
-Context:     shipping/fee.ts 의 calcShippingFee, 테스트 shipping/fee.test.ts (가상 경로)
+Context:     calcShippingFee in shipping/fee.ts, tests in shipping/fee.test.ts (hypothetical paths)
 Constraints: Do not modify payment/coupon modules, maintain public function signatures, do not add new dependencies
 Done when:   50,000 won case failed before modification, passed after modification. All existing tests passed. Two or fewer changed files
 ```
