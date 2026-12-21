@@ -22,8 +22,8 @@ Kiro is an IDE-centric agentic development product, and its spec functionality i
 
 The deliverables are `requirements.md`, `design.md`, and `tasks.md`. There are two workflows.
 
-- **Requirements-First**: Requirements → Design → Implementation. Used when the system behavior is known and the architecture is determined during the design phase.
-- **Design-First**: Design → Requirements → Implementation. Used when the architecture or low-level design comes first, and feasible requirements are derived from that design. Official documentation cites cases with strict non-functional requirements, such as performance or compliance.
+- **Requirements-First**: Requirements → Design → Tasks. Used when the system behavior is known and the architecture is determined during the design phase.
+- **Design-First**: Design → Requirements → Tasks. Used when the architecture or low-level design comes first, and feasible requirements are derived from that design. Official documentation cites cases with strict non-functional requirements, such as performance or compliance.
 
 Quick Spec generates all three deliverables at once without approval gates. Official documentation recommends using it for well-understood features.
 
@@ -43,7 +43,7 @@ The deliverables are `bugfix.md`, `design.md`, and `tasks.md`.
 - **Expected Behavior (Correct)**: `... THEN the system SHALL [correct behavior]`. Specifies the expected behavior.
 - **Unchanged Behavior (Regression Prevention)**: `... THEN the system SHALL CONTINUE TO [existing behavior]`. Specifies the behavior that must remain unchanged.
 
-The design stage involves analyzing the cause and defining properties. The properties required for official documentation are three: the current implementation shows incorrect behavior, the behavior is correct after the fix, and the unchanged behavior continues to function. The tasks stage includes property-based testing (PBT) and is configured to reproduce the bug, verify the fix, and confirm no regressions.
+The design stage involves analyzing the cause and defining properties. The official documentation gives three examples: the current implementation shows incorrect behavior, the behavior is correct after the fix, and unchanged behavior continues to function. The tasks stage includes property-based testing (PBT) and is configured to reproduce the bug, verify the fix, and confirm no regressions.
 
 ## steering
 

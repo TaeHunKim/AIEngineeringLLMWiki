@@ -7,7 +7,7 @@ title: GitHub Spec Kit
 
 GitHub Spec Kit is an open-source toolkit that provides structured procedures, reusable templates, and recordable artifacts for coding agents. `specify` The CLI installs templates and command files for each agent into the project, and executes `constitution → specify → plan → tasks → implement → converge` workflows within the agent chat.
 
-Last updated: 2026-12-21.
+Verified: 2026-12-21.
 
 ## Basis and Version Read
 
@@ -30,7 +30,7 @@ The presentation post on 2025-09-02 explained the process in four stages: Specif
 ## Components
 
 - **`specify` CLI**: Install with `uv tool install specify-cli` and initialize projects with `specify init`. Official documentation requires Python 3.11 or higher and uv.
-- **constitution**: Project principles. Located in `.specify/memory/constitution.md` and created or updated with `/speckit-constitution`. Command references explain that they align with dependency templates.
+- **constitution**: Project principles. Located in `.specify/memory/constitution.md` and created or updated with `/speckit-constitution`. The command reference explains that dependent templates are updated to match.
 - **templates**: Contains constitution, spec, plan, tasks, and checklist templates in `.specify/templates/`.
 - **slash command flow**: The sequence suggested by command references is constitution → specify → clarify → plan → checklist → tasks → analyze → implement → converge. Command references state that only specify is mandatory before plan, while clarify, checklist, and analyze are optional quality gates.
 - **integration**: Installation modules for each agent. Items are located under `src/specify_cli/integrations/` in the repository.
@@ -54,7 +54,7 @@ Therefore, `Converged` means the agent failed to find any gaps during its self-c
 
 ## Feature-based Directories and Branches
 
-As a result of reading `.specify/scripts/bash/create-new-feature.sh`, a `<번호>-<짧은 이름>` directory is created under the `specs/` of the repository root for each feature. The number follows the maximum value of the existing directories, and the branch name is calculated with the same value, truncated to fit GitHub's length limit. The script only read the data and did not execute it (not executed directly).
+According to `.specify/scripts/bash/create-new-feature.sh`, a `<number>-<short-name>` directory is created under the `specs/` directory at the repository root for each feature. The number follows the maximum value of the existing directories, and the branch name is calculated with the same value, truncated to fit GitHub's length limit. The script was inspected but not executed directly.
 
 ## Initialization Artifacts (Direct execution, commit ef49c03)
 
@@ -106,7 +106,7 @@ Command references are denoted by `/speckit.*`; it is explained that Copilot's d
 - **extension**: Adds commands. e.g., `specify extension add bug`(bug fixing), `specify extension add assess`(idea assessment).
 - **preset**: Adjusts templates and terminology. e.g., adding regulatory traceability requirements to a plan.
 - **workflow, workflow overlay, workflow step**: Automates commands and checks, and modifies installed workflows without forking.
-- **bundle, catalog**: Configuration bundles and community lists. The README should state that being listed in the catalog is not an audit or guarantee, so review the source code before installation.
+- **bundle, catalog**: Configuration bundles and community lists. The README states that being listed in the catalog is not an audit or guarantee, so review the source code before installation.
 
 ## Limitations
 

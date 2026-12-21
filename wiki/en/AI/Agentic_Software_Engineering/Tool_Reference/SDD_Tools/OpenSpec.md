@@ -7,7 +7,7 @@ title: OpenSpec
 
 OpenSpec is a spec-based development tool for AI coding assistants. The core structure is divided into two domains. `openspec/specs/` contains how the system currently operates, and `openspec/changes/<id>/` contains unmerged change proposals. Once changes are complete, the delta is merged into the spec, and the change folder is archived.
 
-Last updated: 2026-12-21.
+Verified: 2026-12-21.
 
 ## Evidence
 
@@ -116,7 +116,7 @@ openspec/changes/archive/.gitkeep
 openspec/specs/.gitkeep
 ```
 
-All `.claude/skills/` items were symbolic links to the directory under `.agents/skills/`. `--scope project` recorded `openspec/config.yaml` in `skillsScope: project`.
+All `.claude/skills/` entries were symbolic links to directories under `.agents/skills/`. `--scope project` recorded `skillsScope: project` in `openspec/config.yaml`.
 
 ## Limitations
 
