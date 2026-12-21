@@ -12,8 +12,8 @@ configuration:
     - templates
     - .obsidian
     - .stfolder
-    - "AI/log.md"
-    - "AI/SCHEMA.md"
+    - "ko/AI/log.md"
+    - "ko/AI/SCHEMA.md"
   theme:
     fontOrigin: googleFonts
     cdnCaching: true

@@ -18,6 +18,7 @@
     "docs": "npx quartz build --serve -d docs",
     "check": "tsc --noEmit && npx prettier . --check",
     "lint:wiki": "node scripts/lint-wiki.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
     "translate:wiki": "node scripts/translate-wiki.mjs",
     "format": "npx prettier . --write",
     "test": "tsx --test",

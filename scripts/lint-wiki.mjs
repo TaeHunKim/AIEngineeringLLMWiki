@@ -41,8 +41,8 @@ const { default: mermaid } = await import("mermaid")
 mermaid.initialize({ startOnLoad: false })
 
 const WIKI_DIR = "wiki"
-const KO_ROOT = "wiki/AI"
-const EN_ROOT = "wiki/en/AI"
+const KO_ROOT = "wiki/ko"
+const EN_ROOT = "wiki/en"
 // These two exist only in the KO tree by design and are meta-documentation
 // about the wiki itself, so L3 and L6 do not apply to them.
 const META_FILES = new Set(["log.md", "SCHEMA.md"])
@@ -344,7 +344,7 @@ const enFiles = new Set(
 )
 
 for (const f of koFiles) {
-  if (META_FILES.has(f.split("/").pop()) && !f.includes("/")) continue
+  if (META_FILES.has(f.split("/").pop())) continue
   if (!enFiles.has(f))
     report(
       "L3",
@@ -380,7 +380,7 @@ const fileIgnored = (fm, rule) =>
 
 for (const f of koFiles) {
   if (!enFiles.has(f)) continue
-  if (META_FILES.has(f.split("/").pop()) && !f.includes("/")) continue
+  if (META_FILES.has(f.split("/").pop())) continue
   const koPath = `${KO_ROOT}/${f}`
   const enPath = `${EN_ROOT}/${f}`
   const koFm = frontmatter.get(koPath) ?? {}
@@ -405,7 +405,7 @@ for (const f of koFiles) {
   }
 
   if (!skipPair("L9")) {
-    const ko = linkTargets.get(koPath) ?? new Set()
+    const ko = new Set([...(linkTargets.get(koPath) ?? [])].map((t) => t.replace(/^ko\//, "")))
     const en = new Set([...(linkTargets.get(enPath) ?? [])].map((t) => t.replace(/^en\//, "")))
     const onlyKo = [...ko].filter((t) => !en.has(t))
     const onlyEn = [...en].filter((t) => !ko.has(t))

@@ -1,8 +1,7 @@
 ---
+title: Applied AI Wiki (English)
 order: 0
 ---
-
-# AI Wiki Index
 
 This wiki organizes Engineering knowledge for designing, building, and operating LLM-based AI systems.
 

@@ -14,7 +14,10 @@ componentRegistry.setOptionOverrides("explorer", {
     const FOLDER_ORDER: Record<string, number> = {
       // Quartz가 slugSegment를 소문자로 변환하므로 키도 소문자 사용
       // Engineering 최상위 챕터 순서 (Engineering/index.md 기준)
+      ko: 0,
+      en: 1,
       engineering: 0,
+      agentic_software_engineering: 1,
       model_engineering: 1,
       prompt_engineering: 2,
       context_engineering: 3,

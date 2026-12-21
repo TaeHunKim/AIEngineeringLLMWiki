@@ -150,18 +150,14 @@ export default (() => {
       basepath = "/" + basepath;
     }
 
-    var isEn = slug === "en" || slug.startsWith("en/");
-    var targetSlug = isEn
-      ? (slug === "en" ? "index" : slug.slice(3))
-      : (slug === "index" ? "en/index" : "en/" + slug);
-
-    var fallbackSlug = isEn ? "index" : "en/index";
+    if (!slug.startsWith("ko/") && !slug.startsWith("en/")) return;
+    var isEn = slug.startsWith("en/");
+    var targetSlug = (isEn ? "ko/" : "en/") + slug.slice(3);
+    var fallbackSlug = isEn ? "ko/index" : "en/index";
     var label = isEn ? '한국어' : 'English';
 
     function getHref(s) {
-      if (s === "index") return basepath + "/";
-      if (s === "en/index") return basepath + "/en/";
-      return basepath + "/" + s;
+      return basepath + "/" + s.replace(/\/index$/, "/");
     }
 
     var targetHref = getHref(targetSlug);

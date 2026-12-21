@@ -18,8 +18,8 @@ import { mkdir, readFile, writeFile } from "fs/promises"
 import { execFileSync, spawnSync } from "child_process"
 import { dirname, join, relative } from "path"
 
-const KO_ROOT = "wiki/AI"
-const EN_ROOT = "wiki/en/AI"
+const KO_ROOT = "wiki/ko"
+const EN_ROOT = "wiki/en"
 const META_FILES = new Set(["log.md", "SCHEMA.md"])
 const HANGUL = /[가-힣]/
 const CHUNK_CHARS = 1500
@@ -133,7 +133,7 @@ async function restoreSlot(slot, aliasCache) {
   let target = m ? m[1] : inner
   let sep = m ? m[2] : ""
   let alias = m ? m[3] : ""
-  target = target.replace(/^AI\//, "en/AI/")
+  target = target.replace(/^ko\//, "en/")
   if (alias && HANGUL.test(alias)) {
     // Prefer the target page's own EN title so the same page reads the same everywhere.
     const enFile = `wiki/${target.split("#")[0]}.md`
@@ -197,7 +197,7 @@ async function translateChunk(chunk, aliasCache) {
   const core = chunk.slice(lead.length, chunk.length - trail.length)
   if (!core || !HANGUL.test(core)) return chunk
   const { text, slots } = mask(core)
-  if (!HANGUL.test(text)) return chunk.replace(/\[\[AI\//g, "[[en/AI/")
+  if (!HANGUL.test(text)) return chunk.replace(/\[\[ko\//g, "[[en/")
   let lastErr = ""
   for (const temp of [0, 0.3]) {
     const raw = await chat(SYSTEM_PROSE, text, temp)
@@ -438,7 +438,7 @@ function changedKoFiles() {
 }
 
 const isMeta = (f) =>
-  META_FILES.has(f.split("/").pop()) && toPosix(f) === `${KO_ROOT}/${f.split("/").pop()}`
+  META_FILES.has(f.split("/").pop()) && toPosix(f) === `${KO_ROOT}/AI/${f.split("/").pop()}`
 
 async function main() {
   try {
