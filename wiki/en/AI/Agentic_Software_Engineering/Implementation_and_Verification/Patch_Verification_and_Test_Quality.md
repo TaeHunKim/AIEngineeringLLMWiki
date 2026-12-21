@@ -6,7 +6,7 @@ order: 1
 
 ## Overview
 
-The most common justification for judging an agent-generated patch is that "the tests passed." While this justification is necessary, it is not sufficient. Tests can miss defects, they can over-fix an implementation and cause a correct change to fail, and a patch that passes automated checks may still not be merged by an actual maintainer. This document covers how to interpret test results and what additional evidence to provide when judging a specific patch.
+The most common justification for judging an agent-generated patch is that "the tests passed." While this justification is necessary, it is not sufficient. Tests can miss defects, they can over-constrain an implementation and cause a correct change to fail, and a patch that passes automated checks may still not be merged by an actual maintainer. This document covers how to interpret test results and what additional evidence to provide when judging a specific patch.
 
 ## Core Concepts
 
@@ -34,13 +34,13 @@ Test quality can fail in two directions.
 
 The two errors have opposite directions but share the same cause. The specification does not define what the test must guarantee. Therefore, checking test quality begins with mapping "which sentence of the specification the test is verifying."
 
-### 3. Generation Testing and the Denominator Problem
+### 3. Generated Tests and the Denominator Problem
 
 When an agent or LLM generates tests, it is easy to report "what percentage of the generated tests passed." However, the same number can have entirely different meanings depending on what the denominator is.
 
 Meta's TestGen-LLM is a tool for improving existing human-written tests. A generated test class is only adopted if it passes through a series of filters: it must build, pass reliably, and increase coverage [2]. The paper abstract reports that in the evaluation of Instagram Reels and Stories, 75% of the generated tests built successfully, 57% passed reliably, and 25% increased coverage. In a test-a-thon, 11.5% of the applied classes were improved, and 73% of the suggestions were accepted by engineers for production deployment [2].
 
-These figures do not use the same denominator. The build rate, pass rate, coverage increase rate, and acceptance rate are based on different sets. When reporting, the denominator must be moved along with the number. If you write "75% success" without the denominator, readers will mistake it for the final adoption rate.
+These figures do not use the same denominator. The build rate, pass rate, coverage increase rate, and acceptance rate are based on different sets. When reporting, include the denominator alongside each number. If you write "75% success" without the denominator, readers will mistake it for the final adoption rate.
 
 ### 4. Automatic Verification Pass and Merge Probability
 

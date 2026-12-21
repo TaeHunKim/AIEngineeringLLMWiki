@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/production_engineering_case_studies
----
-
 # Production Engineering Case Studies
 
 ## Metadata

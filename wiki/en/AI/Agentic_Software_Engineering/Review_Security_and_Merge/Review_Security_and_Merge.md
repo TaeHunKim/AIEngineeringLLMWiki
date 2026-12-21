@@ -17,7 +17,7 @@ The final hurdles for an agent-generated change to enter main are review, permis
 
 > Who makes the decision that this change is ready to be merged into main, based on what evidence, and with what authority?
 
-## Penetration Example
+## Running Example
 
 Follow the **shipping cost boundary value bug** (hypothetical case for educational purposes) in [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_and_Architecture_Management|Spec_and_Architecture_Management]] all the way to the PR. The code and figures have not been actually executed or verified.
 

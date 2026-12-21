@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/coding_agent_product_docs
----
-
 # Coding Agent Product Docs
 
 ## Metadata

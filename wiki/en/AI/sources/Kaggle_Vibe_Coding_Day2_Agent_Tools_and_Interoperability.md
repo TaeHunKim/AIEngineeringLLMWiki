@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/kaggle_vibe_coding_day2_agent_tools_and_interoperability
----
-
 # Kaggle Vibe Coding Day 2: Agent Tools & Interoperability
 
 ## Metadata

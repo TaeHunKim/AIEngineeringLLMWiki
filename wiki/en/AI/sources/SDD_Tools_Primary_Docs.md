@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/sdd_tools_primary_docs
----
-
 # SDD Tools Primary Docs
 
 ## Metadata

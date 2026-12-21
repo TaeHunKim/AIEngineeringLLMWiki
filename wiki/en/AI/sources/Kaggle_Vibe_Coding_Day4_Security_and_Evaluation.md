@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/kaggle_vibe_coding_day4_security_and_evaluation
----
-
 # Kaggle Vibe Coding Day 4: Vibe Coding Agent Security and Evaluation
 
 ## Metadata

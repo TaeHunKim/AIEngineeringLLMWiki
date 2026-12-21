@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/ai_assisted_development_empirical_studies
----
-
 # AI-Assisted Development Empirical Studies
 
 ## Metadata

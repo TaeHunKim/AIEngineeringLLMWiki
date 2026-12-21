@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/kaggle_vibe_coding_day3_agent_skills
----
-
 # Kaggle Vibe Coding Day 3: Agent Skills
 
 ## Metadata
@@ -30,7 +25,7 @@ The white paper defines a skill as a "reusable unit of packaged expertise" and c
 
 ## Skill Evaluation (p.15–25)
 
-- **Evaluation Toolkit**(p.17): Uses five patterns. Eval-as-Unit-Test (run on every change in CI), Golden Dataset (version-controlled representative input-output pairs; the whitepaper recommends 30 examples), LLM-as-Judge (swapping order to eliminate position bias), Adversarial/Red-team probing (negative edge cases), and Canary/Shadow deployment.
+- **Evaluation Toolkit**(p.17): Uses five patterns. Eval-as-Unit-Test (run on every change in CI), Golden Dataset (version-controlled representative input-output pairs; the whitepaper recommends 30 examples), LLM-as-Judge (scoring twice with the order swapped to address position bias), Adversarial/Red-team probing (negative edge cases), and Canary/Shadow deployment.
 - **Triggers are the First Hurdle**(p.18): Skills that do not trigger are useless, while skills that trigger too broadly inject irrelevant context. The whitepaper cites that in one production analysis, 56% of skills expected to trigger were not called.
 - **Separating Output and Tool Traces**(p.19): Test the final output (what the agent says) and the tool trace (what the agent does) separately. It recommends Evaluation-Driven Development: writing three JSON cases (input, expected tool, expected output) before writing the skill body.
 - **System vs. Skill**(p.21): Evaluating the host agent and skills together makes it difficult to isolate whether failure originated from routing, instruction quality, or execution. The whitepaper recommends first calibrating with a single skill sub-agent pattern (Agent + 1 Skill vs. Base Agent).

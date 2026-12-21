@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/kaggle_vibe_coding_day5_spec_driven_development
----
-
 # Kaggle Vibe Coding Day 5: Spec-Driven Production Grade Development
 
 ## Metadata

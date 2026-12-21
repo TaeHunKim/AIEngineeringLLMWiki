@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/spec_driven_and_agentic_engineering_literature
----
-
 # Spec-Driven and Agentic Engineering Literature
 
 ## Metadata

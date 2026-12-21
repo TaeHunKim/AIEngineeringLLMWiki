@@ -1,8 +1,3 @@
----
-aliases:
-  - ai/sources/kaggle_vibe_coding_day1_the_new_sdlc
----
-
 # Kaggle Vibe Coding Day 1: The New SDLC with Vibe Coding
 
 ## Metadata
@@ -71,7 +66,7 @@ Since this section does not provide specific unit prices or figures, the compari
 
 ## Introduction Guide and Conclusion (p.43–47)
 
-The white paper provides starting points categorized by individual developers, engineering leaders, and organizational units (p.43–45). In the conclusion, the shift in roles from ambient, workflow, and autonomous agents, the Factory Model, and from Conductor to Orchestrator is summarized as the "unchanging mental model" (p.47).
+The white paper provides starting points categorized by individual developers, engineering leaders, and organizational units (p.43–45). The conclusion presents three categories of agents—ambient, workflow, and autonomous—the Factory Model, and the role shift from Conductor to Orchestrator as enduring mental models (p.47).
 
 ## Related Concepts
 
