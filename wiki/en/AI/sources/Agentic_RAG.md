@@ -2,6 +2,11 @@
 
 References for the wiki document [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]].
 
+## Metadata
+
+- **Document type**: papers, technical blogs, and open-source projects
+- **Related field**: AI Engineering
+
 ---
 
 ## Key Papers

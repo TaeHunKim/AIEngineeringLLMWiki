@@ -34,8 +34,8 @@ Inside a table cell the alias pipe **must** be escaped as `\|`. An unescaped `|`
 cell and truncates the link, so it is not even recognized as a link. This has regressed twice.
 
 ```markdown
-Outside a table: [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]
-Inside a table: | [[AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | ... |
+Outside a table: [[ko/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming|Red_Teaming]]
+Inside a table: | [[ko/AI/Engineering/Assurance_Engineering/Safety/Red_Teaming\|Red_Teaming]] | ... |
 ```
 
 Likewise, never put a wikilink inside a fenced code block — it renders as raw `[[path|alias]]`
@@ -65,6 +65,7 @@ Whenever you make wiki updates that go beyond minor typo or broken-link/formatti
 2. Keep date sections (`## YYYY-MM-DD`) in **reverse-chronological order** so the newest date is always at the top of the page.
 3. If there are multiple updates on the **same day**, merge them under the existing `## YYYY-MM-DD` section rather than creating duplicate date headings.
 4. Keep `noGraph: true` in the frontmatter so `What's New` stays excluded from Quartz's Graph View and Backlinks.
+5. Group updates by track with `### AI Engineering`, `### Agentic Software Engineering`, or `### 공통 자료` (English: `### Shared Sources`) as appropriate.
 
 ### Before committing changes
 

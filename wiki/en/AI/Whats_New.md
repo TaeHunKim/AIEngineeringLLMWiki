@@ -12,6 +12,10 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ## 2026-12-22
 
+### AI Engineering
+
+- Added document type and related field metadata to [[en/AI/sources/Agentic_RAG|Agentic RAG sources]] and updated the Sources classification.
+
 ### Navigation and source corrections
 
 - Added the table wikilink escape rule and the scope of lint, hook, and CI checks to [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic TDD and Bugfixing]] and [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change Security and Zero Trust]].

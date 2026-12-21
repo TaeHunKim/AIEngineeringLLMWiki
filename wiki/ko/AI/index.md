@@ -183,7 +183,6 @@ AI 에이전트로 소프트웨어 변경을 만들 때 무엇을 맡기고, 무
 
 ### 논문
 
-- [[ko/AI/sources/Agentic_RAG|Agentic_RAG]] (관련 분야: AI Engineering (메타데이터 없음)): Agentic RAG Survey(2025), Self-RAG(NeurIPS 2023), CRAG 등 핵심 논문 요약
 - [[ko/AI/sources/AI_Assisted_Development_Empirical_Studies|AI-Assisted Development Empirical Studies]] (관련 분야: Agentic Software Engineering)
 
 ### 강의
@@ -202,4 +201,5 @@ AI 에이전트로 소프트웨어 변경을 만들 때 무엇을 맡기고, 무
 
 ### 복합 묶음
 
+- [[ko/AI/sources/Agentic_RAG|Agentic_RAG]] (관련 분야: AI Engineering): Agentic RAG Survey(2025), Self-RAG(NeurIPS 2023), CRAG 등 핵심 논문과 기술 자료 요약
 - [[ko/AI/sources/Spec_Driven_and_Agentic_Engineering_Literature|Spec-Driven and Agentic Engineering Literature]] (관련 분야: Agentic Software Engineering)

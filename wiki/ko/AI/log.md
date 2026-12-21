@@ -510,3 +510,9 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - 긴 섹션에서 로컬 번역 모델이 timeout되어 EN 미러는 손으로 작성했고, `npm run lint:wiki`로 구조와 링크 대응을 확인했다.
 - 각 페이지와 노트에 1차 출처를 직접 연 범위와 확인하지 못한 항목(gap)을 적었다.
 - 트랙 index의 TOC·분야별 주요 자료, AI index의 Sources 재분류(자료 유형·관련 분야), Engineering index의 자매 트랙 안내를 함께 갱신했다.
+
+## [2026-12-22] maintenance | Agentic RAG 자료 메타데이터와 두 트랙 규칙
+
+- Agentic RAG 자료에 복합 자료 유형과 관련 분야를 추가하고 한·영 Sources index 분류를 맞췄다.
+- SCHEMA에 두 트랙의 분류 질문, 공통 Sources 메타데이터, 언어별 wikilink와 Explorer 정렬 규칙을 명시했다.
+- 설정된 로컬 번역 모델을 사용할 수 없어 EN 변경분은 직접 작성했다.

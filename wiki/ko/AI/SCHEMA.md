@@ -1,14 +1,28 @@
 # AI Wiki Schema & Guidelines
 
-이 스키마는 AI Engineering 위키를 유지보수하는 LLM을 위한 규칙 및 워크플로우를 정의합니다.
+이 스키마는 Applied AI Wiki의 두 트랙을 유지보수하는 LLM을 위한 규칙 및 워크플로우를 정의합니다.
 
 ## 디렉토리 구조
 
 - `sources/`: 각 원본 문서(PDF, 블로그 포스트 등)별 요약, 핵심 내용, 메타데이터가 담긴 페이지. 원본 문서를 수정하지 않고 이곳에 요약본을 생성합니다.
 - `Engineering/`: LLM 기반 AI 시스템을 설계·구축·운영하는 실무 지식 페이지. Model/Prompt/Context/Agent/Harness/Assurance/Operations/Loop 8계층 구조로 구성됩니다.
-- `index.md`: 전체 출처와 Engineering 문서에 대한 목록 및 한 줄 요약.
+- `Agentic_Software_Engineering/`: AI 에이전트로 소프트웨어 변경을 위임·명세·구현·검증·승인·배포하는 실무 지식과 제품별 `Tool_Reference/`.
+- `index.md`: 두 트랙과 전체 출처에 대한 목록 및 한 줄 요약.
 - `Whats_New.md`: 새로 추가되거나 실질적으로 보강된 문서 목록을 최신 날짜순(역시간순)으로 요약하는 페이지 (`wiki/ko/AI/Whats_New.md` 및 `wiki/en/AI/Whats_New.md`). `noGraph: true` 프론트매터를 통해 Quartz의 Graph View와 Backlinks에서는 제외된다.
 - `log.md`: 문서 인제스트 및 위키 업데이트에 대한 시간순 로그.
+
+## 트랙 분류와 공통 자료
+
+| 트랙                                                           | 분류 질문                                                                 | 예시                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------- |
+| AI Engineering (`Engineering/`)                                | AI 시스템이나 agent 자체를 어떻게 설계·구축·평가·운영하는가?              | RAG 구조, agent sandbox의 격리 메커니즘, agent 평가 |
+| Agentic Software Engineering (`Agentic_Software_Engineering/`) | AI를 사용해 만든 특정 소프트웨어 변경을 어떻게 위임·검증·승인·배포하는가? | 변경 명세, 패치 테스트, PR 승인과 배포 판단         |
+
+겹치는 주제는 검증 대상과 독자의 질문으로 주된 트랙을 정하고, 양쪽에서 유용하면 기존 개념을 복제하지 않고 wikilink로 연결한다. 제품별 설정·명령은 Agentic Software Engineering의 `Tool_Reference/`에 두고 개념 장은 원칙과 선택 기준을 담당한다.
+
+`sources/`는 물리적으로 평면을 유지한다. 각 source 페이지의 `## 메타데이터`에 `자료 유형`(백서·논문·강의·공식 문서·기술 블로그·오픈소스 프로젝트 또는 복합 묶음)과 `관련 분야`(AI Engineering, Agentic Software Engineering 또는 둘 다)를 기재한다. 여러 원문을 묶은 source는 해당 유형들을 함께 적는다. 전체 index는 자료 유형별로 분류하고, 트랙 index는 해당 분야의 읽을 자료와 이유를 큐레이션한다.
+
+실질적인 변경은 언어별 `Whats_New.md`의 기존 날짜를 재사용하거나 최신 날짜를 맨 위에 추가해 요약한다. 두 트랙 또는 공통 자료를 함께 갱신할 때는 `### AI Engineering`, `### Agentic Software Engineering`, `### 공통 자료`에 해당하는 소제목을 사용하고 `noGraph: true`를 유지한다.
 
 ## 언어 및 표기 규칙 (매우 중요)
 
@@ -20,13 +34,13 @@
 
 이 위키는 `wiki/ko/AI/`(한국어)와 `wiki/en/AI/`(영어) 두 트리를 **1:1 미러**로 유지한다. 이 규칙은 `AGENTS.md`에도 명시되어 있으며, 여기서는 위키 유지보수 관점에서 구체화한다.
 
-- **동시 작성**: `Engineering/` 하위 문서를 신규 작성·수정할 때는 **반드시 KO(`wiki/ko/AI/...`)와 EN(`wiki/en/AI/...`) 양쪽을 같은 세션에서 함께 갱신**한다. 한쪽만 갱신하고 넘어가지 않는다.
+- **동시 작성**: 두 트랙과 `sources/`, 언어별 홈의 문서를 신규 작성·수정할 때는 **반드시 KO(`wiki/ko/...`)와 EN(`wiki/en/...`) 양쪽을 같은 세션에서 함께 갱신**한다. `log.md`·`SCHEMA.md`는 KO 전용, 루트 랜딩 `wiki/index.md`는 미러 대상이 아니다.
 - **프론트매터 동일성**: `order:`(및 챕터 인덱스의 `nav_order:`) 값은 KO/EN 파일 간에 **반드시 동일**해야 한다. `quartz.ts`의 Explorer `sortFn`이 이 값으로 사이드바 순서를 계산하므로, 값이 어긋나면 두 언어의 사이드바 순서가 서로 달라진다.
-- **EN wikilink 접두**: 영어 문서 안의 모든 wikilink는 `[[en/AI/Engineering/경로/파일|Display Name]]` 형태로 `en/` 접두사를 붙인다. `sources/` 인용도 동일하게 `[[en/AI/sources/문서명|표시명]]`로 링크한다 — EN 문서가 KO `sources/`를 가리키는 실수(고아 인용)를 만들지 않는다.
+- **언어별 wikilink 접두**: 한국어 문서는 `[[ko/AI/경로/파일|표시명]]`, 영어 문서는 `[[en/AI/경로/파일|Display Name]]`처럼 해당 언어 접두사를 사용한다. `sources/`와 트랙 간 링크에도 같은 규칙을 적용한다. L5는 현재 EN 문서의 `AI/` 무접두 링크를 검사하며, KO 접두사 준수는 작성자가 확인한다.
 - **표 안 wikilink 이스케이프**: 마크다운 표 셀 안에 wikilink를 쓸 때는 파이프를 `\|`로 이스케이프한다(`[[경로\|표시명]]`). 이스케이프하지 않으면 파이프가 셀을 끝내버려 **링크가 중간에 잘리고 링크로 인식조차 되지 않는다**. 커밋 `d56ac62`에서 한 번, 2026-09 세션에서 54건 다시 재발한 항목이므로 `npm run lint:wiki`(L1)로 기계적으로 확인한다.
 - **코드 펜스 안에는 wikilink를 쓰지 않는다**: ASCII 다이어그램·체크리스트 블록 안에 `[[...]]`를 넣으면 링크로 렌더링되지 않고 raw 텍스트로 그대로 노출된다. 블록 안에서는 문서명만 평문으로 적고, 실제 링크는 블록 바깥 산문이나 `## 관련 개념`에 둔다(L7).
 - **관련 개념·출처 동수 원칙**: `## 관련 개념`/`## Related Concepts`, `## 출처`/`## Sources` 섹션은 KO/EN 간 링크·인용 개수가 일치해야 한다. 번역 과정에서 누락되기 쉬우므로 L8/L9/L10이 자동 검사한다.
-- **신규 폴더 생성 시**: `Engineering/` 하위에 새 하위 폴더(예: `Operations_Engineering/Cost_Engineering/`, `Operations_Engineering/Serving_Engineering/`)를 만들 때는 `quartz.ts`의 `FOLDER_ORDER` 맵에도 해당 폴더의 `slugSegment`(소문자)를 등록해야 한다. 누락 시 사이드바에서 기본값(99)으로 폴백되어 챕터가 최하단으로 밀려난다.
+- **신규 폴더 생성 시**: 두 트랙에 새 하위 폴더를 만들면 `quartz.ts`의 `FOLDER_ORDER` 맵에도 해당 폴더의 소문자 `slugSegment`를 등록한다. Agentic 트랙의 7개 챕터는 `foundations_and_delegation`부터 `delivery_and_outcomes`까지 1–7, `tool_reference`는 8, 그 아래 `coding_agent_tools`는 1, `sdd_tools`는 2다. 미등록 폴더는 기본값 99로 정렬된다.
 
 ## 이중 언어 워크플로 (KO 작성 → EN 자동 번역)
 
@@ -75,7 +89,7 @@ KO 문서만 직접 작성하고 EN 문서는 `npm run translate:wiki -- --chang
 새로운 원본 문서가 추가되어 처리할 때 LLM은 다음 단계를 따릅니다.
 
 1. 문서를 읽고 핵심 Engineering 개념, 패턴, 기법 등을 추출합니다.
-2. `sources/<document_name>.md` 파일을 생성하고 메타데이터, 요약, 핵심 내용을 작성합니다. 관련 Engineering 페이지에 대해 `[[Engineering/...]]` 형태의 링크를 추가합니다.
+2. `sources/<document_name>.md` 파일을 생성하고 메타데이터, 요약, 핵심 내용을 작성합니다. 관련 페이지에는 `[[ko/AI/...]]` 형태의 링크를 추가합니다.
 3. 문서에서 중요한 Engineering 내용이 발견되면:
    - 해당 페이지가 `Engineering/` 하위 적절한 계층에 없다면 새로 생성합니다.
    - 이미 있다면 내용을 보강하고, 새로운 원본 문서를 출처로 추가(Cross-reference)합니다.
@@ -100,7 +114,7 @@ KO 문서만 직접 작성하고 EN 문서는 `npm run translate:wiki -- --chang
 | **L6**  | 본문에 위키의 결핍·편집 이력 서술이 없는지                                                                                                  | 위 "문서 작성 스타일" 참조                                                                                                                    |
 | **L7**  | 코드 펜스(` ``` `) 안에 wikilink가 들어 있지 않은지                                                                                         | 펜스 안의 링크는 렌더링되지 않고 `[[경로\|별칭]]` raw 텍스트로 노출됨                                                                         |
 | **L8**  | KO/EN 문서의 heading 레벨 시퀀스가 같은지 (코드 블록 제외)                                                                                  | 번역 중 섹션이 빠지거나 합쳐지는 드리프트 방지. 첫 분기 위치를 출력                                                                           |
-| **L9**  | KO/EN 문서가 가리키는 wikilink 대상 집합이 같은지 (`en/` 접두사 제거 후 비교)                                                               | `## 관련 개념`·본문 링크 누락 방지                                                                                                            |
+| **L9**  | KO/EN 문서가 가리키는 wikilink 대상 집합이 같은지 (`ko/`·`en/` 접두사 제거 후 비교)                                                         | `## 관련 개념`·본문 링크 누락 방지                                                                                                            |
 | **L10** | KO/EN 문서의 외부 링크(`http(s)://`, `mailto:`) URL 집합이 같은지 (코드 블록·inline code 제외)                                              | 번역 중 출처 누락, URL 변형·잘림 방지. 깨진 `[t](url` 은 URL로 인식되지 않아 정상 쪽에만 남으므로 여기서 잡힌다                               |
 | **L11** | markdown 링크 대상 `](...)`의 괄호가 닫히는지 (코드 블록·inline code 제외, title 허용)                                                      | `Jev_(AI_model)`처럼 괄호를 포함한 URL에서 마지막 `)`가 빠지는 경우. KO/EN 둘 다 깨져 L10이 못 잡는 경우까지 커버                             |
 | **L12** | ` ```mermaid ` 펜스 블록이 Mermaid 문법으로 파싱되는지 (`mermaid.parse()`를 jsdom 위에서 실행, 사이트가 렌더링에 쓰는 버전과 동일하게 고정) | 커밋 시점엔 안 보이다가 사이트에서만 깨지는 다이어그램 방지. 예: 인용부호 없는 `subgraph` ID에 가운뎃점(·) 같은 특수문자를 쓰면 파싱이 실패함 |

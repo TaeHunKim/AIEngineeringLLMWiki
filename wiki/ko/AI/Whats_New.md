@@ -14,6 +14,10 @@ aliases:
 
 ## 2026-12-22
 
+### AI Engineering
+
+- [[ko/AI/sources/Agentic_RAG|Agentic RAG 자료]]에 자료 유형과 관련 분야를 추가하고 Sources 분류를 정리했다.
+
 ### 탐색 및 출처 보완
 
 - [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic TDD and Bugfixing]]과 [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change Security and Zero Trust]]에 table wikilink escape 규칙과 lint·hook·CI 검사 범위를 추가했다.

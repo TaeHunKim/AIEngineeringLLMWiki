@@ -7,6 +7,11 @@ aliases:
 
 wiki 문서 [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/Agentic_RAG|Agentic RAG]]의 참고 문헌.
 
+## 메타데이터
+
+- **자료 유형**: 논문·기술 블로그·오픈소스 프로젝트
+- **관련 분야**: AI Engineering
+
 ---
 
 ## 핵심 논문

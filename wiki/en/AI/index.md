@@ -181,7 +181,6 @@ Deciding what to delegate to an AI agent when it makes a software change, what t
 
 ### Papers
 
-- [[en/AI/sources/Agentic_RAG|Agentic_RAG]] (Related field: AI Engineering (no metadata block)): Summaries of key papers including the Agentic RAG Survey (2025), Self-RAG (NeurIPS 2023), and CRAG
 - [[en/AI/sources/AI_Assisted_Development_Empirical_Studies|AI-Assisted Development Empirical Studies]] (Related field: Agentic Software Engineering)
 
 ### Courses
@@ -200,4 +199,5 @@ Deciding what to delegate to an AI agent when it makes a software change, what t
 
 ### Mixed bundles
 
+- [[en/AI/sources/Agentic_RAG|Agentic_RAG]] (Related field: AI Engineering): Summaries of key papers and technical sources, including the Agentic RAG Survey (2025), Self-RAG (NeurIPS 2023), and CRAG
 - [[en/AI/sources/Spec_Driven_and_Agentic_Engineering_Literature|Spec-Driven and Agentic Engineering Literature]] (Related field: Agentic Software Engineering)
