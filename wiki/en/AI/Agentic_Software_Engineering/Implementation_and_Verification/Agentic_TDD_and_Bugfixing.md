@@ -61,6 +61,16 @@ When failures persist, the agent tends to widen the change scope. Stop fixing an
 
 After stopping, keep only the reproducing test and either restate the hypothesis or hand the root-cause analysis to a person.
 
+### Repository example: verifying table wikilinks
+
+In this repository, the alias pipe in a wikilink inside a Markdown table cell must be escaped as `\|`. Without the escape, the pipe may be interpreted as a cell separator and truncate the link. The following link renders in the table:
+
+| Target                                                                                 | Rule to check                          |
+| -------------------------------------------------------------------------------------- | -------------------------------------- |
+| [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] | Escape the alias pipe in a table cell. |
+
+Recording a rule in instructions is different from enforcing it. The L1 check in `npm run lint:wiki` reports unescaped table wikilinks. After changing a document, run the command, inspect any failure, apply the correct escape, and run it again. The precise scope of the check is defined by `scripts/lint-wiki.mjs`.
+
 ## Failure Cases and Counterexamples
 
 ### 1. A fix that matches the expected value to the actual output

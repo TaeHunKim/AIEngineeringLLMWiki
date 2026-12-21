@@ -14,6 +14,7 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ### Navigation and source corrections
 
+- Added the table wikilink escape rule and the scope of lint, hook, and CI checks to [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic TDD and Bugfixing]] and [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change Security and Zero Trust]].
 - Added direct links to [[en/AI/Engineering/index|AI Engineering]] and [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] on both language homes and fixed the language switch.
 - Corrected the official Kaggle citation and the English checklist translation in [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]].
 

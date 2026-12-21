@@ -78,6 +78,12 @@ rules:
     decision: deny
 ```
 
+### 저장소 사례: 규칙에서 승인 전 검사까지
+
+table 셀의 wikilink alias pipe를 `\|`로 escape하는 규칙은 작성 지침만으로 강제되지 않는다. 이 저장소의 `npm run lint:wiki` L1은 위반을 탐지하고, 설치된 `pre-commit` hook은 staged `wiki/` 변경이 있을 때 lint 실패 시 commit을 막는다. 로컬 hook은 우회할 수 있으므로 독립적인 서버 측 검사와 구분한다. 에이전트 turn-end gate도 변경 상태에 따라 lint를 실행하지만 환경과 변경 파일의 추적 여부에 영향을 받는다.
+
+GitHub Actions의 `.github/workflows/deploy.yml`은 `main` push와 수동 실행에서 lint를 실행한다. **이 workflow 자체는 pull request 필수 검사가 아니다.** merge 전에 같은 검사를 의무화하려면 별도의 PR workflow와 저장소의 branch protection 또는 ruleset 설정이 필요하다. 리뷰어는 검사 결과와 실제 적용된 저장소 정책을 확인한다.
+
 ## 실패 사례와 반례
 
 ### 1. 지침 파일을 통한 권한 확대

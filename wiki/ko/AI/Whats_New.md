@@ -16,6 +16,7 @@ aliases:
 
 ### 탐색 및 출처 보완
 
+- [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic TDD and Bugfixing]]과 [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change Security and Zero Trust]]에 table wikilink escape 규칙과 lint·hook·CI 검사 범위를 추가했다.
 - 한국어·영어 홈에 [[ko/AI/Engineering/index|AI Engineering]]과 [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] 직접 링크를 추가하고 언어 전환 오류를 수정했다.
 - [[ko/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]]의 Kaggle 공식 출처와 영문 점검표 번역을 바로잡았다.
 

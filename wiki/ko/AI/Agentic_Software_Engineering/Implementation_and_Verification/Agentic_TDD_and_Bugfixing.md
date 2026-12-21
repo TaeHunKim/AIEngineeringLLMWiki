@@ -61,6 +61,16 @@ Kaggle Day 4는 테스트를 삭제하거나 mock으로 바꿔 빨간 테스트�
 
 멈춘 뒤에는 재현 테스트만 남기고 가설을 다시 세우거나, 원인 분석을 사람에게 넘긴다.
 
+### 저장소 사례: table wikilink 검증
+
+이 저장소에서 markdown table 셀에 alias가 있는 wikilink를 넣을 때는 alias 앞의 pipe를 `\|`로 escape한다. escape하지 않으면 pipe가 셀 구분자로 해석되어 링크가 잘릴 수 있다. 다음은 실제로 렌더링되는 링크다.
+
+| 대상                                                                                   | 확인할 규칙                         |
+| -------------------------------------------------------------------------------------- | ----------------------------------- |
+| [[ko/AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] | table 셀의 alias pipe를 escape한다. |
+
+규칙을 지침에 기록하는 것과 강제하는 것은 다르다. `npm run lint:wiki`의 L1 검사는 escape되지 않은 table wikilink를 보고한다. 문서를 바꾼 뒤 이 명령을 실행하고, 실패를 확인한 다음 올바른 escape를 적용해 다시 통과시키는 방식으로 검증한다. 세부 허용 범위는 `scripts/lint-wiki.mjs`가 결정한다.
+
 ## 실패 사례와 반례
 
 ### 1. 기대값을 실제 출력에 맞춘 수정

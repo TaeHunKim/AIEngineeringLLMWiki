@@ -78,6 +78,12 @@ rules:
     decision: deny
 ```
 
+### Repository example: from a rule to pre-approval checks
+
+The rule to escape a table-cell wikilink's alias pipe as `\|` is not enforced by writing instructions alone. In this repository, L1 in `npm run lint:wiki` detects violations, and the installed `pre-commit` hook blocks a commit on lint failure when staged changes include `wiki/` files. Local hooks can be bypassed, so they are distinct from independent server-side checks. The agent turn-end gate also runs lint depending on the change state, but its behavior depends on the environment and whether changed files are tracked.
+
+The GitHub Actions workflow `.github/workflows/deploy.yml` runs lint on pushes to `main` and on manual invocation. **This workflow is not itself a required pull request check.** Requiring the same check before merge needs a separate PR workflow and repository branch protection or ruleset configuration. Reviewers should check both the results and the repository policies actually in force.
+
 ## Failure Cases and Counterexamples
 
 ### 1. Widening permissions through instruction files
