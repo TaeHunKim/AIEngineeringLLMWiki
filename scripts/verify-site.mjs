@@ -4,7 +4,7 @@
 //       (3) ko/ ↔ en/ 대응 페이지 쌍 존재 (랜딩 index 제외)
 //       (4) 랜딩과 각 언어 홈의 H1이 하나인지 검사
 //       (5) content index의 title과 원본에 선언된 order 확인
-// 사용: npm run verify:site (먼저 npx quartz build -d wiki && node scripts/patch-content-index.mjs)
+// 사용: npm run build && node scripts/patch-content-index.mjs && npm run verify:site
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs"
 import { join, relative, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -14,9 +14,6 @@ import { parse as parseYaml } from "yaml"
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const PUBLIC = join(ROOT, "public")
 const BASE_FILE = join(ROOT, "scripts/fixtures/baseline-urls.txt")
-
-// 의도적으로 제거한 옛 URL. 원본 .md가 없는 자동 생성 폴더 페이지라 alias로 연결할 수 없다.
-const KNOWN_LOST = new Set(["/ai/sources/"])
 
 const errors = []
 const fail = (msg) => errors.push(msg)
@@ -28,11 +25,8 @@ const baseline = [
   ),
 ].map((m) => m[1])
 for (const u of baseline) {
-  if (KNOWN_LOST.has(u)) continue
   const p = u.replace(/\/$/, "")
-  const cands = u.endsWith("/")
-    ? [p + "/index.html", p + ".html"]
-    : [p + ".html", p + "/index.html"]
+  const cands = u.endsWith("/") ? [p + "/index.html"] : [p + ".html", p + "/index.html"]
   if (!cands.some((c) => existsSync(join(PUBLIC, c)))) fail(`기준 URL이 해결되지 않습니다: ${u}`)
 }
 
@@ -140,5 +134,5 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(
-  `✓ verify-site: 기준 URL ${baseline.length - KNOWN_LOST.size}개 해결, 페이지 ${pages.size}개 lang·쌍, 홈 H1 3개, content index ${Object.keys(index).length}개 title 및 ${ordered}개 order 검사 통과`,
+  `✓ verify-site: 기준 URL ${baseline.length}개 산출물 확인, 페이지 ${pages.size}개 lang·쌍, 홈 H1 3개, content index ${Object.keys(index).length}개 title 및 ${ordered}개 order 검사 통과`,
 )
