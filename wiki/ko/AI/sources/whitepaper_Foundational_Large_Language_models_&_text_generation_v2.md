@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 2월
 - **주제**: Transformer 아키텍처에서 시작해 GPT/BERT/Gemini/LLaMA/Mixtral/o1/DeepSeek-R1까지 — 모델 학습, Fine-Tuning(SFT/RLHF/PEFT/LoRA), 추론 가속, 프롬프팅·샘플링, 평가
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-foundational-llm-and-text-generation
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering
 
 ## 요약
 

@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: February 2025
 - **주제**: Vertex AI 플랫폼으로 생성형 AI를 MLOps 관점에서 운영화하는 방법론 — [[ko/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[ko/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]], [[ko/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-operationalizing-generative-ai-on-vertex-ai-using-mlops
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering
 
 ## 요약
 

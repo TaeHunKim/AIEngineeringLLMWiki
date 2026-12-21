@@ -3,10 +3,12 @@
 ## Metadata
 
 - **File Name**: Prototype to Production.pdf
-- **Author**: Sokratis Kartakis, Gabriela Hernandez Larios, Ran Li, Elia Secchi, Huang Xia (Google)
-- **Publication Date**: First published November 2025 → **Updated May 2026**
-- **Topic**: AgentOps methodology for transitioning AI Agents from prototype to production — [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]], [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
+- **Authors**: Sokratis Kartakis, Gabriela Hernandez Larios, Ran Li, Elia Secchi, Huang Xia (Google)
+- **Published**: First published November 2025 → **Updated May 2026**
+- **Subject**: AgentOps methodology for transitioning AI Agents from prototype to production — [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]], [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 - **Source (URL)**: https://www.kaggle.com/whitepaper-prototype-to-production
+- **Document Type**: White paper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 

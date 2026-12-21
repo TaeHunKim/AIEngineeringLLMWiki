@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: February 2025
 - **주제**: 사이버보안(SecLM)과 의료(MedLM/Med-PaLM)라는 두 도메인 특화 LLM 사례 연구 — [[ko/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]], [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], [[ko/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-solving-domains-specific-problems-using-llms
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering
 
 ## 요약
 

@@ -5,8 +5,10 @@
 - **File Name**: `Agents_Companion_v2 (3).pdf`
 - **Authors**: Antonio Gulli, Lavi Nigam, Julia Wiesinger, Vladimir Vuskovic, Irina Sigler, Ivan Nardini, Nicolas Stroppa, Sokratis Kartakis, Narek Saribekyan, Anant Nawalgaria, Alan Bount
 - **Publication Date**: February 2025
-- **Topic**: Agents "102" — AgentOps, Multi-Agent System, Agentic RAG, Contractor paradigm, Google Agentspace, Automotive AI multi-agent case study
+- **Topics**: Agents "102" — AgentOps, Multi-Agent System, Agentic RAG, Contractor Paradigm, Google Agentspace, Automotive AI Multi-Agent Case Study
 - **Source (URL)**: https://www.kaggle.com/whitepaper-agent-companion
+- **Document Type**: White Paper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 

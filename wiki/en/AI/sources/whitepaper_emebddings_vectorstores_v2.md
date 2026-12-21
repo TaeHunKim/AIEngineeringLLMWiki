@@ -4,9 +4,11 @@
 
 - **File Name**: `whitepaper_emebddings_vectorstores_v2.pdf`
 - **Authors**: Anant Nawalgaria, Xiaoqi Ren, Charles Sugnet (Google)
-- **Publication Date**: February 2025
-- **Topic**: Embeddings (text/image/multimodal/structured/graph), vector search algorithms (LSH, HNSW, ScaNN), Vector Stores, and [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] utilization combined with LLMs
+- **Published**: February 2025
+- **Subject**: Embeddings (text/image/multimodal/structured/graph), Vector Search Algorithms (LSH, HNSW, ScaNN), Vector Store, and the use of [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] combined with LLMs
 - **Source (URL)**: https://www.kaggle.com/whitepaper-embeddings-and-vector-stores
+- **Document Type**: White Paper
+- **Related Fields**: AI Engineering
 
 ## Summary
 

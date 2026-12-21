@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 11월 최초 발행 → **2026년 5월 업데이트**
 - **주제**: stateful·개인화 LLM Agent를 만들기 위한 [[ko/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] — 대화 단위 working memory인 [[ko/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]]과 세션 간 영속성인 [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] 레이어
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-context-engineering-sessions-and-memory
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering, Agentic Software Engineering
 
 ## 요약
 

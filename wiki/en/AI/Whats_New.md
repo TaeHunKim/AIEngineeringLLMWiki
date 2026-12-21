@@ -10,6 +10,20 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ---
 
+## 2026-12-21
+
+### Agentic Software Engineering (wave 1: chapters 1, 3, 4, 5 and the tool reference)
+
+- **Track opened**: [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] covers how software is built with AI agents, distinct from AI Engineering. [[en/AI/Agentic_Software_Engineering/A_First_Change_End_to_End|A First Change End to End]] follows one change from delegation to post-deploy check.
+- **Chapter 1 Foundations and Delegation**: [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]], [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Task_Scoping_and_Delegation|Task Scoping and Delegation]], [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Plan_and_Act_Workflows|Plan and Act Workflows]].
+- **Chapter 3 Spec and Architecture Management**: [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_Driven_Development|Spec Driven Development]], [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Executable_Specs_and_BDD|Executable Specs and BDD]], [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Brownfield_and_Architecture_Decisions|Brownfield and Architecture Decisions]].
+- **Chapter 4 Implementation and Verification**: [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality|Patch Verification and Test Quality]].
+- **Chapter 5 Review, Security and Merge**: [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code Review and Approval Workflows]].
+- **Tool reference**: [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/SDD_Tools|SDD Tools]] comparison, with [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/GitHub_Spec_Kit|GitHub Spec Kit]], [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/Kiro_Specs|Kiro Specs]] and [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/OpenSpec|OpenSpec]]. The Spec Kit and OpenSpec init steps were run directly.
+- **Sources**: [[en/AI/sources/Kaggle_Vibe_Coding_Day1_The_New_SDLC|Kaggle Day 1]] through [[en/AI/sources/Kaggle_Vibe_Coding_Day5_Spec_Driven_Development|Day 5]] summaries and [[en/AI/sources/SDD_Tools_Primary_Docs|SDD Tools Primary Docs]] were added, and the 12 existing sources gained type and related-field metadata.
+
+---
+
 ## 2026-12-20
 
 ### Restructuring and corrections

@@ -3,10 +3,12 @@
 ## Metadata
 
 - **File Name**: `Agent Quality.pdf`
-- **Authors**: Meltem Subasioglu, Turan Bulmus, Wafae Bakkali (Google) — Contributors: Anant Nawalgaria, Julia Wiesinger et al.
+- **Authors**: Meltem Subasioglu, Turan Bulmus, Wafae Bakkali (Google) — Contributors Anant Nawalgaria, Julia Wiesinger et al.
 - **Published**: First published November 2025 → **Updated May 2026**
-- **Topic**: Practical playbook for evaluating, observing, and continuously improving non-deterministic AI [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] — "Agent Quality Flywheel"
+- **Subject**: A practical playbook for evaluating, observing, and continuously improving non-deterministic AI [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] — "Agent Quality Flywheel"
 - **Source (URL)**: https://www.kaggle.com/whitepaper-agent-quality
+- **Document Type**: Whitepaper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 

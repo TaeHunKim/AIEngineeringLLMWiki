@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 2월
 - **주제**: Agents "102" — AgentOps, Multi-Agent System, Agentic RAG, Contractor 패러다임, Google Agentspace, 자동차 AI 멀티 에이전트 케이스 스터디
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-agent-companion
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering, Agentic Software Engineering
 
 ## 요약
 

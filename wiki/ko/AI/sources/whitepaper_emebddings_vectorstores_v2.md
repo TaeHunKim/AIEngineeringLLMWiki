@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 2월
 - **주제**: 임베딩 (text/image/multimodal/structured/graph), 벡터 검색 알고리즘 (LSH, HNSW, ScaNN), Vector Store, 그리고 LLM과 결합된 [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]] 활용
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-embeddings-and-vector-stores
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering
 
 ## 요약
 

@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 11월 최초 발행 → **2026년 5월 업데이트**
 - **주제**: AI Agent를 프로토타입에서 프로덕션으로 전환하는 AgentOps 방법론 — [[ko/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]], [[ko/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[ko/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]], [[ko/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-prototype-to-production
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering, Agentic Software Engineering
 
 ## 요약
 

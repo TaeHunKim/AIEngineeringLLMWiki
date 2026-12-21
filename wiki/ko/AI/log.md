@@ -497,3 +497,9 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - `wiki/AI` → `wiki/ko/AI` (git mv), 링크는 `[[ko/AI/…]]`로 치환. 옛 한국어 URL은 aliases로 연결(meta refresh redirect).
 - 루트 `wiki/index.md`를 언어 선택 랜딩으로 교체, 두 홈(`ko/index`, `en/index`)은 title 기반 표시명으로 정리.
 - 번역·lint 스크립트의 루트를 `wiki/ko`·`wiki/en`으로 일반화, 언어 전환 스위치를 `ko/`↔`en/` 대응으로 변경.
+
+## [2026-12-21] ingest | Agentic Software Engineering 1차(1·3·4·5장, Tool_Reference SDD_Tools)
+
+- Kaggle 5-Day Vibe Coding Day 1–5 백서 요약 5편과 SDD Tools 1차 자료 노트 추가. 기존 자료 12편에 자료 유형·관련 분야 메타데이터 추가.
+- Spec Kit·OpenSpec은 LLM 없이 init과 샘플 change의 validate·archive를 임시 디렉터리에서 실행해 확인. Kiro는 공식 문서 기준, 직접 미실행.
+- 로컬 번역 모델이 긴 섹션에서 timeout되어 6편의 EN 미러는 수작업으로 작성하고 lint로 대응을 확인.

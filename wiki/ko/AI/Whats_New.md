@@ -12,6 +12,20 @@ aliases:
 
 ---
 
+## 2026-12-21
+
+### Agentic Software Engineering (1차, 1·3·4·5장과 도구 참조)
+
+- **트랙 시작**: [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]]은 AI로 소프트웨어를 만드는 방법을 AI Engineering과 구분해 정리한다. [[ko/AI/Agentic_Software_Engineering/A_First_Change_End_to_End|A First Change End to End]]는 한 번의 변경을 위임부터 배포 확인까지 따라간다.
+- **1장 Foundations and Delegation**: [[ko/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]], [[ko/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Task_Scoping_and_Delegation|Task Scoping and Delegation]], [[ko/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Plan_and_Act_Workflows|Plan and Act Workflows]].
+- **3장 Spec and Architecture Management**: [[ko/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_Driven_Development|Spec Driven Development]], [[ko/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Executable_Specs_and_BDD|Executable Specs and BDD]], [[ko/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Brownfield_and_Architecture_Decisions|Brownfield and Architecture Decisions]].
+- **4장 Implementation and Verification**: [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality|Patch Verification and Test Quality]].
+- **5장 Review, Security and Merge**: [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code Review and Approval Workflows]].
+- **도구 참조**: [[ko/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/SDD_Tools|SDD Tools]] 비교와 [[ko/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/GitHub_Spec_Kit|GitHub Spec Kit]], [[ko/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/Kiro_Specs|Kiro Specs]], [[ko/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/OpenSpec|OpenSpec]] 문서를 추가했다. Spec Kit과 OpenSpec은 init 단계를 직접 실행해 확인했다.
+- **자료**: [[ko/AI/sources/Kaggle_Vibe_Coding_Day1_The_New_SDLC|Kaggle Day 1]] ~ [[ko/AI/sources/Kaggle_Vibe_Coding_Day5_Spec_Driven_Development|Day 5]] 요약과 [[ko/AI/sources/SDD_Tools_Primary_Docs|SDD Tools Primary Docs]]를 추가했고, 기존 자료 12편에 자료 유형·관련 분야 메타데이터를 붙였다.
+
+---
+
 ## 2026-12-20
 
 ### 구조 재편과 사실 정정

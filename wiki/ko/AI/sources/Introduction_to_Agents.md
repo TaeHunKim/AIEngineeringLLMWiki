@@ -12,6 +12,8 @@ aliases:
 - **저자**: Alan Blount, Antonio Gulli, Shubham Saboo, Michael Zimmermann, Vladimir Vuskovic 외
 - **발행 시점**: 2025년 11월 최초 발행 → **2026년 5월 업데이트** (Google/Kaggle 시리즈)
 - **주제**: 자율(autonomous) AI [[ko/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] 입문 — 아키텍처, 분류 체계(Taxonomy), 운영(Ops), 보안, 상호 운용성, Self-evolution
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering, Agentic Software Engineering
 
 ## 요약
 

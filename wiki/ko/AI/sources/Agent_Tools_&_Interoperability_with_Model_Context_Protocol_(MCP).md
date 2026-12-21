@@ -12,6 +12,8 @@ aliases:
 - **발행 시점**: 2025년 11월 최초 발행 → **2026년 5월 업데이트**
 - **주제**: Foundation 모델이 도구를 어떻게 사용하는가, 그리고 이를 표준화하는 Anthropic의 [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]](MCP) — 아키텍처·primitive·보안 위협·엔터프라이즈 준비도
 - **출처 (URL)**: https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp
+- **자료 유형**: 백서
+- **관련 분야**: AI Engineering, Agentic Software Engineering
 
 ## 요약
 

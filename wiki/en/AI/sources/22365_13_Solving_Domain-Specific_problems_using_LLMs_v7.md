@@ -2,11 +2,13 @@
 
 ## Metadata
 
-- **Filename**: 22365_13_Solving Domain-Specific problems using LLMs_v7.pdf
-- **Author**: Christopher Semturs, Shekoofeh Azizi, Scott Coull, Umesh Shankar, Wieland Holfelder (Google)
-- **Published**: February 2025
-- **Topic**: A case study of two domain-specific LLMs: cybersecurity (SecLM) and healthcare (MedLM/Med-PaLM) — [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
+- **File Name**: 22365_13_Solving Domain-Specific problems using LLMs_v7.pdf
+- **Authors**: Christopher Semturs, Shekoofeh Azizi, Scott Coull, Umesh Shankar, Wieland Holfelder (Google)
+- **Publication Date**: February 2025
+- **Subject**: Two domain-specific LLM case studies: Cybersecurity (SecLM) and Healthcare (MedLM/Med-PaLM) — [[en/AI/Engineering/Model_Engineering/Training_and_Tuning/Full_Fine-Tuning|Full Fine-Tuning]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]]
 - **Source (URL)**: https://www.kaggle.com/whitepaper-solving-domains-specific-problems-using-llms
+- **Document Type**: White Paper
+- **Related Fields**: AI Engineering
 
 ## Summary
 

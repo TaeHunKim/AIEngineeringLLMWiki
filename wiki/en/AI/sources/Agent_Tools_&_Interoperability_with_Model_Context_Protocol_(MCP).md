@@ -2,11 +2,13 @@
 
 ## Metadata
 
-- **Filename**: `Agent Tools & Interoperability with Model Context Protocol (MCP).pdf`
-- **Author**: Mike Styer, Kanchana Patlolla, Madhuranjan Mohan, Sal Diaz (Google)
-- **Publication Date**: First published November 2025 → **Updated May 2026**
-- **Subject**: How foundation models use tools, and Anthropic's [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]](MCP) standardizing this — architecture, primitives, security threats, and enterprise readiness
+- **File Name**: `Agent Tools & Interoperability with Model Context Protocol (MCP).pdf`
+- **Authors**: Mike Styer, Kanchana Patlolla, Madhuranjan Mohan, Sal Diaz (Google)
+- **Published**: First published November 2025 → **Updated May 2026**
+- **Subject**: How Foundation models use tools, and Anthropic's [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] (MCP) for standardization — Architecture · Primitives · Security Threats · Enterprise Readiness
 - **Source (URL)**: https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp
+- **Document Type**: Whitepaper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 

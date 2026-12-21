@@ -5,8 +5,10 @@
 - **File Name**: 22365_14_Operationalizing Generative AI on Vertex AI_v7 (1).pdf
 - **Authors**: Anant Nawalgaria, Gabriela Hernandez Larios, Elia Secchi, Mike Styer, Christos Aniftos, Onofrio Petragallo, Sokratis Kartakis (Google)
 - **Publication Date**: February 2025
-- **Subject**: Methodology for operationalizing generative AI from an MLOps perspective on the Vertex AI platform — [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
+- **Subject**: Methodology for operationalizing Generative AI on the Vertex AI platform from an MLOps perspective — [[en/AI/Engineering/Operations_Engineering/Production_Operations|Production Operations]], [[en/AI/Engineering/Assurance_Engineering/Evaluation/LLM_as_a_Judge|LLM-as-a-Judge]], [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]], [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/RAG/RAG|RAG]]
 - **Source (URL)**: https://www.kaggle.com/whitepaper-operationalizing-generative-ai-on-vertex-ai-using-mlops
+- **Document Type**: Whitepaper
+- **Related Fields**: AI Engineering
 
 ## Summary
 

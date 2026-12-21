@@ -4,9 +4,11 @@
 
 - **File Name**: `Introduction to Agents.pdf`
 - **Source (URL)**: https://www.kaggle.com/whitepaper-introduction-to-agents
-- **Authors**: Alan Blount, Antonio Gulli, Shubham Saboo, Michael Zimmermann, Vladimir Vuskovic et al.
+- **Authors**: Alan Blount, Antonio Gulli, Shubham Saboo, Michael Zimmermann, Vladimir Vuskovic, et al.
 - **Published**: First published November 2025 → **Updated May 2026** (Google/Kaggle Series)
-- **Topic**: Introduction to autonomous AI [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] — architecture, taxonomy, ops, security, interoperability, self-evolution
+- **Subject**: Introduction to Autonomous AI [[en/AI/Engineering/Agent_Engineering/Agent_Engineering|Agent Engineering]] — Architecture, Taxonomy, Ops, Security, Interoperability, Self-evolution
+- **Document Type**: White Paper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 

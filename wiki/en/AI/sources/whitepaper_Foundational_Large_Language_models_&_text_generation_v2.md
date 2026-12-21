@@ -4,9 +4,11 @@
 
 - **File Name**: `whitepaper_Foundational Large Language models & text generation_v2.pdf`
 - **Authors**: Mohammadamin Barektain, Anant Nawalgaria, Daniel J. Mankowitz, Majd Al Merey, Yaniv Leviathan, Massimo Mascaro, Matan Kalman, Elena Buchatskaya, Aliaksei Severyn, Irina Sigler, Antonio Gulli (Google)
-- **Publication Date**: February 2025
-- **Subject**: From Transformer architecture to GPT/BERT/Gemini/LLaMA/Mixtral/o1/DeepSeek-R1 — model training, Fine-Tuning (SFT/RLHF/PEFT/LoRA), inference acceleration, prompting/sampling, evaluation
+- **Published**: February 2025
+- **Subject**: From Transformer architecture to GPT/BERT/Gemini/LLaMA/Mixtral/o1/DeepSeek-R1 — Model training, Fine-Tuning (SFT/RLHF/PEFT/LoRA), Inference acceleration, Prompting/Sampling, Evaluation
 - **Source (URL)**: https://www.kaggle.com/whitepaper-foundational-llm-and-text-generation
+- **Document Type**: Whitepaper
+- **Related Fields**: AI Engineering
 
 ## Summary
 

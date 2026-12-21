@@ -3,10 +3,12 @@
 ## Metadata
 
 - **File Name**: `Context Engineering_ Sessions & Memory.pdf`
-- **Author**: Kimberly Milam, Antonio Gulli (Google) — Contributors Anant Nawalgaria, Kanchana Patlolla, et al.
-- **Publication Date**: First published November 2025 → **Updated May 2026**
-- **Subject**: [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] for building stateful and personalized LLM Agents — [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] as conversation-level working memory and the [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] layer for cross-session persistence
+- **Authors**: Kimberly Milam, Antonio Gulli (Google) — Contributors Anant Nawalgaria, Kanchana Patlolla et al.
+- **Published**: First published November 2025 → **Updated May 2026**
+- **Subject**: [[en/AI/Engineering/Context_Engineering/Context_Engineering|Context Engineering]] for building stateful·personalized LLM Agents — [[en/AI/Engineering/Operations_Engineering/Agent_Deployment|Agent Deployment]] as conversational working memory and [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Memory|Agent Memory]] for inter-session persistence
 - **Source (URL)**: https://www.kaggle.com/whitepaper-context-engineering-sessions-and-memory
+- **Document Type**: Whitepaper
+- **Related Fields**: AI Engineering, Agentic Software Engineering
 
 ## Summary
 
