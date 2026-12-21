@@ -145,6 +145,7 @@ export default (() => {
     }
 
     var slug = document.body.dataset.slug || "";
+    document.documentElement.lang = slug.startsWith("en/") ? "en" : "ko";
     var basepath = document.body.dataset.basepath || "";
     if (basepath && !basepath.startsWith("/")) {
       basepath = "/" + basepath;
@@ -157,13 +158,16 @@ export default (() => {
     var label = isEn ? '한국어' : 'English';
 
     function getHref(s) {
-      return basepath + "/" + s.replace(/\/index$/, "/");
+      return basepath + "/" + (s.endsWith("/index") ? s.slice(0, -5) : s);
     }
 
     var targetHref = getHref(targetSlug);
     var fallbackHref = getHref(fallbackSlug);
 
     function mount(href) {
+      if ((document.body.dataset.slug || "") !== slug) return;
+      var previous = document.querySelector('.lang-switch');
+      if (previous) previous.remove();
       var a = document.createElement('a');
       a.className = 'lang-switch';
       a.textContent = label;

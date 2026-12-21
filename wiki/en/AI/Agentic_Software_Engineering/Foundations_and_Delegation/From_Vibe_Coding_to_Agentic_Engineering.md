@@ -80,7 +80,7 @@ This checklist represents the recommended editing standards for this track and i
 [ ] Has the rollback path and the person in charge been determined in case of failure?
 [ ] Is the scope of influence the prototype, or production data, payments, and permissions?
 
-If two or more of the four items are not "No", it will not be approved using the Vibe Coding method.
+If two or more of the four answers are "No", do not approve the change as Vibe Coding.
 ```
 
 ## Scope
@@ -101,4 +101,4 @@ If two or more of the four items are not "No", it will not be approved using the
 - [2] Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (Accessed 2026-12-21)
 - [3] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler's site, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (Accessed 2026-12-21)
 - [4] Karpathy, early 2026 "agentic engineering" X post. Original post could not be opened; followed the 2026-02-04 notation from secondary source https://elevatex.de/blog/ai/what-is-agentic-engineering/. Accessed 2026-12-21.
-- [5] Kaggle, "The new SDLC with vibe coding" (Day 1, 2026-05 notation). Based on local copy `Day_1_v3.pdf`, PDF p.12–15, 31–34. Public URL could not be verified. Accessed 2026-12-21.
+- [5] Addy Osmani, Shubham Saboo and Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, May 2026, 51 pages, pp. 12–15, 31–34 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (accessed 2026-12-21).

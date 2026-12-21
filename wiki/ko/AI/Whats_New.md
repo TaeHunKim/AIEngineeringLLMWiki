@@ -12,6 +12,13 @@ aliases:
 
 ---
 
+## 2026-12-22
+
+### 탐색 및 출처 보완
+
+- 한국어·영어 홈에 [[ko/AI/Engineering/index|AI Engineering]]과 [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] 직접 링크를 추가하고 언어 전환 오류를 수정했다.
+- [[ko/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]]의 Kaggle 공식 출처와 영문 점검표 번역을 바로잡았다.
+
 ## 2026-12-21
 
 ### Agentic Software Engineering (1차, 1·3·4·5장과 도구 참조)

@@ -144,6 +144,6 @@ Each source note has its own summary. This list picks the sources to read first 
 
 ## Sources
 
-- [1] Kaggle, "The new SDLC with vibe coding" (Day 1, marked 2026-05). Based on the local copy `Day_1_v3.pdf`; no public URL was confirmed. Checked 2026-12-21.
+- [1] Addy Osmani, Shubham Saboo and Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, May 2026, 51 pages — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (accessed 2026-12-21).
 - [2] Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (checked 2026-12-21)
 - [3] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler's site, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (checked 2026-12-21)

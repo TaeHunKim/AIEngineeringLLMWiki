@@ -10,6 +10,13 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ---
 
+## 2026-12-22
+
+### Navigation and source corrections
+
+- Added direct links to [[en/AI/Engineering/index|AI Engineering]] and [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] on both language homes and fixed the language switch.
+- Corrected the official Kaggle citation and the English checklist translation in [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/From_Vibe_Coding_to_Agentic_Engineering|From Vibe Coding to Agentic Engineering]].
+
 ## 2026-12-21
 
 ### Agentic Software Engineering (wave 1: chapters 1, 3, 4, 5 and the tool reference)
