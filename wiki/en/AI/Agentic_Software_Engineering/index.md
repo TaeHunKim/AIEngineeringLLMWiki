@@ -49,17 +49,54 @@ The same tools appear in both tracks. The internal structure of a coding agent i
   - [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Task_Scoping_and_Delegation|Task Scoping and Delegation]]
   - [[en/AI/Agentic_Software_Engineering/Foundations_and_Delegation/Plan_and_Act_Workflows|Plan and Act Workflows]]
 
-### 2. Repository Context and Harness
+### 2. [[en/AI/Agentic_Software_Engineering/Repository_Context_and_Harness/Repository_Context_and_Harness|Repository Context and Harness]]
+
+- [[en/AI/Agentic_Software_Engineering/Repository_Context_and_Harness/Instruction_Architecture|Instruction Architecture]]
+- [[en/AI/Agentic_Software_Engineering/Repository_Context_and_Harness/Skills_and_Reusable_Workflows|Skills and Reusable Workflows]]
+- [[en/AI/Agentic_Software_Engineering/Repository_Context_and_Harness/Codebase_Harness_and_Sensors|Codebase Harness and Sensors]]
 
 ### 3. [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_and_Architecture_Management|Spec and Architecture Management]]
 
+- [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_Driven_Development|Spec-Driven Development]]
+- [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Executable_Specs_and_BDD|Executable Specs and BDD]]
+- [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Brownfield_and_Architecture_Decisions|Brownfield and Architecture Decisions]]
+
 ### 4. [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Implementation_and_Verification|Implementation and Verification]]
+
+- [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic TDD and Bugfixing]]
+- [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Refactoring_and_System_Migration|Refactoring and System Migration]]
+- [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality|Patch Verification and Test Quality]]
 
 ### 5. [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Review_Security_and_Merge|Review, Security and Merge]]
 
-### 6. Long-Running and Parallel Work
+- [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code Review and Approval Workflows]]
+- [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change Security and Zero Trust]]
 
-### 7. Delivery and Outcomes
+### 6. [[en/AI/Agentic_Software_Engineering/Long_Running_and_Parallel_Work/Long_Running_and_Parallel_Work|Long-Running and Parallel Work]]
+
+- [[en/AI/Agentic_Software_Engineering/Long_Running_and_Parallel_Work/Session_Handoff_and_Long_Horizon_Tasks|Session Handoff and Long-Horizon Tasks]]
+- [[en/AI/Agentic_Software_Engineering/Long_Running_and_Parallel_Work/Parallel_Worktrees_and_Integration|Parallel Worktrees and Integration]]
+- [[en/AI/Agentic_Software_Engineering/Long_Running_and_Parallel_Work/Async_CI_and_Remote_Agents|Async CI and Remote Agents]]
+
+### 7. [[en/AI/Agentic_Software_Engineering/Delivery_and_Outcomes/Delivery_and_Outcomes|Delivery and Outcomes]]
+
+- [[en/AI/Agentic_Software_Engineering/Delivery_and_Outcomes/Release_and_Incident_Attribution|Release and Incident Attribution]]
+- [[en/AI/Agentic_Software_Engineering/Delivery_and_Outcomes/Productivity_Quality_and_DORA_Metrics|Productivity, Quality and DORA Metrics]]
+- [[en/AI/Agentic_Software_Engineering/Delivery_and_Outcomes/Team_Culture_and_Developer_Growth|Team Culture and Developer Growth]]
+
+### Reference. [[en/AI/Agentic_Software_Engineering/Tool_Reference/Tool_Reference|Tool Reference]]
+
+- [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Coding_Agent_Tools|Coding Agent Tools]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Claude_Code|Claude Code]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Codex|Codex]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Antigravity|Antigravity]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/OpenCode|OpenCode]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Other_Coding_Agents|Other Coding Agents]]
+- [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/SDD_Tools|SDD Tools]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/GitHub_Spec_Kit|GitHub Spec Kit]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/OpenSpec|OpenSpec]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/Kiro_Specs|Kiro Specs]]
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/Other_SDD_Approaches|Other SDD Approaches]]
 
 ## Reading Paths
 
@@ -70,6 +107,36 @@ The same tools appear in both tracks. The internal structure of a coding agent i
 ## Reference Area
 
 Product-specific behavior (the actual names of permission modes, the scope of instruction-file discovery, default sandbox settings, and so on) is not placed in the concept chapters. The concept chapters explain tool-neutral principles, and [[en/AI/Agentic_Software_Engineering/Tool_Reference/Tool_Reference|Tool Reference]] collects product facts that carry a confirmation date. Product facts change often, so the concept chapters do not quote them and only link to them.
+
+## Key Sources by Field
+
+Each source note has its own summary. This list picks the sources to read first on this track and gives one reason for each.
+
+### Terms and Definitions
+
+- [[en/AI/sources/Spec_Driven_and_Agentic_Engineering_Literature|Spec-Driven and Agentic Engineering Literature]]: Sources for vibe coding and agentic engineering terms. Use it to check how far each claim is supported.
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day1_The_New_SDLC|Kaggle Vibe Coding Day 1]]: The spectrum from vibe coding to Agentic Engineering and the reshaping of the SDLC. The term axis in Chapter 1 comes from here.
+
+### Specification and Verification
+
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day5_Spec_Driven_Development|Kaggle Vibe Coding Day 5]]: Specification, BDD, and review operation stages. Use it to compare with the practical flow in Chapters 3 and 5.
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day4_Security_and_Evaluation|Kaggle Vibe Coding Day 4]]: The Underspecification Gap and the security and evaluation framework. It corresponds to the judgment criteria in Chapters 4 and 5.
+
+### Tool Capabilities
+
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day3_Agent_Skills|Kaggle Vibe Coding Day 3]]: Skill structure, progressive disclosure, and evaluation. Read it with the skills section of Chapter 2.
+- [[en/AI/sources/Coding_Agent_Vendor_Docs|Coding Agent Vendor Docs]]: The primary documents that the Tool Reference product pages rely on. Check here first when verifying product facts.
+- [[en/AI/sources/SDD_Tools_Primary_Docs|SDD Tools Primary Docs]]: Checked versions and commit records for Spec Kit, OpenSpec, Kiro, and BMAD-METHOD.
+
+### Empirical Studies and Cases
+
+- [[en/AI/sources/AI_Assisted_Development_Empirical_Studies|AI-Assisted Development Empirical Studies]]: Productivity and merge-judgment studies sorted by evidence grade. It notes that studies of the same grade should not be compared directly.
+- [[en/AI/sources/Production_Engineering_Case_Studies|Production Engineering Case Studies]]: Six company cases of using coding agents in product development. All are written by the companies themselves, so read claims and the limits each post states separately.
+
+### Operations and Quality
+
+- [[en/AI/sources/Prototype_to_Production|Prototype to Production]]: Evaluation, CI/CD, and observability when moving a prototype into production. It connects to the operational questions in Chapters 6 and 7.
+- [[en/AI/sources/Agent_Quality|Agent Quality]]: Trajectory evaluation of non-deterministic agents and observability-based quality management. A reference for designing the evidence package in Chapter 5.
 
 ## Related Concepts
 

@@ -11,6 +11,8 @@ As the speed at which agents write code increases, evaluating the results become
 ## Document Composition
 
 - [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality|Patch_Verification_and_Test_Quality]]: Bidirectional errors in test quality, denominator issues in generative testing, the difference between automated verification passing and mergeability, types of verification evidence, and unexecuted inspection records
+- [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic_TDD_and_Bugfixing]]: red/green procedure, creating a reproducing failure first, separating test and implementation changes, detecting assertion weakening, failure classification, stopping when a hypothesis collapses
+- [[en/AI/Agentic_Software_Engineering/Implementation_and_Verification/Refactoring_and_System_Migration|Refactoring_and_System_Migration]]: behaviour-preserving refactoring, using the existing system as the specification, response replay and shadow traffic, differences that remain after local tests pass
 
 ## Core Question
 

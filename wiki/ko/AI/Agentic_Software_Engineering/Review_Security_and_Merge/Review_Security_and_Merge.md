@@ -11,6 +11,7 @@ order: 5
 ## 문서 구성
 
 - [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code_Review_and_Approval_Workflows]]: PR 증거 패키지, 사람 리뷰와 에이전트 사전 리뷰의 역할, 리뷰 운영 모델, 승인 피로와 조건부 승인, 수정 push 후 재승인과 merge 책임
+- [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change_Security_and_Zero_Trust]]: 비신뢰 입력과 변경 유형별 심사 순서, Vibe Diff와 사람 승인, GitHub Action의 실행 주체·설정 복원·후속 step 권한, 제품별 권한 규칙 이식 시험
 
 ## 핵심 질문
 

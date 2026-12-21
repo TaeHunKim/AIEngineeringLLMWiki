@@ -32,6 +32,12 @@ Agentic Software Engineering 트랙의 개념 장이 원칙과 판단 기준을 
 ## 문서 목록
 
 - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/SDD_Tools|SDD Tools]]: Spec-Driven Development 도구의 공통 산출물 모델, 비교표, 선택 기준. 개별 문서는 GitHub Spec Kit, Kiro, OpenSpec을 다루고, 1차 자료가 확인된 기타 접근법은 별도 문서에 둔다.
+- [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Coding_Agent_Tools|Coding Agent Tools]]: 코딩 에이전트 제품의 지침, 권한, 확장, 병렬·원격 실행, 검증 기능을 같은 여덟 축으로 비교한 매트릭스와 선택 기준. 제품별 문서는 다음과 같다.
+  - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Claude_Code|Claude Code]]: 지침 탐색, 권한 모드, hooks, sandbox, subagent, GitHub Actions
+  - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Codex|Codex]]: AGENTS.md, sandbox와 승인 정책, hooks, subagent, GitHub Action, 클라우드 작업
+  - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Antigravity|Antigravity]]: Rules, 권한 프리셋, sandbox, Remote Agents, Jules 이관
+  - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/OpenCode|OpenCode]]: V2 문서 기준 지침 계층, permissions, agents, skills, plugins, MCP
+  - [[ko/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Other_Coding_Agents|기타 코딩 에이전트]]: Aider, Cline, OpenHands, GitHub Copilot coding agent
 
 SDD의 개념과 원칙은 [[ko/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_Driven_Development|Spec-Driven Development]]에서 다룬다. 트랙 전체 구성은 [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]]을 본다.
 

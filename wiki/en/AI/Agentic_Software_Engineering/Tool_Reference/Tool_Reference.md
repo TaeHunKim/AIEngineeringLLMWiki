@@ -32,6 +32,12 @@ Recheck the document if any of the following occur:
 ## Document List
 
 - [[en/AI/Agentic_Software_Engineering/Tool_Reference/SDD_Tools/SDD_Tools|SDD Tools]]: Common output models, comparison tables, and selection criteria for Spec-Driven Development tools. Individual documents cover GitHub Spec Kit, Kiro, and OpenSpec, while other approaches with verified primary sources are kept in separate documents.
+- [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Coding_Agent_Tools|Coding Agent Tools]]: Matrix and selection criteria comparing coding agent products along the same eight axes: instructions, permissions, extensions, parallel and remote execution, and verification features. Product documents are listed below.
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Claude_Code|Claude Code]]: instruction discovery, permission modes, hooks, sandbox, subagents, GitHub Actions
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Codex|Codex]]: AGENTS.md, sandbox and approval policy, hooks, subagents, GitHub Action, cloud tasks
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Antigravity|Antigravity]]: Rules, permission presets, sandbox, Remote Agents, Jules migration
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/OpenCode|OpenCode]]: instruction hierarchy, permissions, agents, skills, plugins, and MCP based on the V2 documentation
+  - [[en/AI/Agentic_Software_Engineering/Tool_Reference/Coding_Agent_Tools/Other_Coding_Agents|Other Coding Agents]]: Aider, Cline, OpenHands, and GitHub Copilot coding agent
 
 The concept and principles of SDD are covered in [[en/AI/Agentic_Software_Engineering/Spec_and_Architecture_Management/Spec_Driven_Development|Spec-Driven Development]]. For the overall track configuration, see [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]].
 

@@ -11,6 +11,8 @@ order: 4
 ## 문서 구성
 
 - [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality|Patch_Verification_and_Test_Quality]]: 테스트 품질의 양방향 오류, 생성 테스트의 분모 문제, 자동 검증 통과와 merge 가능성의 차이, 검증 증거의 종류와 미실행 검사 기록
+- [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Agentic_TDD_and_Bugfixing|Agentic_TDD_and_Bugfixing]]: red/green 절차, 재현 실패 먼저 만들기, 테스트와 구현의 분리, assertion 약화 탐지, 실패 분류, 가설이 무너졌을 때의 중단
+- [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Refactoring_and_System_Migration|Refactoring_and_System_Migration]]: 동작 보존 리팩터링, 기존 시스템을 명세로 쓰기, 응답 재생과 shadow traffic, 로컬 테스트 통과 후에 남는 차이
 
 ## 핵심 질문
 

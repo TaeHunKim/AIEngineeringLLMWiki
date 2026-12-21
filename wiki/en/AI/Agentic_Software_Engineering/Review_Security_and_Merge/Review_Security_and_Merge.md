@@ -11,6 +11,7 @@ The final hurdles for an agent-generated change to enter main are review, permis
 ## Document Structure
 
 - [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code_Review_and_Approval_Workflows]]: PR Evidence Package, roles of human review and agent pre-review, review operating model, approval fatigue and conditional approval, re-approval after push modifications and merge responsibility
+- [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Change_Security_and_Zero_Trust|Change_Security_and_Zero_Trust]]: review order for untrusted inputs and change types, Vibe Diff and human approval, execution actors, settings restoration, and later-step permissions in GitHub Actions, and testing of permission-rule transfer across products
 
 ## Core Question
 
