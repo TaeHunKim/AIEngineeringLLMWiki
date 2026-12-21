@@ -28,12 +28,13 @@ function parseFrontmatter(text) {
 }
 
 // Convert file path like wiki/ko/AI/Engineering/Context_Engineering/Context_Compression.md
-// → slug like ai/engineering/context_engineering/context_compression  (Quartz convention)
+// → slug like ko/ai/engineering/context_engineering/context_compression  (Quartz convention)
 function filePathToSlug(filePath) {
   return relative(WIKI_DIR, filePath).replace(/\.md$/, "").toLowerCase().replace(/\\/g, "/")
 }
 
 const orderMap = {}
+const orderByFilePath = {}
 for await (const file of walkMd(WIKI_DIR)) {
   const text = await readFile(file, "utf8")
   const fm = parseFrontmatter(text)
@@ -41,6 +42,7 @@ for await (const file of walkMd(WIKI_DIR)) {
     const order = Number(fm.order)
     if (!isNaN(order)) {
       orderMap[filePathToSlug(file)] = order
+      orderByFilePath[relative(WIKI_DIR, file).replace(/\\/g, "/")] = order
     }
   }
 }
@@ -48,8 +50,12 @@ for await (const file of walkMd(WIKI_DIR)) {
 const index = JSON.parse(await readFile(INDEX_PATH, "utf8"))
 let patched = 0
 for (const [slug, entry] of Object.entries(index)) {
-  if (orderMap[slug] !== undefined) {
-    entry.order = orderMap[slug]
+  // Folder notes have an index slug but filePath points to Folder/Folder.md.
+  // Match the actual source path first, including its case on Linux.
+  const sourcePath = typeof entry.filePath === "string" ? entry.filePath.replace(/\\/g, "/") : ""
+  const order = orderByFilePath[sourcePath] ?? orderMap[slug]
+  if (order !== undefined) {
+    entry.order = order
     patched++
   }
 }

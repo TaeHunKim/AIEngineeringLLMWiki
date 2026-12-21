@@ -21,6 +21,7 @@
     "lint:wiki": "node scripts/lint-wiki.mjs",
     "verify:site": "node scripts/verify-site.mjs && node scripts/verify-baseline-http.mjs",
     "test:site-redirects": "node scripts/test-legacy-redirects.mjs",
+    "test:content-index": "node scripts/test-content-index-order.mjs",
     "translate:wiki": "node scripts/translate-wiki.mjs",
     "format": "npx prettier . --write",
     "test": "tsx --test",

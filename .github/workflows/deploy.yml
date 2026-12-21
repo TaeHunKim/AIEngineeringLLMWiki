@@ -62,6 +62,9 @@ jobs:
       - name: Patch order into content index
         run: node scripts/patch-content-index.mjs
 
+      - name: Test folder-note order patching
+        run: npm run test:content-index
+
       - name: Generate legacy folder redirects
         run: node scripts/generate-legacy-folder-redirects.mjs
 
