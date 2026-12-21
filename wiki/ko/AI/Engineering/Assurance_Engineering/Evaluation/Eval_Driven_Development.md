@@ -73,12 +73,13 @@ flowchart LR
 
 ## 경계 정리
 
-| 문서                                                                                    | 다루는 것                                              |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [[ko/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]       | 공개 벤치마크의 구성, 지표, 한계                       |
-| **Eval-Driven Development**                                                             | 자기 제품의 케이스로 개발 루프를 운영하는 방법         |
-| [[ko/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]] | 배포 후 프로덕션 실패를 수집해 다시 배포하는 운영 루프 |
-| [[ko/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]              | 에이전트 실행 안에서 검증을 강제하는 Verification Gate |
+| 문서                                                                                                                                                                                                                                                                                      | 다루는 것                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [[ko/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking\|Benchmarking]]                                                                                                                                                                                                         | 공개 벤치마크의 구성, 지표, 한계                                                    |
+| **Eval-Driven Development**                                                                                                                                                                                                                                                               | 자기 제품의 케이스로 개발 루프를 운영하는 방법                                      |
+| [[ko/AI/Engineering/Loop_Engineering/Continuous_Optimization\|Continuous_Optimization]]                                                                                                                                                                                                   | 배포 후 프로덕션 실패를 수집해 다시 배포하는 운영 루프                              |
+| [[ko/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]                                                                                                                                                                                                                | 에이전트 실행 안에서 검증을 강제하는 Verification Gate                              |
+| [[ko/AI/Agentic_Software_Engineering/Implementation_and_Verification/Patch_Verification_and_Test_Quality\|Patch_Verification_and_Test_Quality]] · [[ko/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows\|Code_Review_and_Approval_Workflows]] | 특정 변경의 검증·승인 절차(한 패치를 통과시킬지 판단). 에이전트 버전 비교는 본 문서 |
 
 ## 관련 개념
 

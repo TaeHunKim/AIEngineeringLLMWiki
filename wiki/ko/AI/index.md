@@ -156,32 +156,50 @@ aliases:
 
 ---
 
+## Agentic Software Engineering
+
+AI 에이전트로 소프트웨어 변경을 만들 때 무엇을 맡기고, 무엇으로 검증하며, 누가 책임지는지는 AI Engineering의 시스템 설계와 다른 질문이다. [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] 트랙은 이 질문을 위임, 명세, 구현 검증, 리뷰, 장기 작업, 배포 결과의 일곱 장으로 나누어 다루며, 제품 도구의 설정 동작은 그 트랙의 참조 영역에 따로 모아 두었다.
+
 ## Sources
 
-### AI Engineering from Scratch (강의 시리즈, 2026)
+### 백서
 
-- [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch): Rohit Ghumare 외, 20 Phase 435레슨 오픈소스 커리큘럼. 이번 위키 업데이트에서는 언어모델·에이전트 엔지니어링에 해당하는 Phase 11(LLM Engineering), 13(Tools & Protocols), 14(Agent Engineering), 15(Autonomous Systems), 16(Multi-Agent & Swarms), 17(Infrastructure & Production), 18(Ethics/Safety/Alignment)을 반영. 수학 기초·ML 기본기·컴퓨터 비전·음성 신호처리 등 모델을 처음부터 만들고 학습시키는 저수준 Phase(0-10, 12)는 기존 위키의 Model Engineering보다 더 본질적인 내용이라 제외.
+- [[ko/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (관련 분야: AI Engineering, Agentic Software Engineering): Agent 5단계 분류, 5단계 Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
+- [[ko/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]] (관련 분야: AI Engineering, Agentic Software Engineering): Extensions/Functions/Data Stores 비교, ReAct/CoT/ToT, LangChain quickstart, 멀티에이전트
+- [[ko/AI/sources/Agent_Quality|Agent_Quality]] (관련 분야: AI Engineering, Agentic Software Engineering): Outside-In 프레임워크, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
+- [[ko/AI/sources/Agents_Companion_v2|Agents_Companion_v2]] (관련 분야: AI Engineering, Agentic Software Engineering): AgentOps 계층, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor 패러다임
+- [[ko/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]] (관련 분야: AI Engineering, Agentic Software Engineering): Host/Client/Server 아키텍처, JSON-RPC 2.0, primitives, 보안 위협 5가지
+- [[ko/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]] (관련 분야: AI Engineering, Agentic Software Engineering): 3 Buckets, Session vs Memory 구분, ETL pipeline, Provenance, Memory-as-a-Tool
+- [[ko/AI/sources/Prototype_to_Production|Prototype_to_Production]] (관련 분야: AI Engineering, Agentic Software Engineering): 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 보안 3-layer, Agent Cards
+- [[ko/AI/sources/Kaggle_Vibe_Coding_Day1_The_New_SDLC|Kaggle Vibe Coding Day 1: The New SDLC with Vibe Coding]] (관련 분야: AI Engineering, Agentic Software Engineering)
+- [[ko/AI/sources/Kaggle_Vibe_Coding_Day2_Agent_Tools_and_Interoperability|Kaggle Vibe Coding Day 2: Agent Tools & Interoperability]] (관련 분야: AI Engineering, Agentic Software Engineering)
+- [[ko/AI/sources/Kaggle_Vibe_Coding_Day3_Agent_Skills|Kaggle Vibe Coding Day 3: Agent Skills]] (관련 분야: AI Engineering, Agentic Software Engineering)
+- [[ko/AI/sources/Kaggle_Vibe_Coding_Day4_Security_and_Evaluation|Kaggle Vibe Coding Day 4: Vibe Coding Agent Security and Evaluation]] (관련 분야: AI Engineering, Agentic Software Engineering)
+- [[ko/AI/sources/Kaggle_Vibe_Coding_Day5_Spec_Driven_Development|Kaggle Vibe Coding Day 5: Spec-Driven Production Grade Development]] (관련 분야: AI Engineering, Agentic Software Engineering)
+- [[ko/AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]] (관련 분야: AI Engineering): SecLM 3-layer+PET 어댑터, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 임상 검증 3단계
+- [[ko/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]] (관련 분야: AI Engineering): LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, Vertex AI 8개 기능군, Tool Registry
+- [[ko/AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]] (관련 분야: AI Engineering): Transformer 수식, GPT~DeepSeek-R1 진화, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
+- [[ko/AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]] (관련 분야: AI Engineering): Precision@k/nDCG, Word2Vec~ColPali 진화, LSH/HNSW/ScaNN, Vertex Vector Search
 
-### Agents (구글/캐글 시리즈)
+### 논문
 
-- [[ko/AI/sources/Introduction_to_Agents|Introduction_to_Agents]]: Agent 5단계 분류, 5단계 Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
-- [[ko/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]]: Extensions/Functions/Data Stores 비교, ReAct/CoT/ToT, LangChain quickstart, 멀티에이전트
-- [[ko/AI/sources/Agent_Quality|Agent_Quality]]: Outside-In 프레임워크, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
-- [[ko/AI/sources/Agents_Companion_v2|Agents_Companion_v2]]: AgentOps 계층, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor 패러다임
+- [[ko/AI/sources/Agentic_RAG|Agentic_RAG]] (관련 분야: AI Engineering (메타데이터 없음)): Agentic RAG Survey(2025), Self-RAG(NeurIPS 2023), CRAG 등 핵심 논문 요약
+- [[ko/AI/sources/AI_Assisted_Development_Empirical_Studies|AI-Assisted Development Empirical Studies]] (관련 분야: Agentic Software Engineering)
 
-### 도구 통합 및 컨텍스트
+### 강의
 
-- [[ko/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]: Host/Client/Server 아키텍처, JSON-RPC 2.0, primitives, 보안 위협 5가지
-- [[ko/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]]: 3 Buckets, Session vs Memory 구분, ETL pipeline, Provenance, Memory-as-a-Tool
-- [[ko/AI/sources/Agentic_RAG|Agentic_RAG]]: Agentic RAG Survey(2025), Self-RAG(NeurIPS 2023), CRAG 등 핵심 논문 요약
+- [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch) (관련 분야: AI Engineering (외부 강의, 메타데이터 없음)): Rohit Ghumare 외, 20 Phase 435레슨 오픈소스 커리큘럼. 이번 위키 업데이트에서는 언어모델·에이전트 엔지니어링에 해당하는 Phase 11(LLM Engineering), 13(Tools & Protocols), 14(Agent Engineering), 15(Autonomous Systems), 16(Multi-Agent & Swarms), 17(Infrastructure & Production), 18(Ethics/Safety/Alignment)을 반영. 수학 기초·ML 기본기·컴퓨터 비전·음성 신호처리 등 모델을 처음부터 만들고 학습시키는 저수준 Phase(0-10, 12)는 기존 위키의 Model Engineering보다 더 본질적인 내용이라 제외.
 
-### 임베딩 및 기반 모델
+### 공식 문서·오픈소스 프로젝트
 
-- [[ko/AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]]: Precision@k/nDCG, Word2Vec~ColPali 진화, LSH/HNSW/ScaNN, Vertex Vector Search
-- [[ko/AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]]: Transformer 수식, GPT~DeepSeek-R1 진화, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
+- [[ko/AI/sources/Coding_Agent_Vendor_Docs|Coding Agent Vendor Docs (코딩 에이전트 공식 문서 묶음)]] (관련 분야: Agentic Software Engineering)
+- [[ko/AI/sources/Coding_Agent_Product_Docs|Coding Agent Product Docs (코딩 에이전트 제품 문서 확인 기록)]] (관련 분야: Agentic Software Engineering)
+- [[ko/AI/sources/SDD_Tools_Primary_Docs|SDD Tools Primary Docs]] (관련 분야: Agentic Software Engineering)
 
-### 도메인 특화 및 운영
+### 기술 블로그
 
-- [[ko/AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]]: SecLM 3-layer+PET 어댑터, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 임상 검증 3단계
-- [[ko/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]]: LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, Vertex AI 8개 기능군, Tool Registry
-- [[ko/AI/sources/Prototype_to_Production|Prototype_to_Production]]: 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 보안 3-layer, Agent Cards
+- [[ko/AI/sources/Production_Engineering_Case_Studies|Production Engineering Case Studies]] (관련 분야: Agentic Software Engineering)
+
+### 복합 묶음
+
+- [[ko/AI/sources/Spec_Driven_and_Agentic_Engineering_Literature|Spec-Driven and Agentic Engineering Literature]] (관련 분야: Agentic Software Engineering)

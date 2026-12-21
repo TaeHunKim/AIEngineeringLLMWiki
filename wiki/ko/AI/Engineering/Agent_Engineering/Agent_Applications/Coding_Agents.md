@@ -12,6 +12,8 @@ aliases:
 
 모델 능력이 비슷해진 지금 차별점은 모델보다 **주변 스캐폴딩** — 컨텍스트 파일, 도구 표면, 권한, 검증 루프 — 에 있다. 이 문서는 그 요소를 코딩 도메인 관점에서 묶고, 각 요소의 일반론은 해당 문서에 위임한다.
 
+특정 변경 하나를 spec, 위임, 검증, 리뷰로 운영하는 절차는 [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering 트랙]]에서 다룬다. 이 문서는 도구를 구성하는 요소를 본다.
+
 ## 구성 요소
 
 ### 1. 프로젝트 컨텍스트 파일
@@ -77,6 +79,7 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 | [[ko/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent_Workbench]]                              | Workbench 7가지 표면                                                           |
 | [[ko/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval_Driven_Development]] | 평가 주도 개발                                                                 |
 | [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous_Systems]]       | 권한 모드, 안전 제어, 장기 실행                                                |
+| [[ko/AI/Agentic_Software_Engineering/index\|Agentic Software Engineering]]                              | 특정 변경의 spec·위임·검증·승인 절차                                           |
 | **본 문서**                                                                                             | 코딩 도메인에 특화된 요소(컨텍스트 파일·spec·verify 루프·worktree)의 통합 관점 |
 
 ## AI Engineering에서의 역할
@@ -85,7 +88,7 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 
 ## 관련 개념
 
-[[ko/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[ko/AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] · [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] · [[ko/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[ko/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[ko/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[ko/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
+[[ko/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent_Frameworks]] · [[ko/AI/Engineering/Harness_Engineering/Durable_Execution|Durable_Execution]] · [[ko/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic_Search_and_Code_Retrieval]] · [[ko/AI/Engineering/Harness_Engineering/Agent_Workbench|Agent_Workbench]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous_Systems]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[ko/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[ko/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt_Injection_Defense]] · [[ko/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent_Sandboxes]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background_Agents]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]] · [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]]
 
 ## 출처
 

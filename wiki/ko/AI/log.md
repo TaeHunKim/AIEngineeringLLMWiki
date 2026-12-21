@@ -503,3 +503,10 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - Kaggle 5-Day Vibe Coding Day 1–5 백서 요약 5편과 SDD Tools 1차 자료 노트 추가. 기존 자료 12편에 자료 유형·관련 분야 메타데이터 추가.
 - Spec Kit·OpenSpec은 LLM 없이 init과 샘플 change의 validate·archive를 임시 디렉터리에서 실행해 확인. Kiro는 공식 문서 기준, 직접 미실행.
 - 로컬 번역 모델이 긴 섹션에서 timeout되어 6편의 EN 미러는 수작업으로 작성하고 lint로 대응을 확인.
+
+## [2026-12-21] ingest | Agentic Software Engineering 2차 (2·5·6·7장, Coding_Agent_Tools, 문헌·실증·사례 자료)
+
+- 2·5·6·7장의 허브와 하위 문서, Agentic_TDD·Refactoring·Change_Security 문서, Coding_Agent_Tools 폴더와 제품 페이지 5편, 문헌·실증·사례 자료 노트 5편을 추가했다. 장별 KO·EN 본문은 서브에이전트가 작성했다.
+- 긴 섹션에서 로컬 번역 모델이 timeout되어 EN 미러는 손으로 작성했고, `npm run lint:wiki`로 구조와 링크 대응을 확인했다.
+- 각 페이지와 노트에 1차 출처를 직접 연 범위와 확인하지 못한 항목(gap)을 적었다.
+- 트랙 index의 TOC·분야별 주요 자료, AI index의 Sources 재분류(자료 유형·관련 분야), Engineering index의 자매 트랙 안내를 함께 갱신했다.

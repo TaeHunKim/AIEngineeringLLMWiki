@@ -8,6 +8,8 @@ order: 0
 A comprehensive knowledge base covering the entire lifecycle of designing, building, and operating LLM-based AI systems.
 From pre-training to post-deployment continuous improvement loops, and on to multi-agent organizational design — covering 8 Engineering layers needed in practice.
 
+**Sister track**: The [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] track covers the same agents at the level of a single software change. Where these Engineering layers describe system components, that track covers how a specific change is delegated, verified, and held accountable.
+
 ---
 
 ## Table of Contents

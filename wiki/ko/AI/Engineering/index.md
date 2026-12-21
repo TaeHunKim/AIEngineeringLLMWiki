@@ -10,6 +10,8 @@ aliases:
 LLM 기반 AI 시스템을 설계, 구축, 운영하는 전 과정을 아우르는 지식 체계.  
 Pre-training에서 배포 후 지속 개선 루프, 그리고 멀티에이전트 조직 설계까지, 실무에서 필요한 8개 Engineering 레이어를 다룬다.
 
+**자매 트랙**: [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] 트랙은 같은 에이전트를 소프트웨어 변경 단위로 다룬다. 이 Engineering 레이어가 시스템 구성요소를 설명한다면, 그 트랙은 특정 변경을 어떻게 위임하고 검증하며 책임지는지를 다룬다.
+
 ---
 
 ## 목차

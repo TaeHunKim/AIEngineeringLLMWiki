@@ -10,6 +10,8 @@ A **Coding Agent** reads a codebase, edits files, and runs tests and builds in a
 
 With model capability converging, the differentiator is the **surrounding scaffolding** — context files, tool surface, permissions, verification loop — rather than the model. This document groups those elements from the coding-domain perspective and delegates each element's general theory to the relevant page.
 
+The procedure for running one specific change through spec, delegation, verification, and review is covered in the [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering track]]. This document covers the components that make up the tools.
+
 ## Components
 
 ### 1. Project Context Files
@@ -75,6 +77,7 @@ For details and limitations (contamination, saturation) see [[en/AI/Engineering/
 | [[en/AI/Engineering/Harness_Engineering/Agent_Workbench\|Agent Workbench]]                              | The seven Workbench surfaces                                                             |
 | [[en/AI/Engineering/Assurance_Engineering/Evaluation/Eval_Driven_Development\|Eval-Driven Development]] | Evaluation-driven development                                                            |
 | [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems\|Autonomous Systems]]       | Permission modes, safety controls, long-running execution                                |
+| [[en/AI/Agentic_Software_Engineering/index\|Agentic Software Engineering]]                              | Spec, delegation, verification, and approval for a specific change                       |
 | **This document**                                                                                       | Integrated view of coding-specific elements (context files, spec, verify loop, worktree) |
 
 ## Role in AI Engineering
@@ -83,7 +86,7 @@ Coding agents are the **testbed** of agent engineering. Because objective verifi
 
 ## Related Concepts
 
-[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]] · [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Eval-Driven Development & Agent Workbench]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]]
+[[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] · [[en/AI/Engineering/Harness_Engineering/Durable_Execution|Durable Execution]] · [[en/AI/Engineering/Context_Engineering/Retrieval_Strategies/Agentic_Search_and_Code_Retrieval|Agentic Search & Code Retrieval]] · [[en/AI/Engineering/Harness_Engineering/Agent_Workbench|Eval-Driven Development & Agent Workbench]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Assurance_Engineering/Evaluation/Benchmarking|Benchmarking]] · [[en/AI/Engineering/Assurance_Engineering/Safety/Prompt_Injection_Defense|Prompt Injection Defense]] · [[en/AI/Engineering/Harness_Engineering/Agent_Sandboxes|Agent Sandboxes]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Background_Agents|Background Agents]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Security_Agents|Security_Agents]] · [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]]
 
 ## Sources
 

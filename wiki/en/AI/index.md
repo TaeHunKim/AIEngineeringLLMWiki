@@ -154,32 +154,50 @@ This wiki organizes Engineering knowledge for designing, building, and operating
 
 ---
 
+## Agentic Software Engineering
+
+Deciding what to delegate to an AI agent when it makes a software change, what to verify the result against, and who takes responsibility is a different question from AI system design in AI Engineering. The [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] track covers this question in seven chapters: delegation, specification, implementation and verification, review, long-running work, and delivery outcomes. Product-specific configuration behavior is collected separately in its reference section.
+
 ## Sources
 
-### AI Engineering from Scratch (course series, 2026)
+### Whitepapers
 
-- [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch): An open-source curriculum of 20 phases and 435 lessons by Rohit Ghumare et al. This wiki reflects the phases that correspond to language-model and agent engineering: Phase 11 (LLM Engineering), 13 (Tools & Protocols), 14 (Agent Engineering), 15 (Autonomous Systems), 16 (Multi-Agent & Swarms), 17 (Infrastructure & Production), and 18 (Ethics/Safety/Alignment). The low-level phases on building and training models from scratch (0-10, 12) — math foundations, ML basics, computer vision, speech signal processing — are more fundamental than this wiki's Model Engineering and are excluded.
+- [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]] (Related field: AI Engineering, Agentic Software Engineering): 5-level Agent taxonomy, 5-step Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
+- [[en/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]] (Related field: AI Engineering, Agentic Software Engineering): Extensions/Functions/Data Stores comparison, ReAct/CoT/ToT, LangChain quickstart, multi-agent
+- [[en/AI/sources/Agent_Quality|Agent_Quality]] (Related field: AI Engineering, Agentic Software Engineering): Outside-In framework, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
+- [[en/AI/sources/Agents_Companion_v2|Agents_Companion_v2]] (Related field: AI Engineering, Agentic Software Engineering): AgentOps layers, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor paradigm
+- [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]] (Related field: AI Engineering, Agentic Software Engineering): Host/Client/Server architecture, JSON-RPC 2.0, primitives, 5 security threats
+- [[en/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]] (Related field: AI Engineering, Agentic Software Engineering): 3 Buckets, Session vs Memory distinction, ETL pipeline, Provenance, Memory-as-a-Tool
+- [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]] (Related field: AI Engineering, Agentic Software Engineering): 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 3-layer security, Agent Cards
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day1_The_New_SDLC|Kaggle Vibe Coding Day 1: The New SDLC with Vibe Coding]] (Related field: AI Engineering, Agentic Software Engineering)
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day2_Agent_Tools_and_Interoperability|Kaggle Vibe Coding Day 2: Agent Tools & Interoperability]] (Related field: AI Engineering, Agentic Software Engineering)
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day3_Agent_Skills|Kaggle Vibe Coding Day 3: Agent Skills]] (Related field: AI Engineering, Agentic Software Engineering)
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day4_Security_and_Evaluation|Kaggle Vibe Coding Day 4: Vibe Coding Agent Security and Evaluation]] (Related field: AI Engineering, Agentic Software Engineering)
+- [[en/AI/sources/Kaggle_Vibe_Coding_Day5_Spec_Driven_Development|Kaggle Vibe Coding Day 5: Spec-Driven Production Grade Development]] (Related field: AI Engineering, Agentic Software Engineering)
+- [[en/AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]] (Related field: AI Engineering): SecLM 3-layer + PET adapters, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 3-stage clinical validation
+- [[en/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]] (Related field: AI Engineering): LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, 8 Vertex AI feature groups, Tool Registry
+- [[en/AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]] (Related field: AI Engineering): Transformer equations, GPT~DeepSeek-R1 evolution, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
+- [[en/AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]] (Related field: AI Engineering): Precision@k/nDCG, Word2Vec~ColPali evolution, LSH/HNSW/ScaNN, Vertex Vector Search
 
-### Agents (Google/Kaggle series)
+### Papers
 
-- [[en/AI/sources/Introduction_to_Agents|Introduction_to_Agents]]: 5-level Agent taxonomy, 5-step Problem-Solving, A2A/MCP/AP2, Self-Evolution, Co-Scientist
-- [[en/AI/sources/22365_19_Agents_v8|22365_19_Agents_v8]]: Extensions/Functions/Data Stores comparison, ReAct/CoT/ToT, LangChain quickstart, multi-agent
-- [[en/AI/sources/Agent_Quality|Agent_Quality]]: Outside-In framework, 4 Pillars, 6 trajectory dimensions, Agent Quality Flywheel, ROUGE/BLEU/BERTScore
-- [[en/AI/sources/Agents_Companion_v2|Agents_Companion_v2]]: AgentOps layers, BFCL/τ-bench/PlanBench, 6 trajectory metrics, Contractor paradigm
+- [[en/AI/sources/Agentic_RAG|Agentic_RAG]] (Related field: AI Engineering (no metadata block)): Summaries of key papers including the Agentic RAG Survey (2025), Self-RAG (NeurIPS 2023), and CRAG
+- [[en/AI/sources/AI_Assisted_Development_Empirical_Studies|AI-Assisted Development Empirical Studies]] (Related field: Agentic Software Engineering)
 
-### Tool Integration and Context
+### Courses
 
-- [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]: Host/Client/Server architecture, JSON-RPC 2.0, primitives, 5 security threats
-- [[en/AI/sources/Context_Engineering_Sessions_&_Memory|Context Engineering Sessions & Memory]]: 3 Buckets, Session vs Memory distinction, ETL pipeline, Provenance, Memory-as-a-Tool
-- [[en/AI/sources/Agentic_RAG|Agentic_RAG]]: Summaries of key papers including the Agentic RAG Survey (2025), Self-RAG (NeurIPS 2023), and CRAG
+- [aiengineeringfromscratch.com](https://aiengineeringfromscratch.com/) · [GitHub](https://github.com/rohitg00/ai-engineering-from-scratch) (Related field: AI Engineering (external course, no metadata block)): An open-source curriculum of 20 phases and 435 lessons by Rohit Ghumare et al. This wiki reflects the phases that correspond to language-model and agent engineering: Phase 11 (LLM Engineering), 13 (Tools & Protocols), 14 (Agent Engineering), 15 (Autonomous Systems), 16 (Multi-Agent & Swarms), 17 (Infrastructure & Production), and 18 (Ethics/Safety/Alignment). The low-level phases on building and training models from scratch (0-10, 12) — math foundations, ML basics, computer vision, speech signal processing — are more fundamental than this wiki's Model Engineering and are excluded.
 
-### Embeddings and Foundation Models
+### Official docs and open-source projects
 
-- [[en/AI/sources/whitepaper_emebddings_vectorstores_v2|whitepaper_emebddings_vectorstores_v2]]: Precision@k/nDCG, Word2Vec~ColPali evolution, LSH/HNSW/ScaNN, Vertex Vector Search
-- [[en/AI/sources/whitepaper_Foundational_Large_Language_models_&_text_generation_v2|whitepaper_Foundational_Large_Language_models_&_text_generation_v2]]: Transformer equations, GPT~DeepSeek-R1 evolution, Chinchilla scaling, PEFT/LoRA, FlashAttention/Speculative Decoding
+- [[en/AI/sources/Coding_Agent_Vendor_Docs|Coding Agent Vendor Docs]] (Related field: Agentic Software Engineering)
+- [[en/AI/sources/Coding_Agent_Product_Docs|Coding Agent Product Docs]] (Related field: Agentic Software Engineering)
+- [[en/AI/sources/SDD_Tools_Primary_Docs|SDD Tools Primary Docs]] (Related field: Agentic Software Engineering)
 
-### Domain-Specific and Operations
+### Tech blogs
 
-- [[en/AI/sources/22365_13_Solving_Domain-Specific_problems_using_LLMs_v7|22365_13_Solving_Domain-Specific_problems_using_LLMs_v7]]: SecLM 3-layer + PET adapters, Med-PaLM 2 USMLE 86.5%, Ensemble Refinement, 3-stage clinical validation
-- [[en/AI/sources/22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)|22365_14_Operationalizing_Generative_AI_on_Vertex_AI_v7_(1)]]: LLMOps lifecycle, Prompted Model Component, MLOps vs LLMOps, 8 Vertex AI feature groups, Tool Registry
-- [[en/AI/sources/Prototype_to_Production|Prototype_to_Production]]: 3-pillar AgentOps, 3-phase CI/CD funnel, A2A vs MCP, Observe-Act-Evolve, 3-layer security, Agent Cards
+- [[en/AI/sources/Production_Engineering_Case_Studies|Production Engineering Case Studies]] (Related field: Agentic Software Engineering)
+
+### Mixed bundles
+
+- [[en/AI/sources/Spec_Driven_and_Agentic_Engineering_Literature|Spec-Driven and Agentic Engineering Literature]] (Related field: Agentic Software Engineering)
