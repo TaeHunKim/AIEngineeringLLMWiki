@@ -127,6 +127,28 @@ for (const [slug, entry] of Object.entries(index)) {
   }
 }
 
+// 트랙 지도는 두 언어에서 공용 SVG를 참조하며 배포 서브패스에서도 해결돼야 한다.
+for (const lang of ["ko", "en"]) {
+  const page = join(PUBLIC, lang, "ai/agentic_software_engineering/index.html")
+  if (!existsSync(page)) {
+    fail(`트랙 페이지가 없습니다: ${page}`)
+    continue
+  }
+  const dom = new JSDOM(readFileSync(page, "utf8"))
+  const image = dom.window.document.querySelector(
+    'img[src*="agentic-software-engineering-map.svg"]',
+  )
+  const pageUrl = `https://example.test/AIEngineeringLLMWiki/${lang}/ai/agentic_software_engineering/`
+  const target = image && new URL(image.getAttribute("src"), pageUrl).pathname
+  if (target !== "/AIEngineeringLLMWiki/assets/agentic-software-engineering-map.svg") {
+    fail(`트랙 지도 경로 오류: ${lang} (${target})`)
+  }
+  if (!image?.getAttribute("alt")?.trim()) fail(`트랙 지도 대체 텍스트 누락: ${lang}`)
+}
+if (!existsSync(join(PUBLIC, "assets/agentic-software-engineering-map.svg"))) {
+  fail("트랙 지도 SVG 산출물이 없습니다")
+}
+
 if (errors.length) {
   console.error(`✗ verify-site: ${errors.length}건`)
   for (const e of errors.slice(0, 50)) console.error("  - " + e)

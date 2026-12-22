@@ -23,7 +23,7 @@ Compared to Spec Kit or OpenSpec, the focus is on the division of labor among ro
 ## Excluded Items
 
 - **Tessl**: Although the official documentation (https://docs.tessl.io/) was reviewed, the confirmed content focused on skill, plugin, and factory. It was excluded because the SDD artifact structure and commands could not be identified in the official documentation.
-- **GitHub Copilot's plan·spec mode**: The official documentation URL attempted resulted in a 404 error. The current documentation for this feature remains unverified.
+- **GitHub Copilot Plan mode**: Official documentation describes read-only IDE research and approval of the plan. This establishes a planning workflow, not a dedicated SDD artifact lifecycle. It was not run directly.
 - **Cursor's plan mode**: The attempted URL returned documentation for a different product. It is not used as evidence.
 
 ## Related Concepts
@@ -35,3 +35,4 @@ Compared to Spec Kit or OpenSpec, the focus is on the division of labor among ro
 
 - BMAD-METHOD README (commit 466d3822ba28eeff215d08a52500b2aa4df06cf3)
 - BMAD-METHOD Documentation, How BMad Works (https://docs.bmad-method.org/start/how-bmad-works/)
+- https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode

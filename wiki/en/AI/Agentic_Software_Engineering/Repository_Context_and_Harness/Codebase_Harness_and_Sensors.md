@@ -37,7 +37,7 @@ OpenAI's account describes making the app bootable per git worktree, so each cha
 
 ## Local Hook Bypass and Remote CI
 
-A local pre-commit hook is a sensor that gives fast feedback, but it can be bypassed. According to Git's documentation, `git commit --no-verify` skips the pre-commit and commit-msg hooks [3]. An agent can run the same command, so a local hook cannot be the final judgment. Remote CI holds that role, and the local hook runs the same commands faster. If the two places run different checks, "passes locally, fails in CI" keeps recurring, so both should call the same script (this document's assessment).
+A local pre-commit hook is a sensor that gives fast feedback, but it can be bypassed. According to Git's documentation, `git commit --no-verify` skips the pre-commit and commit-msg hooks [3]. An agent can run the same command, so a local hook cannot be the final judgment. Remote CI provides independent check results, and the local hook runs the same commands faster. To block a merge, configure the PR check as required in branch protection or a ruleset. If the two places run different checks, "passes locally, fails in CI" keeps recurring, so both should call the same script (this document's assessment).
 
 ## Failure Case
 
@@ -60,7 +60,7 @@ Hypothetical example: a sensor placement table.
 | ------------------- | ---------------- | ------------------------------- | --------------------------------------------------- |
 | Right after an edit | Agent hook       | Linter, type check              | The agent fixes it in the same turn                 |
 | Before commit       | Local pre-commit | Fast tests, structural tests    | Commit blocked (can be bypassed with `--no-verify`) |
-| Pull request        | CI               | Full tests, integration checks  | Merge blocked                                       |
+| Pull request        | CI               | Full tests, integration checks  | Merge blocked only when required by policy          |
 | Periodic            | Scheduled job    | Dead code, dependency staleness | Creates a cleanup PR                                |
 
 ## Scope Definition

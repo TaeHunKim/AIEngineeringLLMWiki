@@ -12,6 +12,11 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ## 2026-12-22
 
+### Agentic Software Engineering
+
+- Added a track map to [[en/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]] and aligned the shipping example with merge and permission policies.
+- Clarified research denominators, tool execution boundaries, migration safety, and handoff procedures.
+
 ### AI Engineering
 
 - Added document type and related field metadata to [[en/AI/sources/Agentic_RAG|Agentic RAG sources]] and updated the Sources classification.

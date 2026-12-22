@@ -45,6 +45,8 @@ GitHub Action으로 에이전트를 실행하면 실행 주체, 체크아웃 대
 - **후속 step의 상태 상속.** Codex action 예제는 checkout에 `persist-credentials: false`를 두고, `id-token: write`는 Codex job에만 부여한다. 피드백을 게시하는 job은 `issues: write`와 `pull-requests: write`만 받고, 앞 job의 `final_message` output만 전달받는다 [3]. 앞 step이 남긴 credential과 권한을 뒤 step이 물려받지 않도록 job을 나눈 구조다.
 - **실행 권한 자체.** Codex GitHub Action 문서는 GitHub 호스팅 러너에서 Codex가 넓은 접근 권한을 가지며, 제한하지 않으면 그대로 남는다고 설명한다. 기본 `safety-strategy`는 `drop-sudo`다 [4].
 
+검사 상태는 **통과, 실패, 건너뜀, 미실행**을 구분한다. Action이 권한이나 fork 조건으로 건너뛴 경우 성공 상태만으로 리뷰가 실행됐다고 판단하지 않는다. 필수 보안 검토는 실행 증거를 확인하거나 독립적인 필수 통제를 둔다.
+
 Claude Code의 base action README는 이 action이 신뢰 경계를 스스로 강제하지 않으며, 작업 디렉터리와 프롬프트가 신뢰되는지는 호출자가 책임진다고 명시한다 [5].
 
 ### 5. 권한 규칙은 제품마다 다르다

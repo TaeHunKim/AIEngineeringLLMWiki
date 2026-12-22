@@ -45,6 +45,8 @@ When an agent runs through a GitHub Action, the execution actor, the checkout ta
 - **Inherited state in later steps.** The Codex action example sets `persist-credentials: false` on checkout and grants `id-token: write` only to the Codex job. The job that posts feedback receives only `issues: write` and `pull-requests: write`, and it receives only the `final_message` output of the earlier job [3]. The job split keeps credentials and permissions left by an earlier step from being inherited by a later one.
 - **Permissions of the execution itself.** The Codex GitHub Action documentation says that on GitHub-hosted runners Codex has broad access unless restricted, and that the default `safety-strategy` is `drop-sudo` [4].
 
+Distinguish **passed, failed, skipped, and not run**. A success status alone does not prove a review ran when an action skips an actor or fork. Verify execution evidence or use a separate required control for mandatory security review.
+
 The base action README for Claude Code states that the action does not enforce trust boundaries on its own, and that the caller is responsible for ensuring the working directory and prompt are trusted [5].
 
 ### 5. Permission rules differ by product

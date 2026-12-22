@@ -19,13 +19,13 @@ order: 2
 | 산출 단위 (releases)            | 사용자에게 나간 릴리스 수          | 배포된 결과               | 릴리스 주기 정책의 영향        |
 | 안정성 단위 (DORA instability)  | 변경 실패율, 배포 rework율         | 배포 후 개입이 필요했는지 | 장애 기록 방식 차이            |
 
-Demirer, Musolff, Yang의 NBER 작업 논문은 단위를 바꾸면 결과가 달라진다는 것을 보여준다. 이 논문은 50만 명이 넘는 GitHub 개발자의 AI 사용 텔레메트리를 매칭 event study로 분석했다. 저자들은 자율형 coding agent의 누적 효과가 커밋 240%, 프로젝트 수 80%, 실제 릴리스 30%로 단계마다 줄어든다고 보고하고, 이를 인간 병목에 의한 약한 고리(weak-link) 가설로 해석한다 [2]. 이 수치는 저자들의 추정이다. 본 검증에서는 논문 원문 표를 열지 못했고 RePEc에 실린 초록으로 확인했다.
+Demirer, Musolff, Yang의 NBER 작업 논문은 단위를 바꾸면 결과가 달라진다는 것을 보여준다. 이 논문은 50만 명이 넘는 GitHub 개발자의 AI 사용 텔레메트리를 매칭 event study로 분석했다. 저자들은 자율형 coding agent의 누적 효과가 커밋 240%, 프로젝트 수 80%, 실제 릴리스 30%로 단계마다 줄어든다고 보고하고, 이를 인간 병목에 의한 약한 고리(weak-link) 가설로 해석한다 [2]. 이 수치는 저자들의 추정이다. 공식 초록으로 확인한 관찰 연구이며 이 수치만으로 인간 병목의 인과관계를 확정할 수 없다.
 
 ### 2. 개별 연구가 답하는 질문
 
 **METR (2025, 2026).** 2025년 7월의 연구(arXiv:2507.09089)는 경험 많은 오픈소스 개발자 16명이 실제 issue 246개를 수행하는 과정을, AI 허용과 금지를 무작위로 배정해 측정했다. AI 허용 시 완료 시간이 19% 길었다(신뢰구간 +2%~+39%). 개발자들은 AI가 24% 빨라질 것이라 예상했고, 경험 후에도 약 20% 빨라졌다고 믿었다 [3]. 2026-02-24 후속 글에서 METR은 2025년 8월부터 새 실험을 시작했다고 밝혔다. 원래 참가자 일부의 추정은 -18%(구간 -38%~+9%), 신규 참가자는 -4%(구간 -15%~+9%)였다. METR은 AI 없이 일하지 않겠다며 떠난 참가자, 과제 선택 편향, 여러 에이전트를 동시에 쓸 때의 시간 측정 문제 때문에 이 데이터가 "매우 약한 근거"라고 밝혔다 [4]. 두 연구를 같은 질문의 시점 비교로 읽을 수 없다. 2025년 결과를 "AI는 개발자를 늦춘다"로, 2026년 추정을 "AI가 빨라졌다"로 확정하는 것은 모두 근거가 부족하다.
 
-**Cui 외 (Management Science).** Microsoft와 Accenture 등의 현장 실험 세 건을 합쳐 개발자 4,867명을 분석했고, AI 도구 사용 집단의 완료 과제 수가 26.08% 증가했다(표준오차 10.3%)고 보고한다 [5]. 이 값은 "완료 과제 수"라는 활동 단위이며 issue당 시간이 아니다. 실험 현장이 기업 내부 업무라 외부 타당성에는 한계가 있다. 본 검증에서 이 논문의 DOI 페이지와 PDF 본문은 열지 못했고, 수치는 Microsoft Research 페이지와 MIT 초안의 검색 발췌로만 확인했다.
+**Cui 외 (Management Science).** Microsoft와 Accenture 등의 현장 실험 세 건을 합쳐 개발자 4,867명을 분석했고, 도구 사용으로 주간 완료 PR 수가 26.08% 증가했다(표준오차 10.3%)는 도구변수 추정치를 보고한다 [5]. 이 값은 "완료 과제 수"라는 활동 단위이며 issue당 시간이 아니다. 실험 현장이 기업 내부 업무라 외부 타당성에는 한계가 있다. 무작위로 배정된 도구 접근을 도구 사용의 도구변수로 사용한 추정이므로 전체 개발자에 대한 효과와 같다고 단정할 수 없다. 출판사 초록과 저자 원고를 확인했다.
 
 **DORA 2025.** DORA는 2025년 보고서에서 AI를 조직의 기존 강점과 약점을 키우는 "증폭기(amplifier)"로 요약한다 [7]. 본 검증에서는 보고서 랜딩 페이지만 열었고 본문 PDF는 확인하지 못했다. 지표 정의는 DORA 가이드를 기준으로 한다 [6].
 
@@ -40,13 +40,13 @@ DORA는 소프트웨어 전달 성과를 다섯 지표로 나눈다 [6].
 
 ### 4. 같은 이름, 다른 지표: rework rate
 
-Spotify의 2026-09-16 글은 자체 rework rate를 재정의했다. 이 지표는 변경된 코드의 나이를 가중하여, 새 작업과 오래된 코드의 재작업을 구분하려는 시도다. 글은 churn(삭제량 대비 추가량)과 구분하여 설명한다 [1]. DORA의 deployment rework rate와는 분자와 분모가 다르다. "rework rate에 변화가 없다"는 주장을 인용할 때는 어느 정의인지를 반드시 밝힌다. 이름이 같은 두 값을 비교하면 잘못된 결론이 나온다.
+Spotify의 2026-09-16 글은 자체 rework rate를 재정의했다. 이 지표는 변경된 코드의 나이를 가중하여, 새 작업과 오래된 코드의 재작업을 구분하려는 시도다. 글은 churn(추가량 대비 삭제량)과 구분하여 설명한다 [1]. DORA의 deployment rework rate와는 분자와 분모가 다르다. "rework rate에 변화가 없다"는 주장을 인용할 때는 어느 정의인지를 반드시 밝힌다. 이름이 같은 두 값을 비교하면 잘못된 결론이 나온다.
 
 Spotify의 2026-06-03 글은 자체 수치로 PR 빈도 76% 증가, 주 1회 이상 AI 도구를 쓰는 엔지니어 99% 이상, 94%가 생산성 향상을 보고했다고 밝힌다 [8]. 이 값들은 회사의 자체 집계와 응답이며, 대조군이나 측정 설계가 공개되지 않았다. 따라서 생산성의 증거가 아니라 활동 단위의 관측으로만 읽는다.
 
 ### 5. 측정 설계: 분모에 실패와 중단을 넣는다
 
-- 완료된 작업만 세면 생산성이 과대평가된다. 시도, 중단, 포기, 그리고 AI 없이 일하지 않겠다며 떠난 참가자를 분모에 넣어야 한다. METR 2026 글은 설문 응답자의 30%~50%가 AI 없이 하기 싫어서 일부 과제를 제출하지 않았다고 답했다고 보고했다 [4]. 이는 선택 편향의 직접 증거다.
+- 완료된 작업만 세면 생산성이 과대평가된다. 모집·배정 전 제외와 배정 후 미착수, 중단, 결측을 별도로 기록해야 한다. 관측되지 않은 결과를 임의로 완료 시간에 넣지 말고 사전에 정한 분석 규칙을 밝힌다. METR 2026 글은 설문 응답자의 30%~50%가 AI 없이 하기 싫어서 일부 과제를 제출하지 않았다고 답했다고 보고했다 [4]. 이는 선택 편향의 직접 증거다.
 - 과제를 사전에 등록하고 AI 허용과 금지를 무작위로 배정하는 설계는 METR이 사용한 방법이다 [3][4].
 - 결과 단위(issue, PR, release)를 따로 보고하고, 하나의 "생산성" 숫자로 합치지 않는다.
 
@@ -75,7 +75,9 @@ Spotify의 2026-06-03 글은 자체 수치로 PR 빈도 76% 증가, 주 1회 이
 ## 측정 설계 (가상)
 
 - 결과 단위: issue 완료 시간 / 주간 merged PR 수 / 분기 release 수 (각각 따로 보고)
-- 분모: 시작한 모든 과제 (완료 N, 중단 M, 포기 K 포함)
+- 모집·배정 전: 적격 과제와 제외·미제출 사유를 기록
+- 배정 후: 각 집단의 미착수, 완료, 중단, 결측을 별도 보고
+- 완료 시간: 관측된 완료 건의 범위를 밝히고 결측 처리 규칙을 사전 등록
 - 배정: 과제 사전 등록 후 AI 허용/금지 무작위 배정
 - rework rate: 정의를 명시 (DORA deployment rework rate와 혼용 금지)
 - 리뷰 시간: PR 리뷰 소요 시간을 생성 시간과 분리해 측정
@@ -98,10 +100,10 @@ Spotify의 2026-06-03 글은 자체 수치로 PR 빈도 76% 증가, 주 1회 이
 ## 출처
 
 - [1] Spotify Engineering (Tyson Singer), "AI Changed How Spotify Builds. What We Learned (and Fixed) About Quality at Higher Velocity", 2026-09-16 — https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity (확인일 2026-12-21)
-- [2] Demirer, Musolff, Yang, "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools", NBER Working Paper 35275, 2026 — https://www.nber.org/papers/w35275 (메타데이터), https://ideas.repec.org/p/nbr/nberwo/35275.html (초록) (확인일 2026-12-21)
+- [2] Demirer, Musolff, Yang, "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools", NBER Working Paper 35275, 2026 — https://www.nber.org/papers/w35275 (공식 초록), https://ideas.repec.org/p/nbr/nberwo/35275.html (초록) (확인일 2026-12-21)
 - [3] Becker, Rush, Barnes, Rein, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", arXiv:2507.09089, 2025-07-10 — https://arxiv.org/abs/2507.09089 ; https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ (확인일 2026-12-21)
 - [4] METR, "We are Changing our Developer Productivity Experiment Design", 2026-02-24 — https://metr.org/blog/2026-02-24-uplift-update/ (확인일 2026-12-21)
-- [5] Cui, Demirer, Jaffe, Musolff, Peng, Salz, "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers", Management Science, DOI 10.1287/mnsc.2025.00535 — https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535 (URL만 확인, 본문 미열람; 수치는 검색 발췌 https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf 기준) (확인일 2026-12-21)
+- [5] Cui, Demirer, Jaffe, Musolff, Peng, Salz, "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers", Management Science, DOI 10.1287/mnsc.2025.00535 — https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535 (출판사 초록과 저자 원고 https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf 확인) (확인일 2026-12-21)
 - [6] DORA, "DORA's software delivery performance metrics" — https://dora.dev/guides/dora-metrics/ (확인일 2026-12-21)
 - [7] DORA, "2025 DORA State of AI-assisted Software Development" (랜딩 페이지만 확인) — https://dora.dev/research/2025/dora-report/ (확인일 2026-12-21)
 - [8] Spotify Engineering, "Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents at Spotify", 2026-06-03 — https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint (확인일 2026-12-21)

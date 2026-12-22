@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic Software Engineering: a change from intent to outcome</title>
+  <desc id="desc">Five stages form a feedback loop, supported by repository context and coordinated long-running work. Human approval precedes merge.</desc>
+  <rect width="1000" height="1120" rx="24" fill="#f8fafb"/>
+  <text x="500" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="35" fill="#183647">Agentic Software Engineering</text>
+  <text x="500" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#425c6a">One software change, from intent to evidence and outcomes</text>
+
+  <g font-family="Arial, sans-serif" fill="#183647">
+    <rect x="90" y="145" width="820" height="102" rx="18" fill="#f6dfc6" stroke="#b66a25" stroke-width="3"/>
+    <circle cx="137" cy="196" r="25" fill="#b66a25"/><text x="137" y="204" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">1</text>
+    <text x="185" y="190" font-size="32" font-weight="700">Issue &amp; Delegation</text><text x="185" y="220" font-size="23">Scope, permissions, stop conditions</text>
+
+    <path d="M500 249v26" stroke="#526e7d" stroke-width="4"/><path d="M490 266l10 12 10-12" fill="none" stroke="#526e7d" stroke-width="4"/>
+    <rect x="90" y="280" width="820" height="102" rx="18" fill="#e2efdc" stroke="#638456" stroke-width="3"/>
+    <circle cx="137" cy="331" r="25" fill="#638456"/><text x="137" y="339" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">3</text>
+    <text x="185" y="325" font-size="32" font-weight="700">Spec &amp; Architecture</text><text x="185" y="355" font-size="23">Expected behavior, constraints, decisions</text>
+
+    <path d="M500 384v26" stroke="#526e7d" stroke-width="4"/><path d="M490 401l10 12 10-12" fill="none" stroke="#526e7d" stroke-width="4"/>
+    <rect x="90" y="415" width="820" height="102" rx="18" fill="#d8eaf1" stroke="#39728c" stroke-width="3"/>
+    <circle cx="137" cy="466" r="25" fill="#39728c"/><text x="137" y="474" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">4</text>
+    <text x="185" y="460" font-size="32" font-weight="700">Implement &amp; Verify</text><text x="185" y="490" font-size="23">Reproduce, change, test, record evidence</text>
+
+    <path d="M500 519v26" stroke="#526e7d" stroke-width="4"/><path d="M490 536l10 12 10-12" fill="none" stroke="#526e7d" stroke-width="4"/>
+    <rect x="90" y="550" width="820" height="102" rx="18" fill="#f8e1dd" stroke="#ae665b" stroke-width="3"/>
+    <circle cx="137" cy="601" r="25" fill="#ae665b"/><text x="137" y="609" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">5</text>
+    <text x="185" y="595" font-size="32" font-weight="700">Review &amp; Merge</text><text x="185" y="625" font-size="23">Human approval, integrated checks, controlled merge</text>
+
+    <path d="M500 654v26" stroke="#526e7d" stroke-width="4"/><path d="M490 671l10 12 10-12" fill="none" stroke="#526e7d" stroke-width="4"/>
+    <rect x="90" y="685" width="820" height="102" rx="18" fill="#eee4f4" stroke="#846397" stroke-width="3"/>
+    <circle cx="137" cy="736" r="25" fill="#846397"/><text x="137" y="744" text-anchor="middle" fill="#fff" font-weight="700" font-size="22">7</text>
+    <text x="185" y="730" font-size="32" font-weight="700">Delivery &amp; Outcomes</text><text x="185" y="760" font-size="23">Release, observe, learn, improve</text>
+
+    <path d="M70 736H45V196h20" fill="none" stroke="#526e7d" stroke-width="4" stroke-dasharray="8 7"/>
+    <path d="M56 186l12 10-12 10" fill="none" stroke="#526e7d" stroke-width="4"/>
+    <text x="500" y="831" text-anchor="middle" font-size="18" fill="#425c6a">Outcomes inform the next issue and specification</text>
+
+    <rect x="90" y="866" width="820" height="84" rx="16" fill="#e2eeee" stroke="#54827d" stroke-width="3"/>
+    <circle cx="137" cy="908" r="24" fill="#54827d"/><text x="137" y="916" text-anchor="middle" fill="#fff" font-weight="700" font-size="21">2</text>
+    <text x="185" y="903" font-size="29" font-weight="700">Repository Context &amp; Harness</text><text x="185" y="929" font-size="21">Instructions, permissions and sensors support every stage</text>
+
+    <rect x="90" y="968" width="820" height="84" rx="16" fill="#f2ebd7" stroke="#978146" stroke-width="3"/>
+    <circle cx="137" cy="1010" r="24" fill="#978146"/><text x="137" y="1018" text-anchor="middle" fill="#fff" font-weight="700" font-size="21">6</text>
+    <text x="185" y="1005" font-size="29" font-weight="700">Long-Running &amp; Parallel Work</text><text x="185" y="1031" font-size="21">Handoffs and integration coordinate work across stages</text>
+  </g>
+  <text x="500" y="1090" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#425c6a">Numbers refer to the seven chapters, not a rigid execution order.</text>
+</svg>

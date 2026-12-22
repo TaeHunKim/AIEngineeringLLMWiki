@@ -46,7 +46,7 @@ openspec/
 - `tasks.md`: Checkbox tasks. Official documentation suggests describing how each task will be verified, and placing necessary tests and documentation within that task group.
 - `.openspec.yaml`: Optional metadata. Use keys such as `skip_specs: true` (to specify that the change has no delta) and `retire_capabilities`.
 
-Note that official documentation explains the dependency relationship of proposal → specs → design → tasks, but does not enforce a specific writing order.
+Note that official documentation explains the dependency relationship of proposal → {specs, design} → tasks, but does not enforce a specific writing order.
 
 ## Delta Section
 
@@ -133,3 +133,4 @@ All `.claude/skills/` entries were symbolic links to directories under `.agents/
 ## Sources
 
 - OpenSpec repository README, docs/concepts.md, docs/commands.md, docs/cli.md (commit b63cc4fb9a9c57b3685d2189113107eefca8ffcb)
+- https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/schemas/spec-driven/schema.yaml

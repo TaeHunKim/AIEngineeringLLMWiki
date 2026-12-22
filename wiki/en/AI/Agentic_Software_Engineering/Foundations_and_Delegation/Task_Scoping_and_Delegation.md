@@ -33,7 +33,7 @@ Done when:   50,000 won case failed before modification, passed after modificati
 
 Delegation cards include three additional elements.
 
-- **Permissions**: Specify whether to allow read, file edit, shell command, network, and remote push individually. Do not set to "Allow All." Since the implementation of permission modes varies by product, use the general principles of [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] as a standard.
+- **Permissions**: Specify whether to allow read, file edit, shell command, network, and remote push individually. Do not set to "Allow All." The card is a request, not enforcement: apply restrictions to the sandbox, tool policies, and credentials too. Since the implementation of permission modes varies by product, use the general principles of [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Autonomous_Systems|Autonomous Systems]] as a standard.
 - **Budget**: Number of attempts, time, and token limits. The numbers are example values determined by the team. For example, stop if the same test fails twice.
 - **Termination Conditions**: When files outside the specification must be modified, when data deletion or migration is required, when an external payment system must be called, or when the budget limit is reached. Request a report on what was verified and what was blocked upon termination.
 

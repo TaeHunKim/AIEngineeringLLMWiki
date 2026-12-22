@@ -40,7 +40,7 @@ Aider, Cline, OpenHands, GitHub Copilot coding agent를 같은 여덟 축으로 
 
 - **Cline Auto Approve**: 도구 호출마다 평가한다. 설정 범주는 프로젝트 파일 읽기·편집, 작업공간 밖 파일 읽기·편집(기본 토글이 켜져 있어야 동작), 안전한 명령 실행, 모든 명령 실행(기본 토글 필요), 브라우저, MCP다. 문서는 고정된 허용 목록이 없다고 밝힌다. 명령이 승인을 요구하는지는 **모델이 명령과 인자를 보고 `requires_approval` 플래그를 붙여 정한다**. 문서의 명령 예시는 예시일 뿐 보장이 아니다.
 - **Cline YOLO 모드**: 승인 없이 대부분의 작업을 실행하는 모드로, 위험과 모범 사례를 별도 절로 설명한다. 세부 기본값은 원문을 참조한다.
-- **OpenHands**: 샌드박스는 Docker 컨테이너다. Agent Canvas의 대화별 Docker 모드에서는 Canvas와 외부 Agent Server가 호스트에 남고, **각 대화가 별도의 하드닝된 Agent Server 컨테이너**에서 돈다. 워크스페이스와 영속 디렉터리는 bind mount된다. 설정은 `OH_CONVERSATION_RUNTIME=docker`와 `OH_CONVERSATION_IMAGE`다. 별도 문서인 Docker Sandbox 페이지는 "legacy documentation"이라는 경고가 붙어 있으며, 그 페이지는 Docker 샌드박스를 기본 권장 옵션이라고 설명한다.
+- **OpenHands**: 샌드박스는 Docker 컨테이너다. Agent Canvas의 대화별 Docker 모드에서는 Canvas와 외부 Agent Server가 호스트에 남고, **각 대화가 별도의 하드닝된 Agent Server 컨테이너**에서 돈다. 워크스페이스와 영속 디렉터리는 bind mount된다. 설정은 `OH_CONVERSATION_RUNTIME=docker`와 `OH_CONVERSATION_IMAGE`다. 활성 backend가 Docker를 제공하지 않으면 저장된 기본값이 local로 fallback할 수 있으므로 실제 실행 환경을 확인한다. 별도 문서인 Docker Sandbox 페이지는 "legacy documentation"이라는 경고가 붙어 있으며, 그 페이지는 Docker 샌드박스를 기본 권장 옵션이라고 설명한다.
 - **Copilot coding agent**: agent는 `git push`를 포함한 Git 명령을 직접 실행할 수 없다고 문서에 적혀 있다. 보호 규칙에 따라 PR에 대한 승인과 merge는 사람이 한다(6장과 8장).
 - **Aider**: 권한 모델은 이 조사에서 읽지 않았다(미확인).
 

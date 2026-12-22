@@ -84,7 +84,7 @@ Antigravity는 데스크톱 앱, IDE 확장, 터미널 CLI(`agy`), 클라우드 
 - 업무 계정은 관리자가 Gemini Admin Console에서 `Hosted remote agents`를 켜야 하며 기본값은 꺼짐이다. 업무 계정에서는 GitHub 저장소 연결과 OAuth 마켓플레이스 플러그인이 Remote Agents에서 제공되지 않는다고 적혀 있다.
 - 비밀 값: `Network secrets`는 원격 환경 안에서 보이지 않고, 프록시가 허용된 호스트로 가는 HTTP 요청에만 붙인다(Bearer, 커스텀 헤더, Basic, cookie, query). `Environment variables`는 원격 셸에서 그대로 읽힌다. 문서는 API 키에는 Network secrets를 쓰고, `.agents/environment.json`이나 setup 스크립트에 비밀을 하드코딩하지 말라고 권한다. CLI에서는 `/credentials`로 관리한다.
 - 원격 권한 기본값은 `Always proceed (Turbo)`다. 원격에서는 Auto 프리셋을 아직 지원하지 않는다.
-- Headless: `agy -p`(또는 `--print`, `--prompt`)로 프롬프트 하나를 실행하고 종료한다. 응답은 stdout, 진단은 stderr로 나간다. 캐시된 인증을 쓰므로 먼저 대화형으로 인증해야 하며, 터미널이 없는 CI에서 인증이 없으면 멈추지 않고 인증 오류로 끝난다. 헤드리스 모드의 권한 처리 방식은 미확인.
+- Headless: `agy -p`(또는 `--print`, `--prompt`)로 프롬프트 하나를 실행하고 종료한다. 응답은 stdout, 진단은 stderr로 나간다. 캐시된 인증을 쓰므로 먼저 대화형으로 인증해야 하며, 터미널이 없는 CI에서 인증이 없으면 멈추지 않고 인증 오류로 끝난다. 헤드리스 실행에서 승인을 받을 수 없는 작업은 soft denial로 거부되고 실행은 계속될 수 있다. stderr의 거부와 실제 산출물을 확인해야 하며 종료 코드 0을 요청한 작업의 완료로 간주하지 않는다.
 - Jules 이관: 문서에 따르면 Jules는 2026-11-11 이후 읽기 전용이고 2026-12-31에 종료될 예정이다. 자동 가져오기 도구는 없으며, 공식 export 스크립트로 데이터를 저장한 뒤 Remote Agents에서 프로젝트를 다시 설정하도록 안내한다.
 
 ## 7. 검증 · 리뷰 기능

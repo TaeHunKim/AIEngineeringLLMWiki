@@ -46,7 +46,7 @@ openspec/
 - `tasks.md`: 체크박스 작업. 공식 문서는 각 작업을 어떻게 검증할지 적고, 필요한 테스트와 문서는 그 작업 묶음 안에 넣으라고 권한다.
 - `.openspec.yaml`: 선택 메타데이터. `skip_specs: true`(delta가 없는 변경임을 명시), `retire_capabilities` 같은 키를 둔다.
 
-공식 문서는 proposal → specs → design → tasks의 의존 관계를 설명하지만, 작성 순서를 강제하지는 않는다고 적는다.
+공식 문서는 proposal → {specs, design} → tasks의 의존 관계를 설명하지만, 작성 순서를 강제하지는 않는다고 적는다.
 
 ## Delta 섹션
 
@@ -133,3 +133,4 @@ openspec/specs/.gitkeep
 ## 출처
 
 - OpenSpec 저장소 README, docs/concepts.md, docs/commands.md, docs/cli.md (commit b63cc4fb9a9c57b3685d2189113107eefca8ffcb)
+- https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/schemas/spec-driven/schema.yaml

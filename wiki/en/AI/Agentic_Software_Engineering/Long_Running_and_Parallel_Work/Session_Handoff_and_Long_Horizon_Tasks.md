@@ -55,7 +55,7 @@ Hypothetical example. An agent verifies two of three features, writes "I have im
 
 ### 2. Stale Progress Log
 
-Hypothetical example. The progress log describes the state from three days ago, and in the meantime someone else changed the same API and merged it into main. The next session trusts the log and fixes parts that have already changed. This is why the resume procedure reads git log before the progress log.
+Hypothetical example. The progress log describes the state from three days ago, and in the meantime someone else changed the same API and merged it into main. The next session trusts the log and fixes parts that have already changed. Do not trust the log alone: reconcile it against the checkout, base, HEAD, and upstream history.
 
 ### 3. Counterexample: A Task That Finishes in One Session
 
@@ -74,7 +74,9 @@ progress.txt (hypothetical example)
 [Session 2] 2026-12-20
 - Done: F-02 fix CSV header order. Test export_header_order passes. commit a1b2c3
 - Remaining: F-03 fix amount to two decimal places. Test fails (rounding boundary)
-- Known defect: an empty payment history produces an empty file without a header. Reproduction steps below
+- Base: main@7f3e9a0; HEAD: a1b2c3; compare upstream when resuming
+- Known defect: an empty payment history produces an empty file without a header
+- Reproduce: pytest tests/export/test_empty.py — fails because the header is missing (hypothetical)
 - Next session start: run init.sh → rerun 1 export test → begin at F-03
 ```
 

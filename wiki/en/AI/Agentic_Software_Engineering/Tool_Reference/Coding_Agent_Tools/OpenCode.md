@@ -24,6 +24,8 @@ Checked on 2026-12-22.
 
 All documents were read on 2026-12-22. The docs state no product version.
 
+The CLI reference documents an `opencode run --standalone` non-interactive GitHub Actions example.
+
 Execution: OpenCode was not installed or run. Only documentation pages were read over HTTP. The `https://opencode.ai/docs/v2/` path returned 404, so the V2 index was confirmed from the `/docs/` home page.
 
 ## 1. Instruction Files and Discovery Scope
@@ -86,7 +88,7 @@ Execution: OpenCode was not installed or run. Only documentation pages were read
 
 ## 8. Known Limits
 
-- V1 fields are not used in V2: `permission` becomes `permissions`, `bash` becomes `shell`, and `task` becomes `subagent`. Legacy fields such as `temperature`, `top_p`, `prompt`, `tools`, `disable`, and `maxSteps` are not used in new V2 agent configuration.
+- Supported V1 configuration remains compatible in V2. For new V2 configuration, use native field names: `permission` becomes `permissions`, `bash` becomes `shell`, and `task` becomes `subagent`. Legacy fields such as `temperature`, `top_p`, `prompt`, `tools`, `disable`, and `maxSteps` are not used in new V2 agent configuration.
 - Agent `request` header and body overlays: the V2 session runner preserves them but does not yet send them with model requests. Set active request options on the provider, model, or variant.
 - `doom_loop` and `lsp` are not V2 core permission actions. V2 has no built-in `scout` agent.
 - Edits to nested `AGENTS.md` files are not detected automatically during a session.
@@ -109,3 +111,5 @@ Execution: OpenCode was not installed or run. Only documentation pages were read
 - https://opencode.ai/docs/skills/
 - https://opencode.ai/docs/plugins/
 - https://opencode.ai/docs/mcp-servers/
+- https://opencode.ai/docs/migrate-v1/
+- https://opencode.ai/docs/cli/commands/

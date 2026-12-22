@@ -14,6 +14,11 @@ aliases:
 
 ## 2026-12-22
 
+### Agentic Software Engineering
+
+- [[ko/AI/Agentic_Software_Engineering/index|Agentic Software Engineering]]에 변경의 위임부터 배포 후 개선까지 보여주는 트랙 지도를 추가하고, 배송비 예제와 병합·권한 기준을 정리했다.
+- 테스트 연구의 분모, 도구별 실행 경계, 마이그레이션과 인수인계 절차를 보강했다.
+
 ### AI Engineering
 
 - [[ko/AI/sources/Agentic_RAG|Agentic RAG 자료]]에 자료 유형과 관련 분야를 추가하고 Sources 분류를 정리했다.

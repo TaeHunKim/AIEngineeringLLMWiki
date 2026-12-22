@@ -13,6 +13,12 @@ Agentic Software Engineering 트랙은 **소프트웨어 변경을 만드는 과
 
 처음 읽는다면 [[ko/AI/Agentic_Software_Engineering/A_First_Change_End_to_End|A First Change, End to End]]에서 작은 버그 한 건을 이슈부터 배포 후 확인까지 따라가 보는 것이 장 구성을 가장 빨리 이해하는 방법이다.
 
+## 트랙 지도
+
+<img src="assets/agentic-software-engineering-map.svg" alt="위임부터 명세, 구현·검증, 사람의 리뷰와 병합, 배포 및 개선까지 이어지는 흐름과 이를 뒷받침하는 저장소 환경·병렬 작업">
+
+한 변경의 흐름을 중심으로 저장소 환경과 장기·병렬 작업이 각 단계를 지원한다. 번호는 장 번호이며 반드시 고정된 실행 순서는 아니다.
+
 ## 용어 정리
 
 아래 세 용어는 표준 정의가 아니라 이 트랙이 문서 전체에서 쓰는 **편집상 작업 정의(editorial working definition)**다.

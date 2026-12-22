@@ -36,6 +36,8 @@ A merge tool reporting no conflict does not mean the meaning is correct. Hypothe
 - **Integration owner**: Assign one party (one person or one session) to decide the merge order and resolve conflicts. When each agent pulls, merges, and pushes to main directly, merge conflicts occur often and coordination cost grows, as in Anthropic's experiment [2].
 - **Re-verification**: A verification is valid only for the base it was run against. If the target base has changed, run the integration tests again on the latest base.
 
+Worktrees isolate files and branches, not shell permissions or network access. Configure those boundaries separately in the execution environment.
+
 ### 5. Limiting Concurrent Reviews
 
 Parallel generation enlarges the review queue. Decide how many PRs a reviewer can examine at once, and stop creating new tasks when that number is reached. The appropriate number depends on the team's review capacity, so this document does not recommend a specific figure. The review process itself is covered in [[en/AI/Agentic_Software_Engineering/Review_Security_and_Merge/Code_Review_and_Approval_Workflows|Code_Review_and_Approval_Workflows]].
@@ -75,7 +77,8 @@ base: main @ 7f3e9a0 (verified 2026-12-20 18:00)
 2. feature/settlement       depends on contract 1              owner: session B (starts after 1 is merged)
 3. feature/invoice-export   independent. No file overlap with 2 owner: session C
 Integration owner: session D (decides merge order, resolves conflicts, runs final tests)
-Re-verification after merge: full test suite on latest main + contract tests
+Before merge: full suite and contract tests on candidate integrated with latest base
+After merge: separately observe deployment and production
 Concurrent review limit: 2 PRs (hypothetical value)
 ```
 

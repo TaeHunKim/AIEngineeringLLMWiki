@@ -42,14 +42,15 @@ A PR that changes test files is not merged without a stated reason. Enforce this
 
 ### 4. Failure classification
 
-Classify each post-fix failure into one of four categories. Decide the category by comparing against the baseline run from before the change. Recording only "it failed" without a baseline makes it easy for the agent to blame the environment arbitrarily.
+Classify each post-fix failure using the following categories. Decide the category by comparing against the baseline run from before the change. Recording only "it failed" without a baseline makes it easy for the agent to blame the environment arbitrarily.
 
-| Category             | Definition                               | Next action                                       |
-| -------------------- | ---------------------------------------- | ------------------------------------------------- |
-| Reproduction failure | The original symptom does not reproduce  | Fix the reproduction procedure; hold code changes |
-| Environment failure  | Dependency, timezone, or fixture problem | Pin the environment and rerun                     |
-| Pre-existing failure | Also fails on the pre-change baseline    | Separate from scope; record as a separate issue   |
-| New regression       | Passes before the change, fails after    | Trace the causal change; revert or narrow it      |
+| Category                   | Definition                                  | Next action                                       |
+| -------------------------- | ------------------------------------------- | ------------------------------------------------- |
+| Reproduction failure       | The original symptom does not reproduce     | Fix the reproduction procedure; hold code changes |
+| Environment failure        | Dependency, timezone, or fixture problem    | Pin the environment and rerun                     |
+| Target defect persists     | Reproduction test still fails after the fix | Revisit the hypothesis and change scope           |
+| Unrelated existing failure | Separate failure present before the change  | Record separately and exclude from scope          |
+| New regression             | Passes before the change, fails after       | Trace the causal change; revert or narrow it      |
 
 ### 5. Stop or narrow when the hypothesis collapses
 
@@ -69,7 +70,7 @@ In this repository, the alias pipe in a wikilink inside a Markdown table cell mu
 | -------------------------------------------------------------------------------------- | -------------------------------------- |
 | [[en/AI/Engineering/Harness_Engineering/Permissions_and_Hooks\|Permissions and Hooks]] | Escape the alias pipe in a table cell. |
 
-Recording a rule in instructions is different from enforcing it. The L1 check in `npm run lint:wiki` reports unescaped table wikilinks. After changing a document, run the command, inspect any failure, apply the correct escape, and run it again. The precise scope of the check is defined by `scripts/lint-wiki.mjs`.
+Recording a rule in instructions is different from enforcing it. The L1 check in `npm run lint:wiki` reports unescaped table wikilinks. After changing a document, run the command, confirm the check fails before the fix, apply the correct escape, and run it again. The precise scope of the check is defined by `scripts/lint-wiki.mjs`.
 
 ## Failure Cases and Counterexamples
 

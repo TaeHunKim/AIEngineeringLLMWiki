@@ -11,23 +11,25 @@ When an agent starts a task, it reads the repository's instruction files and act
 
 ## Layering Principles
 
-The location of an instruction file determines its scope. The AGENTS.md format site explains that an agent reads the AGENTS.md closest to the file it is editing, and that the closest file takes precedence. Direct user prompts override all instruction files [1]. Based on this, split as follows.
+Instruction file locations are a design clue. The AGENTS.md format site describes nearest-file precedence [1], but discovery, loading and conflict resolution vary by runtime. User instructions do not override system policy or enforced permissions. Verify the product behavior before applying the following layout.
 
 - **Root**: what is common to the whole repository. Install, build, and test commands; commit conventions; security prohibitions.
 - **Package or module**: what holds only within that boundary. The frameworks in use, layer rules, and package-specific test commands.
 - **Not an instruction**: long procedures used only occasionally. These belong in a skill or a linked document.
 
-Writing the same content at the root and in a subdirectory creates conflicts. The subdirectory wins, so this is fine when the override is intended, but usually one copy goes stale. Keep each fact at the root once, and reference it from subdirectories.
+Writing the same content at the root and in a subdirectory creates conflicts. When a runtime supports subdirectory precedence, an intended override may be appropriate, but usually one copy goes stale. Keep each fact at the root once, and reference it from subdirectories.
 
 ## How to Verify That an Instruction Applies
 
 Asking the model whether it followed an instruction is not evidence. Verification must rest on what the runtime actually loaded. Use three methods together.
 
-1. **Generate the list of applicable files**: a script walks up from the target file's path and lists the instruction files that exist. Attach the list to the PR description. It is readable by humans and reproducible in CI.
+1. **List candidate files**: list instruction files present on the target path. Their existence is not evidence of loading; separately inspect runtime logs or observable behavior.
 2. **Check at the first edit**: according to Claude Code's documentation, a CLAUDE.md in a parent directory is loaded at launch, while a CLAUDE.md in a subdirectory is loaded when the agent first reads or edits a file in that directory [2]. A rule that exists only in a package subdirectory may therefore not be in context at session start. Verify it in a scenario that first touches a file in that package.
 3. **One-rule test task**: if an instruction says "use X in this directory," run a small task that would produce a different result if the rule were ignored. Whether the rule applied shows up in the output.
 
 The same documentation states that imports via @ are followed to a maximum depth of four hops [2]. The more an instruction set is split into files, the more work it takes to confirm what was actually loaded.
+
+Consult the product reference for specific discovery behavior. Candidate files, actual loading, compliance in the output, and enforced tool permissions are distinct evidence.
 
 ## Rules Versus Enforcement
 
@@ -53,8 +55,9 @@ Hypothetical example: an instruction-application card attached to a task's PR de
 
 ```text
 Task: edit services/billing/refund.ts (hypothetical example)
-Applicable instructions: AGENTS.md (root) → services/billing/AGENTS.md (closest file, takes precedence)
-Conflict check: root "tests run with npm test" vs package "npm run test:billing" → use the package command
+Instruction candidates: AGENTS.md (root), services/billing/AGENTS.md (nested)
+Applied instructions: verify runtime loading and precedence separately
+Conflict check: verify runtime precedence and team intent when commands differ
 Verification: confirm in the session log that the package file loaded at the first edit
 Mechanical checks: lint:arch (layer rules), test:billing (package tests)
 ```

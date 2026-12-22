@@ -13,6 +13,12 @@ The central question of this track is one question: **what can a change made by 
 
 If you are reading for the first time, the fastest way to understand the chapter structure is to follow one small bug from issue to post-deployment check in [[en/AI/Agentic_Software_Engineering/A_First_Change_End_to_End|A First Change, End to End]].
 
+## Track Map
+
+<img src="assets/agentic-software-engineering-map.svg" alt="A software change flows from delegation through specification, implementation, verification, human review, merge and delivery, supported by repository context and parallel work">
+
+The map follows one change while repository context and long-running or parallel work support the stages. Numbers identify chapters, not a rigid execution order.
+
 ## Terminology
 
 The three terms below are not standard definitions. They are **editorial working definitions** that this track uses throughout its documents.

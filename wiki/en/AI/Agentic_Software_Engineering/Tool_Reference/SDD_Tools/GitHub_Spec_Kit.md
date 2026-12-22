@@ -54,7 +54,7 @@ Therefore, `Converged` means the agent failed to find any gaps during its self-c
 
 ## Feature-based Directories and Branches
 
-According to `.specify/scripts/bash/create-new-feature.sh`, a `<number>-<short-name>` directory is created under the `specs/` directory at the repository root for each feature. The number follows the maximum value of the existing directories, and the branch name is calculated with the same value, truncated to fit GitHub's length limit. The script was inspected but not executed directly.
+According to `.specify/scripts/bash/create-new-feature.sh`, a `<number>-<short-name>` directory is created under the `specs/` directory at the repository root for each feature. The number is calculated from existing directories, and the resulting name is fitted to length limits. This script prepares the feature directory and specification. Branch creation is handled by a separate script in the optional Git extension. The scripts were inspected but not executed directly.
 
 ## Initialization Artifacts (Direct execution, commit ef49c03)
 
@@ -124,3 +124,6 @@ Command references are denoted by `/speckit.*`; it is explained that Copilot's d
 - GitHub Spec Kit README (commit ef49c03881f773da55019f50bc41156a6334ec43)
 - GitHub Blog, Spec-driven development with AI: Get started with a new open source toolkit (2025-09-02)
 - Spec Kit command reference, https://github.github.io/spec-kit/reference/agentic-sdd.html
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/scripts/bash/create-new-feature.sh
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/scripts/bash/setup-plan.sh
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/extensions/git/scripts/bash/create-new-feature-branch.sh

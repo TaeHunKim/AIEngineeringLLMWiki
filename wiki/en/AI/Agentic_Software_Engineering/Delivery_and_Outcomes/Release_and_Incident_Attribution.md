@@ -54,8 +54,10 @@ Attribution record attached to an incident review (hypothetical example, for tea
 
 - Symptom: 5xx increase on shipping fee calculation API (14:05–14:40 UTC)
 - Direct causal changes: PR #482 (settlement batch config), PR #477 (cache TTL). Each passed verification alone
-- Defect attribution: no test ran the two changes together; combined scenario missing
-- Capacity attribution: merged changes doubled that week; one rollout stage skipped due to approval queue delay
+- Failure mechanism: the two settings interact and the API returns 5xx (hypothetical)
+- Verification gap: no test ran the two changes together
+- AI authorship of causal changes: unknown (check provenance)
+- Capacity evidence: merged changes doubled that week; one rollout stage skipped due to approval queue delay
 - Reversibility: config can be rolled back immediately; cache must be repopulated; no data change
 - Actions: add combined-scenario test, ban skipping rollout stages, set a time limit on the approval queue
 ```

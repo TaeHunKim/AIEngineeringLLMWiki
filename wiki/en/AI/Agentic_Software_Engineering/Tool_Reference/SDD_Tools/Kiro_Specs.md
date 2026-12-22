@@ -7,7 +7,7 @@ title: Kiro Specs
 
 Kiro is an IDE-centric agentic development product, and its spec functionality is a structured workflow that starts from requirements or design and extends to `tasks.md`. This document summarizes Feature Spec, Bugfix Spec, steering, and hooks based on official documentation.
 
-> Basis: **Based on official documentation, not executed directly.** Since Kiro is dependent on the IDE, it was not executed during this task. Confirmed on 2026-12-21.
+> Basis: **Based on official documentation, not executed directly.** No IDE, CLI, Web, or Mobile environment was executed in this review. Confirmed on 2026-12-21.
 
 ## Evidence
 
@@ -47,7 +47,7 @@ The design stage involves analyzing the cause and defining properties. The offic
 
 ## steering
 
-Steering is a feature that allows you to define project rules in markdown files so that the same explanations do not need to be repeated in every conversation. Workspace steering is placed in `.kiro/steering/`, and global steering is placed in `~/.kiro/steering/`. The official table also indicates support for AGENTS.md. It has been confirmed that inclusion modes exist, but the detailed behavior of each mode must be checked directly on the steering page (unconfirmed).
+Steering is a feature that allows you to define project rules in markdown files so that the same explanations do not need to be repeated in every conversation. Workspace steering is placed in `.kiro/steering/`, and global steering is placed in `~/.kiro/steering/`. The official table also indicates support for AGENTS.md. The official steering guide describes `always` (every interaction), `fileMatch` (matching file patterns), `manual` (explicit reference), and `auto` (request matches the description). Custom agents must explicitly include steering in their resources.
 
 ## hooks
 
@@ -76,7 +76,7 @@ Kiro changes its features along with IDE versions. Comparison data for Kiro prio
 
 ## Limitations
 
-- Since it is an IDE-centric product, I did not run it directly. I could not verify the workflow screens or the actual output formats.
+- No IDE, CLI, Web, or Mobile environment was run directly in this review. Workflow screens and actual output formats were not verified.
 - Detailed behavior by license and platform was not verified.
 - Pricing and plans are not included in this text.
 

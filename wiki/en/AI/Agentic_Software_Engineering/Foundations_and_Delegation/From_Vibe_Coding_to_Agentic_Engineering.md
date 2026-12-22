@@ -80,7 +80,7 @@ This checklist represents the recommended editing standards for this track and i
 [ ] Has the rollback path and the person in charge been determined in case of failure?
 [ ] Is the scope of influence the prototype, or production data, payments, and permissions?
 
-If two or more of the four answers are "No", do not approve the change as Vibe Coding.
+Use the first two answers to classify review and verification practices. Separately, do not approve a change when the verification, owner, or rollback route required by its risk level is missing; other answers cannot offset a missing requirement.
 ```
 
 ## Scope

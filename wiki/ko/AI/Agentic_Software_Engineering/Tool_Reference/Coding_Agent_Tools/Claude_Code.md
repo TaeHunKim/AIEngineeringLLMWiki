@@ -75,7 +75,7 @@ Claude Code는 Anthropic의 coding agent 제품이다. 터미널, VS Code 등 ID
 ## ⑥ 원격·비동기·CI 연동
 
 - **GitHub Actions**: 워크플로에 `anthropics/claude-code-action`을 넣는다. PR·이슈 댓글의 `@claude` 멘션으로 실행하거나, 스케줄과 skill 실행 모드를 쓸 수 있다. 실행 전에 두 가지 검사가 있다. 트리거한 사용자는 저장소 write 권한이 있어야 하며(`allowed_non_write_users`로 예외 지정), bot actor는 `allowed_bots`에 넣지 않으면 거부된다. 인증 정보는 GitHub Secrets에 두고, 워크플로에 `id-token: write` 권한을 준다. GitHub App은 Contents, Issues, Pull requests 권한을 요구한다. 문서는 Claude가 만든 변경을 병합 전에 검토하라고 권한다.
-- **Headless 실행**: `claude -p`와 Agent SDK는 승인이 필요한 호출을 거부한다. 승인하려면 allow 규칙, hook, `canUseTool` 콜백, `--permission-prompt-tool` 중 하나를 쓰거나 auto mode로 시작해야 한다.
+- **Headless 실행**: `claude -p`와 Agent SDK의 기본 manual 모드에서는 대화식 승인을 받을 수 없는 호출을 거부한다. 선택한 권한 모드와 승인 수단에 따라 동작이 다르다. 승인하려면 allow 규칙, hook, `canUseTool` 콜백, `--permission-prompt-tool` 중 하나를 쓰거나 auto mode로 시작해야 한다.
 - **클라우드 세션**: Anthropic이 관리하는 클라우드 VM(또는 조직의 self-hosted environment)에서 실행된다. 노트북을 닫아도 계속 돌며 다른 기기에서 확인하거나 조종할 수 있다. cloud environment가 네트워크 접근, 환경 변수, setup script를 정의한다. Anthropic 호스팅 환경에서 GitHub 자격 증명은 VM에 들어가지 않고 GitHub proxy를 거친다고 문서는 설명한다. 온보딩이 만드는 Default environment의 네트워크 접근 수준은 Limited로 설명된다.
 - **미확인**: 네트워크 접근 수준별로 허용되는 호스트의 세부 목록.
 

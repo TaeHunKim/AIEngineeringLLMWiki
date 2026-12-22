@@ -23,7 +23,7 @@ Spec Kit이나 OpenSpec과 비교하면 산출물 파일보다 역할 agent의 �
 ## 제외 항목
 
 - **Tessl**: 공식 문서(https://docs.tessl.io/)를 읽었으나 확인된 내용은 skill, plugin, factory 중심이었다. SDD 산출물 구조와 명령을 공식 문서에서 확인하지 못해 제외했다.
-- **GitHub Copilot의 plan·spec 모드**: 시도한 공식 문서 URL이 404였다. 해당 기능의 현재 문서는 미확인이다.
+- **GitHub Copilot Plan mode**: 공식 문서는 IDE의 읽기 전용 조사와 계획 승인 단계를 설명한다. 이는 계획 워크플로의 근거이며 별도의 SDD 산출물 생명주기를 입증하지는 않는다. 직접 실행하지 않았다.
 - **Cursor의 plan 모드**: 시도한 URL이 다른 제품의 문서를 돌려주었다. 근거로 쓰지 않는다.
 
 ## 관련 개념
@@ -35,3 +35,4 @@ Spec Kit이나 OpenSpec과 비교하면 산출물 파일보다 역할 agent의 �
 
 - BMAD-METHOD README (commit 466d3822ba28eeff215d08a52500b2aa4df06cf3)
 - BMAD-METHOD 문서, How BMad Works (https://docs.bmad-method.org/start/how-bmad-works/)
+- https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode

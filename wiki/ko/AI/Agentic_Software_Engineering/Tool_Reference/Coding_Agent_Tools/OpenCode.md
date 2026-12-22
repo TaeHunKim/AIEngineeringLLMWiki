@@ -73,7 +73,7 @@ OpenCode는 오픈소스 coding agent로, 터미널 TUI, 데스크톱 앱, 웹 �
 
 ## 6. 원격 · 비동기 · CI 연동
 
-- 실행 형태: 문서 홈은 CLI, 데스크톱 앱, 웹 앱, Docker 이미지를 제공한다고 명시한다.
+- 실행 형태: 문서 홈은 CLI, 데스크톱 앱, 웹 앱, Docker 이미지를 제공한다고 명시한다. CLI 명령 문서는 `opencode run --standalone`을 쓰는 비대화형 GitHub Actions 예제도 제공한다. 이 위키에서는 직접 실행하지 않았다.
 - 백그라운드 서비스: `opencode service`로 관리하며, 환경 변수는 `opencode service set env`로 저장하고 `opencode service restart`로 반영한다(Instructions 문서 기준).
 - 관리형 설정: 시스템 설정 디렉터리(`/etc/opencode`, macOS `/Library/Application Support/opencode`, Windows `%ProgramData%\opencode`), macOS MDM 프로필, Windows 레지스트리 `Config` 값이 사용자와 프로젝트 설정보다 우선한다. 문서는 관리형 설정만으로는 MCP 서버, agent, plugin 추가를 막을 수 없으므로 정책으로 제한해야 한다고 적는다.
 - CI 자동화 문서는 이 조사에서 읽지 않았다(미확인).
@@ -86,7 +86,7 @@ OpenCode는 오픈소스 coding agent로, 터미널 TUI, 데스크톱 앱, 웹 �
 
 ## 8. 알려진 한계
 
-- V1 필드는 V2에서 사용하지 않는다. `permission`은 `permissions`, `bash`는 `shell`, `task`는 `subagent`로 바뀌었다. `temperature`, `top_p`, `prompt`, `tools`, `disable`, `maxSteps` 같은 레거시 필드도 새 V2 agent 설정에 쓰지 않는다.
+- 지원되는 V1 설정은 V2에서 호환된다. 새 V2 설정에는 V2 필드명을 사용한다. `permission`은 `permissions`, `bash`는 `shell`, `task`는 `subagent`로 바뀌었다. `temperature`, `top_p`, `prompt`, `tools`, `disable`, `maxSteps` 같은 레거시 필드도 새 V2 agent 설정에 쓰지 않는다.
 - agent의 `request` 헤더·본문 덮어쓰기: V2 세션 러너가 값을 보존하지만 아직 모델 요청에 보내지 않는다. 활성 요청 설정은 provider, model, variant에 둬야 한다.
 - `doom_loop`, `lsp`는 V2 core permission action이 아니다. V2에는 `scout` 내장 agent가 없다.
 - 세션 중 중첩 `AGENTS.md`의 수정은 자동 감지되지 않는다.
@@ -109,3 +109,5 @@ OpenCode는 오픈소스 coding agent로, 터미널 TUI, 데스크톱 앱, 웹 �
 - https://opencode.ai/docs/skills/
 - https://opencode.ai/docs/plugins/
 - https://opencode.ai/docs/mcp-servers/
+- https://opencode.ai/docs/migrate-v1/
+- https://opencode.ai/docs/cli/commands/

@@ -57,7 +57,7 @@ Kaggle은 세 가지 질문으로 단계를 고르라고 제시한다. 리뷰 �
 
 에이전트 도입 후 리뷰가 어떻게 바뀌는지에 대한 실측도 있다.
 
-- Hamza, Siemon, Awan (2026)은 에이전트를 쓰는 저장소의 리뷰가 "더 빠르고, 덜 상세하고, 더 허용적으로" 바뀌었다고 보고했으며, 같은 변화가 에이전트를 쓰지 않는 대조군 개발자 228명에게서도 나타났다고 한다. 이 자료는 ESEM 2026 발표 논문이다 [3]. 이 문서는 원문 수치를 직접 확인하지 못했고, 2차 인용 기준으로 다음 점만 쓴다. 리뷰 완화를 에이전트 탓으로만 돌리면 대조군에서 같은 변화가 보이므로 인과 귀속이 흔들린다.
+- Hamza, Siemon, Awan (2026)은 에이전트를 쓰는 저장소의 리뷰가 "더 빠르고, 덜 상세하고, 더 허용적으로" 바뀌었다고 보고했으며, 같은 변화가 에이전트를 쓰지 않는 대조군 개발자 228명에게서도 나타났다고 한다. 이 자료는 ESEM 2026 발표 논문이다 [3]. 이 문서는 학회 페이지의 초록에서 대조군 결과를 확인했다. 다음 점에 주목한다. 리뷰 완화를 에이전트 탓으로만 돌리면 대조군에서 같은 변화가 보이므로 인과 귀속이 흔들린다.
 - Mockus 외 (2026)는 Meta에서 약 40만 개 diff를 분석해, AI 코드가 포함된 diff의 리뷰 시간이 짧고 프로덕션 장애가 적다고 보고했다. 그러나 AI 코드가 덜 중심적인 코드와 테스트 파일에 더 많이 들어간다는 교란이 있어, 이 연관을 효과로 읽기 어렵다고 저자들이 밝혔다 [4]. 이 자료도 2차 인용 기준이다.
 
 두 연구는 "에이전트 때문에 리뷰가 나빠졌다" 또는 "좋아졌다"는 단순한 결론을 뒷받침하지 않는다. 저장소, 변경 위치, 대조군을 분리해서 측정해야 한다.
@@ -72,7 +72,7 @@ Kaggle은 세 가지 질문으로 단계를 고르라고 제시한다. 리뷰 �
 | 변경분 재승인  | 승인 이후 추가된 변경만 다시 본다      | 리뷰 부담이 작다 | 변경분이 기존 코드와 상호작용하면 놓칠 수 있다 |
 | 전체 재승인    | 승인 이후 diff 전체를 다시 본다        | 가장 안전하다    | 긴 PR에서 비용이 크다                          |
 
-이 문서는 변경분 재승인을 기본으로 하고, 보안·데이터·외부 계약에 닿는 변경은 전체 재승인을 권하는 것을 하나의 선택지로 제시한다. 어떤 정책을 쓰든 **병합 실행자는 승인된 최종 diff를 확인할 수 있는 사람 계정**이어야 한다. 에이전트가 승인 뒤에 스스로 병합하게 두는 구성은 권한 경계를 흐린다.
+이 문서는 변경분 재승인을 기본으로 하고, 보안·데이터·외부 계약에 닿는 변경은 전체 재승인을 권하는 것을 하나의 선택지로 제시한다. **승인과 병합 실행은 별개다.** 보호 대상 변경은 사람이 최종 diff를 승인한다. 팀 정책이 허용하면 제한된 병합 자동화가 승인된 head와 최신 base를 합친 후보의 필수 검사 통과를 확인한 뒤 실행할 수 있다. 사람 계정만 병합하도록 정한 팀은 사람이 실행한다. 승인 뒤 head가 바뀌면 정책에 따라 재승인하고, base가 바뀌면 통합 후보를 다시 검증한다. 저위험 자동 승인 경로는 별도로 정의하며, 에이전트의 자체 승인을 사람 승인으로 취급하지 않는다.
 
 Kaggle Day 5는 승인 없이 빠르게 움직이는 에이전트(YOLO 모드)가 연쇄 행동으로 메일을 대량 발송한 사례를 든다. 원인은 URL이 지정되지 않은 상태에서 에이전트가 문맥의 문자열을 채워 넣은 것이었다 [1, p.26]. 권한과 실행 전 확인 지점을 리뷰 정책과 함께 설계해야 하는 이유다.
 
@@ -132,5 +132,5 @@ PR 설명에 붙이는 증거 패키지 (가상 예시, 교육용):
 
 - [1] Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, pp.20, 22–26 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
 - [2] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.19 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
-- [3] Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan, "Does Working with AI Agents Change How Developers Code, Test, and Review?", ESEM 2026 (LIPIcs vol. 394), SSRN 2026-07-18 — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6996078 (원문 수치는 미확인, 2차 인용은 John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)
+- [3] Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan, "Does Working with AI Agents Change How Developers Code, Test, and Review?", ESEM 2026 (LIPIcs vol. 394), SSRN 2026-07-18 — https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67 ; https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6996078 (학회 초록 확인, 상세 본문 미확인, 2차 요약은 John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)
 - [4] Mockus 외, 2026 (Meta 약 40만 diff 분석). 원문 미확인, 2차 인용만 확인 (John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)

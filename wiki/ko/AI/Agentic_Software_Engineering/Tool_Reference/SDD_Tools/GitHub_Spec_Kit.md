@@ -54,7 +54,7 @@ GitHub Spec Kit은 coding agent에 구조화된 절차, 재사용 가능한 템�
 
 ## 기능 단위 디렉터리와 브랜치
 
-`.specify/scripts/bash/create-new-feature.sh`를 읽은 결과, 기능마다 저장소 루트의 `specs/` 아래에 `<번호>-<짧은 이름>` 디렉터리를 만든다. 번호는 기존 디렉터리의 최댓값을 따르고, 브랜치 이름도 같은 값으로 계산하며 GitHub의 길이 제한에 맞춰 잘린다. 스크립트는 읽기만 했고 실행하지 않았다(직접 미실행).
+`.specify/scripts/bash/create-new-feature.sh`를 읽은 결과, 기능마다 저장소 루트의 `specs/` 아래에 `<번호>-<짧은 이름>` 디렉터리를 만든다. 번호는 기존 디렉터리를 기준으로 계산하며 생성한 이름은 길이 제한에 맞춰진다. 이 스크립트는 기능 디렉터리와 spec을 준비한다. Git 브랜치 생성은 선택적 Git extension의 별도 스크립트가 맡는다. 스크립트는 읽기만 했고 실행하지 않았다(직접 미실행).
 
 ## 초기화 산출물 (직접 실행, commit ef49c03)
 
@@ -124,3 +124,6 @@ GitHub Spec Kit은 coding agent에 구조화된 절차, 재사용 가능한 템�
 - GitHub Spec Kit README (commit ef49c03881f773da55019f50bc41156a6334ec43)
 - GitHub Blog, Spec-driven development with AI: Get started with a new open source toolkit (2025-09-02)
 - Spec Kit 명령 참조, https://github.github.io/spec-kit/reference/agentic-sdd.html
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/scripts/bash/create-new-feature.sh
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/scripts/bash/setup-plan.sh
+- https://github.com/github/spec-kit/blob/ef49c03881f773da55019f50bc41156a6334ec43/extensions/git/scripts/bash/create-new-feature-branch.sh

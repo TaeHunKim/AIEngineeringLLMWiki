@@ -30,7 +30,7 @@ Feathers는 레거시 코드를 다루는 방법으로 characterization test를 
 characterization (현재 동작 고정, 가상)
   subtotal=49999  -> fee=3000   (보존)
   subtotal=50000  -> fee=3000   (현재 동작: 의도 확인 필요)
-  subtotal=50001  -> fee=3000   (현재 동작: 의도 확인 필요)
+  subtotal=50001  -> fee=0      (보존)
 ```
 
 현재 동작이 버그인지 확인하기 전까지는 "이 테스트를 고치면 된다"고 판단하면 안 된다. 테스트 기대값을 바꾸는 것은 명세 결정이다.

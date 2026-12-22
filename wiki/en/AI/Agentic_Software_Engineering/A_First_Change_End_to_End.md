@@ -67,7 +67,7 @@ The principle of Test-First is covered in detail in [[en/AI/Agentic_Software_Eng
 
 Passing tests is necessary but not sufficient. Check the following items and record any that were not executed.
 
-- **Caller Verification.** Find all locations that call the shipping fee calculation function (Cart Preview, Order Confirmation, Order History Recalculation). If even one caller uses its own logic, the same order will show different amounts on the screen versus the payment page.
+- **Caller Verification.** Find all locations that call the shipping fee calculation function (Cart Preview, Order Confirmation, Order History Recalculation). If even one caller uses its own logic, the same order may show one amount on screen and a different amount at payment.
 - **Record the results of the full existing test suite.**
 - **Specify unexecuted items.** For example, if the integration tests for the coupon application path were not run, state that clearly.
 
@@ -81,7 +81,8 @@ Title: Modify free shipping threshold to 50,000 KRW or more (Virtual Case)
 Change Summary:   Changed the comparison operator for shipping fee calculation from greater than (>) to greater than or equal to (>=)
 Reproduction Test: Before fix 50,000 KRW case failed -> After fix passed (log attached)
 Existing test: All passed (execution command and results attached)
-Specification mapping: 1:1 correspondence with the 4 rows of the specification table
+Specification mapping: 49,999 / 50,000 / 50,001 KRW, domestic standard shipping without coupon
+Unresolved policy: zero/negative totals and coupon basis require separate confirmation
 Not verified: Integration test for coupon application path (not run locally)
 Rollback:        Reverting this commit will return to the previous state. Order data remains unchanged.
 ```
@@ -92,8 +93,8 @@ The review process and approval criteria are covered in chapter [[en/AI/Agentic_
 
 Post-deployment verification is performed on actual order data, not in a test environment. The criteria must be established before deployment.
 
-- Search for a sample order with a total of exactly 50,000 KRW and verify that the shipping fee is 0 KRW.
-- Verify that an order with a total of 49,999 KRW still incurs a 3,000 KRW shipping fee.
+- Search for a sample domestic standard-shipping order without a coupon with a total of exactly 50,000 KRW and verify that the shipping fee is 0 KRW.
+- Verify that an order under the same conditions with a total of 49,999 KRW still incurs a 3,000 KRW shipping fee.
 - Compare the number of customer inquiries regarding shipping fees with the same period before deployment.
 - If the results deviate from the criteria, roll back. Rollback conditions must be documented before deployment.
 

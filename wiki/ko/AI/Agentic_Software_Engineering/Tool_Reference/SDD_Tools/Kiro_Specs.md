@@ -7,7 +7,7 @@ title: Kiro Specs
 
 Kiro는 IDE 중심의 agentic 개발 제품이고, 그 spec 기능은 요구사항 또는 설계에서 시작해 `tasks.md`까지 이어지는 구조화된 작업 흐름이다. 이 문서는 공식 문서에 근거해 Feature Spec, Bugfix Spec, steering, hooks를 정리한다.
 
-> 근거 유형: **공식 문서 기준, 직접 미실행.** Kiro는 IDE에 종속되어 있어 이 작업에서 실행하지 않았다. 확인일 2026-12-21.
+> 근거 유형: **공식 문서 기준, 직접 미실행.** 이 검토에서는 IDE·CLI·Web·Mobile 중 어느 환경에서도 실행하지 않았다. 확인일 2026-12-21.
 
 ## 근거
 
@@ -47,7 +47,7 @@ design 단계는 원인을 분석하고 속성(property)을 정한다. 공식 �
 
 ## steering
 
-Steering은 프로젝트의 규칙을 markdown 파일로 두어 매 대화에서 같은 설명을 반복하지 않게 하는 기능이다. 작업공간 steering은 `.kiro/steering/`, 전역 steering은 `~/.kiro/steering/`에 둔다. 공식 표는 AGENTS.md 지원도 표시한다. 포함 방식(inclusion mode)이 있다는 것까지 확인했고, 각 모드의 세부 동작은 steering 페이지를 직접 봐야 한다(미확인).
+Steering은 프로젝트의 규칙을 markdown 파일로 두어 매 대화에서 같은 설명을 반복하지 않게 하는 기능이다. 작업공간 steering은 `.kiro/steering/`, 전역 steering은 `~/.kiro/steering/`에 둔다. 공식 표는 AGENTS.md 지원도 표시한다. 공식 steering 문서의 포함 방식은 `always`(매 상호작용), `fileMatch`(파일 패턴 일치), `manual`(명시적 참조), `auto`(요청과 설명 일치)다. Custom agent에서는 steering을 resources에 명시해야 한다.
 
 ## hooks
 
@@ -76,7 +76,7 @@ Kiro는 IDE 버전과 함께 기능이 바뀐다. 2026-02-18 이전의 Kiro 비�
 
 ## 한계
 
-- IDE 중심 제품이라 직접 실행하지 않았다. 워크플로 화면과 실제 산출물 형식은 확인하지 못했다.
+- 이 검토에서는 IDE·CLI·Web·Mobile 어느 환경에서도 직접 실행하지 않았다. 워크플로 화면과 실제 산출물 형식은 확인하지 못했다.
 - 라이선스와 플랫폼별 세부 동작은 미확인이다.
 - 가격과 플랜은 본문에 쓰지 않는다.
 

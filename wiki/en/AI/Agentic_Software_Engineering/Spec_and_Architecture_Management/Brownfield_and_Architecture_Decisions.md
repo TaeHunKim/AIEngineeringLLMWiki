@@ -30,7 +30,7 @@ Feathers introduced characterization tests as a way to deal with legacy code. It
 characterization (current action fixed, virtual)
   subtotal=49999  -> fee=3000   (preserved)
   subtotal=50000  -> fee=3000   (current behavior: check intention required)
-  subtotal=50001  -> fee=3000   (current behavior: need to verify intention)
+  subtotal=50001  -> fee=0      (preserved)
 ```
 
 Do not conclude that "fixing this test is the solution" until you have confirmed whether the current behavior is a bug. Changing the test expected value is a specification decision.

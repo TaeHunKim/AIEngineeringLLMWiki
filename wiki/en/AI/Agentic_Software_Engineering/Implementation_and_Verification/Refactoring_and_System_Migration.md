@@ -28,6 +28,8 @@ The precondition is that the existing system can be run and that its requests an
 
 Shadow traffic sends the same input to the existing and the new implementation and compares the results [2]. In model-based systems, the same input can produce different outputs, so an output difference does not by itself indicate a bug. Anthropic's Messages API migration to Rust handled this as follows: the model ran once per request, and its output was replayed to the Rust side, so both implementations received the same model output. The input transformation, tokenization, and output classification steps were then compared stage by stage [2]. The input match rate and the reply comparison were measured separately [2]. The post also reports that customer requests could not be read directly, so the comparison method had to be designed within that constraint [2].
 
+Before copying real requests, isolate side effects: suppress writes, messages and external calls or route them to isolated substitutes. Comparison failures or delays must not block user responses. Retain only permitted inputs, mask sensitive data, and define access and retention periods.
+
 The same post reports roughly 70% less CPU per request and about 20% lower median time to first token. These are results for that system and are not generalised here [2].
 
 ### 4. Differences that remain after local tests pass

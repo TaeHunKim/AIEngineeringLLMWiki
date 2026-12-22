@@ -41,29 +41,26 @@ EARS (Easy Approach to Requirements Syntax) is a way to write natural-language r
 | Unwanted behaviour | `IF <condition>, THEN the <system> shall <response>.` | Handling unwanted situations  |
 | Optional feature   | `WHERE <feature>, the <system> shall <response>.`     | Optional features             |
 
-EARS forces the comparison direction, such as "greater than or equal to (≥)" versus "greater than (>)", to be written explicitly. This matters for boundary-value specifications.
+EARS structures conditions and responses but does not determine the comparison direction. The author must specify “greater than or equal to (≥)” versus “greater than (>)” and verify boundary values.
 
 ### 4. Boundary-Value Specification and Example B
 
-**Supplementary Example B is a hypothetical case for teaching.** The original Kaggle material does not contain this amount example; it was written to illustrate specification ambiguity. Suppose an internal expense policy says the following: "Expenses of 100 USD or more require team lead approval."
-
-This sentence does not say who approves when the amount is exactly 100.00 USD. If "or more" is read as ≥, the team lead approves; if it is read as "more than," the team member is auto-approved. The agent will pick one of the two and implement it, and unless a reviewer notices that choice, it ships as is.
+**Supplementary Example B is hypothetical.** If an expense policy says only “team lead approval based on 100 USD,” it is unclear whether 100 USD itself is included. Suppose the policy owner decides on **100 USD or more**:
 
 ```gherkin
-Scenario: Expense approval boundary (hypothetical example, for teaching)
-  Given the expense claim amount is 99.99 USD
+Scenario Outline: Expense approval boundary (specification example)
+  Given the claim is <amount> USD
   When the claim is submitted
-  Then it is processed through the team member auto-approval path
+  Then it follows the <path> path
 
-Scenario: Expense approval boundary exactly 100 USD (specification decision required)
-  Given the expense claim amount is 100.00 USD
-  When the claim is submitted
-  Then the result matches the approval path defined by the specification
+  Examples:
+    | amount | path          |
+    | 99.99  | auto approval |
+    | 100.00 | team lead     |
+    | 100.01 | team lead     |
 ```
 
-The `Then` in the second scenario is not yet decided. Filling it in is the job of the policy owner, not the agent. The specification must be decided first before tests can be written.
-
-**Editorial proposal (for review before application)**: If the existing tests only cover 99.99 and 100.00, the proposal is to add 100.01 USD and an input that requires rounding (for example, 99.995 USD). Whether to adopt this should be judged against the repository's actual tests; it is not a confirmed change in this document.
+This Gherkin is a specification example without execution bindings. Rounding and currency conversion require separate policy decisions. The shipping example is executable in `scripts/fixtures/agentic-shipping.test.mjs`: run `node --test scripts/fixtures/agentic-shipping.test.mjs` for the fixed cases, or set `SHIPPING_BASELINE=1` before that command to see the original 50,000 KRW case fail. It is a standalone teaching fixture, not a production service.
 
 ### 5. The Value of Clarifying Questions
 

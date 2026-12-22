@@ -38,9 +38,9 @@ The two errors have opposite directions but share the same cause. The specificat
 
 When an agent or LLM generates tests, it is easy to report "what percentage of the generated tests passed." However, the same number can have entirely different meanings depending on what the denominator is.
 
-Meta's TestGen-LLM is a tool for improving existing human-written tests. A generated test class is only adopted if it passes through a series of filters: it must build, pass reliably, and increase coverage [2]. The paper abstract reports that in the evaluation of Instagram Reels and Stories, 75% of the generated tests built successfully, 57% passed reliably, and 25% increased coverage. In a test-a-thon, 11.5% of the applied classes were improved, and 73% of the suggestions were accepted by engineers for production deployment [2].
+Meta's TestGen-LLM is a tool for improving existing human-written tests. A generated test class is only adopted if it passes through a series of filters: it must build, pass reliably, and increase coverage [2]. The detailed evaluation reports that, among 86 existing test classes, 75% had at least one new test that built, 57% had one that passed reliably, and 25% had one that also increased coverage. In a test-a-thon, 11.5% of the applied classes were improved, and 73% of the suggestions were accepted by engineers for production deployment [2].
 
-These figures do not use the same denominator. The build rate, pass rate, coverage increase rate, and acceptance rate are based on different sets. When reporting, include the denominator alongside each number. If you write "75% success" without the denominator, readers will mistake it for the final adoption rate.
+The 75%, 57%, and 25% use the same denominator of 86 classes and increasingly strict criteria. The 73% acceptance rate uses the separately counted recommendations. When reporting, include the denominator alongside each number. If you write "75% success" without the denominator, readers will mistake it for the final adoption rate.
 
 ### 4. Automatic Verification Pass and Merge Probability
 
