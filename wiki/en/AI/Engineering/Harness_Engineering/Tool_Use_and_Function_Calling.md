@@ -236,6 +236,6 @@ Function Calling is a key technology for turning LLMs from text generators into 
 - Anthropic "Code execution with MCP: Building more efficient agents" — [anthropic.com/engineering](https://www.anthropic.com/engineering/code-execution-with-mcp)
 - Cloudflare "Code Mode: the better way to use MCP" — [blog.cloudflare.com](https://blog.cloudflare.com/code-mode/)
 
-- [1] Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (first published Nov 2025, updated May 2026) · this wiki: [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
-- [2] Kaggle 5-Day Gen AI Course (May 2026), "Agent Tools" (Day 2)
+- **[1]** Mike Styer et al. (Google), "Agent Tools & Interoperability with Model Context Protocol (MCP)" — [kaggle.com](https://www.kaggle.com/whitepaper-agent-tools-and-interoperability-with-mcp) (first published Nov 2025, updated May 2026) · this wiki: [[en/AI/sources/Agent_Tools_&_Interoperability_with_Model_Context_Protocol_(MCP)|Agent Tools & MCP]]
+- **[2]** Kaggle 5-Day Gen AI Course (May 2026), "Agent Tools" (Day 2)
 - OpenAI, [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (accessed 2026-11-01)

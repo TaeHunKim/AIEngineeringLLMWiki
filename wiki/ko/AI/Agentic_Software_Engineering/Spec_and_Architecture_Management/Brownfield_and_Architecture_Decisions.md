@@ -127,7 +127,7 @@ Branch by Abstraction은 큰 변경을 장기 브랜치 없이 점진적으로 �
 
 ## 출처
 
-- [1] Michael C. Feathers, _Working Effectively with Legacy Code_, Prentice Hall, 2004 (characterization test 개념) — https://www.pearson.com/en-us/subject-catalog/p/Feathers-FEATHERS-WORK-EFFECT-LEG-CODE-p-1/P200000008984 (서지 정보만 확인, 확인일 2026-12-21)
-- [2] OpenSpec 프로젝트 — https://github.com/Fission-AI/OpenSpec (delta 발상의 일반 설명만 인용, 세부 문법은 미확인, 확인일 2026-12-21)
-- [3] Michael Nygard, "Documenting Architecture Decisions", cognitect blog, 2011-11-15 — https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions (확인일 2026-12-21)
-- [4] Martin Fowler, "Branch By Abstraction", martinfowler.com bliki, 2014-01-07 — https://martinfowler.com/bliki/BranchByAbstraction.html (확인일 2026-12-21)
+- **[1]** Michael C. Feathers, _Working Effectively with Legacy Code_, Prentice Hall, 2004 (characterization test 개념) — https://www.pearson.com/en-us/subject-catalog/p/Feathers-FEATHERS-WORK-EFFECT-LEG-CODE-p-1/P200000008984 (서지 정보만 확인, 확인일 2026-12-21)
+- **[2]** OpenSpec 프로젝트 — https://github.com/Fission-AI/OpenSpec (delta 발상의 일반 설명만 인용, 세부 문법은 미확인, 확인일 2026-12-21)
+- **[3]** Michael Nygard, "Documenting Architecture Decisions", cognitect blog, 2011-11-15 — https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions (확인일 2026-12-21)
+- **[4]** Martin Fowler, "Branch By Abstraction", martinfowler.com bliki, 2014-01-07 — https://martinfowler.com/bliki/BranchByAbstraction.html (확인일 2026-12-21)

@@ -62,5 +62,5 @@ Correct decomposition involves three steps: ① Delegate investigation: Create a
 
 ## Sources
 
-- [1] OpenAI, "Best practices" (Codex, ChatGPT Learn) — https://developers.openai.com/codex/learn/best-practices (Updated 2026-12-20 per page metadata, verified 2026-12-21)
-- [2] Anthropic, Claude Code documentation "Common workflows" — https://docs.anthropic.com/en/docs/claude-code/tutorials (Verified 2026-12-21)
+- **[1]** OpenAI, "Best practices" (Codex, ChatGPT Learn) — https://developers.openai.com/codex/learn/best-practices (Updated 2026-12-20 per page metadata, verified 2026-12-21)
+- **[2]** Anthropic, Claude Code documentation "Common workflows" — https://docs.anthropic.com/en/docs/claude-code/tutorials (Verified 2026-12-21)

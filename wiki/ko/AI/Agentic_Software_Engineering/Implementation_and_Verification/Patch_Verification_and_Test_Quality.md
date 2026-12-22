@@ -97,6 +97,6 @@ METR는 2026년 3월 연구 노트에서, mid-2024부터 mid/late-2025까지 에
 
 ## 출처
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, pp.29, 35 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
-- [2] Alshahwan 외, "Automated Unit Test Improvement using Large Language Models at Meta", arXiv:2402.09171, 2024-02-14 — https://arxiv.org/abs/2402.09171 (확인일 2026-12-21)
-- [3] Whitfill, Wu, Becker, Rush, "Many SWE-bench-Passing PRs Would Not Be Merged into Main", METR research note, 2026-03-10 — https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/ (확인일 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, pp.29, 35 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
+- **[2]** Alshahwan 외, "Automated Unit Test Improvement using Large Language Models at Meta", arXiv:2402.09171, 2024-02-14 — https://arxiv.org/abs/2402.09171 (확인일 2026-12-21)
+- **[3]** Whitfill, Wu, Becker, Rush, "Many SWE-bench-Passing PRs Would Not Be Merged into Main", METR research note, 2026-03-10 — https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/ (확인일 2026-12-21)

@@ -63,5 +63,5 @@ order: 3
 
 ## 출처
 
-- [1] Anthropic, Claude Code 문서 "Common workflows" (Plan before editing) — https://docs.anthropic.com/en/docs/claude-code/tutorials (확인일 2026-12-21)
-- [2] Claude Academy, "The explore → plan → code → commit workflow" — https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow (검색 발췌로 "plan mode에서도 셸 명령으로 탐색한다"는 문장을 확인. 전체 페이지는 열지 못함. 확인일 2026-12-21)
+- **[1]** Anthropic, Claude Code 문서 "Common workflows" (Plan before editing) — https://docs.anthropic.com/en/docs/claude-code/tutorials (확인일 2026-12-21)
+- **[2]** Claude Academy, "The explore → plan → code → commit workflow" — https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow (검색 발췌로 "plan mode에서도 셸 명령으로 탐색한다"는 문장을 확인. 전체 페이지는 열지 못함. 확인일 2026-12-21)

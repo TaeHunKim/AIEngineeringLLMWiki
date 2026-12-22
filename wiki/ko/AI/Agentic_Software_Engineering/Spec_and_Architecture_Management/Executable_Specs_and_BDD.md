@@ -112,9 +112,9 @@ the system SHALL set the shipping fee to 3000 KRW.
 
 ## 출처
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.29 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
-- [2] Cucumber, "Gherkin Syntax Reference" — https://cucumber.io/docs/gherkin/reference (확인일 2026-12-21)
-- [3] Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, p.9 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
-- [4] Alistair Mavin 외, "Easy Approach to Requirements Syntax (EARS)", IEEE RE 2009, pp.317–322, DOI 10.1109/RE.2009.9 — https://dl.acm.org/doi/10.1109/RE.2009.9 (확인일 2026-12-21)
-- [5] Alistair Mavin, "EARS: Easy Approach to Requirements Syntax", 공식 안내 — https://alistairmavin.com/ears/ (확인일 2026-12-21)
-- [6] Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 — https://arxiv.org/abs/2502.13069 (확인일 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.29 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
+- **[2]** Cucumber, "Gherkin Syntax Reference" — https://cucumber.io/docs/gherkin/reference (확인일 2026-12-21)
+- **[3]** Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, p.9 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
+- **[4]** Alistair Mavin 외, "Easy Approach to Requirements Syntax (EARS)", IEEE RE 2009, pp.317–322, DOI 10.1109/RE.2009.9 — https://dl.acm.org/doi/10.1109/RE.2009.9 (확인일 2026-12-21)
+- **[5]** Alistair Mavin, "EARS: Easy Approach to Requirements Syntax", 공식 안내 — https://alistairmavin.com/ears/ (확인일 2026-12-21)
+- **[6]** Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 — https://arxiv.org/abs/2502.13069 (확인일 2026-12-21)

@@ -70,7 +70,7 @@ Deep research is the canonical case of the "hand off a long task and receive onl
 
 ## Sources
 
-- [1] Huang et al. (2025) "Deep Research Agents: A Systematic Examination and Roadmap" — [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)
-- [2] Wei et al. (2025) "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents" — [arXiv:2504.12516](https://arxiv.org/abs/2504.12516)
-- [3] Du et al. (2025) "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents" — [arXiv:2506.11763](https://arxiv.org/abs/2506.11763)
-- [4] Anthropic (2025) "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)
+- **[1]** Huang et al. (2025) "Deep Research Agents: A Systematic Examination and Roadmap" — [arXiv:2506.18096](https://arxiv.org/abs/2506.18096)
+- **[2]** Wei et al. (2025) "BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents" — [arXiv:2504.12516](https://arxiv.org/abs/2504.12516)
+- **[3]** Du et al. (2025) "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents" — [arXiv:2506.11763](https://arxiv.org/abs/2506.11763)
+- **[4]** Anthropic (2025) "How we built our multi-agent research system" — [anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system)

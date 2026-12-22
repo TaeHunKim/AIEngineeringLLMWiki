@@ -99,6 +99,6 @@ Concurrent review limit: 2 PRs (hypothetical value)
 
 ## Sources
 
-- [1] OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (Accessed 2026-12-21)
-- [2] Anthropic, "Building a C compiler with a team of parallel Claudes", Nicholas Carlini, 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (Accessed 2026-12-21)
-- [3] OpenHands Docs, "Run Each Conversation in Its Own Docker Container" (latest page version, version not stated) — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (Accessed 2026-12-21)
+- **[1]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (Accessed 2026-12-21)
+- **[2]** Anthropic, "Building a C compiler with a team of parallel Claudes", Nicholas Carlini, 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (Accessed 2026-12-21)
+- **[3]** OpenHands Docs, "Run Each Conversation in Its Own Docker Container" (latest page version, version not stated) — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (Accessed 2026-12-21)

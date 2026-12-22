@@ -150,6 +150,6 @@ Vibe Coding에서 Agentic Engineering으로 넘어가는 축은 "AI를 쓰는가
 
 ## 출처
 
-- [1] Addy Osmani, Shubham Saboo, Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, 2026년 5월, 51쪽 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (확인일 2026-12-21).
-- [2] Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (확인일 2026-12-21)
-- [3] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler 사이트, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)
+- **[1]** Addy Osmani, Shubham Saboo, Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, 2026년 5월, 51쪽 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (확인일 2026-12-21).
+- **[2]** Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (확인일 2026-12-21)
+- **[3]** Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler 사이트, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)

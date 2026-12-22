@@ -87,8 +87,8 @@ stop:         Stop after two CI failures and leave the failure log as a PR comme
 
 ## Sources
 
-- [1] GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (Accessed 2026-12-21)
-- [2] OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (Accessed 2026-12-21)
-- [3] Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (Accessed 2026-12-21)
-- [4] OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (Accessed 2026-12-21)
-- [5] openai/symphony, GitHub repository (Apache-2.0 label) — https://github.com/openai/symphony (Accessed 2026-12-21)
+- **[1]** GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (Accessed 2026-12-21)
+- **[2]** OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (Accessed 2026-12-21)
+- **[3]** Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (Accessed 2026-12-21)
+- **[4]** OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (Accessed 2026-12-21)
+- **[5]** openai/symphony, GitHub repository (Apache-2.0 label) — https://github.com/openai/symphony (Accessed 2026-12-21)

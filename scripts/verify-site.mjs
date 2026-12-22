@@ -4,12 +4,14 @@
 //       (3) ko/ ↔ en/ 대응 페이지 쌍 존재 (랜딩 index 제외)
 //       (4) 랜딩과 각 언어 홈의 H1이 하나인지 검사
 //       (5) content index의 title과 원본에 선언된 order 확인
+//       (6) 출처 목록에 체크박스가 렌더링되지 않는지 확인
 // 사용: npm run build && node scripts/patch-content-index.mjs && npm run verify:site
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs"
 import { join, relative, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { JSDOM } from "jsdom"
 import { parse as parseYaml } from "yaml"
+import { findSourceCheckboxes } from "./source-checkboxes.mjs"
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const PUBLIC = join(ROOT, "public")
@@ -51,6 +53,11 @@ for (const f of htmlFiles) {
     const want = rel.startsWith("ko/") ? "ko" : "en"
     if (lang !== want) fail(`lang 불일치: ${rel}.html (lang=${lang}, 기대 ${want})`)
     pages.set(rel, lang)
+    const dom = new JSDOM(html)
+    for (const heading of findSourceCheckboxes(dom.window.document.querySelector("article"))) {
+      fail(`출처 목록에 체크박스가 렌더링됐습니다: ${rel}.html (${heading})`)
+    }
+    dom.window.close()
   }
 }
 for (const rel of pages.keys()) {
@@ -156,5 +163,5 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(
-  `✓ verify-site: 기준 URL ${baseline.length}개 산출물 확인, 페이지 ${pages.size}개 lang·쌍, 홈 H1 3개, content index ${Object.keys(index).length}개 title 및 ${ordered}개 order 검사 통과`,
+  `✓ verify-site: 기준 URL ${baseline.length}개 산출물 확인, 페이지 ${pages.size}개 lang·쌍 및 출처 목록, 홈 H1 3개, content index ${Object.keys(index).length}개 title 및 ${ordered}개 order 검사 통과`,
 )

@@ -69,7 +69,7 @@ Constrained Decoding is the **reliability substrate** for agent tool calling (Fu
 
 ## Sources
 
-- [1] Willard & Louf (2023) "Efficient Guided Generation for Large Language Models (Outlines)" — [arXiv:2307.09702](https://arxiv.org/abs/2307.09702)
-- [2] Zheng et al. (2024) "SGLang: Efficient Execution of Structured Language Model Programs" — [arXiv:2312.07104](https://arxiv.org/abs/2312.07104)
-- [3] Dong et al. (2024) "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models" — [arXiv:2411.15100](https://arxiv.org/abs/2411.15100)
+- **[1]** Willard & Louf (2023) "Efficient Guided Generation for Large Language Models (Outlines)" — [arXiv:2307.09702](https://arxiv.org/abs/2307.09702)
+- **[2]** Zheng et al. (2024) "SGLang: Efficient Execution of Structured Language Model Programs" — [arXiv:2312.07104](https://arxiv.org/abs/2312.07104)
+- **[3]** Dong et al. (2024) "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models" — [arXiv:2411.15100](https://arxiv.org/abs/2411.15100)
 - Microsoft "llguidance" — [github.com/guidance-ai/llguidance](https://github.com/guidance-ai/llguidance)

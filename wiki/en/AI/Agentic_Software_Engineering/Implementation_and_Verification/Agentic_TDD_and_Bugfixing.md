@@ -134,4 +134,4 @@ Hypothetical counterexample: if the agent had changed `toBe(0)` in the step 1 te
 
 ## Sources
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 23, 30 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (Accessed 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 23, 30 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (Accessed 2026-12-21)

@@ -130,7 +130,7 @@ PR 설명에 붙이는 증거 패키지 (가상 예시, 교육용):
 
 ## 출처
 
-- [1] Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, pp.20, 22–26 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
-- [2] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.19 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
-- [3] Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan, "Does Working with AI Agents Change How Developers Code, Test, and Review?", ESEM 2026 (LIPIcs vol. 394), SSRN 2026-07-18 — https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67 ; https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6996078 (학회 초록 확인, 상세 본문 미확인, 2차 요약은 John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)
-- [4] Mockus 외, 2026 (Meta 약 40만 diff 분석). 원문 미확인, 2차 인용만 확인 (John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)
+- **[1]** Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, pp.20, 22–26 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
+- **[2]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.19 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
+- **[3]** Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan, "Does Working with AI Agents Change How Developers Code, Test, and Review?", ESEM 2026 (LIPIcs vol. 394), SSRN 2026-07-18 — https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.67 ; https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6996078 (학회 초록 확인, 상세 본문 미확인, 2차 요약은 John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)
+- **[4]** Mockus 외, 2026 (Meta 약 40만 diff 분석). 원문 미확인, 2차 인용만 확인 (John Hodge 블로그 2026-11-19 — https://john-hodge.com/blog/code-review-queue-ai-generated-code/ , 확인일 2026-12-21)

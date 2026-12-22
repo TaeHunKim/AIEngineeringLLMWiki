@@ -86,12 +86,12 @@ dLLM은 "더 똑똑한 모델"이 아니라 **지연시간-품질 곡선의 다�
 
 ## 출처
 
-- [1] Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)
-- [2] Arriola et al. (2025) "Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models" (ICLR 2025 Oral) — [arXiv:2503.09573](https://arxiv.org/abs/2503.09573)
-- [3] Wu et al. (2025) "Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding" — [arXiv:2505.22618](https://arxiv.org/abs/2505.22618)
-- [4] Google (2026-06-10) "DiffusionGemma: 4x faster text generation" — [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/)
-- [5] Google DeepMind "Gemini Diffusion" — [deepmind.google](https://deepmind.google/models/gemini-diffusion/)
-- [6] The Decoder (2026-02-24) "Inception launches Mercury 2, the first diffusion-based language reasoning model" — [the-decoder.com](https://the-decoder.com/inception-launches-mercury-2-the-first-diffusion-based-language-reasoning-model/)
-- [7] Inception — [inceptionlabs.ai](https://www.inceptionlabs.ai/)
-- [8] Google DeepMind (2026-07-31) "DiffusionGemma Technical Report" — [arXiv:2608.00146](https://arxiv.org/abs/2608.00146)
-- [9] DiffuSpace (2026-11) "Clover-35B-A3B-Preview Technical Report" — [arXiv:2611.24636](https://arxiv.org/abs/2611.24636)
+- **[1]** Nie et al. (2025) "Large Language Diffusion Models" — [arXiv:2502.09992](https://arxiv.org/abs/2502.09992)
+- **[2]** Arriola et al. (2025) "Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models" (ICLR 2025 Oral) — [arXiv:2503.09573](https://arxiv.org/abs/2503.09573)
+- **[3]** Wu et al. (2025) "Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding" — [arXiv:2505.22618](https://arxiv.org/abs/2505.22618)
+- **[4]** Google (2026-06-10) "DiffusionGemma: 4x faster text generation" — [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/)
+- **[5]** Google DeepMind "Gemini Diffusion" — [deepmind.google](https://deepmind.google/models/gemini-diffusion/)
+- **[6]** The Decoder (2026-02-24) "Inception launches Mercury 2, the first diffusion-based language reasoning model" — [the-decoder.com](https://the-decoder.com/inception-launches-mercury-2-the-first-diffusion-based-language-reasoning-model/)
+- **[7]** Inception — [inceptionlabs.ai](https://www.inceptionlabs.ai/)
+- **[8]** Google DeepMind (2026-07-31) "DiffusionGemma Technical Report" — [arXiv:2608.00146](https://arxiv.org/abs/2608.00146)
+- **[9]** DiffuSpace (2026-11) "Clover-35B-A3B-Preview Technical Report" — [arXiv:2611.24636](https://arxiv.org/abs/2611.24636)

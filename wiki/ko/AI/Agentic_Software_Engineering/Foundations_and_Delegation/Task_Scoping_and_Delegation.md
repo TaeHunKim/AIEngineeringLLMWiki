@@ -62,5 +62,5 @@ Done when:   50,000원 케이스가 수정 전 실패, 수정 후 통과. 기존
 
 ## 출처
 
-- [1] OpenAI, "Best practices" (Codex, ChatGPT Learn) — https://developers.openai.com/codex/learn/best-practices (페이지 메타데이터상 2026-12-20 갱신, 확인일 2026-12-21)
-- [2] Anthropic, Claude Code 문서 "Common workflows" — https://docs.anthropic.com/en/docs/claude-code/tutorials (확인일 2026-12-21)
+- **[1]** OpenAI, "Best practices" (Codex, ChatGPT Learn) — https://developers.openai.com/codex/learn/best-practices (페이지 메타데이터상 2026-12-20 갱신, 확인일 2026-12-21)
+- **[2]** Anthropic, Claude Code 문서 "Common workflows" — https://docs.anthropic.com/en/docs/claude-code/tutorials (확인일 2026-12-21)

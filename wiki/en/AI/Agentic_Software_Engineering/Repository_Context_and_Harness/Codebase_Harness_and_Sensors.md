@@ -78,6 +78,6 @@ Hypothetical example: a sensor placement table.
 
 ## Sources
 
-- [1] Birgitta Böckeler, "Harness engineering for coding agent users," martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (verified 2026-12-21)
-- [2] OpenAI, "Harness engineering: leveraging Codex in an agent-first world," 2026-02-11 — https://openai.com/index/harness-engineering/ (verified 2026-12-21)
-- [3] Git documentation, "git-commit," the `--no-verify` option — https://git-scm.com/docs/git-commit (verified 2026-12-21)
+- **[1]** Birgitta Böckeler, "Harness engineering for coding agent users," martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (verified 2026-12-21)
+- **[2]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world," 2026-02-11 — https://openai.com/index/harness-engineering/ (verified 2026-12-21)
+- **[3]** Git documentation, "git-commit," the `--no-verify` option — https://git-scm.com/docs/git-commit (verified 2026-12-21)

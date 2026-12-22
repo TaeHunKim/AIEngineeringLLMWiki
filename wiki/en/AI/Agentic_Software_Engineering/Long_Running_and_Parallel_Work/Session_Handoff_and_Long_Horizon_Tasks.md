@@ -105,6 +105,6 @@ progress.txt (hypothetical example)
 
 ## Sources
 
-- [1] Anthropic, "Effective harnesses for long-running agents", 2025-11-26 — https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents (Accessed 2026-12-21)
-- [2] OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (Accessed 2026-12-21)
-- [3] Stripe, "Minions: Stripe's one-shot, end-to-end coding agents", 2026-02-09 — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (Accessed 2026-12-21)
+- **[1]** Anthropic, "Effective harnesses for long-running agents", 2025-11-26 — https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents (Accessed 2026-12-21)
+- **[2]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (Accessed 2026-12-21)
+- **[3]** Stripe, "Minions: Stripe's one-shot, end-to-end coding agents", 2026-02-09 — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (Accessed 2026-12-21)

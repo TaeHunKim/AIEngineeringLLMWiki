@@ -87,8 +87,8 @@ stop:         CI 실패 2회 후 중단하고 실패 로그를 PR 댓글에 남�
 
 ## 출처
 
-- [1] GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (확인일 2026-12-21)
-- [2] OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (확인일 2026-12-21)
-- [3] Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (확인일 2026-12-21)
-- [4] OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (확인일 2026-12-21)
-- [5] openai/symphony, GitHub 저장소 (Apache-2.0 표기) — https://github.com/openai/symphony (확인일 2026-12-21)
+- **[1]** GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (확인일 2026-12-21)
+- **[2]** OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (확인일 2026-12-21)
+- **[3]** Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (확인일 2026-12-21)
+- **[4]** OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (확인일 2026-12-21)
+- **[5]** openai/symphony, GitHub 저장소 (Apache-2.0 표기) — https://github.com/openai/symphony (확인일 2026-12-21)

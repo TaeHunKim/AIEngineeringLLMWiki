@@ -82,6 +82,6 @@ Hypothetical example: evaluation cases attached to a skill PR, in the format of 
 
 ## Sources
 
-- [1] Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" whitepaper (Singhal et al., May 2026, 62 pages); page numbers refer to the printed pages — https://kaggle.com/whitepaper-agent-skills (verified 2026-12-21)
-- [2] agentskills.io specification, SKILL.md format — https://agentskills.io/specification (verified 2026-12-21)
-- [3] Kaggle, 5-Day AI Agents: Intensive Vibe Coding course page — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (verified 2026-12-21)
+- **[1]** Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" whitepaper (Singhal et al., May 2026, 62 pages); page numbers refer to the printed pages — https://kaggle.com/whitepaper-agent-skills (verified 2026-12-21)
+- **[2]** agentskills.io specification, SKILL.md format — https://agentskills.io/specification (verified 2026-12-21)
+- **[3]** Kaggle, 5-Day AI Agents: Intensive Vibe Coding course page — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (verified 2026-12-21)

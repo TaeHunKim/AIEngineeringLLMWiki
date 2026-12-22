@@ -73,10 +73,10 @@ World Models and VLAs extend the output space of AI Engineering from "tokens and
 
 ## Sources
 
-- [1] Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)
-- [2] Kim, Finn & Liang (2025) "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success (OpenVLA-OFT)" — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645)
-- [3] Black et al. (Physical Intelligence, 2024) "π₀: A Vision-Language-Action Flow Model for General Robot Control" — [arXiv:2410.24164](https://arxiv.org/abs/2410.24164)
-- [4] Physical Intelligence (2025) "π₀.₅: a Vision-Language-Action Model with Open-World Generalization" — [arXiv:2504.16054](https://arxiv.org/abs/2504.16054)
-- [5] Agarwal et al. (NVIDIA, 2025) "Cosmos World Foundation Model Platform for Physical AI" — [arXiv:2501.03575](https://arxiv.org/abs/2501.03575)
-- [6] NVIDIA (2025) "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning" — [arXiv:2503.15558](https://arxiv.org/abs/2503.15558)
-- [7] NVIDIA (2026) "Cosmos 3: Omnimodal World Models for Physical AI" — [arXiv:2606.02800](https://arxiv.org/abs/2606.02800)
+- **[1]** Kim et al. (2024) "OpenVLA: An Open-Source Vision-Language-Action Model" — [arXiv:2406.09246](https://arxiv.org/abs/2406.09246)
+- **[2]** Kim, Finn & Liang (2025) "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success (OpenVLA-OFT)" — [arXiv:2502.19645](https://arxiv.org/abs/2502.19645)
+- **[3]** Black et al. (Physical Intelligence, 2024) "π₀: A Vision-Language-Action Flow Model for General Robot Control" — [arXiv:2410.24164](https://arxiv.org/abs/2410.24164)
+- **[4]** Physical Intelligence (2025) "π₀.₅: a Vision-Language-Action Model with Open-World Generalization" — [arXiv:2504.16054](https://arxiv.org/abs/2504.16054)
+- **[5]** Agarwal et al. (NVIDIA, 2025) "Cosmos World Foundation Model Platform for Physical AI" — [arXiv:2501.03575](https://arxiv.org/abs/2501.03575)
+- **[6]** NVIDIA (2025) "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning" — [arXiv:2503.15558](https://arxiv.org/abs/2503.15558)
+- **[7]** NVIDIA (2026) "Cosmos 3: Omnimodal World Models for Physical AI" — [arXiv:2606.02800](https://arxiv.org/abs/2606.02800)

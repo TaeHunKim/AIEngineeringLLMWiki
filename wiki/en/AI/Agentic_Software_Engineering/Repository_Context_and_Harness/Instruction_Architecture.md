@@ -78,8 +78,8 @@ Mechanical checks: lint:arch (layer rules), test:billing (package tests)
 
 ## Sources
 
-- [1] agents.md, "AGENTS.md" format guide (closest file takes precedence; monorepo subdirectory example) — https://agents.md/ (verified 2026-12-21)
-- [2] Anthropic, Claude Code memory documentation (how CLAUDE.md files load; @import depth) — https://docs.claude.com/en/docs/claude-code/memory (verified 2026-12-21)
-- [3] Birgitta Böckeler, "Harness engineering for coding agent users," martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (verified 2026-12-21)
-- [4] Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" whitepaper (May 2026); page numbers refer to the printed pages of the whitepaper — https://kaggle.com/whitepaper-agent-skills (verified 2026-12-21)
-- [5] Thoughtworks, "AI-driven documentation sprawl," Technology Radar Vol. 35 (November 2026), Caution ring — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (verified 2026-12-21)
+- **[1]** agents.md, "AGENTS.md" format guide (closest file takes precedence; monorepo subdirectory example) — https://agents.md/ (verified 2026-12-21)
+- **[2]** Anthropic, Claude Code memory documentation (how CLAUDE.md files load; @import depth) — https://docs.claude.com/en/docs/claude-code/memory (verified 2026-12-21)
+- **[3]** Birgitta Böckeler, "Harness engineering for coding agent users," martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (verified 2026-12-21)
+- **[4]** Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" whitepaper (May 2026); page numbers refer to the printed pages of the whitepaper — https://kaggle.com/whitepaper-agent-skills (verified 2026-12-21)
+- **[5]** Thoughtworks, "AI-driven documentation sprawl," Technology Radar Vol. 35 (November 2026), Caution ring — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (verified 2026-12-21)

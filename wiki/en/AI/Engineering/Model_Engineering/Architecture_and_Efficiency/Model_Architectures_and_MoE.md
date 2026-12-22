@@ -117,6 +117,6 @@ Model architecture is an invisible decision for most application teams — they 
 - DeepSeek-AI (2024) "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model" (MLA) — [arXiv:2405.04434](https://arxiv.org/abs/2405.04434)
 - Yuan et al. (2025) "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention" — [arXiv:2502.11089](https://arxiv.org/abs/2502.11089)
 - DeepSeek-AI (2025) "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models" (DSA) — [arXiv:2512.02556](https://arxiv.org/abs/2512.02556)
-- [11] DeepSeek-AI (2025) "mHC: Manifold-Constrained Hyper-Connections" — [arXiv:2512.24880](https://arxiv.org/abs/2512.24880)
+- **[11]** DeepSeek-AI (2025) "mHC: Manifold-Constrained Hyper-Connections" — [arXiv:2512.24880](https://arxiv.org/abs/2512.24880)
 - Moonshot AI (2026-07) "Kimi K3: Open Frontier Intelligence" — [arXiv:2607.24653](https://arxiv.org/abs/2607.24653)
 - DeepSeek-AI (2026-09) "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression" — [arXiv:2609.19969](https://arxiv.org/abs/2609.19969)

@@ -81,9 +81,9 @@ Model Merging은 **Zero-Training 모델 커스터마이징** 수단이다. 자�
 
 ## 출처
 
-- [1] Wortsman et al. (2022) "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time" — [arXiv:2203.05482](https://arxiv.org/abs/2203.05482)
-- [2] Ilharco et al. (2023) "Editing Models with Task Arithmetic" — [arXiv:2212.04089](https://arxiv.org/abs/2212.04089)
-- [3] Yadav et al. (2023) "TIES-Merging: Resolving Interference When Merging Models" — [arXiv:2306.01708](https://arxiv.org/abs/2306.01708)
-- [4] Yu et al. (2024) "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (DARE)" — [arXiv:2311.03099](https://arxiv.org/abs/2311.03099)
-- [5] Akiba et al. (2024) "Evolutionary Optimization of Model Merging Recipes" — [arXiv:2403.13187](https://arxiv.org/abs/2403.13187)
+- **[1]** Wortsman et al. (2022) "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time" — [arXiv:2203.05482](https://arxiv.org/abs/2203.05482)
+- **[2]** Ilharco et al. (2023) "Editing Models with Task Arithmetic" — [arXiv:2212.04089](https://arxiv.org/abs/2212.04089)
+- **[3]** Yadav et al. (2023) "TIES-Merging: Resolving Interference When Merging Models" — [arXiv:2306.01708](https://arxiv.org/abs/2306.01708)
+- **[4]** Yu et al. (2024) "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch (DARE)" — [arXiv:2311.03099](https://arxiv.org/abs/2311.03099)
+- **[5]** Akiba et al. (2024) "Evolutionary Optimization of Model Merging Recipes" — [arXiv:2403.13187](https://arxiv.org/abs/2403.13187)
 - Goddard et al. (2024) "Arcee's MergeKit: A Toolkit for Merging Large Language Models" — [arXiv:2403.13257](https://arxiv.org/abs/2403.13257)

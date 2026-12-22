@@ -99,6 +99,6 @@ base: main @ 7f3e9a0 (검증 시각 2026-12-20 18:00)
 
 ## 출처
 
-- [1] OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
-- [2] Anthropic, "Building a C compiler with a team of parallel Claudes", Nicholas Carlini, 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (확인일 2026-12-21)
-- [3] OpenHands Docs, "Run Each Conversation in Its Own Docker Container" (페이지 최신판 기준, 버전 미기재) — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (확인일 2026-12-21)
+- **[1]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
+- **[2]** Anthropic, "Building a C compiler with a team of parallel Claudes", Nicholas Carlini, 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (확인일 2026-12-21)
+- **[3]** OpenHands Docs, "Run Each Conversation in Its Own Docker Container" (페이지 최신판 기준, 버전 미기재) — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (확인일 2026-12-21)

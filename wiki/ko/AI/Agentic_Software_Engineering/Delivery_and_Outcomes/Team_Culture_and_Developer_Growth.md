@@ -76,7 +76,7 @@ Shen·Tamkin 연구는 코드 읽기와 디버깅 저하를 보고했고, 그 �
 
 ## 출처
 
-- [1] Shopify Engineering, "How we rebuilt the Shopify app in 12 weeks", 2026 (정확한 게시일 미확인) — https://shopify.engineering/shopify-app-rebuild (확인일 2026-12-21)
-- [2] Borg, Hewett, Hagatulah, Couderc, Söderberg, Graham, Kini, Farley, "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability", arXiv:2507.00788 — https://arxiv.org/abs/2507.00788 (확인일 2026-12-21). 게재본 URL: https://link.springer.com/article/10.1007/s10664-026-10889-1 (URL만 확인, 본문 미열람)
-- [3] Shen, Tamkin, "How AI Impacts Skill Formation", arXiv:2601.20245 — https://arxiv.org/abs/2601.20245 (확인일 2026-12-21)
-- [4] Kazemitabaar 외, "Studying the Effect of AI Code Generators on Supporting Novice Learners in Introductory Programming", CHI '23, arXiv:2302.07427 — https://arxiv.org/abs/2302.07427 (확인일 2026-12-21)
+- **[1]** Shopify Engineering, "How we rebuilt the Shopify app in 12 weeks", 2026 (정확한 게시일 미확인) — https://shopify.engineering/shopify-app-rebuild (확인일 2026-12-21)
+- **[2]** Borg, Hewett, Hagatulah, Couderc, Söderberg, Graham, Kini, Farley, "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability", arXiv:2507.00788 — https://arxiv.org/abs/2507.00788 (확인일 2026-12-21). 게재본 URL: https://link.springer.com/article/10.1007/s10664-026-10889-1 (URL만 확인, 본문 미열람)
+- **[3]** Shen, Tamkin, "How AI Impacts Skill Formation", arXiv:2601.20245 — https://arxiv.org/abs/2601.20245 (확인일 2026-12-21)
+- **[4]** Kazemitabaar 외, "Studying the Effect of AI Code Generators on Supporting Novice Learners in Introductory Programming", CHI '23, arXiv:2302.07427 — https://arxiv.org/abs/2302.07427 (확인일 2026-12-21)

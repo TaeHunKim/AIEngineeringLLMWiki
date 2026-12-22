@@ -92,9 +92,9 @@ Google은 2026-04 Gemma 4 E2B/E4B로 다단계 에이전트 워크플로를 기�
 
 ## 출처
 
-- [1] Prieto & Abad (2025) "Edge Deployment of Small Language Models, a comprehensive comparison of CPU, GPU and NPU backends" — [arXiv:2511.22334](https://arxiv.org/abs/2511.22334)
-- [2] Li, Qi & Chen (2026) "When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference" — [arXiv:2605.27435](https://arxiv.org/abs/2605.27435)
-- [3] (2026) "LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load" — [arXiv:2603.23640](https://arxiv.org/abs/2603.23640)
+- **[1]** Prieto & Abad (2025) "Edge Deployment of Small Language Models, a comprehensive comparison of CPU, GPU and NPU backends" — [arXiv:2511.22334](https://arxiv.org/abs/2511.22334)
+- **[2]** Li, Qi & Chen (2026) "When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference" — [arXiv:2605.27435](https://arxiv.org/abs/2605.27435)
+- **[3]** (2026) "LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load" — [arXiv:2603.23640](https://arxiv.org/abs/2603.23640)
 - Google (2026-06-10) "DiffusionGemma: 4x faster text generation" — [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/diffusion-gemma-faster-text-generation/)
 - llama.cpp — [github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) · MLX — [github.com/ml-explore/mlx](https://github.com/ml-explore/mlx) · ExecuTorch — [pytorch.org/executorch](https://pytorch.org/executorch)
 - Google Developers Blog (2026-04-02) "Bring state-of-the-art agentic skills to the edge with Gemma 4" — [developers.googleblog.com](https://developers.googleblog.com/bring-state-of-the-art-agentic-skills-to-the-edge-with-gemma-4/)

@@ -124,9 +124,9 @@ specs/shipping-fee/
 
 ## 출처
 
-- [1] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", martinfowler.com, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)
-- [2] Thoughtworks, "AI-driven documentation sprawl", Technology Radar, Nov 2026 (Caution) — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (확인일 2026-12-21)
-- [3] Thoughtworks, "Spec-driven development", Technology Radar, Nov 2025 (Assess, 현재 edition 미포함) — https://www.thoughtworks.com/en-us/radar/techniques/spec-driven-development (확인일 2026-12-21)
-- [4] Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 (v3, 2026-02-21 수정) — https://arxiv.org/abs/2502.13069 (확인일 2026-12-21)
-- [5] Whitfill, Wu, Becker, Rush, "Many SWE-bench-Passing PRs Would Not Be Merged into Main", METR research note, 2026-03-10 — https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/ (확인일 2026-12-21)
-- [6] Kaggle 5-Day Vibe Coding Day 5 "Spec-Driven Production Grade Development in the Age of Vibe Coding", Lee Boonstra, May 2026 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
+- **[1]** Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", martinfowler.com, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)
+- **[2]** Thoughtworks, "AI-driven documentation sprawl", Technology Radar, Nov 2026 (Caution) — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (확인일 2026-12-21)
+- **[3]** Thoughtworks, "Spec-driven development", Technology Radar, Nov 2025 (Assess, 현재 edition 미포함) — https://www.thoughtworks.com/en-us/radar/techniques/spec-driven-development (확인일 2026-12-21)
+- **[4]** Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 (v3, 2026-02-21 수정) — https://arxiv.org/abs/2502.13069 (확인일 2026-12-21)
+- **[5]** Whitfill, Wu, Becker, Rush, "Many SWE-bench-Passing PRs Would Not Be Merged into Main", METR research note, 2026-03-10 — https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/ (확인일 2026-12-21)
+- **[6]** Kaggle 5-Day Vibe Coding Day 5 "Spec-Driven Production Grade Development in the Age of Vibe Coding", Lee Boonstra, May 2026 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)

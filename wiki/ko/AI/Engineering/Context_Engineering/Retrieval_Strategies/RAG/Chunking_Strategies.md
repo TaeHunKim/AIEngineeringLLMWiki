@@ -171,4 +171,4 @@ flowchart LR
 - Atlan "Chunking Strategies for RAG: Methods, Trade-offs & Best Practices" — [atlan.com](https://atlan.com/know/chunking-strategies-rag/)
 - Firecrawl "Best Chunking Strategies for RAG (and LLMs) in 2026" — [firecrawl.dev](https://www.firecrawl.dev/blog/best-chunking-strategies-rag)
 - Anthropic "Contextual Retrieval" (2024) — [anthropic.com](https://www.anthropic.com/news/contextual-retrieval)
-- [4] Günther et al. (2024) "Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models" — [arXiv:2409.04701](https://arxiv.org/abs/2409.04701)
+- **[4]** Günther et al. (2024) "Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models" — [arXiv:2409.04701](https://arxiv.org/abs/2409.04701)

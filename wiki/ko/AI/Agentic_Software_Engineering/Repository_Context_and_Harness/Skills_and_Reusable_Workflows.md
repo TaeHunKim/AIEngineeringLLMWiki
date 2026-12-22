@@ -82,6 +82,6 @@ description은 라우팅 신호다. 에이전트는 스킬을 로드할지 설�
 
 ## 출처
 
-- [1] Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" 백서(Singhal 외, 2026년 5월, 62쪽), 쪽수는 백서 인쇄 쪽수 — https://kaggle.com/whitepaper-agent-skills (확인일 2026-12-21)
-- [2] agentskills.io 명세, SKILL.md 형식 — https://agentskills.io/specification (확인일 2026-12-21)
-- [3] Kaggle 5-Day AI Agents: Intensive Vibe Coding 과정 페이지 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)
+- **[1]** Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" 백서(Singhal 외, 2026년 5월, 62쪽), 쪽수는 백서 인쇄 쪽수 — https://kaggle.com/whitepaper-agent-skills (확인일 2026-12-21)
+- **[2]** agentskills.io 명세, SKILL.md 형식 — https://agentskills.io/specification (확인일 2026-12-21)
+- **[3]** Kaggle 5-Day AI Agents: Intensive Vibe Coding 과정 페이지 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (확인일 2026-12-21)

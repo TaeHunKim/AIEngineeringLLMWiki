@@ -137,8 +137,8 @@ Kaggle Day 4는 생성된 앱이 API 키, 비밀번호 검증, 세션 플래그�
 
 ## 출처
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 14, 16, 18–21 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
-- [2] anthropics/claude-code-action, docs/security.md, main 브랜치 — https://github.com/anthropics/claude-code-action/blob/main/docs/security.md (확인일 2026-12-21)
-- [3] openai/codex-action, README와 보안 개요, main 브랜치 — https://github.com/openai/codex-action and https://github.com/openai/codex-action/security (확인일 2026-12-21)
-- [4] OpenAI, "Codex GitHub Action" — https://developers.openai.com/codex/github-action.md (확인일 2026-12-21)
-- [5] anthropics/claude-code-action, base-action/README.md, main 브랜치 — https://github.com/anthropics/claude-code-action/blob/main/base-action/README.md (확인일 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 14, 16, 18–21 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (확인일 2026-12-21)
+- **[2]** anthropics/claude-code-action, docs/security.md, main 브랜치 — https://github.com/anthropics/claude-code-action/blob/main/docs/security.md (확인일 2026-12-21)
+- **[3]** openai/codex-action, README와 보안 개요, main 브랜치 — https://github.com/openai/codex-action and https://github.com/openai/codex-action/security (확인일 2026-12-21)
+- **[4]** OpenAI, "Codex GitHub Action" — https://developers.openai.com/codex/github-action.md (확인일 2026-12-21)
+- **[5]** anthropics/claude-code-action, base-action/README.md, main 브랜치 — https://github.com/anthropics/claude-code-action/blob/main/base-action/README.md (확인일 2026-12-21)

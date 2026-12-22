@@ -99,11 +99,11 @@ Spotify의 2026-06-03 글은 자체 수치로 PR 빈도 76% 증가, 주 1회 이
 
 ## 출처
 
-- [1] Spotify Engineering (Tyson Singer), "AI Changed How Spotify Builds. What We Learned (and Fixed) About Quality at Higher Velocity", 2026-09-16 — https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity (확인일 2026-12-21)
-- [2] Demirer, Musolff, Yang, "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools", NBER Working Paper 35275, 2026 — https://www.nber.org/papers/w35275 (공식 초록), https://ideas.repec.org/p/nbr/nberwo/35275.html (초록) (확인일 2026-12-21)
-- [3] Becker, Rush, Barnes, Rein, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", arXiv:2507.09089, 2025-07-10 — https://arxiv.org/abs/2507.09089 ; https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ (확인일 2026-12-21)
-- [4] METR, "We are Changing our Developer Productivity Experiment Design", 2026-02-24 — https://metr.org/blog/2026-02-24-uplift-update/ (확인일 2026-12-21)
-- [5] Cui, Demirer, Jaffe, Musolff, Peng, Salz, "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers", Management Science, DOI 10.1287/mnsc.2025.00535 — https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535 (출판사 초록과 저자 원고 https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf 확인) (확인일 2026-12-21)
-- [6] DORA, "DORA's software delivery performance metrics" — https://dora.dev/guides/dora-metrics/ (확인일 2026-12-21)
-- [7] DORA, "2025 DORA State of AI-assisted Software Development" (랜딩 페이지만 확인) — https://dora.dev/research/2025/dora-report/ (확인일 2026-12-21)
-- [8] Spotify Engineering, "Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents at Spotify", 2026-06-03 — https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint (확인일 2026-12-21)
+- **[1]** Spotify Engineering (Tyson Singer), "AI Changed How Spotify Builds. What We Learned (and Fixed) About Quality at Higher Velocity", 2026-09-16 — https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity (확인일 2026-12-21)
+- **[2]** Demirer, Musolff, Yang, "Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools", NBER Working Paper 35275, 2026 — https://www.nber.org/papers/w35275 (공식 초록), https://ideas.repec.org/p/nbr/nberwo/35275.html (초록) (확인일 2026-12-21)
+- **[3]** Becker, Rush, Barnes, Rein, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", arXiv:2507.09089, 2025-07-10 — https://arxiv.org/abs/2507.09089 ; https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ (확인일 2026-12-21)
+- **[4]** METR, "We are Changing our Developer Productivity Experiment Design", 2026-02-24 — https://metr.org/blog/2026-02-24-uplift-update/ (확인일 2026-12-21)
+- **[5]** Cui, Demirer, Jaffe, Musolff, Peng, Salz, "The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers", Management Science, DOI 10.1287/mnsc.2025.00535 — https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535 (출판사 초록과 저자 원고 https://www.mertdemirer.com/Papers/Demirer_AI_productivity.pdf 확인) (확인일 2026-12-21)
+- **[6]** DORA, "DORA's software delivery performance metrics" — https://dora.dev/guides/dora-metrics/ (확인일 2026-12-21)
+- **[7]** DORA, "2025 DORA State of AI-assisted Software Development" (랜딩 페이지만 확인) — https://dora.dev/research/2025/dora-report/ (확인일 2026-12-21)
+- **[8]** Spotify Engineering, "Coding Is No Longer the Constraint: Scaling Developer Experience to Teams and Agents at Spotify", 2026-06-03 — https://engineering.atspotify.com/2026/6/code-with-claude-coding-is-no-longer-the-constraint (확인일 2026-12-21)

@@ -90,7 +90,7 @@ Test-Time Compute Scaling은 "모든 요청에 최고가 대형 모델을 1회 �
 
 ## 출처
 
-- [1] Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
-- [2] Muennighoff et al. (2025) "s1: Simple test-time scaling" — [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
-- [3] Lightman et al. (2023) "Let's Verify Step by Step" — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
-- [4] Hao et al. (Meta FAIR & UCSD, 2024) "Training Large Language Models to Reason in a Continuous Latent Space (Coconut)" — [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)
+- **[1]** Snell et al. (2024) "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters" — [arXiv:2408.03314](https://arxiv.org/abs/2408.03314)
+- **[2]** Muennighoff et al. (2025) "s1: Simple test-time scaling" — [arXiv:2501.19393](https://arxiv.org/abs/2501.19393)
+- **[3]** Lightman et al. (2023) "Let's Verify Step by Step" — [arXiv:2305.20050](https://arxiv.org/abs/2305.20050)
+- **[4]** Hao et al. (Meta FAIR & UCSD, 2024) "Training Large Language Models to Reason in a Continuous Latent Space (Coconut)" — [arXiv:2412.06769](https://arxiv.org/abs/2412.06769)

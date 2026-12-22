@@ -63,5 +63,5 @@ The name "plan mode" usually implies that **file editing is restricted**, but it
 
 ## Sources
 
-- [1] Anthropic, Claude Code documentation "Common workflows" (Plan before editing) — https://docs.anthropic.com/en/docs/claude-code/tutorials (Accessed 2026-12-21)
-- [2] Claude Academy, "The explore → plan → code → commit workflow" — https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow (Confirmed the sentence "explores using shell commands even in plan mode" via search snippet. Full page could not be opened. Accessed 2026-12-21)
+- **[1]** Anthropic, Claude Code documentation "Common workflows" (Plan before editing) — https://docs.anthropic.com/en/docs/claude-code/tutorials (Accessed 2026-12-21)
+- **[2]** Claude Academy, "The explore → plan → code → commit workflow" — https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow (Confirmed the sentence "explores using shell commands even in plan mode" via search snippet. Full page could not be opened. Accessed 2026-12-21)

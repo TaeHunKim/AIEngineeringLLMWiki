@@ -92,11 +92,11 @@ SWE-agent [2]는 에이전트용으로 설계한 **전용 명령 인터페이스
 
 ## 출처
 
-- [1] Wang et al. (2024) "OpenHands: An Open Platform for AI Software Developers as Generalist Agents" — [arXiv:2407.16741](https://arxiv.org/abs/2407.16741)
-- [2] Yang et al. (2024) "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering" — [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
+- **[1]** Wang et al. (2024) "OpenHands: An Open Platform for AI Software Developers as Generalist Agents" — [arXiv:2407.16741](https://arxiv.org/abs/2407.16741)
+- **[2]** Yang et al. (2024) "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering" — [arXiv:2405.15793](https://arxiv.org/abs/2405.15793)
 - Jimenez et al. (2024) "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?" — [arXiv:2310.06770](https://arxiv.org/abs/2310.06770)
 - AGENTS.md — [agents.md](https://agents.md)
-- [3] Piskala (2026) "Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants" — [arXiv:2602.00180](https://arxiv.org/abs/2602.00180)
-- [4] GitHub Spec Kit — [github.com/github/spec-kit](https://github.com/github/spec-kit)
-- [5] Kiro Docs "Specs" · "Hooks" — [kiro.dev/docs/specs](https://kiro.dev/docs/specs/)
-- [6] OpenSpec — [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)
+- **[3]** Piskala (2026) "Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants" — [arXiv:2602.00180](https://arxiv.org/abs/2602.00180)
+- **[4]** GitHub Spec Kit — [github.com/github/spec-kit](https://github.com/github/spec-kit)
+- **[5]** Kiro Docs "Specs" · "Hooks" — [kiro.dev/docs/specs](https://kiro.dev/docs/specs/)
+- **[6]** OpenSpec — [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)

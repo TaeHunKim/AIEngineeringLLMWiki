@@ -87,11 +87,11 @@ Offensive and defensive capabilities are the same technology. arXiv 2602.02595 a
 
 ## Sources
 
-- [1] DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)
-- [2] Google Project Zero (2024-11-01) "From Naptime to Big Sleep" — [projectzero.google](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)
-- [3] Google (2025-07-15) "A summer of security: empowering cyber defenders with AI" — [blog.google](https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/)
-- [4] OpenAI (2025-10-30, updated 2026-03-06) "Introducing Aardvark" — [openai.com](https://openai.com/index/introducing-aardvark/)
-- [5] Google Threat Intelligence Group (2026-11-17) "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold" — [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
-- [6] Cloud Security Alliance (2026-11-19) "exploit_agent: Autonomous Patch-to-Exploit Pipelines Arrive" — [labs.cloudsecurityalliance.org](https://labs.cloudsecurityalliance.org/research/csa-research-note-gtig-autonomous-exploit-pipelines-20261119/)
-- [7] Cloud Security Alliance (2026-04-12) "When the Model Becomes the Red Team" — [labs.cloudsecurityalliance.org](https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-autonomous-vuln-discovery-threat-model-202/)
-- [8] Zhuo et al. (2026) "To Defend Against Cyber Attacks, We Must Teach AI Agents to Hack" — [arXiv:2602.02595](https://arxiv.org/abs/2602.02595)
+- **[1]** DARPA (2025-08-08) "AI Cyber Challenge marks pivotal inflection point for cyber defense" — [darpa.mil](https://www.darpa.mil/news/2025/aixcc-results)
+- **[2]** Google Project Zero (2024-11-01) "From Naptime to Big Sleep" — [projectzero.google](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)
+- **[3]** Google (2025-07-15) "A summer of security: empowering cyber defenders with AI" — [blog.google](https://blog.google/technology/safety-security/cybersecurity-updates-summer-2025/)
+- **[4]** OpenAI (2025-10-30, updated 2026-03-06) "Introducing Aardvark" — [openai.com](https://openai.com/index/introducing-aardvark/)
+- **[5]** Google Threat Intelligence Group (2026-11-17) "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold" — [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold)
+- **[6]** Cloud Security Alliance (2026-11-19) "exploit_agent: Autonomous Patch-to-Exploit Pipelines Arrive" — [labs.cloudsecurityalliance.org](https://labs.cloudsecurityalliance.org/research/csa-research-note-gtig-autonomous-exploit-pipelines-20261119/)
+- **[7]** Cloud Security Alliance (2026-04-12) "When the Model Becomes the Red Team" — [labs.cloudsecurityalliance.org](https://labs.cloudsecurityalliance.org/research/csa-whitepaper-ai-autonomous-vuln-discovery-threat-model-202/)
+- **[8]** Zhuo et al. (2026) "To Defend Against Cyber Attacks, We Must Teach AI Agents to Hack" — [arXiv:2602.02595](https://arxiv.org/abs/2602.02595)

@@ -79,9 +79,9 @@ logprob 기반 신뢰도는 저렴하지만 **calibration**이 보장되지 않�
 
 ## 출처
 
-- [1] Farquhar et al. (2024) "Detecting hallucinations in large language models using semantic entropy" — Nature 630, 625–630, [nature.com](https://www.nature.com/articles/s41586-024-07421-0)
-- [2] Manakul et al. (2023) "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection" — [arXiv:2303.08896](https://arxiv.org/abs/2303.08896)
-- [3] Min et al. (2023) "FActScore: Fine-grained Atomic Evaluation of Factual Precision" — [arXiv:2305.14251](https://arxiv.org/abs/2305.14251)
-- [4] Kalai et al. (2025) "Why Language Models Hallucinate" — [arXiv:2509.04664](https://arxiv.org/abs/2509.04664)
-- [5] Gao et al. (2023) "Enabling Large Language Models to Generate Text with Citations (ALCE)" — [arXiv:2305.14627](https://arxiv.org/abs/2305.14627)
+- **[1]** Farquhar et al. (2024) "Detecting hallucinations in large language models using semantic entropy" — Nature 630, 625–630, [nature.com](https://www.nature.com/articles/s41586-024-07421-0)
+- **[2]** Manakul et al. (2023) "SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection" — [arXiv:2303.08896](https://arxiv.org/abs/2303.08896)
+- **[3]** Min et al. (2023) "FActScore: Fine-grained Atomic Evaluation of Factual Precision" — [arXiv:2305.14251](https://arxiv.org/abs/2305.14251)
+- **[4]** Kalai et al. (2025) "Why Language Models Hallucinate" — [arXiv:2509.04664](https://arxiv.org/abs/2509.04664)
+- **[5]** Gao et al. (2023) "Enabling Large Language Models to Generate Text with Citations (ALCE)" — [arXiv:2305.14627](https://arxiv.org/abs/2305.14627)
 - Ji et al. (2023) "Survey of Hallucination in Natural Language Generation" — ACM Computing Surveys, [arXiv:2202.03629](https://arxiv.org/abs/2202.03629)

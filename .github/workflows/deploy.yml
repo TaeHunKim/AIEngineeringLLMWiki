@@ -71,6 +71,9 @@ jobs:
       - name: Verify built site (baseline URLs, lang, KO/EN pairs)
         run: npm run verify:site
 
+      - name: Test source checkbox detection
+        run: node --test scripts/test-source-checkboxes.mjs
+
       - name: Test legacy URL regressions
         run: npm run test:site-redirects
 

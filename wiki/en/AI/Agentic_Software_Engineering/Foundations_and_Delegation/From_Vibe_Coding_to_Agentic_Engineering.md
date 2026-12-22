@@ -97,8 +97,8 @@ Use the first two answers to classify review and verification practices. Separat
 
 ## Sources
 
-- [1] Andrej Karpathy, post dated 2025-02-02 ("vibe coding"). Original X post could not be opened. Quotes were cross-referenced with [2] and secondary source https://questera.ai/blogs/history-of-vibe-coding-karpathy-tweet. Accessed 2026-12-21.
-- [2] Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (Accessed 2026-12-21)
-- [3] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler's site, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (Accessed 2026-12-21)
-- [4] Karpathy, early 2026 "agentic engineering" X post. Original post could not be opened; followed the 2026-02-04 notation from secondary source https://elevatex.de/blog/ai/what-is-agentic-engineering/. Accessed 2026-12-21.
-- [5] Addy Osmani, Shubham Saboo and Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, May 2026, 51 pages, pp. 12–15, 31–34 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (accessed 2026-12-21).
+- **[1]** Andrej Karpathy, post dated 2025-02-02 ("vibe coding"). Original X post could not be opened. Quotes were cross-referenced with [2] and secondary source https://questera.ai/blogs/history-of-vibe-coding-karpathy-tweet. Accessed 2026-12-21.
+- **[2]** Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (Accessed 2026-12-21)
+- **[3]** Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler's site, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (Accessed 2026-12-21)
+- **[4]** Karpathy, early 2026 "agentic engineering" X post. Original post could not be opened; followed the 2026-02-04 notation from secondary source https://elevatex.de/blog/ai/what-is-agentic-engineering/. Accessed 2026-12-21.
+- **[5]** Addy Osmani, Shubham Saboo and Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, May 2026, 51 pages, pp. 12–15, 31–34 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (accessed 2026-12-21).

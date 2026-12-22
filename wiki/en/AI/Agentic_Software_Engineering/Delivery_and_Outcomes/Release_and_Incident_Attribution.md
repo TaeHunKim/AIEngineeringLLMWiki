@@ -77,7 +77,7 @@ Attribution record attached to an incident review (hypothetical example, for tea
 
 ## Sources
 
-- [1] Spotify Engineering (Tyson Singer), "AI Changed How Spotify Builds. What We Learned (and Fixed) About Quality at Higher Velocity", 2026-09-16 — https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity (Accessed 2026-12-21)
-- [2] Anthropic, "An update on recent Claude Code quality reports", 2026-04-23 — https://www.anthropic.com/research/april-23-postmortem (Accessed 2026-12-21)
-- [3] Spotify Engineering, "September 29 Outage Incident Report: What we learnt", 2026-11-27 — https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt (Accessed 2026-12-21)
-- [4] Anthropic, "A postmortem of three recent issues", September 2025 (publication date not confirmed on the page) — https://www.anthropic.com/research/a-postmortem-of-three-recent-issues (Accessed 2026-12-21)
+- **[1]** Spotify Engineering (Tyson Singer), "AI Changed How Spotify Builds. What We Learned (and Fixed) About Quality at Higher Velocity", 2026-09-16 — https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity (Accessed 2026-12-21)
+- **[2]** Anthropic, "An update on recent Claude Code quality reports", 2026-04-23 — https://www.anthropic.com/research/april-23-postmortem (Accessed 2026-12-21)
+- **[3]** Spotify Engineering, "September 29 Outage Incident Report: What we learnt", 2026-11-27 — https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt (Accessed 2026-12-21)
+- **[4]** Anthropic, "A postmortem of three recent issues", September 2025 (publication date not confirmed on the page) — https://www.anthropic.com/research/a-postmortem-of-three-recent-issues (Accessed 2026-12-21)

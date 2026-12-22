@@ -95,5 +95,5 @@ migration/shipping-fee/
 
 ## 출처
 
-- [1] Logan Martel, "Making the internet faster: Shopify's 90-day Storefront Renderer rewrite in Rust", Shopify Engineering, 2026-12-08 — https://shopify.engineering/rust (확인일 2026-12-21)
-- [2] Anthropic, "Migrating our Messages API to Rust", 2026-11-25 — https://anthropic.com/research/migrating-api-to-rust (확인일 2026-12-21)
+- **[1]** Logan Martel, "Making the internet faster: Shopify's 90-day Storefront Renderer rewrite in Rust", Shopify Engineering, 2026-12-08 — https://shopify.engineering/rust (확인일 2026-12-21)
+- **[2]** Anthropic, "Migrating our Messages API to Rust", 2026-11-25 — https://anthropic.com/research/migrating-api-to-rust (확인일 2026-12-21)

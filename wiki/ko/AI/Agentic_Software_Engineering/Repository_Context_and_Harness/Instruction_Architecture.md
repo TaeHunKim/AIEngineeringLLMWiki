@@ -78,8 +78,8 @@ order: 1
 
 ## 출처
 
-- [1] agents.md, "AGENTS.md" 형식 안내(가장 가까운 파일 우선, monorepo 하위 파일 예시) — https://agents.md/ (확인일 2026-12-21)
-- [2] Anthropic, Claude Code 메모리 문서(CLAUDE.md 로드 방식, @import 깊이) — https://docs.claude.com/en/docs/claude-code/memory (확인일 2026-12-21)
-- [3] Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (확인일 2026-12-21)
-- [4] Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" 백서(2026년 5월), 쪽수는 백서 인쇄 쪽수 — https://kaggle.com/whitepaper-agent-skills (확인일 2026-12-21)
-- [5] Thoughtworks, "AI-driven documentation sprawl", Technology Radar Vol. 35(2026년 11월), Caution 링 — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (확인일 2026-12-21)
+- **[1]** agents.md, "AGENTS.md" 형식 안내(가장 가까운 파일 우선, monorepo 하위 파일 예시) — https://agents.md/ (확인일 2026-12-21)
+- **[2]** Anthropic, Claude Code 메모리 문서(CLAUDE.md 로드 방식, @import 깊이) — https://docs.claude.com/en/docs/claude-code/memory (확인일 2026-12-21)
+- **[3]** Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (확인일 2026-12-21)
+- **[4]** Kaggle 5-Day Vibe Coding, Day 3 "Agent Skills" 백서(2026년 5월), 쪽수는 백서 인쇄 쪽수 — https://kaggle.com/whitepaper-agent-skills (확인일 2026-12-21)
+- **[5]** Thoughtworks, "AI-driven documentation sprawl", Technology Radar Vol. 35(2026년 11월), Caution 링 — https://www.thoughtworks.com/en-de/radar/techniques/ai-driven-documentation-sprawl (확인일 2026-12-21)

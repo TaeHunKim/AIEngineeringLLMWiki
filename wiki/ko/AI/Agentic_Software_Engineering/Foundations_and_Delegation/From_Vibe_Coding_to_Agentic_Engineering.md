@@ -99,8 +99,8 @@ Kaggle 자료는 개발자가 두 모드를 오가며 일한다고 본다(PDF p.
 
 ## 출처
 
-- [1] Andrej Karpathy, 2025-02-02 게시글 ("vibe coding"). X 원문은 열지 못했다. 인용문은 아래 [2]와 2차 자료 https://questera.ai/blogs/history-of-vibe-coding-karpathy-tweet 로 교차 확인했다. 확인일 2026-12-21.
-- [2] Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (확인일 2026-12-21)
-- [3] Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler 사이트, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)
-- [4] Karpathy, 2026년 초 "agentic engineering" X 게시글. 원문은 열지 못했고, 2차 자료 https://elevatex.de/blog/ai/what-is-agentic-engineering/ 의 2026-02-04 표기를 따랐다. 확인일 2026-12-21.
-- [5] Addy Osmani, Shubham Saboo, Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, 2026년 5월, 51쪽, pp. 12–15, 31–34 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (확인일 2026-12-21).
+- **[1]** Andrej Karpathy, 2025-02-02 게시글 ("vibe coding"). X 원문은 열지 못했다. 인용문은 아래 [2]와 2차 자료 https://questera.ai/blogs/history-of-vibe-coding-karpathy-tweet 로 교차 확인했다. 확인일 2026-12-21.
+- **[2]** Simon Willison, "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 2025-03-19 — https://simonwillison.net/2025/Mar/19/vibe-coding (확인일 2026-12-21)
+- **[3]** Birgitta Böckeler, "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl", Martin Fowler 사이트, 2025-10-15 — https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (확인일 2026-12-21)
+- **[4]** Karpathy, 2026년 초 "agentic engineering" X 게시글. 원문은 열지 못했고, 2차 자료 https://elevatex.de/blog/ai/what-is-agentic-engineering/ 의 2026-02-04 표기를 따랐다. 확인일 2026-12-21.
+- **[5]** Addy Osmani, Shubham Saboo, Sokratis Kartakis, "The New SDLC with Vibe Coding", Kaggle Day 1, 2026년 5월, 51쪽, pp. 12–15, 31–34 — https://kaggle.com/whitepaper-the-new-SDLC-with-vibe-coding (확인일 2026-12-21).

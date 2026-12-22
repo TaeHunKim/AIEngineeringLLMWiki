@@ -26,13 +26,13 @@ order: 6
 
 ## 출처
 
-- [1] Anthropic, "Effective harnesses for long-running agents", 2025-11-26 — https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents (확인일 2026-12-21)
-- [2] OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
-- [3] Stripe, "Minions: Stripe's one-shot, end-to-end coding agents", 2026-02-09 — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (확인일 2026-12-21)
-- [4] Anthropic, "Building a C compiler with a team of parallel Claudes", 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (확인일 2026-12-21)
-- [5] OpenHands Docs, "Run Each Conversation in Its Own Docker Container" — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (확인일 2026-12-21)
-- [6] GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (확인일 2026-12-21)
-- [7] OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (확인일 2026-12-21)
-- [8] Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (확인일 2026-12-21)
-- [9] OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (확인일 2026-12-21)
-- [10] openai/symphony, GitHub 저장소 (Apache-2.0 표기) — https://github.com/openai/symphony (확인일 2026-12-21)
+- **[1]** Anthropic, "Effective harnesses for long-running agents", 2025-11-26 — https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents (확인일 2026-12-21)
+- **[2]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
+- **[3]** Stripe, "Minions: Stripe's one-shot, end-to-end coding agents", 2026-02-09 — https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents (확인일 2026-12-21)
+- **[4]** Anthropic, "Building a C compiler with a team of parallel Claudes", 2026-02-05 — https://www.anthropic.com/engineering/building-c-compiler (확인일 2026-12-21)
+- **[5]** OpenHands Docs, "Run Each Conversation in Its Own Docker Container" — https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/docker-execution (확인일 2026-12-21)
+- **[6]** GitHub, "GitHub Copilot cloud agent", GitHub Docs — https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent (확인일 2026-12-21)
+- **[7]** OpenHands, "Getting started with OpenHands Cloud", OpenHands Docs — https://docs.openhands.dev/openhands/usage/cloud/openhands-cloud (확인일 2026-12-21)
+- **[8]** Google, "Remote Agents", Antigravity Docs — https://antigravity.google/docs/remote-agents/ (확인일 2026-12-21)
+- **[9]** OpenAI, "An open-source spec for Codex orchestration: Symphony", 2026-04-27 — https://openai.com/index/open-source-codex-orchestration-symphony/ (확인일 2026-12-21)
+- **[10]** openai/symphony, GitHub 저장소 (Apache-2.0 표기) — https://github.com/openai/symphony (확인일 2026-12-21)

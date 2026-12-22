@@ -94,8 +94,8 @@ TTT·Titans가 "긴 입력 문맥을 추론 중 파라미터에 압축"하는 �
 
 ## 출처
 
-- [1] Sun et al. (2024) "Learning to (Learn at Test Time): RNNs with Expressive Hidden States" — [arXiv:2407.04620](https://arxiv.org/abs/2407.04620)
-- [2] Feng et al. (2026) "In-Place Test-Time Training" — [arXiv:2604.06169](https://arxiv.org/abs/2604.06169)
-- [3] Behrouz, Zhong & Mirrokni (Google Research, 2025) "Titans: Learning to Memorize at Test Time" — [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)
-- [4] Behrouz et al. (Google Research, 2025) "It's All Connected: A Journey Through Test-Time Memorization, Attentional Bias, Retention, and Online Optimization (MIRAS)" — [arXiv:2504.13173](https://arxiv.org/abs/2504.13173)
-- [5] DeepSeek-AI & Peking University (2026) "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models (Engram)" — [arXiv:2601.07372](https://arxiv.org/abs/2601.07372)
+- **[1]** Sun et al. (2024) "Learning to (Learn at Test Time): RNNs with Expressive Hidden States" — [arXiv:2407.04620](https://arxiv.org/abs/2407.04620)
+- **[2]** Feng et al. (2026) "In-Place Test-Time Training" — [arXiv:2604.06169](https://arxiv.org/abs/2604.06169)
+- **[3]** Behrouz, Zhong & Mirrokni (Google Research, 2025) "Titans: Learning to Memorize at Test Time" — [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)
+- **[4]** Behrouz et al. (Google Research, 2025) "It's All Connected: A Journey Through Test-Time Memorization, Attentional Bias, Retention, and Online Optimization (MIRAS)" — [arXiv:2504.13173](https://arxiv.org/abs/2504.13173)
+- **[5]** DeepSeek-AI & Peking University (2026) "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models (Engram)" — [arXiv:2601.07372](https://arxiv.org/abs/2601.07372)

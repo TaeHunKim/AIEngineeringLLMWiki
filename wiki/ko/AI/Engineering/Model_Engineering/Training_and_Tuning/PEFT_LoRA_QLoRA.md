@@ -149,7 +149,7 @@ PEFT는 실무 AI Engineering의 핵심 도구다. 수십억 파라미터 모델
 
 - Hu et al. (2021) "LoRA: Low-Rank Adaptation of Large Language Models" — [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 - Dettmers et al. (2023) "QLoRA: Efficient Finetuning of Quantized LLMs" — [arXiv:2305.14314](https://arxiv.org/abs/2305.14314)
-- [3] Lightning AI "Finetuning LLMs with LoRA and QLoRA: Insights from Hundreds of Experiments" — [lightning.ai](https://lightning.ai/pages/community/lora-insights/)
+- **[3]** Lightning AI "Finetuning LLMs with LoRA and QLoRA: Insights from Hundreds of Experiments" — [lightning.ai](https://lightning.ai/pages/community/lora-insights/)
 - "LoRA vs Full Fine-tuning: An Illusion of Equivalence" (2024) — [arXiv:2410.21228](https://arxiv.org/html/2410.21228v2)
 - Liu et al. (2024) "DoRA: Weight-Decomposed Low-Rank Adaptation" — [arXiv:2402.09353](https://arxiv.org/abs/2402.09353)
 - Sheng et al. (2023) "S-LoRA: Serving Thousands of Concurrent LoRA Adapters" — [arXiv:2311.03285](https://arxiv.org/abs/2311.03285)

@@ -127,7 +127,7 @@ Impact analysis and preservation conditions for a single change request (Virtual
 
 ## Sources
 
-- [1] Michael C. Feathers, _Working Effectively with Legacy Code_, Prentice Hall, 2004 (characterization test concept) — https://www.pearson.com/en-us/subject-catalog/p/Feathers-FEATHERS-WORK-EFFECT-LEG-CODE-p-1/P200000008984 (Bibliographic information only, verified 2026-12-21)
-- [2] OpenSpec project — https://github.com/Fission-AI/OpenSpec (General explanation of delta concept only, detailed syntax unverified, verified 2026-12-21)
-- [3] Michael Nygard, "Documenting Architecture Decisions", cognitect blog, 2011-11-15 — https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions (Verified 2026-12-21)
-- [4] Martin Fowler, "Branch By Abstraction", martinfowler.com bliki, 2014-01-07 — https://martinfowler.com/bliki/BranchByAbstraction.html (Verified 2026-12-21)
+- **[1]** Michael C. Feathers, _Working Effectively with Legacy Code_, Prentice Hall, 2004 (characterization test concept) — https://www.pearson.com/en-us/subject-catalog/p/Feathers-FEATHERS-WORK-EFFECT-LEG-CODE-p-1/P200000008984 (Bibliographic information only, verified 2026-12-21)
+- **[2]** OpenSpec project — https://github.com/Fission-AI/OpenSpec (General explanation of delta concept only, detailed syntax unverified, verified 2026-12-21)
+- **[3]** Michael Nygard, "Documenting Architecture Decisions", cognitect blog, 2011-11-15 — https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions (Verified 2026-12-21)
+- **[4]** Martin Fowler, "Branch By Abstraction", martinfowler.com bliki, 2014-01-07 — https://martinfowler.com/bliki/BranchByAbstraction.html (Verified 2026-12-21)

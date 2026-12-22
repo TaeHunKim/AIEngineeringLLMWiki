@@ -78,6 +78,6 @@ OpenAI 사례는 앱이 git worktree마다 독립적으로 기동하도록 만�
 
 ## 출처
 
-- [1] Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (확인일 2026-12-21)
-- [2] OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
-- [3] Git 문서, "git-commit"의 `--no-verify` 옵션 — https://git-scm.com/docs/git-commit (확인일 2026-12-21)
+- **[1]** Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com, 2026-04-02 — https://martinfowler.com/articles/harness-engineering.html (확인일 2026-12-21)
+- **[2]** OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11 — https://openai.com/index/harness-engineering/ (확인일 2026-12-21)
+- **[3]** Git 문서, "git-commit"의 `--no-verify` 옵션 — https://git-scm.com/docs/git-commit (확인일 2026-12-21)

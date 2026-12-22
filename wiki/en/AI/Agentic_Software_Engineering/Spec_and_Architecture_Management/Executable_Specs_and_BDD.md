@@ -112,9 +112,9 @@ The two sentences above state which side exactly 50000 belongs to. If one side i
 
 ## Sources
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.29 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (checked 2026-12-21)
-- [2] Cucumber, "Gherkin Syntax Reference" — https://cucumber.io/docs/gherkin/reference (checked 2026-12-21)
-- [3] Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, p.9 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (checked 2026-12-21)
-- [4] Alistair Mavin et al., "Easy Approach to Requirements Syntax (EARS)", IEEE RE 2009, pp.317–322, DOI 10.1109/RE.2009.9 — https://dl.acm.org/doi/10.1109/RE.2009.9 (checked 2026-12-21)
-- [5] Alistair Mavin, "EARS: Easy Approach to Requirements Syntax", official guide — https://alistairmavin.com/ears/ (checked 2026-12-21)
-- [6] Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 — https://arxiv.org/abs/2502.13069 (checked 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation", Kaggle 5-Day Vibe Coding Day 4, May 2026, p.29 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (checked 2026-12-21)
+- **[2]** Cucumber, "Gherkin Syntax Reference" — https://cucumber.io/docs/gherkin/reference (checked 2026-12-21)
+- **[3]** Lee Boonstra, "Spec-Driven Production Grade Development in the Age of Vibe Coding", Kaggle 5-Day Vibe Coding Day 5, May 2026, p.9 — https://www.kaggle.com/learn-guide/5-day-agents-vibecoding (checked 2026-12-21)
+- **[4]** Alistair Mavin et al., "Easy Approach to Requirements Syntax (EARS)", IEEE RE 2009, pp.317–322, DOI 10.1109/RE.2009.9 — https://dl.acm.org/doi/10.1109/RE.2009.9 (checked 2026-12-21)
+- **[5]** Alistair Mavin, "EARS: Easy Approach to Requirements Syntax", official guide — https://alistairmavin.com/ears/ (checked 2026-12-21)
+- **[6]** Vijayvargiya, Zhou, Yerukola, Sap, Neubig, "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering", arXiv:2502.13069 — https://arxiv.org/abs/2502.13069 (checked 2026-12-21)

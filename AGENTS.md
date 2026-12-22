@@ -42,6 +42,13 @@ Likewise, never put a wikilink inside a fenced code block — it renders as raw 
 text. In ASCII diagrams and checklists write the plain document name, and put the real link in
 prose outside the block or in `## 관련 개념`.
 
+### Source lists — ordinary bullets, not checkboxes
+
+Use ordinary bullets for sources. For numbered citations write `- **[1]** Source`,
+preserving the number used in the text. Never start a source item with `- [1]`
+or a task marker such as `- [x]` or `- [ ]`: Quartz treats single-character
+brackets as checkboxes. `npm run verify:site` checks the rendered source sections.
+
 ### Prose style — describe the subject, not the wiki's own history
 
 Never write about what the wiki used to lack or how it was edited. A reader starting from

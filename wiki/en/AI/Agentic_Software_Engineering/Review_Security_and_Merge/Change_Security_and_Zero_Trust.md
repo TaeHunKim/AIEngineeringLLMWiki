@@ -137,8 +137,8 @@ The following is a hypothetical checklist used in agent change review.
 
 ## Sources
 
-- [1] Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 14, 16, 18–21 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (Accessed 2026-12-21)
-- [2] anthropics/claude-code-action, docs/security.md, main branch — https://github.com/anthropics/claude-code-action/blob/main/docs/security.md (Accessed 2026-12-21)
-- [3] openai/codex-action, README and security overview, main branch — https://github.com/openai/codex-action and https://github.com/openai/codex-action/security (Accessed 2026-12-21)
-- [4] OpenAI, "Codex GitHub Action" — https://developers.openai.com/codex/github-action.md (Accessed 2026-12-21)
-- [5] anthropics/claude-code-action, base-action/README.md, main branch — https://github.com/anthropics/claude-code-action/blob/main/base-action/README.md (Accessed 2026-12-21)
+- **[1]** Kartakis, Eidelman, Bakkali, Subasioglu, "Vibe Coding Agent Security and Evaluation" (Kaggle 5-Day Vibe Coding, Day 4), May 2026, pp. 14, 16, 18–21 — https://www.kaggle.com/whitepaper-vibe-coding-agent-security-and-evaluation (Accessed 2026-12-21)
+- **[2]** anthropics/claude-code-action, docs/security.md, main branch — https://github.com/anthropics/claude-code-action/blob/main/docs/security.md (Accessed 2026-12-21)
+- **[3]** openai/codex-action, README and security overview, main branch — https://github.com/openai/codex-action and https://github.com/openai/codex-action/security (Accessed 2026-12-21)
+- **[4]** OpenAI, "Codex GitHub Action" — https://developers.openai.com/codex/github-action.md (Accessed 2026-12-21)
+- **[5]** anthropics/claude-code-action, base-action/README.md, main branch — https://github.com/anthropics/claude-code-action/blob/main/base-action/README.md (Accessed 2026-12-21)

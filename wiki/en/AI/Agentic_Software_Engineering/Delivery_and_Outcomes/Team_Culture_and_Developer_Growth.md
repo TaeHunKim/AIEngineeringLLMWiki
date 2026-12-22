@@ -76,7 +76,7 @@ Review finding feedback record (hypothetical example, for teaching):
 
 ## Sources
 
-- [1] Shopify Engineering, "How we rebuilt the Shopify app in 12 weeks", 2026 (exact publication date not confirmed) — https://shopify.engineering/shopify-app-rebuild (Accessed 2026-12-21)
-- [2] Borg, Hewett, Hagatulah, Couderc, Söderberg, Graham, Kini, Farley, "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability", arXiv:2507.00788 — https://arxiv.org/abs/2507.00788 (Accessed 2026-12-21). Published version URL: https://link.springer.com/article/10.1007/s10664-026-10889-1 (URL only; full text not opened)
-- [3] Shen, Tamkin, "How AI Impacts Skill Formation", arXiv:2601.20245 — https://arxiv.org/abs/2601.20245 (Accessed 2026-12-21)
-- [4] Kazemitabaar et al., "Studying the Effect of AI Code Generators on Supporting Novice Learners in Introductory Programming", CHI '23, arXiv:2302.07427 — https://arxiv.org/abs/2302.07427 (Accessed 2026-12-21)
+- **[1]** Shopify Engineering, "How we rebuilt the Shopify app in 12 weeks", 2026 (exact publication date not confirmed) — https://shopify.engineering/shopify-app-rebuild (Accessed 2026-12-21)
+- **[2]** Borg, Hewett, Hagatulah, Couderc, Söderberg, Graham, Kini, Farley, "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability", arXiv:2507.00788 — https://arxiv.org/abs/2507.00788 (Accessed 2026-12-21). Published version URL: https://link.springer.com/article/10.1007/s10664-026-10889-1 (URL only; full text not opened)
+- **[3]** Shen, Tamkin, "How AI Impacts Skill Formation", arXiv:2601.20245 — https://arxiv.org/abs/2601.20245 (Accessed 2026-12-21)
+- **[4]** Kazemitabaar et al., "Studying the Effect of AI Code Generators on Supporting Novice Learners in Introductory Programming", CHI '23, arXiv:2302.07427 — https://arxiv.org/abs/2302.07427 (Accessed 2026-12-21)
