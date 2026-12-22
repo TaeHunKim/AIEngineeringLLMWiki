@@ -69,12 +69,22 @@ AG-UI and A2UI sit at different layers and are used together — A2UI payloads c
 
 Generative UI extends the "output format" problem of agent responses beyond text. Just as [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] enforces output structure with JSON Schema, A2UI enforces UI structure with a catalog. The core engineering tasks are therefore the same — schema (catalog) design, validation, and a text fallback when rendering fails.
 
+### Choosing UI Composition with a Decision Model
+
+If a developer predefines templates, optional components, and data slots, a [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Model]] can determine the necessity of a UI and decide on the template, component, and slot binding based on selections and probabilities for a given question. If necessary, a generative LLM writes the content to be displayed on the screen. Google's experimental Python SDK extension converts this result into a standard A2UI message, so the renderer does not require a Decision Model or a new protocol.
+
+For example, in the Typeahead demo, as the user types a meeting request, the system selects a meeting template and fills the attendee, date, and time into slots. In a configuration using a non-generative extractor where the required values are present in the input, the generative LLM call can be skipped. Conversely, the typical flow for `DecisionFormat` combines LLM-generated content into a template.
+
+This approach is useful when pre-registered screens, such as forms or cards, sufficiently cover the request. If no matching template exists or the determination is uncertain, it can fall back to A2UI Express or text depending on the configuration. Since limiting candidates does not guarantee the accuracy of selection or binding, it must be evaluated against actual requests and thresholds must be adjusted. An independent Midori prototype also selects the screen type and optional controls using `gemini-decision-1` before assembling the A2UI message.
+
 ## Related Concepts
 
 [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent Skills & Protocols]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI]] · [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[en/AI/Engineering/Prompt_Engineering/Structured_Output|Structured Output]] · [[en/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer Use Agents]]
 
 ## Sources
 
+- [[en/AI/sources/Google_Using_Decision_Models_with_A2UI|Summary of Materials: Using Decision Models with A2UI]]
+- Google Developers Blog "Using decision models with A2UI" — [developers.googleblog.com](https://developers.googleblog.com/using-decision-models-with-a2ui/)
 - Google Developers Blog "Introducing A2UI: An open project for agent-driven interfaces" — [developers.googleblog.com](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)
 - Google Developers Blog "A2UI v0.9: The New Standard for Portable, Framework-Agnostic Generative UI" — [developers.googleblog.com](https://developers.googleblog.com/a2ui-v0-9-generative-ui/)
 - AG2 Docs "A2UIAgent: Rich UI from Your AG2 Agents" — [docs.ag2.ai](https://docs.ag2.ai/latest/docs/blog/2026/03/20/AG2-A2UI/)

@@ -71,12 +71,22 @@ AG-UI와 A2UI는 층위가 달라 함께 쓰인다 — AG-UI 이벤트 스트림
 
 생성형 UI는 에이전트 응답의 "출력 형식" 문제를 텍스트 밖으로 확장한다. [[ko/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]]이 JSON Schema로 출력 구조를 강제하듯, A2UI는 카탈로그로 UI 구조를 강제한다. 따라서 구현 시 핵심 엔지니어링 과제도 동일하다 — 스키마(카탈로그) 설계, 유효성 검증, 렌더링 실패 시 텍스트 fallback.
 
+### Decision Model로 UI 구성 선택하기
+
+개발자가 template·선택적 component·data slot을 미리 정의하면, [[ko/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Model]]이 UI 필요 여부와 template, component 및 slot binding을 정해진 질문에 대한 선택과 확률로 판정할 수 있다. 필요한 경우 생성형 LLM은 화면에 들어갈 콘텐츠를 작성한다. Google의 실험적 Python SDK 확장은 이 결과를 표준 A2UI 메시지로 변환하므로 renderer에 Decision Model이나 새로운 프로토콜이 필요하지 않다.
+
+예를 들어 Typeahead 데모는 사용자가 회의 요청을 입력하는 동안 회의 template을 고르고 참석자·날짜·시간을 slot에 채운다. 필요한 값이 입력에 있고 비생성 extractor를 사용하는 설정에서는 생성형 LLM 호출을 생략할 수 있다. 반면 `DecisionFormat`의 일반적인 흐름은 LLM이 작성한 콘텐츠를 template에 결합한다.
+
+이 방식은 폼·카드처럼 미리 등록한 화면이 요청을 충분히 포괄할 때 유용하다. 일치하는 template이 없거나 판정이 불확실하면 구성에 따라 A2UI Express 또는 텍스트로 fallback할 수 있다. 후보를 제한해도 선택이나 binding의 정확성이 보장되는 것은 아니므로 실제 요청으로 평가하고 threshold를 조정해야 한다. 독립적인 Midori 프로토타입도 `gemini-decision-1`로 화면 유형과 선택적 control을 고른 뒤 A2UI 메시지를 조립한다.
+
 ## 관련 개념
 
 [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols|Agent_Skills_and_Protocols]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG_UI]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP]] · [[ko/AI/Engineering/Prompt_Engineering/Structured_Output|Structured_Output]] · [[ko/AI/Engineering/Agent_Engineering/Agent_Applications/Computer_Use_Agents|Computer_Use_Agents]]
 
 ## 출처
 
+- [[ko/AI/sources/Google_Using_Decision_Models_with_A2UI|Using Decision Models with A2UI 자료 요약]]
+- Google Developers Blog "Using decision models with A2UI" — [developers.googleblog.com](https://developers.googleblog.com/using-decision-models-with-a2ui/)
 - Google Developers Blog "Introducing A2UI: An open project for agent-driven interfaces" — [developers.googleblog.com](https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/)
 - Google Developers Blog "A2UI v0.9: The New Standard for Portable, Framework-Agnostic Generative UI" — [developers.googleblog.com](https://developers.googleblog.com/a2ui-v0-9-generative-ui/)
 - AG2 Docs "A2UIAgent: Rich UI from Your AG2 Agents" — [docs.ag2.ai](https://docs.ag2.ai/latest/docs/blog/2026/03/20/AG2-A2UI/)

@@ -182,6 +182,7 @@ flowchart TD
 - **Moderation·Guardrail**: 입력/출력의 정책 위반 여부를 Noul로 판정.
 - **전수 eval + 샘플 심층 평가**: 모든 트레이스에 저비용 판정을 돌리고, 일부만 LLM judge로 정밀 검토. Arize는 Jev가 LLM judge를 완전 대체하지는 못하며(근거 설명 없음, 정확도가 프런티어 모델에 소폭 뒤처짐) 이런 하이브리드를 권한다.
 - **Selective prediction**: 보정된 확률로 "자동 처리할 구간"과 "사람에게 넘길 구간"을 임계값으로 나눈다.
+- **생성형 UI 구성**: [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]에서 미리 정한 화면·component를 선택하고 데이터를 slot에 연결한다.
 
 ## 경계 정리
 
@@ -205,6 +206,7 @@ Decision Model은 에이전트·RAG 파이프라인 곳곳에 박힌 "짧은 판
 
 ## 출처
 
+- [[ko/AI/sources/Google_Using_Decision_Models_with_A2UI|Using Decision Models with A2UI 자료 요약]]
 - Deußer, Sparrenberg, Sifa (2026) "Evaluating and Benchmarking the System One Model Jev" — [arXiv:2609.37647](https://arxiv.org/html/2609.37647v1)
 - Arize, "TypeSafe Jev: Can Decision Models Replace LLM Judges?" — [arize.com](https://arize.com/blog/typesafe-jev-llm-judge/)
 - Glean, "Jev and the return of the zero-shot classifier" — [glean.com](https://www.glean.com/blog/jev-zero-shot-classifier)

@@ -19,6 +19,8 @@ A reverse-chronological summary of newly added and majorly updated pages in this
 
 ### AI Engineering
 
+- Added [[en/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Model]]-based screen composition and the Typeahead example to [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]], and compared related examples in a [[en/AI/sources/Google_Using_Decision_Models_with_A2UI|Google source summary]].
+
 - Added document type and related field metadata to [[en/AI/sources/Agentic_RAG|Agentic RAG sources]] and updated the Sources classification.
 
 ### Navigation and source corrections

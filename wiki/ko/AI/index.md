@@ -33,7 +33,7 @@ aliases:
 - [[ko/AI/Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling|Engineering/Model_Engineering/Reasoning_and_RL/Test_Time_Compute_Scaling]]: Parallel/Sequential/Search 스케일링, ORM vs PRM, Budget Forcing, Compute-Optimal 배분
 - [[ko/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Models|Engineering/Model_Engineering/Multimodal_Models]]: VLM 아키텍처(어댑터 결합형 vs 네이티브), 이미지 토큰화, 오디오/비디오, MMMU/DocVQA
 - [[ko/AI/Engineering/Model_Engineering/Architecture_and_Efficiency/Tokenization|Engineering/Model_Engineering/Tokenization]]: BPE/WordPiece/SentencePiece, 어휘 크기 트레이드오프, 다국어·한국어 토큰 효율
-- [[ko/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Engineering/Model_Engineering/Decision_Models]]: Jev 계열 System One Model, Choice/Score/Noul 프리미티브, logprob wrapper vs 학습형, calibration(ECE)
+- [[ko/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Engineering/Model_Engineering/Decision_Models]]: Jev 계열 System One Model, Choice/Score/Noul, calibration(ECE), 생성형 UI 구성
 - [[ko/AI/Engineering/Model_Engineering/Model_Types/Embedding_Models|Engineering/Model_Engineering/Embedding_Models]]: Bi/Cross-encoder/Late Interaction(ColBERT), Matryoshka Representation Learning, InfoNCE, LLM 기반 임베더, MTEB/BEIR, 리랭커 모델
 - [[ko/AI/Engineering/Model_Engineering/Model_Types/Multimodal_Embeddings|Engineering/Model_Engineering/Multimodal_Embeddings]]: 멀티모달 임베딩 모델 — CLIP/SigLIP 정렬, modality gap, EmbeddingGemma 2·Gemini Embedding 2 비교
 - [[ko/AI/Engineering/Model_Engineering/Model_Types/World_Models_and_VLA|Engineering/Model_Engineering/World_Models_and_VLA]]: VLA → World Action Models(WAM), Diffusion/Flow Matching 액션 헤드, System 1/2, Cosmos·$\pi_0$·OpenVLA
@@ -85,7 +85,7 @@ aliases:
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/MCP]]: Host-Client-Server, 4 Primitives, Transports/Sampling/OAuth 2.1, Gateway/Registry 생태계
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2A]]: Agent Card, 태스크 요청/응답 구조, v1.0 스펙 (Google 2025)
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/AG_UI]]: 에이전트↔사용자 UI 실시간 양방향 스트리밍 표준 (CopilotKit 2025)
-- [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2UI]]: 카탈로그 기반 선언적 생성 UI (Google)
+- [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|Engineering/Agent_Engineering/Agent_Skills_and_Protocols/A2UI]]: 카탈로그 기반 선언적 생성 UI와 Decision Model 기반 화면 선택
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Engineering/Agent_Engineering/Agent_Frameworks]]: AutoGen v0.4→Microsoft Agent Framework, CrewAI, OpenAI/Claude Agent SDK, Agno/Mastra
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|Engineering/Agent_Engineering/Agent_Frameworks/LangChain]]: LCEL, v1 create_agent·Middleware, legacy API 구분
 - [[ko/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|Engineering/Agent_Engineering/Agent_Frameworks/LangGraph]]: StateGraph, 조건부 종료, checkpoint·재개와 side effect
@@ -197,6 +197,7 @@ AI 에이전트로 소프트웨어 변경을 만들 때 무엇을 맡기고, 무
 
 ### 기술 블로그
 
+- [[ko/AI/sources/Google_Using_Decision_Models_with_A2UI|Using Decision Models with A2UI]] (관련 분야: AI Engineering)
 - [[ko/AI/sources/Production_Engineering_Case_Studies|Production Engineering Case Studies]] (관련 분야: Agentic Software Engineering)
 
 ### 복합 묶음

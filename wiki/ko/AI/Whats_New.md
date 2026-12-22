@@ -21,6 +21,7 @@ aliases:
 
 ### AI Engineering
 
+- [[ko/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI]]에 [[ko/AI/Engineering/Model_Engineering/Model_Types/Decision_Models|Decision Model]] 기반 화면 구성과 Typeahead 예시를 추가하고, [[ko/AI/sources/Google_Using_Decision_Models_with_A2UI|Google 자료 요약]]에서 유사 사례를 비교했다.
 - [[ko/AI/sources/Agentic_RAG|Agentic RAG 자료]]에 자료 유형과 관련 분야를 추가하고 Sources 분류를 정리했다.
 
 ### 탐색 및 출처 보완

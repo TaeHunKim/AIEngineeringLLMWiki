@@ -516,3 +516,9 @@ TypeSafe AI의 Jev(2026-09-15 공개)와 오픈웨이트 재현 흐름(학습형
 - Agentic RAG 자료에 복합 자료 유형과 관련 분야를 추가하고 한·영 Sources index 분류를 맞췄다.
 - SCHEMA에 두 트랙의 분류 질문, 공통 Sources 메타데이터, 언어별 wikilink와 Explorer 정렬 규칙을 명시했다.
 - 설정된 로컬 번역 모델을 사용할 수 없어 EN 변경분은 직접 작성했다.
+
+## [2026-12-22] ingest | Using Decision Models with A2UI
+
+- A2UI의 Decision Model 기반 화면 구성과 Decision Models 사용 패턴을 연결하고 Google 원문 및 유사 사례 자료 요약을 추가했다.
+- Google 원문·공식 가이드와 공개 사례 설명을 확인했다. Typeahead, Card Dealer 및 Midori 데모는 직접 실행하지 않았다.
+- 로컬 번역 결과를 검토하고 `npm run lint:wiki`, `npm run check`, `npm run build`, `npm run verify:site`로 검증했다.

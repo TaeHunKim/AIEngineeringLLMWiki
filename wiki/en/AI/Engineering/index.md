@@ -111,7 +111,7 @@ From pre-training to post-deployment continuous improvement loops, and on to mul
     - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/MCP|MCP (Model Context Protocol)]] — Open standard for LLM↔tool integration, 2026-07-28 stateless spec & extensions, Transports/OAuth 2.1/Gateway (Anthropic, 2024)
     - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2A|A2A (Agent-to-Agent Protocol)]] — Open standard for inter-agent communication (Google, 2025)
     - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/AG_UI|AG-UI (Agent-User Interaction Protocol)]] — Real-time bidirectional streaming standard for agent↔user UI (CopilotKit, 2025)
-    - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — Catalog-based declarative generative UI, boundaries with AG-UI and MCP Apps
+    - [[en/AI/Engineering/Agent_Engineering/Agent_Techniques/Agent_Skills_and_Protocols/A2UI|A2UI (Agent-to-UI Protocol)]] — Catalog-based declarative generative UI, Decision Model-based screen selection, boundaries with AG-UI and MCP Apps
 - [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/Agent_Frameworks|Agent Frameworks]] — AutoGen v0.4, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Agno/Mastra
   - [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangChain|LangChain]] — LCEL, v1 create_agent and middleware, and legacy API distinctions
   - [[en/AI/Engineering/Agent_Engineering/Agent_Frameworks/LangGraph|LangGraph]] — StateGraph, conditional termination, checkpoints, resumption, and side effects
